@@ -3,7 +3,7 @@
 > Bir insanın başına gelen bir olay, başka bir insanın hayatının başlangıcı olabilir.
 
 THE UNCHOSEN için yeni bir hayat: anlatı tasarımı ve tam oyun metni.
-**Durum:** Revizyon 02 yazıldı, uygulanmadı. Değerlendirme bekleniyor.
+**Durum:** Revizyon 02.2 kabul edildi. Uygulama planı hazır; Aşama 1 için onay bekleniyor.
 
 | # | Belge | İçerik |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ THE UNCHOSEN için yeni bir hayat: anlatı tasarımı ve tam oyun metni.
 | 8 | [Quality Review](08_QUALITY_REVIEW.md) | *(Revizyon 01)* Öz eleştiri: 11 yeniden yazım (öncesi ve sonrası), bilerek bırakılanlar, kalan riskler |
 | 9 | [Production Plan](09_PRODUCTION_PLAN.md) | Onay sonrası: mevcut görsel ve seslerle eşleştirme, eksikler, adımlar |
 | 10 | [Revizyon 02 Raporu](10_REVISION_02_REPORT.md) | **Bu turun değişiklikleri:** geçmiş, Derya'nın hayatı, üç hayatın derinleşmesi, tesadüfler, öz eleştiri, denetim |
+| 11 | [Uygulama Planı](11_IMPLEMENTATION_PLAN.md) | Aşama 0: proje incelemesi, mimari, eşleştirme, motor eklentileri, testler, aşamalar, karar bekleyen konular |
 
 **Kısaca**
 - **Ana karakter:** Mert (29), gece resepsiyonisti.
