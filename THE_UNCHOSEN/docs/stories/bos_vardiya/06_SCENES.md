@@ -261,7 +261,7 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 
 **[A7] BÖLÜM · DERYA · İkinci hafta, salı** ✎
 > **DERYA**
-> Yirmi yedi yaşında. Gündüz Yıldız Bank'ın tahsilat hattında çalışıyor.
+> Yirmi yedi yaşında. Gündüz Yıldız Bank'ın tahsilat hattında çalışıyor. Ekibi Otogar şubesinin müşterilerini arıyor: esnaf, şoförler, otel çalışanları.
 > Gece bir yayınevi için deneme çevirisi yapıyor: bir polisiyenin ilk otuz sayfası, altıncı haftanın cumasına kadar. Kabul edilirse ilk kitabı olacak.
 > Dün gece sekizinci sayfada uyuyakaldı.
 > Saat 16:20. Bugünkü 140. arama.
@@ -293,7 +293,8 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 
 **[A10] METİN · 16:31** ✚
 > Bir sonraki isim:
-> *AYDIN, MERT. Kredi kartı. Gecikme: 34 gün. Tutar: 22.400 TL.*
+> *AYDIN, MERT. Kredi kartı. Gecikme: 34 gün. 22.400 TL. İşyeri: Lale Turizm.*
+> Lale. Bir yıldır karşısındaki durakta beklediği otel.
 > Telefon uzun çalar. Sonra uykulu bir erkek sesi:
 > — Efendim?
 > Gündüz uyuyan biri. Gece çalışanlar böyle açar; Derya bunu bilir.
@@ -301,11 +302,11 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 
 **[A11] KART · Senaryo** ✚
 
-- ◀ ⟨d_a_told⟩ **"Yapılandırma hakkınız var. Ben de bugün yaptım."** / ⟨¬d_a_told⟩ **"Size bir şey söyleyeyim: yapılandırma diye bir şey var."** → `d_a_helped` ⇢ A11a
+- ◀ ⟨d_a_told⟩ **"Yapılandırma hakkınız var. Ben de bugün dilekçe verdim."** / ⟨¬d_a_told⟩ **"Size bir şey söyleyeyim: yapılandırma diye bir şey var."** → `d_a_helped` ⇢ A11a
 - **Senaryoyu oku** ▶ ⇢ A11b
 
 **[A11a] METİN** *(d_a_helped)* ✚
-> — Şubeye gidin. Faizi dondururlar, taksiti bölerler. Bunu size ben söylemedim.
+> — Şubeye gidin, kart borcunu taksitli krediye çevirsinler. Onay birkaç gün sürer; ilk taksit üç ay sonra başlar. Bunu size ben söylemedim.
 > Hattın öbür ucunda uzun bir sessizlik.
 > — Sağ olun. Adınız ne?
 > — Derya.
@@ -328,7 +329,7 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 
 **[A13] KART · Pazartesi** ✎
 > Ameliyat pazartesi sabahı, Eskişehir'de. Pazar ve pazartesi geceleri vardiya var.
-> ⟨d_a_helped⟩ Geçen hafta şubeye gitti; taksit yarıya indi. Bilet parası var.
+> ⟨d_a_helped⟩ Geçen çarşamba şubeye gitti; cuma onay geldi. Bu ay ödeme yok, maaşın tamamı elinde. Bilet parası var.
 > ⟨¬d_a_helped⟩ Kart bloke. Bilet için Nuri Bey'den avans istemesi gerekecek. Avans istemek, izin istemekten zor.
 
 - ◀ **Nuri Bey'den izin iste** → `a_went` ⇢ A13a
@@ -380,7 +381,7 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 > *Derya'ya, altı yaşına. Babası.*
 > İlk cümle: *Gece treni her istasyonda bir dakika durur. Ayıcık her seferinde inip inmemeye karar verir.*
 > Son sayfada titrek bir numara: 0368...
-> ⟨d_a_helped⟩ Derya. Geçen hafta telefonda adını söyleyen ses. Dünyada kaç Derya var?
+> ⟨d_a_helped⟩ Geçen hafta bankadan arayan kadın da "Derya" demişti. Yaygın bir ad.
 > ⟨¬d_a_helped⟩ Mert hiçbir Derya tanımıyor.
 
 **[A17] KART · Durak · Dördüncü hafta, perşembe, 23:40** *(¬a_taxi)*
@@ -395,7 +396,7 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 **[A17a] METİN** *(a_book)* ✎
 > Mert yolun karşısına geçer. Kadın bir adım geri çekilir.
 > — Pardon. Siz Derya mısınız?
-> ⟨d_a_helped⟩ Kadın onun sesine bakıyor gibi bakar. "Adınız ne?" diye soran uykulu ses.
+> ⟨d_a_helped⟩ Kadın bir an duraksar. Ses tanıdık. *Lale Turizm,* diye geçer aklından; sonra geçer.
 > Mert kitabı uzatır.
 > — Koltuktaki amca bıraktı. "Gelirse verirsiniz," dedi.
 > Kadın önce almaz. Sonra alır. 74 gelir; bu sefer biner.
@@ -535,19 +536,25 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 > Perşembe amcası. Mert adını ilk defa bir tutanakta okuyor.
 > ⟨p_tea⟩ Saat kaç diye sormuştu. Saat tam karşısındaydı.
 
-**[B3] METİN · Ev, birinci hafta, cuma** ✎
-> Telefonun ekranı kazada kırılmıştı; yenisi ancak bugün geldi. İlk arayan annesi.
-> — Bacağım burkuldu anne. Merdivenden düştüm.
-> — Merdivenden.
-> — Uzaktan çalışıyorum zaten, sorun yok.
-> Telefonu kapatınca tavana bakar. Altı hafta.
+**[B3] METİN · Ev, cumartesi** ✎
+> Telefonun ekranı kazada kırılmış; yenisi bir hafta sonra gelecek. Kimse ona ulaşamıyor, o da kimseye.
+> Altı hafta. Tavana bakar.
 > Sonra yatağın yanındaki laptopa. Açar.
 > *Lobi_son_SON.* Defterdeki satır: *masada başka biri.*
+> İlk satırı yazar. Sonra ikincisini.
 
-**[B4] BÖLÜM · GÜLTEN · Aynı gün, Eskişehir** ✚
+**[B3b] METİN · Birinci hafta, cuma** ✚
+> Yeni telefon. İlk arayan annesi.
+> — Bacağım burkuldu anne. Merdivenden düştüm.
+> — Merdivenden.
+> — Uzaktan çalışıyorum zaten. Hatta... bir şey yapıyorum. Bir oyun. Bir lobi var, bir kapı var.
+> Bir saat anlatır. Annesi arada bir "Hı" der.
+> Sorulmayan her şeyi anlatır. Sorulan tek şeye yalan söylemiştir.
+
+**[B4] BÖLÜM · GÜLTEN · Aynı gün, Eskişehir** ✎
 > **GÜLTEN**
-> Geçen cumartesi tanımadığı bir adam aradı: *Nuri Bey, Otel Lale. Oğlunuz iyi, hanımefendi. Masası onu bekliyor. Dört yıldır bir gece aksatmadı.*
-> Bugün oğlu "Merdivenden düştüm" dedi. Sonra, yıllardır ilk defa, bir şey anlattı: bir oyun, bir lobi, bir kapı. Sesi canlı.
+> Geçen cumartesi tanımadığı bir adam aradı: *Nuri Bey, Otel Lale. Oğlunuz kazayı atlattı, hanımefendi. Bacağı kırık ama iyi. Masası onu bekliyor; dört yıldır bir gece aksatmadı.*
+> Oğlu bugün "Burkuldu, merdivenden" dedi. Sonra bir saat bir oyun anlattı. Sesi yıllardır ilk defa canlı.
 > Gülten, Nuri Bey'in numarasını yazdığı kâğıdı çekmeceye koyar.
 > Gitmeyecek. Sesi iyi.
 
@@ -594,17 +601,26 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 > — Çay ister misiniz?
 > Çay açık gelir. Selim koyu içer. Bir şey demez. İçer.
 
-**[B8] BÖLÜM · DERYA · Birinci hafta, perşembe** ✎
+**[B8] BÖLÜM · DERYA · Kaza haftası** ✎
 > **DERYA**
-> Gündüz bankada, gece burada. Haftada dört gece, geçici olarak. Masa sessiz; çeviri gece ilerliyor.
-> ⟨k_texted⟩ Kaza gecesi yolun ortasında donup kalmıştı: babasının arabası, terliklerle koşan bir adam. Ertesi gün kapıda bir ilan vardı.
-> ⟨¬k_texted⟩ Kaza gecesi kaldırımda diz çökmüştü. Dekontları asfalttan tek tek toplamıştı. Üç gün sonra çocuğu sormaya geldiğinde Nuri Bey ona bir ilan uzatmıştı.
+> Üç taksiti gecikmiş bir kredi, yarım bir deneme çevirisi ve çantasında 162 dekont.
+> ⟨k_texted⟩ Kaza gecesi yolun ortasında donup kalmıştı. Cumartesi aynı kaldırıma döndü. Otelin kapısında el yazısıyla bir ilan: *GECE RESEPSİYONİSTİ ARANIYOR. ACİL.*
+> ⟨¬k_texted⟩ Kaza gecesi kaldırımda diz çökmüş, dekontları asfalttan tek tek toplamıştı. Pazar günü çocuğu sormaya girdi. Masada üç gecedir uyumamış bir adam; tezgâhta el yazısıyla bir ilan.
 
-**[B9] METİN · 23:00** ✎
-> İlk gün Nuri Bey kimliğine uzun uzun bakmıştı.
+**[B9] METİN · Görüşme** ✚
+> — Gündüz ne iş yapıyorsun?
+> — Bankada. Tahsilat.
+> — Gündüz çalışan gece duramaz.
+> — Üç ay durur. Borcum var.
+> Nuri Bey kimliğine uzun bakar.
 > — Kılıç.
 > — Yaygın soyadı.
-> — Öyle.
+> — Öyle. Perşembe istemezsin herhalde.
+> — Perşembe olur.
+> Bankaya söylemeyecek. İkinci iş yasak.
+
+**[B9b] METİN · Birinci hafta, perşembe, 23:00** ✎
+> Gündüz bankada, gece burada. Haftada dört gece. Masa sessiz; çeviri gece ilerliyor.
 > Babası koltukta. Derya çayı sehpaya bırakır; babası bardağı arayarak bulur, iki eliyle tutar.
 > — 214 boş mu kızım?
 > — Boş.
@@ -775,9 +791,17 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 > **KAAN:** Abi?
 > **KAAN:** Tamam, önce iyileş.
 
+**[C2b] BÖLÜM · SELİM · Birinci hafta, salı** ✚
+> **SELİM**
+> Galerici arabanın etrafında dolanır.
+> — Sağ çamurluk ezik, far kırık. Kaza mı?
+> — Bir çocuğa çarptım. Ehliyetimi cuma günü karakolda bıraktım. Araba boşuna duruyor.
+> Galerici bir fiyat söyler. Selim pazarlık etmez.
+> Perşembe akşamı otogara ilk kez otobüsle gelir. On birde masaya bir kız geçer. Çay açık gelir. Selim sesini çıkarmaz.
+
 **[C3] KART · Telefon · Birinci hafta, cuma** ✎
-> Annesi arar. Mert açar; başka yapacak işi yok. Bir saat konuşurlar.
-> Sesi boş. Bunu kendisi de duyuyor.
+> Yeni telefon. İlk arayan annesi. Mert açar; başka yapacak işi yok. Bir saat konuşurlar. Sesi boş; bunu kendisi de duyuyor.
+> — Küçük bir kaza geçirdim anne. Bacak.
 > — Kaza nerede oldu oğlum?
 
 - ◀ **"Evin önünde."** ⇢ C3b
@@ -799,7 +823,7 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 **[C4] BÖLÜM · GÜLTEN · Cumartesi, 02:10** ✎
 > **GÜLTEN**
 > Altmış yaşında. Otuz yıl ilkokul öğretmenliği yaptı.
-> Bir hafta önce Nuri Bey adında biri aradı: *Oğlunuz iyi. Masası bekliyor. Dört yıldır bir gece aksatmadı.*
+> Bir hafta önce Nuri Bey adında biri aradı: *Oğlunuz kazayı atlattı. Bacağı kırık ama iyi. Masası bekliyor.*
 > Kaan'ı aradı; "İyiyim teyze, yanındayım," dedi. Bir hafta oğlunun kendisinin söylemesini bekledi.
 > ⟨c_half⟩ "Otogarın orada," dedi. Yalan değildi. Hepsi de değildi.
 > ⟨¬c_half⟩ "Evin önünde," dedi.
@@ -883,8 +907,17 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 > Annesi başını sallar.
 > Çanta kapının yanında kalır. Üstünde artık bir simit tabağı yok; annesi kaldırmış. Mert bunu da ilk defa fark ediyor.
 
-**[C11] KART · Örgü · İkinci hafta, akşam** ✎
-> Televizyonun sesi kısık. Annesi, alçının ucundan taşan parmaklar için çorap örüyor.
+**[C10c] METİN · Aynı gece, 04:05** ✚
+> Mert uyuyamaz. Mutfakta ışık yanıyor.
+> Annesi masada, önünde soğumuş bir çay, gözü duvardaki saatte.
+> — Uyuyamadın mı?
+> — Uyanıyorum. Dördü on geçince yeniden uyuyabiliyorum. Üç yıldır.
+> Mert sandalyeyi çeker, oturur. Telefonu cebinde, yüzüstü.
+> Saat 04:10'u geçer. İkisi de kalkmaz.
+> ⟨c_showed⟩ Salonda laptop hâlâ açık; ekranda açılmayan kapı.
+
+**[C11] KART · Örgü · Ertesi akşam** ✎
+> Televizyonun sesi kısık. İkisi de dün geceden beri saatten söz etmedi. Annesi, alçının ucundan taşan parmaklar için çorap örüyor.
 > ⟨c_showed⟩ — O masada dört yıl mı oturdun?
 > ⟨¬c_showed⟩ — İşe ne zaman dönersin? Şirket bekliyor mu?
 
@@ -893,7 +926,7 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 
 **[C11a] METİN** *(c_confessed)* ✎
 > — Dört yıl önce kapandı. Otogarın dibinde bir otel. Gece.
-> — Biliyorum. Kazanın ertesi günü Nuri Bey aradı. Bir hafta senin söylemeni bekledim.
+> — Biliyorum. Kazadan iki gün sonra Nuri Bey aradı. Bir hafta senin söylemeni bekledim.
 > Mert bir süre bir şey demez. Sonra asıl cümle gelir:
 > — Babam öldüğü gece İstanbul'da değildim. Masadaydım, üç saat ötede. Telefon yüzüstüydü.
 > Annesi şişleri ilk kez bırakır.
@@ -1074,7 +1107,7 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 | Prolog | 12 | 2 | ~4,5 dk |
 | Kırılma | 6–7 | 1 | ~2,5 dk |
 | A · Fren | 23–26 | 6–9 | ~8 dk |
-| B · Ekran | 24–26 | 5–6 | ~8,5 dk |
-| C · Ev | 26–28 | 7 | ~9 dk |
+| B · Ekran | 26–28 | 5–6 | ~9 dk |
+| C · Ev | 28–30 | 7 | ~9,5 dk |
 | Final | 7 | 0 | ~2,5 dk |
-| **Toplam** | **~100** | **~23** | **~35 dk** |
+| **Toplam** | **~104** | **~23** | **~36 dk** |

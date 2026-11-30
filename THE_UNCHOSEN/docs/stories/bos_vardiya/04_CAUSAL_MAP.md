@@ -53,10 +53,11 @@ flowchart LR
     X((Kaza)) --> E[Boş vardiya] --> I[Nuri: ilan]
     T{k_texted} -- evet --> N[Nuri koşar · Derya yolda donar]
     T -- hayır --> DK[Derya diz çöker · dekontlar asfaltta]
-    N --> J[Derya ertesi gün ilanı görür]
+    N --> J[Derya cumartesi kapıdaki ilanı görür]
     DK --> J2[Derya 3 gün sonra sormaya gelir]
-    J --> W[Geçici gece resepsiyonisti]
-    J2 --> W
+    J --> V[Görüşme: 'Borcum var' · 'Kılıç' · 'Perşembe olur']
+    J2 --> V
+    V --> W[Geçici gece resepsiyonisti · bankadan gizli]
     W --> T1[Sessiz geceler → çeviri H4'te biter]
     T1 --> T2[H5: yayınevi kabulü]
     W --> P[Babasıyla aynı lobide 3 perşembe]
@@ -82,15 +83,15 @@ flowchart LR
 ```mermaid
 flowchart LR
     DT{A9: d_a_told} --> H{A11: d_a_helped}
-    H -- evet --> R[Mert yapılandırır · taksit yarıya]
-    R --> W[A13: bilet parası var]
+    H -- evet --> R[Mert başvurur · cuma onay · ilk taksit 3 ay sonra]
+    R --> W[A13: bu ay ödeme yok · bilet parası var]
     H -- hayır --> B[Kart bloke · avans gerekir]
     B --> W2[A13: avans istemek zorunda]
     H -- evet --> V[A16: 'Dünyada kaç Derya var?']
     V --> K[A17a: Derya sesi tanır]
 ```
 - `d_a_told` yalnızca seçeneğin cümlesini değiştirir ("Ben de bugün yaptım"). Yardım etme kararı her iki durumda da açıktır.
-- **Hazırlanmış tesadüf:** Otel Lale'nin maaşları Yıldız Bank'tan yatar. Mert'in kartı da bu bankadandır (P1). Derya bu bankanın bölge tahsilat hattında çalışır. Aynı listeye düşmeleri bu nedenle mümkündür; sonucu kimse sezemez.
+- **Yumuşatılmış tesadüf:** Derya'nın ekibi bankanın bütün müşterilerini değil, yalnızca **Otogar şubesinin** portföyünü arıyor (A7). Otel Lale'nin maaşları o şubeden yatıyor; Mert'in kartı da oradan (P1). Bu yüzden Mert'in o listede olması sıradan bir şey. Derya için anlamlı olan, kayıtta "İşyeri: Lale Turizm" yazması: bir yıldır karşısında beklediği otel. Yardım etme kararı bu tanıdıklıktan doğuyor. Mert tarafında hiçbir şey kesinleşmez: "Yaygın bir ad."
 
 ### Z4 · Selim'in gözleri → gidiş → kitap
 | Dünya | Yol | Kitap |

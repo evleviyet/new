@@ -193,3 +193,103 @@ Bu aşamada uygulamaya geçilmedi. [09_PRODUCTION_PLAN.md](09_PRODUCTION_PLAN.md
 - **Yıldız Bank çağrı merkezi ekranı:** Yeni bir çizim gerekir ya da `phone_table` kullanılabilir.
 
 Değerlendirmenizi bekliyorum.
+
+---
+
+# Revizyon 02.1 — Hedefli düzeltmeler
+
+İstenen altı düzeltme yapıldı. Ardından bütün hikâye, yalnızca bu değişikliklerin yaratabileceği yeni çelişkiler için yeniden tarandı. Kod, veri, görsel, müzik ve 0.4'e dokunulmadı.
+
+## 1. B4: Konuşma çelişkisi
+**Sorun:** B3'te Mert annesiyle konuştuktan **sonra** laptopu açıyordu. Ama B4'te Gülten, aynı konuşmada oğlunun bir saat oyun anlattığını ve sesinin canlı olduğunu söylüyordu. Ayrıca Mert "burkuldu" derken Nuri'nin Gülten'e kırık olduğunu söyleyip söylemediği belirsizdi.
+
+**Çözüm:**
+- **B3 (H0 cumartesi):** Telefon kırık, kimse ulaşamıyor. Mert laptopu açar ve yazmaya başlar.
+- **B3b (H1 cuma, yeni):** Yeni telefon gelir. Mert "Merdivenden düştüm" der, sonra bir saat oyunu anlatır. *"Sorulmayan her şeyi anlatır. Sorulan tek şeye yalan söylemiştir."*
+- **B4:** Nuri'nin cümlesi artık açık: "Bacağı kırık ama iyi." Gülten, "Burkuldu, merdivenden" yalanını bilerek dinliyor.
+
+Sesin canlı olması, laptopun açılmasıyla arasındaki bir haftalık yazma süresine dayanıyor.
+
+**Aynı mekanizmadan doğan ikinci çelişki (C3):** Gülten "Kaza nerede oldu?" diye soruyordu, ama Mert ona kazadan hiç söz etmemişti. Mert bunu fark ederdi. Mert artık önce "Küçük bir kaza geçirdim anne" diyor. C4'teki Nuri cümlesi de B4 ile eşitlendi.
+
+## 2. A11: Yapılandırmanın zamanı
+**Sorun:** Derya "Ben de bugün yaptım" diyordu, oysa daha yalnızca dilekçe yazmıştı. A13'te ise Mert'in taksiti bir hafta içinde "yarıya inmişti". Bu gerçekçi değil.
+
+**Çözüm:**
+- **A11:** "Ben de bugün dilekçe verdim."
+- **A11a:** "Kart borcunu taksitli krediye çevirsinler. Onay birkaç gün sürer; ilk taksit üç ay sonra başlar."
+- **A13:** "Geçen çarşamba şubeye gitti; cuma onay geldi. Bu ay ödeme yok, maaşın tamamı elinde."
+
+Mert'e kazandırılan şey artık daha küçük ama gerçek: borç azalmıyor, yalnızca bu ay nefes alıyor. Derya'nın kendi yapılandırması da A18'de (H4) "onaylandı" oluyor. Ondan önce sonuçlanmış gibi gösterilmiyor.
+
+## 3. C: Selim'in ehliyeti ve arabası
+**Sorun:** C14'te Hatice "Ehliyeti verdin, arabayı sattın" diyordu. Ama C hayatında bunlardan hiçbiri hazırlanmamıştı; ehliyet sahnesi yalnızca B'deydi (B7). Oyuncu C'yi B'den önce oynarsa bu cümle havada kalıyordu.
+
+**Çözüm:** **C2b (yeni):** Selim'in C'deki ilk bölümü. Galericiye arabayı pazarlıksız satar: "Sağ çamurluk ezik, far kırık. Kaza mı?" / "Bir çocuğa çarptım. Ehliyetimi cuma günü karakolda bıraktım."
+
+Aynı ekran, C15a'daki "Üç perşembedir açık çay verdin" cümlesini de C içinde hazırlıyor: "Çay açık gelir. Selim sesini çıkarmaz." Bu, Revizyon 02'de gözden kaçan ikinci bir boşluktu. B7'deki karakol sahnesiyle çakışmıyor: ikisi aynı haftanın iki farklı günü.
+
+## 4. Derya'nın işe girişi
+**Sorun:** Revizyon 02'de iş "ilanı gördü, Nuri uzattı" diye geçiyordu. Bir otel sahibinin hiç tanımadığı birini neden ve nasıl gece masasına koyduğu yoktu. Gündüz bankada çalışan birinin bunu nasıl yapabildiği de yoktu.
+
+**Çözüm:**
+- **B8:** İlanın nerede ve ne zaman görüldüğü somutlaştı.
+  - `k_texted` ise: cumartesi, kapıda, el yazısıyla "ACİL".
+  - Aksi hâlde: pazar, yaralı çocuğu sormaya girdiğinde, üç gecedir uyumamış Nuri'nin tezgâhında.
+- **B9 · Görüşme (yeni):**
+  - Nuri itiraz eder: "Gündüz çalışan gece duramaz."
+  - Derya dürüst: "Üç ay durur. Borcum var."
+  - Nuri soyadı görür ve yalnızca "Perşembe istemezsin herhalde" der. Bu, Derya'nın kim olduğunu bildiğinin tek işareti. Açıkça ancak C16'da söyleyecek.
+- **Yeni bedel:** "Bankaya söylemeyecek. İkinci iş yasak." B18'deki banka uyarısı ve kadro kararı artık bir gizliliği de taşıyor.
+- **B9b:** İlk perşembe ve ilk çay ayrı bir ekran oldu.
+
+## 5. A: Tahsilat tesadüfü
+**Sorun:** Bir bankanın binlerce borçlusu arasından Derya'nın tam Mert'i araması.
+
+**Yumuşatma:**
+- **A7:** Derya'nın ekibi bankanın tamamını değil, yalnızca Otogar şubesinin portföyünü arıyor: esnaf, şoförler, otel çalışanları. Otel Lale'nin maaşları o şubeden yatıyor. Mert'in o listede olması artık sıradan bir şey.
+- **A10:** Kayıtta "İşyeri: Lale Turizm" yazıyor. *"Lale. Bir yıldır karşısındaki durakta beklediği otel."* Tesadüf artık Derya'nın yardım etme **nedeni**: onun için tanıdık bir yer.
+- **A16 ve A17a:** Tanıma işaretleri zayıflatıldı.
+  - "Dünyada kaç Derya var?" yerine: "Yaygın bir ad."
+  - Derya'nın tarafında: "Ses tanıdık. *Lale Turizm,* diye geçer aklından; sonra geçer."
+  - Kimse kimseyi kesin olarak tanımıyor.
+
+## 6. C10–C11: Duygusal geçiş
+**Sorun:** C10a'da annesi açılmayan kapıya basıyor, hemen ardından C11'de babanın ölüm gecesi itiraf ediliyordu. Geçiş fazla hızlıydı.
+
+**Çözüm:** **C10c · Aynı gece, 04:05 (yeni):**
+- Mert uyuyamaz. Mutfakta annesi saate bakıyor.
+- Annesi: "Dördü on geçince yeniden uyuyabiliyorum. Üç yıldır."
+- Prologdaki P9'da Mert'in "her gece 04:10'u geçince telefonu çevirdiği, kimsenin bilmediği" ritüelinin aynısı. Üç yıldır ikisi de aynı dakikayı, ayrı şehirlerde bekliyormuş.
+- Hiçbir şey söylenmez. Saat geçer; ikisi de kalkmaz.
+
+C11 artık "ertesi akşam". İlk cümlesi: "İkisi de dün geceden beri saatten söz etmedi." Böylece itiraf, paylaşılan bir sessizliğin ardından geliyor. C11a2'deki "Dört onda gitti, oğlum" da artık hazırlanmış bir cümle.
+
+## 7. Yeniden tarama: bu değişikliklerden doğan çelişkiler
+
+| # | Çelişki | Düzeltme |
+| --- | --- | --- |
+| 1 | C11a: "Kazanın ertesi günü Nuri Bey aradı." Kaza perşembe gecesi, telefon cumartesi. | "Kazadan iki gün sonra." |
+| 2 | Timeline: "Kılıç" anı Derya'nın ilk vardiyasında (H1) yazıyordu; artık görüşmede (H0 hafta sonu). | Timeline düzeltildi. |
+| 3 | Bible: "İlk gün kimliğindeki Kılıç'ı görür ve susar." Artık "susmuyor", tek bir dolaylı cümle kuruyor. | Bible güncellendi. |
+| 4 | Causal Map Z1: "Derya ertesi gün ilanı görür." İlan cuma asıldı, Derya cumartesi görüyor. | "Cumartesi" yapıldı. Görüşme düğümü eklendi. |
+| 5 | Causal Map Z3: "Taksit yarıya." | "Cuma onay; ilk taksit 3 ay sonra." |
+| 6 | Timeline: "H1–H2 Mert ve Kaan çalışır." Mert artık H0 cumartesi başlıyor. | "H0–H2". |
+| 7 | Bible: Gülten'in 04:10 ritüeli yoktu. | Eklendi. |
+| 8 | Bible §3.9: Açık çayın C'deki hazırlığı. | C2b eklendi. |
+
+**Mekanik kontrol:**
+- 26 bayrağın hepsi yazılıyor ve okunuyor.
+- Kopuk bağlantı yok.
+- 70 kelimeyi aşan ekran yok.
+
+**Ekran sayısı:**
+- Dosyada 134 ekrandan 138 ekrana çıktı.
+  - Yeni ekranlar: B3b, B9, C2b, C10c.
+  - Eski B9 ise ikiye bölündü (B9 ve B9b).
+- Tek oyunda yaklaşık 104 ekran, yaklaşık 36 dakika.
+
+## 8. Bu turda dokunulmayan
+- Diğer bütün sahneler.
+- 05 Choice Matrix: Kart, bayrak ve sonuç değişmedi.
+- 02, 07 ve 08 (Revizyon 01 belgeleri).

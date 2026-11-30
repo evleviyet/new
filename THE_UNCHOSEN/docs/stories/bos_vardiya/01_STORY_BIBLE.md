@@ -94,6 +94,7 @@ Derya babasının **onu** terk ettiğine inanır. Selim ise kızının **onu** g
 ### 3.8 Kitabı neden 21 yıl sakladı? Şimdi neden gidiyor?
 - **Kitap:** Verilmemiş tek hediye. Başkasına vermek ya da atmak kapıyı kapatmak olurdu. Yıllarca perşembeleri koltukta okudu; şimdi kucağında tutuyor.
 - **İlk cümlesini ezbere bilir:** *"Gece treni her istasyonda bir dakika durur. Ayıcık her seferinde inip inmemeye karar verir."*
+- **Ehliyet ve araba (B/C):** Kaza ertesi cuma, karakolda levhayı okuyamaz ve ehliyetini kimse istemeden masaya bırakır (B7). Ertesi salı arabayı bir galericiye pazarlıksız satar (C2b). O perşembeden itibaren otobüsle gelir.
 - **Gitme kararı:** Kavşaktaki kaza (B/C) ya da direk (A, taksi yok), artık hem başkaları için tehlikeli olduğunun hem de kızı gelse onu göremeyeceğinin kanıtıdır. Bekleyişin anlamı kalmaz. Kız kardeşi Hatice, Sinop'ta yıllardır çağırıyordur.
 - **A'da taksi çağrılırsa** hiçbir şey onu gitmeye zorlamaz. Otobüse geçer ve bekleyişini durakta sürdürür.
 
@@ -104,7 +105,7 @@ Derya babasının **onu** terk ettiğine inanır. Selim ise kızının **onu** g
 | Yaş günü gecesi | A19-Ta (A, taksi, "Baba. Benim.") |
 | İçki | A19-Ta · A19-Ba · B14b ve C15b (son sayfa) |
 | "Gitsin" | A19-Ba (A, telefon) · C7a (C, `d_c_opened`) |
-| Açık ve koyu çay | P7a · B7 · C15a (C, `d_c_named`) |
+| Açık ve koyu çay | P7a · B7 · C2b · C15a (C, `d_c_named`) |
 | 214'teki boy çizgileri | B18b (B, kadroyu reddederse) · C15a2 (C, `d_c_named`) |
 | Nuri'nin "Gelmeyecek"i | C16 |
 | Hastane gecesi (Derya 4 yaşında) | **Oyunda yok.** Yalnızca yazar bilir. Selim'in "Yalnızca bir kez geç kalmıştım" (A5) cümlesinin altındaki ikinci, söylenmeyen gece. |
@@ -133,10 +134,15 @@ Hiçbir yol bütün parçaları göstermez. En çok parçayı, üç hayatta da D
   - **C:** Oyunu yazmaz; laptopu yalnızca bir kez, annesine göstermek için açabilir. Annesiyle aynı odada kalır ve şirket yalanının altındaki asıl geceyle yüzleşir.
 
 ### Derya Kılıç — 27
-- **Bugün:** Gündüz Yıldız Bank tahsilat hattında borçlulara borçlarını hatırlatır (09–18). Geceleri çeviri yapar.
+- **Bugün:** Gündüz Yıldız Bank tahsilat hattında borçlulara borçlarını hatırlatır (09–18). Ekibi Otogar şubesinin portföyünü arar: esnaf, şoförler, otel çalışanları. Otel Lale'nin maaşları da bu şubeden yatar. Geceleri çeviri yapar.
 - **Hedefi:** Mavi Kapı Yayınları'nın deneme çevirisi: bir İskoç polisiye romanının ilk otuz sayfası. Teslim tarihi altıncı haftanın cuması; Kaan'ın fonuyla aynı gün. B ve C'de gece masası sayesinde dördüncü haftada teslim eder, beşinci haftada kabul alır. Kabul edilirse ilk kitabı olacak. Mütercim-tercümanlığı üçüncü sınıfta para yüzünden bırakmıştı. Bu, bırakmadığı tek şey.
 - **Problemi:** Annesinin kira borcu ve diş tedavisi için **kendi bankasından** çektiği 35.000 TL kredi. Üç taksit gecikti. Personelin kendi bankasına gecikmiş borcu disiplin konusu. Annesine "Hallettim" diyor.
 - **Çatışması:** Para ile hedef arasında sıkışmış. Babasına gitmek ile annesine sadakat arasında sıkışmış. Yalandan nefret ediyor ama her gün annesine yalan söylüyor.
+- **İşe girişi (B, C):**
+  - Kaza haftası kapıdaki el yazısı ilanı görür (`k_texted`) ya da yaralı çocuğu sormaya girdiğinde tezgâhta bulur.
+  - Görüşmede borcunu açıkça söyler: "Üç ay durur. Borcum var."
+  - Nuri kimliğindeki soyadını görür ve "Perşembe istemezsin herhalde" der. Bu, Derya'nın kim olduğunu bildiğinin tek işaretidir.
+  - Bankaya söylemez; bankada ikinci iş yasaktır. Bu, kadro kararının bir başka bedeli olur.
 - **Boş vardiyanın ona verdiği:** Sessiz bir masa ve ücretli geceler. Mert'in dört yıldır kullanmadığı zaman, Derya'nın çevirisinin zamanı olur.
 - **Kararları ve başkalarına etkisi:**
 
@@ -169,6 +175,7 @@ Hiçbir yol bütün parçaları göstermez. En çok parçayı, üç hayatta da D
 - Eskişehir'de emekli ilkokul öğretmeni. Üç yıl önce dul kaldı.
 - **Sakladığı:** Dördüncü haftanın pazartesi günü küçük bir ameliyat (lumpektomi).
 - **Kendi suçluluğu:** Kocasının göğüs ağrısı 23:00'te başladı. Oğlunun "işini bölmemek" için onu 02:00'ye kadar aramadı.
+- **Gece ritüeli:** Üç yıldır gece uyanır ve saat 04:10'u geçene kadar uyumaz. Mert'in telefonu 04:10'da çevirmesinin aynısı; ikisi de birbirinden habersiz (C10c).
 - **Bildiği:** Oğlunun gece telefonu hep sessiz. Bir şeyler tutmuyor.
 - **Kazadan sonra:** Mert'in telefonu kazada kırılır; iki gün ulaşılamaz. Nuri, personel dosyasındaki acil durum numarasından Gülten'i H0 cumartesi arar. Annenin bildiğini sanarak "Oğlunuz iyi. Masası bekliyor. Dört yıldır bir gece aksatmadı" der. Yalanı Nuri'nin iyi niyeti açar.
   - **B:** Mert yeni telefonuyla annesini arayıp "Merdivenden düştüm" der. Ama sesi yıllardır ilk kez canlıdır; oyunundan söz eder. Gülten gitmez; Nuri'nin numarasını yazdığı kâğıdı çekmeceye koyar. Mert bunu hiç öğrenmez.
@@ -190,7 +197,7 @@ Hiçbir yol bütün parçaları göstermez. En çok parçayı, üç hayatta da D
 ### Nuri Bey — 66
 - Otel Lale'nin sahibi, dul. 21 yıl önce "Gelmeyecek" diyen kişi.
 - **Mert'e:** Onu sever. Kaza sonrası acil durum numarasından Mert'in annesini arar ve bilmeden yalanı açar.
-- **Derya'ya:** İlk gün kimliğindeki "Kılıç"ı görür ve susar. Onu işe almasının bir nedeni de budur. C'de itiraf eder.
+- **Derya'ya:** Görüşmede kimliğindeki "Kılıç"ı görür; yalnızca "Perşembe istemezsin herhalde" der. Onu işe almasının bir nedeni de budur. C'de itiraf eder.
 - `k_texted` ise kaza gecesi Mert'i beklediği için kavşağa ilk koşan odur.
 
 ### Bora — 28
