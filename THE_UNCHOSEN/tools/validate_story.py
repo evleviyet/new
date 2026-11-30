@@ -42,6 +42,11 @@ def main(path, verbose=False, lived=None):
                 targets.append(n[side]["next"])
                 targets += [v["next"] for v in n[side].get("variants", []) if "next" in v]
         targets += [c["next"] for c in n.get("cases", [])]
+        if n.get("type") == "hub":
+            opts = n.get("options", [])
+            if not 1 <= len(opts) <= L.HUB_MAX:
+                errors.append(f"{nid}: hub needs 1-{L.HUB_MAX} options")
+            targets += [o["next"] for o in opts]
         for t in targets:
             if t not in nodes:
                 errors.append(f"{nid}: -> missing {t}")
@@ -75,7 +80,8 @@ def main(path, verbose=False, lived=None):
                     return walk(c["next"], flags, cards, shown, depth + 1)
             return walk(n["next"], flags, cards, shown, depth + 1)
         if t == "ending":
-            lines = tuple(L.resolve(ctx, ln)[0] for ln in n["lines"])
+            # a line whose own "if" does not hold is left out, as in the game
+            lines = tuple(r[0] for r in (L.resolve(ctx, ln) for ln in n["lines"]) if r is not None)
             endings[lines] += 1
             decisions.append(cards)
             lengths.append(shown)
@@ -87,6 +93,17 @@ def main(path, verbose=False, lived=None):
                 f2.update(o.get("set", {}))
                 walk(o["next"], f2, cards + 1, shown + 1, depth + 1)
             return
+        if t == "hub":
+            opts = L.hub_options(ctx, n)
+            if not opts and "next" not in n:
+                errors.append(f"{nid}: hub with no open option and no next")
+                return
+            for _, o in opts:
+                f2 = dict(flags)
+                f2.update(o.get("set", {}))
+                walk(o["next"], f2, cards + 1, shown + 1, depth + 1)
+            if opts:
+                return
         walk(n["next"], flags, cards, shown + 1, depth + 1)
 
     try:

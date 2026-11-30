@@ -58,16 +58,52 @@ class Ctx:
 
 
 def resolve(ctx, entry):
-    """Same as StoryManager.resolve: returns (text, echo, variant_index) or None."""
+    """Same as StoryManager.resolve: returns (text, echo, variant_index) or None.
+
+    An entry may also be a list of lines (strings or {"text", "if",
+    "variants"}); the lines whose condition holds are joined with "\\n".
+    """
     if isinstance(entry, str):
         return entry, False, -1
+    if isinstance(entry, list):
+        text, echo = resolve_lines(ctx, entry)
+        return text, echo, -1
     if "if" in entry and not ctx.matches(entry["if"]):
         return None
-    text, echo, idx = entry.get("text", ""), bool(entry.get("if")), -1
+    own_echo = bool(entry.get("if"))
+    text, echo = _body(ctx, entry.get("text", ""))
     for i, v in enumerate(entry.get("variants", [])):
         if ctx.matches(v.get("if")):
-            return v["text"], echo or bool(v.get("if")), i
-    return text, echo, idx
+            vtext, vecho = _body(ctx, v["text"])
+            return vtext, own_echo or bool(v.get("if")) or vecho, i
+    return text, own_echo or echo, -1
+
+
+def _body(ctx, value):
+    if isinstance(value, list):
+        return resolve_lines(ctx, value)
+    return value, False
+
+
+def resolve_lines(ctx, lines):
+    """Same as StoryManager._resolve_lines: (text, echo)."""
+    parts, echo = [], False
+    for ln in lines:
+        r = resolve(ctx, ln)
+        if r is None or r[0] == "":
+            continue
+        parts.append(r[0])
+        echo = echo or r[1]
+    return "\n".join(parts), echo
+
+
+HUB_MAX = 3
+
+
+def hub_options(ctx, node):
+    """Same as StoryManager.hub_options: [(index, option)] open now."""
+    return [(i, o) for i, o in enumerate(node.get("options", [])[:HUB_MAX])
+            if ctx.matches(o.get("if"))]
 
 
 def option(ctx, node, side):

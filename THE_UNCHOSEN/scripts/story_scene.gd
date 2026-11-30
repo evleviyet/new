@@ -16,6 +16,8 @@ var _last_perspective := ""
 var _reveal: Tween
 var _beat := 0
 var _since_chapter := 0
+## The doors of a hub node, side by side where the card buttons sit.
+var _hub_box: HBoxContainer
 
 const DIALOGUE_COLOR := "#f1d9ae"
 
@@ -66,6 +68,7 @@ func _ready() -> void:
 	left_btn.pressed.connect(func() -> void: _choose_button("left"))
 	right_btn.pressed.connect(func() -> void: _choose_button("right"))
 	ending_btn.pressed.connect(_leave_life)
+	_make_hub_box()
 	AudioManager.clear_doors()
 	AudioManager.clear_memory()
 	AudioManager.play_ambience(StoryManager.ambience() if StoryManager.is_active() else "rain")
@@ -100,6 +103,8 @@ func _show(view: Dictionary) -> void:
 		AudioManager.stop_music(10.0)
 	if type != "interlude" and interlude.visible:
 		_close_interlude()
+	if type != "hub" and _hub_box.visible:
+		_hide_hub()
 	match type:
 		"chapter":
 			_show_chapter(view)
@@ -187,6 +192,11 @@ func _show_card(view: Dictionary) -> void:
 		tw.tween_callback(func() -> void:
 			card.interactive = true
 			_busy = false)
+	elif view["type"] == "hub" and not (view.get("options", []) as Array).is_empty():
+		_fade(choices, 0.0, 0.3)
+		_fade(hint, 0.0, 0.3)
+		_show_hub(view["options"])
+		tw.tween_callback(func() -> void: _busy = false)
 	else:
 		_fade(choices, 0.0, 0.3)
 		hint.text = "dokun"
@@ -240,6 +250,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _busy or _view.is_empty():
 		return
 	var type := String(_view.get("type", ""))
+	if type == "hub" and not (_view.get("options", []) as Array).is_empty():
+		# only its doors decide; a tap elsewhere does nothing
+		return
 	if type == "card":
 		if event.is_action_pressed("ui_left"):
 			_choose_button("left")
@@ -302,6 +315,61 @@ func _on_decided(side: String) -> void:
 		dim.tween_interval(maxf(0.0, pause - 1.2))
 		dim.tween_property(fade, "color", Color(0, 0, 0, 0.0), 0.6)
 	_next_after(0.35 + pause)
+
+
+## --- hub: up to three doors, in the row of the card buttons -------------
+
+func _make_hub_box() -> void:
+	_hub_box = HBoxContainer.new()
+	_hub_box.name = "HubChoices"
+	_hub_box.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_hub_box.offset_left = choices.offset_left
+	_hub_box.offset_right = choices.offset_right
+	_hub_box.offset_top = choices.offset_top
+	_hub_box.offset_bottom = choices.offset_bottom
+	_hub_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_hub_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hub_box.add_theme_constant_override("separation", 14)
+	_hub_box.visible = false
+	_hub_box.modulate.a = 0.0
+	add_child(_hub_box)
+	move_child(_hub_box, choices.get_index() + 1)
+
+
+func _show_hub(options: Array) -> void:
+	for c in _hub_box.get_children():
+		c.queue_free()
+	for o: Dictionary in options:
+		var b := Button.new()
+		b.text = String(o["label"])
+		b.custom_minimum_size = Vector2(0, 110)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.add_theme_font_override("font", UIStyle.italic())
+		b.add_theme_font_size_override("font_size", 27)
+		var i := int(o["index"])
+		b.pressed.connect(func() -> void: _choose_hub(i))
+		_hub_box.add_child(b)
+	_hub_box.visible = true
+	_fade(_hub_box, 1.0, 0.6)
+
+
+func _hide_hub() -> void:
+	_hub_box.modulate.a = 0.0
+	_hub_box.visible = false
+
+
+func _choose_hub(index: int) -> void:
+	if _busy or String(_view.get("type", "")) != "hub":
+		return
+	_busy = true
+	Input.vibrate_handheld(25)
+	AudioManager.sfx("swipe")
+	_fade(story_text, 0.0, 0.25)
+	_fade(_hub_box, 0.0, 0.25)
+	card.leave(-1.0)
+	StoryManager.choose_option(index)
+	_next_after(0.35)
 
 
 func _advance() -> void:

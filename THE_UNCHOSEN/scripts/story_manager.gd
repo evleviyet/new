@@ -15,7 +15,16 @@ extends Node
 ##               written either way, so facts read the same everywhere.
 ## Options:      a card option may carry "variants" ({"if", "label", "set",
 ##               "next"}): earlier choices open, close or change a choice.
+## Lines:        any text may also be a list of lines — strings or
+##               {"text", "if", "variants"} — each shown only if its own
+##               condition holds, joined with line breaks. A plain string
+##               behaves exactly as before.
+## Hub:          a node of up to three doors ("options": [{"label", "if",
+##               "set", "next"}]); only the options whose "if" holds are
+##               offered. With none left it is passed like a text ("next").
 ## There are no meters and no scores. Choices only set flags.
+
+const HUB_MAX := 3
 
 const WORLD_PATH := "res://data/world.json"
 
@@ -184,23 +193,61 @@ func _enter(id: String) -> void:
 		return
 
 
-## Resolves any text entry: a plain string, or {"text", "variants", "if"}.
-## Returns {"text", "echo"} or {} when the entry's own "if" does not hold.
+## Resolves any text entry: a plain string, {"text", "variants", "if"}, or a
+## list of such entries (one per line). Returns {"text", "echo"} or {} when
+## the entry's own "if" does not hold.
 ## Shared by node texts, interlude beats and ending lines.
 func resolve(entry: Variant) -> Dictionary:
 	if entry is String:
 		return {"text": entry, "echo": false}
+	if entry is Array:
+		return _resolve_lines(entry)
 	if typeof(entry) != TYPE_DICTIONARY:
 		return {}
 	var e: Dictionary = entry
 	if e.has("if") and not matches(e["if"]):
 		return {}
-	var out := {"text": String(e.get("text", "")), "echo": e.has("if") and not (e["if"] as Dictionary).is_empty()}
+	var own_echo: bool = e.has("if") and not (e["if"] as Dictionary).is_empty()
+	var body := _body(e.get("text", ""))
+	var out := {"text": body["text"], "echo": own_echo or body["echo"]}
 	for v: Dictionary in e.get("variants", []):
 		if matches(v.get("if")):
-			out["text"] = String(v["text"])
-			out["echo"] = out["echo"] or not (v.get("if", {}) as Dictionary).is_empty()
+			var vb := _body(v["text"])
+			out["text"] = vb["text"]
+			out["echo"] = own_echo or not (v.get("if", {}) as Dictionary).is_empty() or vb["echo"]
 			break
+	return out
+
+
+## The text of an entry: a string as it is, a list as its shown lines.
+func _body(value: Variant) -> Dictionary:
+	if value is Array:
+		return _resolve_lines(value)
+	return {"text": String(value), "echo": false}
+
+
+## Lines whose condition holds, in order, joined by line breaks. A shown line
+## with a condition counts as an echo of an earlier choice.
+func _resolve_lines(lines: Array) -> Dictionary:
+	var parts: PackedStringArray = []
+	var echo := false
+	for l: Variant in lines:
+		var r := resolve(l)
+		if r.is_empty() or String(r["text"]) == "":
+			continue
+		parts.append(String(r["text"]))
+		echo = echo or bool(r["echo"])
+	return {"text": "\n".join(parts), "echo": echo}
+
+
+## The options of a hub node that are open now: [{"index", "label"}].
+func hub_options(n: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var opts: Array = n.get("options", [])
+	for i in mini(opts.size(), HUB_MAX):
+		var o: Dictionary = opts[i]
+		if matches(o.get("if")):
+			out.append({"index": i, "label": String(o.get("label", ""))})
 	return out
 
 
@@ -226,6 +273,8 @@ func current() -> Dictionary:
 	if view["type"] == "card":
 		view["left"] = String(option(n, "left")["label"])
 		view["right"] = String(option(n, "right")["label"])
+	if view["type"] == "hub":
+		view["options"] = hub_options(n)
 	if view["type"] == "interlude":
 		var beats: Array[Dictionary] = []
 		for b: Variant in n.get("beats", []):
@@ -262,11 +311,31 @@ func choose(side: String) -> void:
 	SaveManager.save()
 
 
+## Pick one of a hub's open options (its index in "options").
+func choose_option(index: int) -> void:
+	var n := _node(node_id)
+	if String(n.get("type", "")) != "hub":
+		return
+	var open := false
+	for o: Dictionary in hub_options(n):
+		if int(o["index"]) == index:
+			open = true
+	if not open:
+		return
+	var o: Dictionary = n["options"][index]
+	history.append({"node": node_id, "choice": "hub:%d" % index})
+	_apply(o.get("set"))
+	_enter(String(o["next"]))
+	SaveManager.save()
+
+
 ## Tap on a chapter, text or (finished) interlude node.
 func advance() -> void:
 	var n := _node(node_id)
 	var t := String(n.get("type", ""))
 	if t == "card" or t == "ending":
+		return
+	if t == "hub" and not hub_options(n).is_empty():
 		return
 	history.append({"node": node_id, "choice": ""})
 	_enter(String(n.get("next", "")))
