@@ -1,27 +1,30 @@
 # BOŞ VARDİYA — Sahne Metinleri (tam oyun metni)
+*Revizyon 02*
 
-Bu belge oyunda görünecek metnin kendisidir. Özet değildir. Her ekran, oyundaki tek bir düğüme karşılık gelir.
+Bu belge, oyunda görünecek metnin kendisidir. Her ekran bir düğüme karşılık gelir.
 
-**Okuma kuralları**
+**İşaretler**
 
 | İşaret | Anlamı |
 | --- | --- |
-| `[P3] KART` | Ekran kimliği ve düğüm tipi: BÖLÜM (chapter), METİN (text), KART (card), ARA SAHNE (interlude), DALLANMA (branch), SON (ending) |
-| `⟨p_tea⟩` | Satır yalnızca bu bayrak açıksa görünür |
-| `⟨¬p_tea⟩` | Satır yalnızca bu bayrak kapalıysa görünür |
+| `[P3] KART` | Ekran kimliği ve tipi: BÖLÜM, METİN, KART, ARA SAHNE, DALLANMA, SON |
+| `⟨p_tea⟩` / `⟨¬p_tea⟩` | Satır yalnızca bu bayrak açıksa / kapalıysa görünür |
 | `◀ / ▶` | Kartın sol ve sağ seçeneği |
 | `→ bayrak` | Seçeneğin yazdığı bayrak |
-| `⇢ P3a` | Sonraki ekran |
-| `sfx:` | Ses notu. Mevcut ses kütüphanesinden seçilir; yeni ses üretilmez |
+| `⇢ X` | Sonraki ekran |
+| `sfx:` | Mevcut ses kütüphanesinden bir ses notu |
 
-- Her ekran en fazla 70 kelime olacak şekilde yazıldı (0.4'teki `_fit_text` sınırı).
-- Bir ekran ortalama 18–22 saniye okunur.
-- Tek oyunda yaklaşık 88 ekran görülür, bu da yaklaşık 30 dakika eder.
+Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
+
+**Revizyon 02'deki değişiklikler**
+- `✚` yeni ekran.
+- `✎` büyük ölçüde yeniden yazılmış ekran.
+- İşaretsiz ekranlar ilk sürümden korundu ya da yalnızca küçük düzeltme aldı.
 
 ---
 
 ## PROLOG — Bir önceki perşembe
-*12 ekran · ~4 dk · Prolog ve Kırılma bir kez oynanır; seçimleri üç hayatın ortak geçmişi olur.*
+*13 ekran · ~4,5 dk*
 
 **[P0] BÖLÜM**
 > PROLOG
@@ -31,17 +34,18 @@ Bu belge oyunda görünecek metnin kendisidir. Özet değildir. Her ekran, oyund
 > Yirmi dokuz yaşında. Otel Lale'de gece resepsiyonisti.
 > Dört yıldır. Geçici olarak.
 
-**[P1] METİN · Mert'in odası, 21:30**
+**[P1] METİN · Mert'in odası, 21:30** ✎
 > Masada bir laptop. Yanında yarısı yenmiş, soğumuş bir tost.
-> Ekranda bir klasör: *Lobi_son_SON*.
-> İçinde tek bir bölüm var. Bir otel lobisi, bir resepsiyon masası ve kimsenin girmediği bir kapı.
+> Ekranda bir klasör: *Lobi_son_SON*. İçinde tek bir bölüm var: bir otel lobisi, bir masa ve kimsenin girmediği bir kapı.
 > Üç yıldır o kapının arkasına tek satır yazmadı.
+> Köşede bir bildirim: *Yıldız Bank: Asgari ödemeniz 3 gün gecikmiştir.*
+> Batan şirketin son iki maaşı hâlâ bu kartta.
 
-**[P2] METİN**
+**[P2] METİN** ✎
 > Telefon titrer.
 > **KAAN:** Fon başvurusu açıldı. Son gün yedi hafta sonra, cuma.
-> **KAAN:** Bir bölüm daha yaz, gerisini ben çizerim. Bu sefer ciddiyim.
-> Mert mesajı okur. Cevap yazmaz.
+> **KAAN:** Bir bölüm daha yaz, gerisini ben çizerim. Bu benim son başvurum abi.
+> Mert "son" kelimesini bir abartı sayar. Cevap yazmaz.
 > Kaan'ın ekranında iki mavi tik.
 
 **[P3] KART · ANNEM**
@@ -63,11 +67,12 @@ Bu belge oyunda görünecek metnin kendisidir. Özet değildir. Her ekran, oyund
 > Annesi kapatır. Mert bir süre "şirket" kelimesini düşünür, sonra tahlili.
 > Önce şirketi.
 
-**[P3b] METİN** *(¬p_answered)*
+**[P3b] METİN** *(¬p_answered)* ✎
 > Telefon susar.
 > Ekranda: *1 cevapsız arama.* Altında, dünden: *2 cevapsız arama.*
 > Mert telefonu yüzüstü masaya bırakır.
-> *Sonra ararım.* Dört yıldır en çok kurduğu cümle.
+> Üç yıl önceki bir geceden beri geceleri hep böyle durur.
+> *Sonra ararım.*
 
 **[P4] ARA SAHNE · 22:40**
 > Eski bir scooter. Islak asfalt.
@@ -84,10 +89,11 @@ Bu belge oyunda görünecek metnin kendisidir. Özet değildir. Her ekran, oyund
 > — Vermeyiver, demişti Nuri Bey.
 > Mert bir daha sormadı.
 
-**[P6] METİN**
-> Pencerenin yanındaki koltukta yaşlı bir adam oturuyor. Paltosu dizlerinde, gözü döner kapıda.
-> Oda kiralamaz, kimseyi aramaz. Saat sekizde gelir, gece yarısından önce gider.
-> Mert ona içinden "perşembe amcası" der. Dört yıldır adını bilmiyor.
+**[P6] METİN** ✎
+> Pencerenin yanındaki koltukta yaşlı bir adam oturuyor. Gözü döner kapıda.
+> Paltosunun üstünde, kenarları yumuşamış bir çocuk kitabı. Hiç açmıyor.
+> Oda kiralamaz. Saat sekizde gelir, gece yarısından önce gider.
+> Mert ona içinden "perşembe amcası" der. Adını bilmiyor.
 > — 214 boş mu evlat?
 > — Boş.
 > — İyi.
@@ -101,28 +107,35 @@ Bu belge oyunda görünecek metnin kendisidir. Özet değildir. Her ekran, oyund
 - **"On bir buçuk."** ▶ ⇢ P8
 
 **[P7a] METİN** *(p_tea)*
-> Mert çayı koltuğun yanındaki sehpaya bırakır.
+> Mert çayı sehpaya bırakır. Kendi içtiği gibi, açık.
 > Adam bardağı bulmak için elini sehpanın üstünde gezdirir. Bulunca iki eliyle tutar.
 > — Sağ ol. Kızım da böyle açık içerdi.
 > — Kızınız mı var?
 > Adam cevap vermez, kapıya bakar.
-> "On bir buçuk," der Mert sonunda. Adam başını sallar. Sanki saati hiç sormamış gibi.
+> "On bir buçuk," der Mert sonunda. Adam başını sallar, sanki saati hiç sormamış gibi.
 
-**[P8] METİN · 23:40**
+**[P8] METİN · 23:40** ✎
 > Adam kalkar, paltosunu giyer.
 > — Hayırlı nöbetler.
-> Döner kapı döner. Adam kaldırıma çıkar ve kenara olması gerekenden bir adım fazla yaklaşır. Sonra arabasına biner.
-> Karşıdaki durakta bir kadın var. Otobüs gelmeden yürüyüp gider.
+> Döner kapı döner. Adam kaldırıma çıkar; kenara olması gerekenden bir adım fazla yaklaşır. Sonra arabasına biner.
+> Karşıdaki durakta bir kadın var. Elinde kalın bir zarf.
 > Mert ikisini de görür. İkisini de hemen unutur.
 
-**[P9] METİN · 03:00**
+**[P8b] METİN · Durak, 23:41** ✚
+> Durakta bekleyen kadın zarfı açmaz. İçinde ne olduğunu biliyor.
+> Yüz altmış iki banka dekontu. On üç buçuk yıl, her ay. Hiçbiri eksik değil. Gönderen hep aynı ad.
+> Annesi yalan söylememişti. Yalnızca hiç söylememişti.
+> Kadın otobüse binmez, yürür.
+> Gelecek perşembe karşıya geçecek.
+
+**[P9] METİN · 03:00** ✎
 > Lobi boş. Buzdolabı uğulduyor.
-> Mert laptopu açar: *Lobi_son_SON.*
-> Kimsenin girmediği kapının arkasına üç satır yazar:
+> Mert laptopu açar ve kapının arkasına üç satır yazar:
 > `kapi.acik = true`
 > `# sonra ne olacak`
 > `# bilmiyorum`
-> Kaydeder, kapatır. Uyumaz.
+> Kaydeder, kapatır.
+> Telefon masada, yüzüstü. Saat 04:10'u geçince çevirir, her gece. Kimse bilmiyor.
 
 ---
 
@@ -165,11 +178,11 @@ Bu belge oyunda görünecek metnin kendisidir. Özet değildir. Her ekran, oyund
 > *Geçerim,* der Mert. Gaz verir.
 > Soldan bir far. Çok yakın.
 
-`sfx: korna yarıda kesilir, ardından tam sessizlik (0.3 "pause" düğümü)`
+`sfx: korna yarıda kesilir, ardından tam sessizlik`
 
-**[K5] DALLANMA · Kavşak**
+**[K5] DALLANMA · Kavşak** ✎
 > Her şey durur.
-> Farın ışığı, havada asılı kalmış yağmur, durakta bir kadının yarıya kadar kalkmış başı.
+> Farın ışığı. Havada asılı kalmış yağmur. Kaldırımdan yola ilk adımını atmış, elinde zarf tutan bir kadın.
 > Direksiyona eğilmiş yaşlı bir adam. Perşembe amcası.
 > Kavşağın ortasında üç kapı var.
 
@@ -177,12 +190,18 @@ Bu belge oyunda görünecek metnin kendisidir. Özet değildir. Her ekran, oyund
 - **B · EKRAN:** Mert frene basar. Geç. Sonra bir yatak, bir ekran.
 - **C · EV:** Mert frene basar. Geç. Sonra bir yatak, bir pencere.
 
-*Oyuncu üç kapıyı istediği sırayla açar. Her kapı açılmadan önce K5 kısa haliyle (yalnızca son satır ve üç kapı) yeniden görünür.*
+*Oyuncu kapıları istediği sırayla açar. Her kapıdan önce K5'in kısa hâli (son satır ve üç kapı) görünür.*
 
 ---
 
 ## A · FREN — Kaza olmadı
-*~22 ekran · ~7 dk · Bakış açıları: Mert, Selim, Derya*
+*~26 ekran · ~8 dk · Mert, Selim, Derya*
+
+**Mert'in A'daki çizgisi**
+- **Başlangıç problemi:** Hiçbir şey olmadı. Borç, yalan ve gece aynen sürüyor.
+- **Çatışma:** Başkalarının kapıları açılırken kendi kapısı kapalı kalıyor.
+- **Kararlar:** Taksi, annesine gitmek, narkozdan uyanan annesine gerçeği söylemek, kitabı yolun karşısına taşımak, Kaan'a dosyayı göndermek.
+- **Son:** Küçük ama gerçek bir hareket. Telefonu artık yüzü yukarı duruyor.
 
 **[A0] BÖLÜM**
 > A · FREN
@@ -192,68 +211,60 @@ Bu belge oyunda görünecek metnin kendisidir. Özet değildir. Her ekran, oyund
 > Lastikler bağırır. Scooter yan yatar ama düşmez.
 > Arabanın tamponu Mert'in dizinden bir karış ötede durur.
 > Silecekler çalışıyor. Başka hiçbir şey çalışmıyor.
-> Kapı açılır. Perşembe amcası, eliyle kaportaya dayanarak iner.
+> Kapı açılır. Perşembe amcası eliyle kaportaya dayanarak iner.
 > — Görmedim seni evlat. Vallahi görmedim.
 
 **[A2] KART · Anahtar**
 > Adamın elleri titriyor. Anahtar hâlâ elinde.
-> ⟨p_tea⟩ Mert bir hafta önceki çayı hatırlar: bardağı bulmak için sehpanın üstünde gezinen eli.
+> ⟨p_tea⟩ Mert bir hafta önceki çayı hatırlar: bardağı bulmak için sehpanın üstünde gezinen el.
 > ⟨¬p_tea⟩ Adam arabanın kapısını bulmak için elini iki kez uzatır.
 
 - ◀ **"Bir şey olmadı amca. İyi geceler."** ⇢ A3b
-- ▶ ⟨¬p_tea⟩ **"Arabayı bırakın. Size taksi çağırayım."** / ⟨p_tea⟩ **"Gözleriniz görmüyor, değil mi? Taksi çağırayım."** → `a_taxi` ⇢ A3a
+- ▶ ⟨¬p_tea⟩ **"Arabayı bırakın. Taksi çağırayım."** / ⟨p_tea⟩ **"Gözleriniz görmüyor, değil mi? Taksi çağırayım."** → `a_taxi` ⇢ A3a
 
-**[A3a] METİN** *(a_taxi)*
+**[A3a] METİN** *(a_taxi)* ✎
 > Taksi gelir. Adam binmeden anahtarı Mert'in avucuna bırakır.
 > — Nuri'ye ver. Ben sonra alırım.
 > Gelip almayacak. Araba bir hafta sonra satılacak.
-> Durakta bir kadın taksinin arkasından bakıyor. Otobüse binmez, yürüyüp gider.
+> Yola bir adım atmış bir kadın, zarfını göğsüne bastırmış duruyor. Taksi gidince kaldırıma geri çıkar ve yürür.
 
-**[A3b] METİN** *(¬a_taxi)*
-> Adam arabasına biner. Farlar yanar. Dikkatle, çok dikkatle uzaklaşır.
+**[A3b] METİN** *(¬a_taxi)* ✎
+> Adam arabasına biner. Dikkatle, çok dikkatle uzaklaşır.
 > Mert scooterı kaldırıma çeker. Dizleri ancak şimdi titremeye başlar.
-> Durakta bir kadın ayakta duruyor, elini ağzına götürmüş.
-> Mert ona bakınca kadın başını çevirir.
+> Kaldırımın kenarında bir kadın, elini ağzına götürmüş. Diğer elinde bir zarf.
+> Mert ona bakınca kadın başını çevirir. Karşıya geçmez.
 
 **[A4] METİN · Lobi, 00:05**
 > Nuri Bey bir şey sormaz. Mert'in yüzüne bakar, çaydanlığı ocağa koyar.
 > ⟨k_texted⟩ — Yavaş gel dedim ben sana.
-> ⟨¬k_texted⟩ — Geç kalacaksan bir haber ver. Merak ediyorum.
-> Paltosunu alır, kapıda durur.
+> ⟨¬k_texted⟩ — Geç kalacaksan haber ver. Merak ediyorum.
+> Kapıda durur.
 > — Selim iyi mi?
 > — Kim?
 > — Koltuktaki.
-> Mert dört yıldır ilk defa adamın adını duyar.
+> Mert dört yıl sonra ilk defa adamın adını duyar.
 > — İyi.
 
-**[A5] BÖLÜM · SELİM · Birinci hafta, perşembe**
+**[A5] BÖLÜM · SELİM · Birinci hafta, perşembe** ✎
 > **SELİM**
-> Altmış bir yaşında. Otuz yıl şehirlerarası otobüs kullandı.
->
-> ⟨a_taxi⟩ Otobüs 19:40'ta otogara girer. Selim inen son yolcudur.
-> Otuz yıl otobüs kullandı. İlk defa birinin arkasında, yolcu olarak oturdu.
-> Saat sekizde koltuğuna oturur, kapıya bakar.
->
-> ⟨¬a_taxi⟩ Selim arabayı otelin arkasına geri geri park eder.
-> Bir şey çarpar. Önce metal, sonra cam. Bir direk.
-> Sol elinin üstünden kan sızar. Mendili bastırır.
-> Kimse görmedi. Saat sekizde koltuğuna oturur. Mendil cebinde, el cebinde.
+> Altmış bir yaşında. Yirmi bir yıldır her perşembe buradaydı. Yalnızca bir kez geç kalmıştı.
+> ⟨a_taxi⟩ Otobüs 19:40'ta otogara girer. Otuz yıl otobüs kullandı; ilk defa yolcu. Kucağındaki kitabın ilk cümlesini içinden söyler: *Gece treni her istasyonda bir dakika durur.*
+> ⟨¬a_taxi⟩ Arabayı otelin arkasına geri geri park ederken bir şey çarpar: önce metal, sonra cam. Bir direk. Sol elinden kan sızar. Mendili bastırır. Kimse görmedi.
 
 **[A6] METİN · Lobi, 23:40**
 > ⟨a_taxi⟩ Adam kalkar. Döner kapıdan çıkınca bu sefer arabaya değil, karşıya, durağa yürür.
-> Durakta bir kadın var. Adam yanında durur. Aralarında bir kişilik boşluk.
-> 74 gelir. Adam biner. Kadın binmez.
->
+> ⟨a_taxi⟩ Durakta bir kadın var. Adam yanında durur. Aralarında bir kişilik boşluk. 74 gelir. Adam biner. Kadın binmez.
 > ⟨¬a_taxi⟩ Adam kalkarken sol elini cebinden çıkarmaz.
-> — Elinize ne oldu?
-> — Kapıya sıkıştı.
-> Pencereden bakınca arabanın arka lambasının kırık olduğu görünüyor.
-> Durakta bu gece kimse yok.
+> ⟨¬a_taxi⟩ — Elinize ne oldu?
+> ⟨¬a_taxi⟩ — Kapıya sıkıştı.
+> ⟨¬a_taxi⟩ Pencereden bakınca arabanın arka lambasının kırık olduğu görünüyor.
 
-**[A7] BÖLÜM · DERYA · İkinci hafta, salı**
+**[A7] BÖLÜM · DERYA · İkinci hafta, salı** ✎
 > **DERYA**
-> Yirmi yedi yaşında. Bir bankanın tahsilat hattında borçlulara borçlarını hatırlatıyor.
-> Bugün 140. arama. Saat 16:20.
+> Yirmi yedi yaşında. Gündüz Yıldız Bank'ın tahsilat hattında çalışıyor.
+> Gece bir yayınevi için deneme çevirisi yapıyor: bir polisiyenin ilk otuz sayfası, altıncı haftanın cumasına kadar. Kabul edilirse ilk kitabı olacak.
+> Dün gece sekizinci sayfada uyuyakaldı.
+> Saat 16:20. Bugünkü 140. arama.
 
 **[A8] METİN**
 > Ekranda bir sonraki isim belirir.
@@ -279,229 +290,284 @@ Bu belge oyunda görünecek metnin kendisidir. Özet değildir. Her ekran, oyund
 **[A9b] METİN** *(¬d_a_told)*
 > Derya "Ulaşılamadı" yazar.
 > Bir bakıma doğru da.
-> Sistem bir sonraki ismi getirir. Derya sesine aynı nezaketi koyar:
-> — İyi günler, bankanızdan arıyorum.
 
-**[A10] BÖLÜM · MERT · Üçüncü hafta, pazartesi, 13:00**
+**[A10] METİN · 16:31** ✚
+> Bir sonraki isim:
+> *AYDIN, MERT. Kredi kartı. Gecikme: 34 gün. Tutar: 22.400 TL.*
+> Telefon uzun çalar. Sonra uykulu bir erkek sesi:
+> — Efendim?
+> Gündüz uyuyan biri. Gece çalışanlar böyle açar; Derya bunu bilir.
+> Ekrandaki senaryo: *Yasal takip sürecinin başlayacağını hatırlatırız.*
+
+**[A11] KART · Senaryo** ✚
+
+- ◀ ⟨d_a_told⟩ **"Yapılandırma hakkınız var. Ben de bugün yaptım."** / ⟨¬d_a_told⟩ **"Size bir şey söyleyeyim: yapılandırma diye bir şey var."** → `d_a_helped` ⇢ A11a
+- **Senaryoyu oku** ▶ ⇢ A11b
+
+**[A11a] METİN** *(d_a_helped)* ✚
+> — Şubeye gidin. Faizi dondururlar, taksiti bölerler. Bunu size ben söylemedim.
+> Hattın öbür ucunda uzun bir sessizlik.
+> — Sağ olun. Adınız ne?
+> — Derya.
+> Hat kapanır. Derya bir sonraki ismi açmadan önce bir dakika bekler.
+> Sistem bunu "mola" diye kaydeder.
+
+**[A11b] METİN** *(¬d_a_helped)* ✚
+> — Ödemenizin gecikmesi hâlinde yasal takip sürecinin başlayacağını hatırlatırız.
+> — Biliyorum, der ses. Biliyorum.
+> Hat kapanır.
+> Derya bir sonraki ismi açar. Sesi hiç değişmez. Bunu iyi yapıyor; iyi yapmasından nefret ediyor.
+
+**[A12] BÖLÜM · MERT · Üçüncü hafta, pazartesi, 13:00**
 > Mert uyuyor. Telefon üçüncü kez çalınca açar.
 > — Abi, annen aradı beni.
 > — Seni mi? Nereden...
-> — Üniversitedeki numaram duruyormuş. Sana ulaşamıyormuş. Haftaya pazartesi ameliyat oluyormuş. Küçükmüş, korkmasın dedi. Sana söylememi de istemedi.
+> — Üniversitedeki numaram duruyormuş. Sana ulaşamıyormuş. Haftaya pazartesi ameliyat oluyormuş. Küçükmüş. Sana söylememi istemedi.
 > ⟨p_answered⟩ *Kadın şeyleri işte.* Önemli değil demişti.
-> ⟨¬p_answered⟩ Mert telefonun ekranına bakar: on bir cevapsız arama. Hepsi ANNEM.
+> ⟨¬p_answered⟩ Ekranda on bir cevapsız arama. Hepsi ANNEM.
 
-**[A11] KART · Pazartesi**
-> Ameliyat pazartesi sabahı, Eskişehir'de.
-> Pazar gecesi vardiyası var, pazartesi gecesi de.
-> Nuri Bey'den başka masaya bakacak kimse yok.
+**[A13] KART · Pazartesi** ✎
+> Ameliyat pazartesi sabahı, Eskişehir'de. Pazar ve pazartesi geceleri vardiya var.
+> ⟨d_a_helped⟩ Geçen hafta şubeye gitti; taksit yarıya indi. Bilet parası var.
+> ⟨¬d_a_helped⟩ Kart bloke. Bilet için Nuri Bey'den avans istemesi gerekecek. Avans istemek, izin istemekten zor.
 
-- ◀ **Nuri Bey'den izin iste** → `a_went` ⇢ A11a
-- **Ara, para gönder** ▶ ⇢ A11b
+- ◀ **Nuri Bey'den izin iste** → `a_went` ⇢ A13a
+- **Ara, para gönder** ▶ ⇢ A13b
 
-**[A11a] METİN** *(a_went)*
-> Nuri Bey "Git," der. Başka bir şey demez. İki gece masada kendisi oturur.
-> Annesi narkozdan uyanınca yatağın ucunda Mert'i görür.
-> — Kaan söyledi değil mi? Ben ona söyleme dedim.
-> — Şirket izin verdi mi?
-> — Verdi.
-> Annesi gözlerini kapatır. Gülümseyip gülümsemediğini Mert anlayamaz.
+**[A13a] METİN** *(a_went)* ✎
+> Nuri Bey "Git," der. ⟨¬d_a_helped⟩ Avansı da sormadan uzatır.
+> İki gece masada kendisi oturur.
+> Ameliyattan sonra Mert yatağın ucunda. Annesi narkozdan yarı uyanık, gözleri kapalı:
+> — Baban öldüğü gece... sen İstanbul'daydın. Otobüs bulamamıştın.
+> Bir soru değil. Bir cümle. Ama sonunda bir boşluk var.
 
-**[A11b] METİN** *(¬a_went)*
+**[A13b] METİN** *(¬a_went)* ✎
 > Mert annesine para gönderir. Açıklamaya "geçmiş olsun" yazar, siler, "annecim" yazar.
-> Pazartesi sabah dokuzda arar; açılmaz. On birde Kaan'dan mesaj gelir: *Çıktı. İyi. Uyuyor.*
-> O gece Mert telefonu masaya ekranı yukarı bakacak şekilde koyar.
+> Pazartesi sabah dokuzda arar; açılmaz. On birde Kaan yazar: *Çıktı. İyi. Uyuyor.*
+> O gece Mert telefonu masaya ekranı yukarı bakacak şekilde koyar. 04:10'da bile.
 > Dört yılda ilk defa.
 
-**[A12] METİN · Üçüncü hafta, perşembe, 23:40**
-> ⟨¬a_taxi⟩ Adam bu gece paltosunu hiç çıkarmamış. Sol elinde sargı var.
-> Kalkar, masaya gelir. Çantasından kenarları yumuşamış bir kitap çıkarır; kapağında bir ayı ve bir tren.
-> — Sinop'a gidiyorum. Kız kardeşimin yanına. Gözler artık...
-> Kitabı masaya bırakır.
-> — Gelirse verirsiniz.
-> — Kim gelirse?
-> — Gelen.
->
-> ⟨a_taxi⟩ Adam bu gece de gelir. Otobüsle, saat sekizde. *214 boş mu? Boş. İyi.*
-> 23:40'ta durağa yürür. Kadın orada.
-> Mert onları pencereden görür: aynı direğe yaslanmış iki kişi, aralarında bir kişilik boşluk.
-> Neden gözünü alamadığını bilmez.
+**[A14] KART · Narkoz** *(a_went)* ✚
 
-**[A13] METİN · 03:00** *(¬a_taxi)*
-> Mert kitabı açar.
-> İlk sayfada eski bir mürekkeple yazılmış:
+- ◀ **"İstanbul'daydım anne."** ⇢ A14b
+- **"Üç saat ötedeydim. Bir otelin masasında. Telefon yüzüstüydü."** ▶ → `a_truth` ⇢ A14a
+
+**[A14a] METİN** *(a_truth)* ✚
+> Annesi gözlerini açmaz.
+> Battaniyenin üstündeki eli, oğlunun eline doğru bir parmak kayar. Orada durur.
+> Sabah hiçbir şey hatırlamaz.
+> Ya da hatırlamadığını söyler. Mert bunu hiçbir zaman kesin bilemeyecek.
+
+**[A14b] METİN** *(¬a_truth)* ✚
+> — İstanbul'daydım anne.
+> Annesi başını sallar, uyur.
+> Mert pencereye bakar. Üç yıldır aynı cümle. Her seferinde biraz daha kolay çıkıyor.
+> Kolay çıkması onu korkutuyor.
+
+**[A15] METİN · Üçüncü hafta, perşembe, 23:40** ✎
+> ⟨¬a_taxi⟩ Adam bu gece paltosunu hiç çıkarmamış. Sol elinde sargı.
+> ⟨¬a_taxi⟩ Masaya gelir, kitabı bırakır: kapağında bir ayı ve bir tren.
+> ⟨¬a_taxi⟩ — Sinop'a gidiyorum. Gözler artık... Okuyamıyorum bile. Ezberledim ama.
+> ⟨¬a_taxi⟩ — Gelirse verirsiniz.
+> ⟨¬a_taxi⟩ — Kim gelirse?
+> ⟨¬a_taxi⟩ — Gelen.
+> ⟨a_taxi⟩ Adam bu gece de otobüsle gelir. *214 boş mu? Boş. İyi.*
+> ⟨a_taxi⟩ 23:40'ta durağa yürür. Kadın orada. Aynı direk, aralarında bir kişilik boşluk.
+> ⟨a_taxi⟩ Mert pencereden bakar. Neden gözünü alamadığını bilmez.
+
+**[A16] METİN · 03:00** *(¬a_taxi)* ✎
+> Mert kitabı açar. İlk sayfada eski bir mürekkep:
 > *Derya'ya, altı yaşına. Babası.*
-> Son sayfada yeni ve titrek bir mürekkeple bir telefon numarası. 0368 ile başlıyor.
-> Mert hiçbir Derya tanımıyor.
+> İlk cümle: *Gece treni her istasyonda bir dakika durur. Ayıcık her seferinde inip inmemeye karar verir.*
+> Son sayfada titrek bir numara: 0368...
+> ⟨d_a_helped⟩ Derya. Geçen hafta telefonda adını söyleyen ses. Dünyada kaç Derya var?
+> ⟨¬d_a_helped⟩ Mert hiçbir Derya tanımıyor.
 
-**[A14] KART · Durak · Dördüncü hafta, perşembe, 23:40** *(¬a_taxi)*
+**[A17] KART · Durak · Dördüncü hafta, perşembe, 23:40** *(¬a_taxi)*
 > Koltuk boş. Adam artık gelmiyor.
 > Durakta yine o kadın var. Dört hafta önce kavşakta elini ağzına götüren kadın.
 > Otobüsleri birer birer kaçırıyor.
 > Kitap çekmecede.
 
-- ◀ **Kitap çekmecede kalsın** ⇢ A14b
-- **Kitabı karşıya götür** ▶ → `a_book` ⇢ A14a
+- ◀ **Kitap çekmecede kalsın** ⇢ A17b
+- **Kitabı karşıya götür** ▶ → `a_book` ⇢ A17a
 
-**[A14a] METİN** *(a_book)*
-> Mert yolun karşısına geçer. Kadın onu görünce bir adım geri çekilir.
-> — Pardon. Siz... Derya mısınız?
-> Kadın cevap vermez. Mert kitabı uzatır.
+**[A17a] METİN** *(a_book)* ✎
+> Mert yolun karşısına geçer. Kadın bir adım geri çekilir.
+> — Pardon. Siz Derya mısınız?
+> ⟨d_a_helped⟩ Kadın onun sesine bakıyor gibi bakar. "Adınız ne?" diye soran uykulu ses.
+> Mert kitabı uzatır.
 > — Koltuktaki amca bıraktı. "Gelirse verirsiniz," dedi.
-> Kadın önce almaz. Sonra alır. Kapağını açmaz.
-> 74 gelir. Bu sefer biner.
+> Kadın önce almaz. Sonra alır. 74 gelir; bu sefer biner.
 
-**[A14b] METİN** *(¬a_book)*
+**[A17b] METİN** *(¬a_book)*
 > Kitap çekmecede, faturaların altında kalır.
-> Kadın 23:44 otobüsüne binmez. Kaldırımda durup otele bakıyor.
+> Kadın 23:44 otobüsüne binmez. Kaldırımda durup otele bakar.
 
-**[A15] BÖLÜM · DERYA · Dördüncü hafta, perşembe**
-> ⟨d_a_told⟩ Dilekçeyi yazdı. Annesine de doğrusunu söyledi. Annesi bağırmadı.
-> ⟨¬d_a_told⟩ Çantasında bankadan gelmiş ikinci ihtarname duruyor. Açmadı.
->
-> ⟨a_taxi⟩ Dört perşembedir babası yanında duruyor. Aynı direk, aynı 74.
-> Yirmi bir yıldır görmediği adam. Kokusu hâlâ aynı: kolonya ve mazot.
-> Babası yüzüne bakıyor ama onu görmüyor.
+**[A18] BÖLÜM · DERYA · Dördüncü hafta, perşembe** ✎
+> ⟨d_a_told⟩ Yapılandırma onaylandı. Annesine doğrusunu söyledi. Annesi bağırmadı, yalnızca "Dekontları buldun demek," dedi. Çeviri yirminci sayfada.
+> ⟨¬d_a_told⟩ Çantasında ikinci ihtarname var. Çeviri on ikinci sayfada; artık geceleri uyuyamıyor.
+> ⟨a_taxi⟩ Dört perşembedir babası yanında duruyor. Kokusu hâlâ aynı: kolonya ve mazot. Yüzüne bakıyor ama onu görmüyor.
+> ⟨a_book⟩ Otobüste kitabı açar. Kendi adı, babasının el yazısı.
+> ⟨¬a_taxi ∧ ¬a_book⟩ Bu perşembe koltuk boş. Yirmi bir yıldır ilk defa.
+
+**[A19-T] KART · Otobüs** *(a_taxi)*
 > — Kızım, gelen 74 mü? Göremedim.
 > *Kızım.* Herkese böyle diyor.
->
-> ⟨a_book⟩ Otobüste kitabı açar. İlk sayfada kendi adı, babasının el yazısıyla.
-> Altıncı yaş gününde lobide uyuyakalmıştı. Annesi onu kucağında eve taşımıştı. Babası gelmemişti.
-> Son sayfada bir numara: 0368.
->
-> ⟨¬a_taxi ∧ ¬a_book⟩ Bu perşembe koltuk boş. Yirmi bir yıldır ilk defa.
-> Belki hasta. Belki öldü. Belki sadece vazgeçti.
-> Otelin döner kapısı ağır ağır dönüyor. İçeride genç bir resepsiyonist.
 
-**[A16] KART** *(üç ayrı kart; hangisinin görüneceği A15'teki duruma bağlıdır)*
+- ◀ **"Evet, 74."** ⇢ A19-Tb
+- **"Baba. Benim, Derya."** ▶ → `d_a_named` ⇢ A19-Ta
 
-**[A16-T] KART · Otobüs** *(a_taxi)*
-> Otobüs yaklaşıyor. Babası numarayı görmek için gözlerini kısıyor.
-
-- ◀ **"Evet, 74."** ⇢ A16-Tb
-- **"Baba. Benim, Derya."** ▶ → `d_a_named` ⇢ A16-Ta
-
-**[A16-N] KART · Döner kapı** *(¬a_taxi ∧ ¬a_book)*
+**[A19-N] KART · Döner kapı** *(¬a_taxi ∧ ¬a_book)*
+> İçeride genç bir resepsiyonist.
 > Yirmi bir yıldır o kapıdan girmedi.
 
-- ◀ **Eve dön** ⇢ A16-Nb
-- **İçeri gir, sor** ▶ → `d_a_asked` ⇢ A16-Na
+- ◀ **Eve dön** ⇢ A19-Nb
+- **İçeri gir, sor** ▶ → `d_a_asked` ⇢ A19-Na
 
-**[A16-B] KART · Numara** *(a_book ∨ d_a_asked)*
-> Gece yarısı. Telefon elinde. 0368.
+**[A19-B] KART · Numara** *(a_book ∨ d_a_asked)*
+> Gece yarısı. Kitabın son sayfası. Titrek bir el yazısıyla bir numara: 0368...
 
-- ◀ **Ara** → `d_a_called` ⇢ A16-Ba
-- **Kaydet, arama** ▶ ⇢ A16-Bb
+- ◀ **Ara** → `d_a_called` ⇢ A19-Ba
+- **Kaydet, arama** ▶ ⇢ A19-Bb
 
-**[A16-Ta] METİN** *(d_a_named)*
-> Adam kımıldamaz. Otobüsün kapısı açılır, kapanır, gider.
+**[A19-Ta] METİN** *(d_a_named)* ✎
+> Adam kımıldamaz. Otobüs gelir, gider.
 > — Derya?
-> Eli havada kalır. Yüzünü bulmak ister, bulamaz. Sonunda elini kızının omzuna koyar.
-> — Altı yaşındaydın.
-> — Yirmi yedi.
-> — Biliyorum. Saydım.
-> Bir sonraki otobüs 00:25'te. İkisi de binmez.
+> Eli havada kalır; sonunda kızının omzunu bulur.
+> — O gün geldim. Saat ondaydı. Lobi boştu.
+> — Biliyorum. İçmiştin.
+> — İçmiştim.
+> Başka bir şey söylemez: ne bir neden, ne bir özür. Derya şaşırır. Tam istediği buymuş.
+> Sonraki otobüs 00:25'te. İkisi de binmez.
 
-**[A16-Tb] METİN** *(¬d_a_named)*
+**[A19-Tb] METİN** *(¬d_a_named)*
 > — Evet, 74.
 > Adam teşekkür eder, biner. Pencereye değil, önüne bakıyor.
 > Derya otobüs köşeyi dönene kadar bekler.
 > Haftaya da gelecek. Haftaya söyleyecek.
 > Belki.
 
-**[A16-Na] METİN** *(d_a_asked)*
+**[A19-Na] METİN** *(d_a_asked)*
 > Masadaki genç adam başını kaldırır.
 > — Pencerenin yanındaki koltukta bir amca otururdu. Perşembeleri.
 > Adam bir süre ona bakar. Sonra çekmeceyi açar.
 > — Sinop'a gitti. Bunu bıraktı. "Gelirse verirsiniz," dedi.
 > Faturaların altından bir ayı ve bir tren çıkar.
-> Derya ilk sayfayı açar. Kapatır. Yeniden açar.
-> ⇢ A16-B
+> ⇢ A19-B
 
-**[A16-Nb] METİN** *(¬d_a_asked)*
+**[A19-Nb] METİN** *(¬d_a_asked)*
 > Derya eve yürür. Bir sonraki perşembe gelmez, ondan sonraki de.
 > Kitap çekmecede, faturaların altında kalır.
 
-**[A16-Ba] METİN** *(d_a_called)*
+**[A19-Ba] METİN** *(d_a_called)* ✎
 > Üçüncü çalışta bir kadın açar.
-> — Efendim?
-> — Selim Kılıç'la görüşebilir miyim?
 > — Abim yattı. Kim arıyor?
-> Derya bir süre bir şey diyemez.
 > — Kızı.
-> Hattın öbür ucunda bir sandalye çekilir, bir kapı açılır. Uzaktan bir ses: "Kim?"
-> Sonra çok yakından: "Derya?"
+> Bir kapı açılır. Çok yakından bir ses: "Derya?"
+> — Okul kapısı, der Derya. Dokuz yaşındaydım. "Gitsin" dedim.
+> — Hatırlıyorum.
+> — Özür dilerim.
+> — Sen mi? Ben o gün de içmiştim kızım. İyi ki dedin.
 
-**[A16-Bb] METİN** *(¬d_a_called)*
+**[A19-Bb] METİN** *(¬d_a_called)*
 > Numarayı telefonuna "S." diye kaydeder.
 > Aramaz. Silmez de.
-> Bazı geceler ekrandaki o tek harfe bakıyor. Kayıtlı olması yetiyor gibi.
+> Bazı geceler o tek harfe bakıyor. Kayıtlı olması yetiyor gibi.
 
-**[A17] KART · MERT · Beşinci hafta, perşembe**
-> **KAAN:** Abi, gelecek cuma son gün. Bölümü at, gerisini ben toparlarım.
-> *Lobi_son_SON*'da hâlâ o üç satır var. Bir de kaza gecesi yazılmış yarım bir sahne: *masada başka biri.*
+**[A20] KART · MERT · Beşinci hafta, perşembe** ✎
+> **KAAN:** Abi, gelecek cuma son gün. Bir şey söyleyeyim: Berlin'den teklif var. Fon çıkmazsa gidiyorum.
+> *Lobi_son_SON*'da hâlâ o üç satır var. Bir de kaza gecesi başlanmış yarım bir sahne: *masada başka biri.*
 
-- ◀ **"Bu sefer de olmadı."** ⇢ A17b
-- **Olduğu kadarını gönder** ▶ → `a_sent` ⇢ A17a
+- ◀ **"Bu sefer de olmadı."** ⇢ A20b
+- **Olduğu kadarını gönder** ▶ → `a_sent` ⇢ A20a
 
-**[A17a] METİN** *(a_sent)*
+**[A20a] METİN** *(a_sent)*
 > Mert klasörü sıkıştırır: 4,2 MB. Üç yıl bu kadar tutuyor.
 > *Gönder.*
 > **KAAN:** Geldi. Bakıyorum.
-> Sonra uzun bir sessizlik. Gece ikide bir mesaj daha:
+> Gece ikide bir mesaj daha:
 > **KAAN:** Kapının arkasına ne koyacağını buldun mu?
 > Mert "Hayır" yazar. Silmez, gönderir.
 
-**[A17b] METİN** *(¬a_sent)*
+**[A20b] METİN** *(¬a_sent)*
 > Mert klasörü açar, kapatır.
-> **KAAN:** Tamam abi. Bu sefer Bora'yla giriyorum. Kızma.
-> Mert kızmaz. Kızmamak, dört yıldır en iyi yaptığı şey.
+> **KAAN:** Tamam abi. Bora'yla giriyorum. Kızma.
+> Bora. Son iki maaşını kartından ödediği çocuk. Mert kızmaz.
+> Kızmamak, dört yıldır en iyi yaptığı şey.
 
-⇢ A kapısı kapanır. Diğer hayatlar yaşandıysa: FİNAL.
+⇢ A kapısı kapanır.
 
 ---
 
 ## B · EKRAN — Kaza oldu, oyunu yaptı
-*~21 ekran · ~7 dk · Bakış açıları: Mert, Selim, Derya*
+*~27 ekran · ~8,5 dk · Mert, Gülten, Selim, Derya, Kaan*
+
+**Mert'in B'deki çizgisi**
+- **Başlangıç problemi:** Altı hafta yatak, yarım maaş, borç ve "merdivenden düştüm" yalanı.
+- **Fırsat:** Zaman. Kaan'ın ısrarı.
+- **Çatışma:**
+  - Bitirme korkusu.
+  - Annesini duymamak.
+  - Başkalarının hikâyesini kullanmak.
+  - Kaan'ın bildiği borç.
+- **Kararlar:** Kulaklık, "Durakta. Daha gitmedi.", borcu paylaşmak, kitabı oyunda tutmak.
+- **Son:** Bir şey bitiyor. Yükleme çubuğu ilerliyor.
 
 **[B0] BÖLÜM**
 > B · EKRAN
 > *Kaza oldu.*
 
-**[B1] ARA SAHNE · Kaldırım, 23:41**
+**[B1] ARA SAHNE · Kaldırım, 23:41** ✎
 > Islak asfalt yanağının altında. Bir far, yan yatmış.
-> ⟨k_texted⟩ Biri koşarak geliyor. Nuri Bey. Paltosu açık, ayağında terlikler.
-> — Kımıldama oğlum. Kımıldama.
-> ⟨¬k_texted⟩ Biri yanına diz çöküyor. Bir kadın. Mert yüzünü göremiyor, yalnızca sesini duyuyor.
-> — Seni bekleyen var mı? Kimi arayayım?
-> — Lale. İşe geç kaldım.
+> ⟨k_texted⟩ Biri koşarak geliyor. Nuri Bey; paltosu açık, ayağında terlikler.
+> ⟨k_texted⟩ — Kımıldama oğlum. Kımıldama.
+> ⟨¬k_texted⟩ Yanında asfaltta küçük, aynı boyda kâğıtlar. Biri onları toplamadan önce diz çöküyor; bir kadın.
+> ⟨¬k_texted⟩ — Seni bekleyen var mı? Kimi arayayım?
+> ⟨¬k_texted⟩ — Lale. İşe geç kaldım.
 > Sonra siren.
 
 `sfx: yağmur; siren yalnızca son satırda, uzaktan`
 
 **[B2] METİN · Hastane, cuma**
 > Sol bacak, kaval kemiği. Altı hafta alçı.
-> Komodinde polis tutanağı. *Karşı taraf: Selim Kılıç, 61. Alkol: yok. Beyan: "Görmedim."*
+> Komodinde polis tutanağı: *Karşı taraf: Selim Kılıç, 61. Alkol: yok. Beyan: "Görmedim."*
 > Perşembe amcası. Mert adını ilk defa bir tutanakta okuyor.
 > ⟨p_tea⟩ Saat kaç diye sormuştu. Saat tam karşısındaydı.
 
-**[B3] METİN · Ev**
-> Annesi arar.
+**[B3] METİN · Ev, birinci hafta, cuma** ✎
+> Telefonun ekranı kazada kırılmıştı; yenisi ancak bugün geldi. İlk arayan annesi.
 > — Bacağım burkuldu anne. Merdivenden düştüm.
-> — Şirkete gidebiliyor musun?
-> — Uzaktan çalışıyorum ya zaten.
+> — Merdivenden.
+> — Uzaktan çalışıyorum zaten, sorun yok.
 > Telefonu kapatınca tavana bakar. Altı hafta.
-> Sonra yatağın yanındaki laptopa bakar.
-> Açar. *Lobi_son_SON.* Defterdeki satır: *masada başka biri.*
+> Sonra yatağın yanındaki laptopa. Açar.
+> *Lobi_son_SON.* Defterdeki satır: *masada başka biri.*
 
-**[B4] KART · Kulaklık · İkinci hafta, gece 02:00**
-> Kod ilk defa yüzlerce satırı buluyor. Kulaklıkta Kaan'ın gönderdiği müzik çalıyor.
-> Telefon hoparlörde; annesi konuşuyor. Mert arada bir "hı hı" diyor.
+**[B4] BÖLÜM · GÜLTEN · Aynı gün, Eskişehir** ✚
+> **GÜLTEN**
+> Geçen cumartesi tanımadığı bir adam aradı: *Nuri Bey, Otel Lale. Oğlunuz iyi, hanımefendi. Masası onu bekliyor. Dört yıldır bir gece aksatmadı.*
+> Bugün oğlu "Merdivenden düştüm" dedi. Sonra, yıllardır ilk defa, bir şey anlattı: bir oyun, bir lobi, bir kapı. Sesi canlı.
+> Gülten, Nuri Bey'in numarasını yazdığı kâğıdı çekmeceye koyar.
+> Gitmeyecek. Sesi iyi.
+
+**[B5] METİN · Birinci ve ikinci hafta** ✚
+> Mert her gün yazıyor. Kaan geceleri görüntülü bağlanıp çiziyor, Kuyruk günlerindeki gibi.
+> — Kapının arkasında ne var abi?
+> — Masada başka biri. Kim olduğunu bilmiyorum.
+> — Git bak o zaman. Gerçek bir lobi lazım: gece, ses kaydı, fotoğraf.
+> Mert alçıya bakar.
+> — Bakarız.
+
+**[B6] KART · Kulaklık · İkinci hafta, gece 02:00**
+> Kod yüzlerce satırı buluyor. Kulaklıkta Kaan'ın gönderdiği müzik.
+> Telefon hoparlörde, annesi konuşuyor. Mert arada bir "hı hı" diyor.
 > — ...pazartesi... sabah yedide yatış... sen gelme, Nermin teyzen gelir...
 
-- ◀ **"Hı hı anne."** ⇢ B4b
-- **Kulaklığı çıkar** ▶ → `b_heard` ⇢ B4a
+- ◀ **"Hı hı anne."** ⇢ B6b
+- **Kulaklığı çıkar** ▶ → `b_heard` ⇢ B6a
 
-**[B4a] METİN** *(b_heard)*
+**[B6a] METİN** *(b_heard)*
 > — Anne, dur. Ne pazartesisi?
 > Annesi bir süre susar.
 > — Küçük bir ameliyat. İki hafta sonra.
@@ -510,156 +576,172 @@ Bu belge oyunda görünecek metnin kendisidir. Özet değildir. Her ekran, oyund
 > ⟨¬p_answered⟩ — Ne zamandan beri biliyorsun?
 > ⟨¬p_answered⟩ — Bir süredir. Sen meşguldün.
 > — Geleyim.
-> — O bacakla mı? Sen işine bak.
-> Ekranda imleç yanıp sönüyor.
+> — O bacakla mı? Sen işine bak. Sesin iyi geliyor.
 
-**[B4b] METİN** *(¬b_heard)*
+**[B6b] METİN** *(¬b_heard)*
 > — Tamam mı oğlum?
 > — Tamam anne.
 > Tam o anda bir hatayı çözer. Mutludur.
 > Neye "tamam" dediğini iki hafta sonra Nermin teyzesinin mesajından öğrenecek:
 > *Annen ameliyattan çıktı, merak etme.*
 
-**[B5] BÖLÜM · SELİM · Birinci hafta**
+**[B7] BÖLÜM · SELİM · Birinci hafta** ✎
 > **SELİM**
-> Karakolda iki saat. Polis memuru genç ve kibar.
+> Karakolda polis memuru genç ve kibar.
 > — Amca, şu levhayı okuyabilir misin?
-> Selim levhaya bakar. Bir beyazlık, bir kırmızılık.
-> Ehliyetini masaya bırakır. Kimse istemeden.
-> Perşembe akşamı otogara otobüsle gelir, koltuğuna oturur.
-> Saat on birde masaya başka biri geçer. Bir kız sesi:
-> — Hoş geldiniz. Çay ister misiniz?
+> Selim levhaya bakar: bir beyazlık, bir kırmızılık. Ehliyetini masaya bırakır, kimse istemeden.
+> Perşembe akşamı otobüsle gelir. On birde masaya bir kız geçer.
+> — Çay ister misiniz?
+> Çay açık gelir. Selim koyu içer. Bir şey demez. İçer.
 
-**[B6] BÖLÜM · DERYA · Birinci hafta, perşembe**
+**[B8] BÖLÜM · DERYA · Birinci hafta, perşembe** ✎
 > **DERYA**
-> Gündüz bankada, gece burada. Haftada dört gece, geçici olarak.
-> Nuri Bey sormuştu: "Perşembe istemezsin herhalde."
-> "Perşembe olur," demişti.
-> ⟨k_texted⟩ Kaza gecesi her şeyi duraktan görmüştü: babasının arabasını, Nuri Bey'in terliklerle koşmasını. Ertesi gün kapıya asılmış ilanı.
-> ⟨¬k_texted⟩ Kaza gecesi kaldırımda diz çökmüştü. Çocuk "Lale" demişti. Üç gün sonra nasıl olduğunu sormaya geldiğinde Nuri Bey ona bir ilan uzatmıştı.
+> Gündüz bankada, gece burada. Haftada dört gece, geçici olarak. Masa sessiz; çeviri gece ilerliyor.
+> ⟨k_texted⟩ Kaza gecesi yolun ortasında donup kalmıştı: babasının arabası, terliklerle koşan bir adam. Ertesi gün kapıda bir ilan vardı.
+> ⟨¬k_texted⟩ Kaza gecesi kaldırımda diz çökmüştü. Dekontları asfalttan tek tek toplamıştı. Üç gün sonra çocuğu sormaya geldiğinde Nuri Bey ona bir ilan uzatmıştı.
 
-**[B7] METİN · İlk gün**
-> Nuri Bey kimliğine uzun uzun bakmıştı.
+**[B9] METİN · 23:00** ✎
+> İlk gün Nuri Bey kimliğine uzun uzun bakmıştı.
 > — Kılıç.
 > — Yaygın soyadı.
 > — Öyle.
-> Başka bir şey dememişti. Yalnızca, "Perşembeleri 214'ü kimseye verme," demişti.
-
-**[B8] METİN · 23:00**
-> Babası koltukta, kapıya bakıyor.
-> Derya çayı sehpaya bırakır. Babası bardağı eliyle arayarak bulur, iki eliyle tutar.
+> Babası koltukta. Derya çayı sehpaya bırakır; babası bardağı arayarak bulur, iki eliyle tutar.
 > — 214 boş mu kızım?
 > — Boş.
 > — İyi.
-> Derya masaya döner. Ellerini masanın altına saklar. Titriyorlar.
+> Derya masaya döner. Elleri titriyor.
 
-**[B9] BÖLÜM · MERT · Üçüncü hafta, perşembe, 22:30**
-> Kaan bir şey istemişti: *Gerçek bir lobi lazım abi. Gece. Ses kaydı, fotoğraf.*
+**[B10] BÖLÜM · MERT · Üçüncü hafta, perşembe, 22:30** ✎
 > Mert koltuk değnekleriyle otogarın dibine iner. Neden perşembe olduğunu bilmiyor. Belki biliyor.
-> Döner kapı. Masada bir kız. Yaka kartında: DERYA.
-> ⟨¬k_texted⟩ — Bacağın... Pardon. Hoş geldiniz.
-> ⟨¬k_texted⟩ Ses. Kaldırımdaki ses.
-> ⟨k_texted⟩ — Hoş geldiniz. Oda için mi?
+> Döner kapı. Masada bir kız; önünde bir roman, yanında el yazısıyla dolu bir defter. Yaka kartında: DERYA.
+> ⟨¬k_texted⟩ — Bacağın... Pardon. Hoş geldiniz. Kaldırımdaki ses.
 > ⟨k_texted⟩ — Ben Mert. Burada çalışıyordum.
+> Dört yıl uyuklayarak geçirdiği masada biri çalışıyor.
 
-**[B10] METİN**
+**[B11] METİN**
 > Koltukta perşembe amcası, değneklerin sesine başını çevirir.
 > ⟨p_tea⟩ — Çayı getiren çocuk. Sen misin?
 > ⟨¬p_tea⟩ Adı tutanakta okumuştu. Şimdi sesini duyuyor.
 > Selim zorlukla kalkar.
 > — Görmedim seni. Görmedim, ama çarptım. İkisi de doğru.
-> Mert ne diyeceğini bilmez.
-> — Sarıda geçiyordum, der sonunda. O da doğru.
+> — Sarıda geçiyordum, der Mert sonunda. O da doğru.
 > Masanın arkasında Derya, elindeki kalemi bırakmayı unutmuş.
 
-**[B11] METİN · 23:40**
-> Selim masaya gelir, çantasından bir kitap çıkarır. Kapağında bir ayı ve bir tren var.
-> — Kızım, Sinop'a gidiyorum. Bu son perşembem.
-> Kitabı masaya, kızının önüne koyar.
-> — Gelirse verirsiniz.
+**[B12] METİN · 23:40** ✎
+> Selim masaya gelir, kitabı çıkarır. Açmadan ilk cümlesini söyler:
+> — "Gece treni her istasyonda bir dakika durur." Okuyamıyorum artık. Ezberledim.
+> Kitabı kızının önüne koyar.
+> — Sinop'a gidiyorum kızım. Gelirse verirsiniz.
 > — Kim gelirse?
 > — Gelen.
 > Döner kapı döner.
 
-**[B12] KART · Yaka kartı**
-> Kitap masada açık kalmış. İlk sayfada:
-> *Derya'ya, altı yaşına. Babası.*
+**[B13] KART · Yaka kartı**
+> Kitap masada açık kalmış. İlk sayfada: *Derya'ya, altı yaşına. Babası.*
 > Mert yaka kartına bakar, sonra kızın yüzüne. Kız kitaba bakıyor ama dokunmuyor.
 > Pencereden durak görünüyor. Bir adam. 74'ün gelmesine dört dakika var.
 
-- ◀ **Fotoğrafı çek, sus** ⇢ B12b
-- **"Durakta. Daha gitmedi."** ▶ → `b_told` ⇢ B13
+- ◀ **Fotoğrafı çek, sus** ⇢ B13b
+- **"Durakta. Daha gitmedi."** ▶ → `b_told` ⇢ B14
 
-**[B12b] METİN** *(¬b_told)*
+**[B13b] METİN** *(¬b_told)*
 > Mert lobinin fotoğrafını çeker: boş koltuk, döner kapı, masa ve masanın arkasında kitaba bakan kız.
 > Otobüs geçer. Kız başını kaldırmaz.
 > Fotoğrafı Kaan'a göndermez. Telefonunda kalır.
-> ⇢ B13b
+> ⇢ B14b
 
-**[B13] KART · DERYA · Durak, 23:42** *(b_told)*
+**[B14] KART · DERYA · Durak, 23:42** *(b_told)*
 > Derya ona bakar. "Nereden biliyorsun?" demez.
-> Kitabı alır, masayı bırakıp çıkar.
+> Kitabı ve çantasındaki zarfı alır, masayı bırakıp çıkar.
 > Durakta babası direğe yaslanmış, gelen otobüsün numarasını seçmeye çalışıyor.
-> Yirmi bir yıl dokunmayı bekledi. Şimdi kitabı elinden bırakamıyor.
 
-- ◀ **Yanında dur, hiçbir şey deme** ⇢ B13b
-- **"Baba."** ▶ → `d_b_named` ⇢ B13a
+- ◀ **Yanında dur, hiçbir şey deme** ⇢ B14b
+- **"Baba."** ▶ → `d_b_named` ⇢ B14a
 
-**[B13a] METİN** *(d_b_named)*
-> Adam döner. Gözleri onun yüzünü arıyor.
+**[B14a] METİN** *(d_b_named)* ✎
+> Adam döner.
 > — Masadaki kız... sendin.
-> — Üç haftadır.
-> — Görmedim.
-> — Biliyorum. Ben gördüm.
-> 74 gelir, kapısını açar, kapatır, gider.
-> Otele dönerler. Masada değnekleri yanında Mert oturuyor. Derya 214'ün anahtarını ister.
-> Mert dört yıldır kimseye vermediği anahtarı verir.
+> — Üç haftadır. Bir de bunu buldum.
+> Zarfı onun eline koyar. Adam kâğıtları parmaklarıyla sayar gibi yapar.
+> — Yüz altmış iki, der Derya. Hiçbiri eksik değil.
+> — Annen saklamış.
+> 74 gelir, gider. Otele dönerler.
+> Mert, dört yıldır kimseye vermediği 214'ün anahtarını uzatır.
 
-**[B13b] METİN · 03:00** *(¬d_b_named)*
-> ⟨b_told⟩ Derya babasının yanında durur. 74 gelir. Adam biner. Kapı kapanmadan:
-> ⟨b_told⟩ — Hayırlı nöbetler kızım.
-> Gece üçte kitabın son sayfasını açar. Yeni, titrek bir mürekkep:
-> *Bu perşembe bir çocuğa çarptım. Gözlerim artık seni görse de tanımaz. Gidiyorum. Gelirsen bil ki her perşembe buradaydım. Sinop, 0368...*
-> Derya numarayı bir kâğıda yazar. Kâğıdı yaka kartının arkasına koyar.
+**[B14b] METİN · 03:00** *(¬d_b_named)* ✎
+> ⟨b_told⟩ Derya babasının yanında durur. 74 gelir. Kapı kapanmadan: "Hayırlı nöbetler kızım."
+> Gece üçte kitabın son sayfasını açar:
+> *Bu perşembe bir çocuğa çarptım. Yirmi bir yıl önce de geç kalmıştım; içmiştim. Bu sefer ayıktım ama göremedim. Gidiyorum. Gelirsen bil ki her perşembe buradaydım. Sinop, 0368...*
+> Derya numarayı kâğıda yazar, yaka kartının arkasına koyar.
 
-**[B14] KART · MERT · Beşinci hafta**
-> *Lobi*'nin ikinci bölümü neredeyse bitti: masada yeni bir resepsiyonist, koltukta yaşlı bir adam, bir çocuk kitabı.
-> **KAAN:** Abi bu çok iyi. Nereden buldun bunu?
+**[B15] BÖLÜM · MERT · Dördüncü hafta, cumartesi** ✚
+> Kaan İstanbul'dan gelir, kanepede uyur. İki laptop, bir masa; Kuyruk günleri gibi.
+> Gece üçte Kaan ekrana bakmadan konuşur:
+> — Berlin'den teklif var. Fon çıkmazsa gidiyorum.
+> — Söylemedin.
+> — Sen de söylemedin. Bora'nın son iki maaşını kartından ödemişsin. Bora anlattı.
+> Mert bir şey demez. Kod derleniyor.
+
+**[B16] KART · Borç** ✚
+> Kaan telefonunu uzatır. Banka uygulaması açık.
+> — Yarısını ben yatırıyorum. Ben de oradaydım abi.
+
+- ◀ **"Tamam."** → `b_shared` ⇢ B16a
+- **"Benim borcum."** ▶ ⇢ B16b
+
+**[B16a] METİN** *(b_shared)* ✚
+> "Tamam" kelimesi ağzından zor çıkar.
+> Kaan butona basar.
+> Dört yıldır taşıdığı şeyin ucundan biri tutuyor.
+> Hafif geliyor. Utandıracak kadar hafif.
+
+**[B16b] METİN** *(¬b_shared)* ✚
+> — Benim borcum.
+> Kaan telefonu cebine koyar.
+> — Tamam. Ama oyun ikimizin.
+> Mert başını sallar. Bunu kabul edebiliyor; parayı edemiyor.
+
+**[B17] KART · Lobi · Beşinci hafta** ✎
+> *Lobi*'nin ikinci bölümü neredeyse bitti: masada çeviri yapan bir resepsiyonist, koltukta yaşlı bir adam, bir çocuk kitabı.
+> Kaan görüntülü aramada ekranı uzun süre izler.
+> — Bu çok iyi. Nereden buldun?
 > Gerçek bir şeyi koyarsa oyun iyi olacak. Mert bunu biliyor. Bunu bilmek hoşuna gitmiyor.
 
-- ◀ **Kitabı çıkar. Onların.** → `b_left_out` ⇢ B14a
-- **Kalsın, isimleri değiştir** ▶ → `b_used` ⇢ B14b
+- ◀ **Kitabı çıkar. Onların.** → `b_left_out` ⇢ B17a
+- **Kalsın, isimleri değiştir** ▶ → `b_used` ⇢ B17b
 
-**[B14a] METİN** *(b_left_out)*
+**[B17a] METİN** *(b_left_out)*
 > Mert kitabı, kızı ve adamı oyundan siler.
 > Kapının arkası yine boş kalır. Ama artık neden boş olduğunu biliyor.
-> **KAAN:** Olsun abi. Boş kapı da güzel.
+> **KAAN:** Olsun abi. Boş kapı da güzel. Gerçekten.
 
-**[B14b] METİN** *(b_used)*
+**[B17b] METİN** *(b_used)*
 > Resepsiyonistin adı Deniz olur, adamınki Sadık. Kitabın kapağında ayı yerine bir tilki.
 > **KAAN:** Tamam.
 > Kaan başka bir şey yazmaz. Mert bunun iyi bir işaret olduğunu bilir.
 
-**[B15] KART · DERYA · Beşinci hafta**
-> Nuri Bey bir zarf uzatır: kadrolu gece resepsiyonistliği sözleşmesi.
+**[B18] KART · DERYA · Beşinci hafta** ✎
+> Aynı hafta iki zarf. Gece masasında erken biten denemeye yayınevinden: *Kabul edilmiştir.* Nuri Bey'den: kadrolu gece resepsiyonistliği.
 > — Mert dönmeyecek mi?
-> — Bacağını bilmem. Ben yaşlıyım, sen titizsin. Bir de... perşembeleri masa boş kalmasın istiyorum.
-> Bankada amiri iki kez uyardı: *Ekranın başında uyuyorsun.*
-> ⟨d_b_named⟩ Babası artık pazar günleri Sinop'tan arıyor. Gözleri kötü, sesi iyi.
+> — Bacağını bilmem. Sen titizsin. Perşembeleri masa boş kalmasın.
+> Bankada amiri ikinci kez uyardı: *Ekranın başında uyuyorsun.*
+> ⟨d_b_named⟩ Pazar günleri Sinop'tan bir telefon geliyor.
 
-- ◀ **"Bankada kalıyorum."** ⇢ B15b
-- **"Kabul."** ▶ → `d_stayed` ⇢ B15a
+- ◀ **"Bankada kalıyorum."** ⇢ B18b
+- **"Kabul."** ▶ → `d_stayed` ⇢ B18a
 
-**[B15a] METİN** *(d_stayed)*
-> Derya imzalar. Bankaya istifa dilekçesi verir. Kredi personel faizinden çıkacak, taksit büyüyecek. Hesapladı. Yine de imzaladı.
-> O gece annesini arar: "Bir otelde çalışıyorum. Gece."
-> Annesi uzun süre susar. Sonra sorar: "Hangi otel?"
+**[B18a] METİN** *(d_stayed)* ✎
+> Banka maaşı daha yüksek. Kredi personel faizinden çıkacak, taksit büyüyecek. Hesapladı. Gece masası çeviriye yetiyor.
+> İmzalar.
+> Annesini arar: "Bir otelde çalışıyorum. Gece. Bir de çevirmen oldum."
+> Annesi uzun süre susar. Sonra sorar:
+> — Hangi otel?
 
-**[B15b] METİN** *(¬d_stayed)*
-> Derya zarfı geri verir.
+**[B18b] METİN** *(¬d_stayed)* ✎
 > — Mert'in yeri.
-> Nuri Bey başını sallar.
-> Son gece 214'ün kapısını açıp içeri bakar: bir yatak, bir pencere, otogarın ışığı. Altı yaşındayken burada uyuyakalmıştı.
+> Nuri Bey başını sallar. Çeviri öğle aralarında, otobüslerde sürecek.
+> Son gece 214'ün kapısını açar. Kapının arkasında, kurşun kalemle: *D 4. D 5.* Altıncısı yok.
+> Kalemi çıkarır. Çizmez.
 > Kapıyı kapatır.
 
 ⇢ B kapısı kapanır.
@@ -667,7 +749,13 @@ Bu belge oyunda görünecek metnin kendisidir. Özet değildir. Her ekran, oyund
 ---
 
 ## C · EV — Kaza oldu, oyunu yapmadı
-*~22 ekran · ~7 dk · Bakış açıları: Mert, Gülten, Selim, Derya*
+*~29 ekran · ~9 dk · Mert, Gülten, Derya, Selim*
+
+**Mert'in C'deki çizgisi**
+- **Başlangıç problemi:** Altı hafta yatak. Yazacak gücü yok; ses tonu bunu ele veriyor.
+- **Çatışma:** Annesi gelir ve aynı evde yaşamak zorunda kalırlar. Şirket yalanının altında başka bir gece yatıyor: babasının öldüğü gece.
+- **Kararlar:** Kazanın yerini söylemek, oyunu annesine göstermek, itiraf etmek, annesiyle gitmek.
+- **Son:** Oyun yok. Ama bir odada iki kişi aynı gerçeği biliyor; ya da biri bildiğini saklamaya devam ediyor.
 
 **[C0] BÖLÜM**
 > C · EV
@@ -675,59 +763,63 @@ Bu belge oyunda görünecek metnin kendisidir. Özet değildir. Her ekran, oyund
 
 **[C1] ARA SAHNE · Hastane, cumartesi**
 > Sol bacak, kaval kemiği. Altı hafta alçı.
-> Kaan İstanbul'dan gelmiş; onu taksiyle eve getirir. Laptop çantası kaza gecesi sırtındaydı; ekran çatlamamış.
+> Kaan İstanbul'dan gelmiş; onu taksiyle eve getirir. Telefonun ekranı kırılmış. Laptop çantası sırtındaydı; laptopun ekranı sağlam.
 > Mert çantayı kapının yanına koyar.
 > Açmaz.
 
 **[C2] METİN · Birinci hafta**
-> Pencere. Karşı apartmanın balkonunda bir kadın her sabah çamaşır asıyor. Mert saatleri onun çamaşırlarıyla sayıyor.
+> Karşı apartmanın balkonunda bir kadın her sabah çamaşır asıyor. Mert saatleri onun çamaşırlarıyla sayıyor.
 > Çanta kapının yanında duruyor.
+> Telefonun kırık ekranında Kaan'ın mesajları:
 > **KAAN:** Abi yazdın mı?
 > **KAAN:** Abi?
 > **KAAN:** Tamam, önce iyileş.
 
-**[C3] KART · Telefon · Birinci hafta, cuma**
-> Annesi arar. Mert açar; başka yapacak işi yok.
-> Bir saat konuşurlar. Yıllardır ilk defa.
-> — Sesin bir tuhaf. Ne oldu?
-> — Küçük bir kaza anne. Bacak. Altı hafta.
+**[C3] KART · Telefon · Birinci hafta, cuma** ✎
+> Annesi arar. Mert açar; başka yapacak işi yok. Bir saat konuşurlar.
+> Sesi boş. Bunu kendisi de duyuyor.
+> — Kaza nerede oldu oğlum?
+
+- ◀ **"Evin önünde."** ⇢ C3b
+- **"Otogarın orada."** ▶ → `c_half` ⇢ C3a
+
+**[C3a] METİN** *(c_half)* ✚
+> — Otogarın orada mı? Gece?
+> — İş... dönüşüydü.
+> Annesi bir süre susar.
 > — Geliyorum.
+> — Gelme anne.
 
-- ◀ **"Gelme anne, iyiyim."** ⇢ C3b
-- **"Gel. Ama sabah gel."** ▶ → `c_called_her` ⇢ C3a
+**[C3b] METİN** *(¬c_half)* ✚
+> — Evin önünde. Bir araba.
+> — Evin önünde, der annesi. Tekrar eder gibi.
+> — Geliyorum.
+> — Gelme anne.
 
-**[C3a] METİN** *(c_called_her)*
-> — Gece kapıyı açamam, değneklerle merdiven...
-> — Tamam oğlum. Sabah.
-> Annesi 22:30 otobüsüne biner. Sabahı beklemeye sabrı yok.
-
-**[C3b] METİN** *(¬c_called_her)*
-> — Gelme. Gerçekten.
-> — Peki.
-> Bir saat sonra annesi bilet alır.
-
-**[C4] BÖLÜM · GÜLTEN · Cumartesi, 02:10**
+**[C4] BÖLÜM · GÜLTEN · Cumartesi, 02:10** ✎
 > **GÜLTEN**
-> Altmış yaşında. Otuz yıl ilkokul öğretmenliği yaptı. Bir oğlu var.
-> Gece ikide otogar başka bir şehir gibi: taksiler, çay ocakları ve bir otel tabelası, OTEL ALE.
-> Oğlunu gece kaldırmayacak. Sabaha kadar bir yerde oturacak.
+> Altmış yaşında. Otuz yıl ilkokul öğretmenliği yaptı.
+> Bir hafta önce Nuri Bey adında biri aradı: *Oğlunuz iyi. Masası bekliyor. Dört yıldır bir gece aksatmadı.*
+> Kaan'ı aradı; "İyiyim teyze, yanındayım," dedi. Bir hafta oğlunun kendisinin söylemesini bekledi.
+> ⟨c_half⟩ "Otogarın orada," dedi. Yalan değildi. Hepsi de değildi.
+> ⟨¬c_half⟩ "Evin önünde," dedi.
+> Otogarın karşısında bir tabela: OTEL ALE.
 
-**[C5] METİN · Otel Lale**
-> Masada genç bir kız. Gözaltları mor.
-> — Bir gece. Sabaha kadar yani.
-> ⟨¬c_called_her⟩ — Oğlum "gelme" dedi. Geldim.
-> ⟨c_called_her⟩ — Oğlum "sabah gel" dedi. Sabahı burada bekleyeceğim.
-> Kız formu uzatır. Gülten gözlüğünü takar.
-> — Oğlum bu şehirde. Geçen perşembe kaza geçirmiş, işe giderken. Bir oyun şirketinde çalışıyor, gece de çalışıyorlar maşallah.
+**[C5] METİN · Otel Lale** ✎
+> Masada genç bir kız, önünde bir defter.
+> — Bir gece. Sabaha kadar.
+> Kız formu uzatır. Gülten gözlüğünü takar, yazmaz.
+> — Mert Aydın burada mı çalışıyor?
 > Kız kalemi bırakır.
-> — Mert mi?
+> — Çalışıyordu. Kaza geçirdi. Ben onun yerine bakıyorum, geçici olarak.
+> — Ne iş yapıyordu?
+> — Gece resepsiyonistiydi. Dört yıldır.
 
-**[C6] METİN**
-> — Mert Aydın. Tanıyor musun?
-> — Ben onun yerine bakıyorum. Geçici olarak. O burada gece resepsiyonistiydi.
-> Gülten formu doldurmayı sürdürür: adres, imza, tarih. Kalemi bırakınca bir süre masaya bakar.
-> — Dört yıl önce şirket kapandı dedi. Yenisini buldum dedi. İnanmak kolaydı.
-> ⟨¬k_texted⟩ — O gece kaldırımda yanındaydım, der kız çok yavaş. "Lale," dedi. "İşe geç kaldım."
+**[C6] METİN** ✎
+> Gülten formu doldurur: adres, imza, tarih.
+> Bir hesap yapar. Buradan Eskişehir'e üç saat. İstanbul'dan beş.
+> Üç yıl önceki bir gece. İki saatlik bir fark.
+> ⟨¬k_texted⟩ — O gece kaldırımda yanındaydım, der kız. "Lale," dedi. "İşe geç kaldım."
 > ⟨¬k_texted⟩ Gülten kızın elini tutar. Bir şey söylemez.
 
 **[C7] KART · Gece üç**
@@ -738,197 +830,234 @@ Bu belge oyunda görünecek metnin kendisidir. Özet değildir. Her ekran, oyund
 - ◀ **"Para lazım."** ⇢ C7b
 - **Anlat** ▶ → `d_c_opened` ⇢ C7a
 
-**[C7a] METİN** *(d_c_opened)*
-> Derya anlatır: bankayı, krediyi, "Hallettim" dediği annesini.
-> Sonra, kimse sormadığı hâlde, babasını. Bu koltuğu. Perşembeleri.
-> Gülten dinler. Bitince çayını iki eliyle tutar.
-> — Ben üç pazartesi sonra ameliyat olacağım. Oğluma söylemedim. Sana söylüyorum, bak.
-> İkisi de güler. Nedenini bilmeden.
-> — Bir kere söyle kızım. Sonra ne olursa olsun.
+**[C7a] METİN** *(d_c_opened)* ✎
+> Derya anlatır: krediyi, "Hallettim"i, dekontları. Sonra, kimse sormadan, babasını, bu koltuğu, "Gitsin"i.
+> Gülten çayı iki eliyle tutar.
+> — Kocamın ağrısı on birde başladı. Oğlumu ikiye kadar aramadım; işini bölmeyeyim dedim. Bir de ameliyat olacağım. Onu da söylemedim.
+> — Söyleyin. Bir kere.
+> Gülten güler.
+> — Sen de, kızım.
 
 **[C7b] METİN** *(¬d_c_opened)*
 > — Para lazım.
 > Gülten başını sallar, başka bir şey sormaz. Öğretmen; ne zaman sormaması gerektiğini bilir.
 
-**[C7c] METİN · 06:00** *(her iki yoldan sonra)*
-> Gülten kalkar, bardağını tezgâha bırakır.
-> Bir peçeteye numarasını yazar: *Gülten Aydın, Eskişehir.*
+**[C7c] METİN · 06:00**
+> Gülten kalkar, bardağını tezgâha bırakır. Bir peçeteye numarasını yazar: *Gülten Aydın, Eskişehir.*
 > — Bir şey isteyeceğim kızım. Mert'e beni gördüğünü söyleme. Bildiğimi de.
 > — Neden?
 > — Kendi söylesin.
 
-**[C8] BÖLÜM · MERT · Cumartesi, 07:10**
+**[C8] BÖLÜM · MERT · Cumartesi, 07:10** ✎
 > Kapı çalar. Annesi, elinde bir poşet simitle.
-> ⟨¬c_called_her⟩ — Gelme demiştim.
-> ⟨c_called_her⟩ — Sabah gel demiştin. Sabah oldu.
-> Annesi içeri girer. Mutfağı bulur, çaydanlığı bulur. Kapının yanındaki laptop çantasını görür, sormaz.
-> Simit tabağını çantanın üstüne koyar.
+> — Gelme demiştim.
+> — Duydum.
+> Mutfağı bulur, çaydanlığı bulur. Laptop çantasını görür, sormaz. Simit tabağını çantanın üstüne koyar.
+> ⟨d_c_opened⟩ Çay demlenirken arkası dönük söyler:
+> ⟨d_c_opened⟩ — Üç pazartesi sonra küçük bir ameliyat olacağım. Bunu söylemeye geldim. Bir de seni görmeye.
 
-**[C9] KART · İkinci hafta, akşam**
-> Annesi on gündür burada. "Şirket" kelimesini bir kez bile söylemedi.
-> Televizyonun sesi kısık. Annesi alçının ucundan taşan parmaklar için çorap örüyor.
-> — İşe ne zaman dönersin? Seni bekliyorlar mı?
+**[C9] METİN · İkinci hafta** ✚
+> Annesi merdivenleri birer birer çıkıyor; ikinci katta duruyor. Mert bunu ilk defa görüyor.
+> Akşam annesi laptop çantasına bakar.
+> — Küçükken defterlere kapı çizerdin. Arkasını hiç çizmezdin. Hatırlıyor musun?
+> — Hatırlıyorum.
+> — O çantada da bir kapı var mı?
 
-- ◀ **"Anne, şirket yok."** → `c_confessed` ⇢ C9a
-- **"Bekliyorlar. Uzaktan hallederim."** ▶ ⇢ C9b
+**[C10] KART · Çanta** ✚
 
-**[C9a] METİN** *(c_confessed)*
-> — Dört yıl önce kapandı. Otogarın dibinde bir otelde çalışıyorum. Gece. Resepsiyon.
-> Annesi örgüyü bırakmaz.
-> — Biliyorum.
-> — Nasıl?
-> — Geldiğim gece o otelde kaldım. Senin yerine bir kız bakıyor. İyi bir kız.
-> Mert gülmeye başlar. Annesi de. Şiş halıya düşer.
-> — Neden bir şey demedin?
+- ◀ **Çantayı aç, göster** → `c_showed` ⇢ C10a
+- **"İş şeyleri, anne."** ▶ ⇢ C10b
+
+**[C10a] METİN** *(c_showed)* ✚
+> Laptop iki haftadır ilk kez açılıyor. *Lobi_son_SON.*
+> Annesi gözlüğünü takar, ok tuşlarına basar: bir lobi, bir masa, açılmayan bir kapı.
+> — Bu masa senin masan, değil mi?
+> Mert "Evet" der. Tek kelime.
+> Annesi kapıya bir kez daha basar.
+> — Açılmıyor.
+> — Arkasını yazmadım.
+> — Hiç yazmazdın.
+
+**[C10b] METİN** *(¬c_showed)* ✚
+> — İş şeyleri, anne.
+> Annesi başını sallar.
+> Çanta kapının yanında kalır. Üstünde artık bir simit tabağı yok; annesi kaldırmış. Mert bunu da ilk defa fark ediyor.
+
+**[C11] KART · Örgü · İkinci hafta, akşam** ✎
+> Televizyonun sesi kısık. Annesi, alçının ucundan taşan parmaklar için çorap örüyor.
+> ⟨c_showed⟩ — O masada dört yıl mı oturdun?
+> ⟨¬c_showed⟩ — İşe ne zaman dönersin? Şirket bekliyor mu?
+
+- ◀ **"Anne, şirket yok."** → `c_confessed` ⇢ C11a
+- ▶ ⟨c_showed⟩ **"Bir süre, anne."** / ⟨¬c_showed⟩ **"Bekliyorlar."** ⇢ C11b
+
+**[C11a] METİN** *(c_confessed)* ✎
+> — Dört yıl önce kapandı. Otogarın dibinde bir otel. Gece.
+> — Biliyorum. Kazanın ertesi günü Nuri Bey aradı. Bir hafta senin söylemeni bekledim.
+> Mert bir süre bir şey demez. Sonra asıl cümle gelir:
+> — Babam öldüğü gece İstanbul'da değildim. Masadaydım, üç saat ötede. Telefon yüzüstüydü.
+> Annesi şişleri ilk kez bırakır.
+
+**[C11a2] METİN** *(c_confessed)* ✚
+> — Ben de seni ikiye kadar aramadım. Ağrısı on birde başlamıştı. İşini bölmeyeyim dedim.
+> Bir süre ikisi de halıya düşen yumağa bakar.
+> — Dört onda gitti, oğlum. İkide açsaydın da yetişemezdin.
+> — Neden hiç sormadın?
 > — Sen diyesin diye.
 
-**[C9b] METİN** *(¬c_confessed)*
-> — Bekliyorlar. Uzaktan hallederim.
+**[C11b] METİN** *(¬c_confessed)* ✎
+> — Bekliyorlar.
 > — Hı.
 > Annesi bir sıra daha örer.
-> Mert annesinin bildiğini hiçbir zaman öğrenmeyecek. Annesi de bunu böyle bırakacak.
+> O gece mutfakta bir kâğıda iki sayı yazar: *3* ve *5*. Sonra kâğıdı buruşturur.
+> Mert annesinin bildiğini hiçbir zaman öğrenmeyecek.
 
-**[C10] METİN · Üçüncü hafta, perşembe**
+**[C12] METİN · Üçüncü hafta, perşembe** ✎
 > Annesi bavulunu kapatıyor. Cuma sabahı Eskişehir'de ön tetkik var.
-> — Pazartesi küçük bir ameliyat olacağım.
-> ⟨p_answered⟩ — Tahlil?
-> ⟨p_answered⟩ — Tahlil.
-> ⟨¬p_answered⟩ — Ne ameliyatı?
-> ⟨¬p_answered⟩ — Bir şey alacaklar. Küçük.
-> — Söyleyecektim, söyleyemedim. Senden öğrenmişim demek.
+> ⟨d_c_opened⟩ Ameliyatı ilk sabah söylemişti. Bugün yalnızca saatini söyler: pazartesi, yedi.
+> ⟨¬d_c_opened⟩ — Pazartesi küçük bir ameliyat olacağım.
+> ⟨¬d_c_opened ∧ p_answered⟩ — Tahlil? — Tahlil.
+> ⟨¬d_c_opened ∧ ¬p_answered⟩ — Ne ameliyatı? — Bir şey alacaklar. Küçük.
+> ⟨¬d_c_opened⟩ — Söyleyecektim, söyleyemedim. Senden öğrenmişim demek.
 
-**[C11] KART · Otogar, 23:30**
-> Son otobüs 23:59'da. Mert alçılı bacağıyla annesini peronlara kadar getirdi.
+**[C13] KART · Otogar, 23:30**
+> Son otobüs 23:59'da. Mert alçılı bacağıyla annesini perona kadar getirdi.
 > Annesinin bileti cebinde. Mert'in cebinde bir şey yok.
 
-- ◀ **Gişeye git, bir bilet al** → `c_went` ⇢ C11a
-- **"Ameliyattan sonra gelirim."** ▶ ⇢ C11b
+- ◀ **Gişeye git, bir bilet al** → `c_went` ⇢ C13a
+- **"Ameliyattan sonra gelirim."** ▶ ⇢ C13b
 
-**[C11a] METİN** *(c_went)*
+**[C13a] METİN** *(c_went)*
 > Mert bacağını koridora uzatır. Muavin üç kez üstünden atlar.
-> Otobüs kavşaktan dönerken pencerede bir an OTEL ALE görünür.
+> Otobüs kavşaktan dönerken camda bir an OTEL ALE görünür.
 > Eskişehir'e girerken annesi başını onun omzuna koyar, uyuyor numarası yapar. Mert de yapar.
 > Laptop evde kaldı, kapının yanında.
 
-**[C11b] METİN** *(¬c_went)*
+**[C13b] METİN** *(¬c_went)*
 > Annesi camdan el sallar, Mert de. Otobüs gidene kadar ikisi de elini indirmez.
-> Dönerken otelin önünden geçer. Durakta kimse yok.
+> Dönerken otelin önünden geçer.
 > ⟨¬d_c_named⟩ Masada bir kız oturuyor. Pencerenin yanındaki koltuk boş.
 > ⟨d_c_named⟩ Masada bir kız, karşısında perşembe amcası. İkisi de gülüyor.
 > İçeri girmez.
-> Pazartesi öğlen Nermin teyzesinden mesaj gelir: *Çıktı. İyi.*
+> Pazartesi öğlen Nermin teyzesinden mesaj: *Çıktı. İyi.*
 
-**[C12] BÖLÜM · SELİM · Üçüncü hafta, perşembe, 19:00**
+**[C14] BÖLÜM · SELİM · Üçüncü hafta, perşembe, 19:00**
 > **SELİM**
-> Telefonda kız kardeşi Hatice'nin sesi:
+> Telefonda kız kardeşi Hatice:
 > — Ehliyeti verdin, arabayı sattın. Daha ne bekliyorsun abi? Gel artık.
 > — Bir perşembe daha.
 > — Üç perşembedir "bir perşembe daha" diyorsun.
 > — Bu son.
 > Kitabı çantasına koyar. Son sayfaya dün gece bir şeyler yazdı. Satırlar birbirine binmiş olabilir. Göremiyor.
 
-**[C13] KART · DERYA · Üçüncü hafta, perşembe, 23:40**
-> Babası masaya gelir. Çantasından bir kitap çıkarır; kapağında bir ayı ve bir tren.
+**[C15] KART · DERYA · Üçüncü hafta, perşembe, 23:40** ✎
+> Babası masaya gelir, kitabı bırakır.
 > — Kızım, Sinop'a gidiyorum. Gelirse verirsiniz.
 > — Kim gelirse?
 > — Gelen.
-> ⟨d_c_opened⟩ Kulağında Gülten Hanım'ın sesi: *Bir kere söyle. Sonra ne olursa olsun.*
+> ⟨d_c_opened⟩ Kulağında Gülten Hanım'ın sesi: *Sen de, kızım.*
 > Babası döner kapıya yürüyor.
 
-- ◀ **"Veririm."** ⇢ C13b
-- **"Baba. Gelen benim."** ▶ → `d_c_named` ⇢ C13a
+- ◀ **"Veririm."** ⇢ C15b
+- **"Baba. Gelen benim."** ▶ → `d_c_named` ⇢ C15a
 
-**[C13a] METİN** *(d_c_named)*
-> Döner kapı yarıda durur. Adam geri döner.
+**[C15a] METİN** *(d_c_named)* ✎
+> Döner kapı yarıda durur.
 > — Ne dedin?
 > — Gelen benim. Derya.
-> Adam masaya tutunur. Uzun süre bir şey demez. Sonra:
-> — Üç perşembedir çay verdin.
-> — Açık. Sen öyle içerdin.
-> — Ben koyu içerim kızım. Açık içen sendin.
-> Derya güler. Yirmi bir yıllık yanlış bir hatıra. Düzeltilebilecek bir şey.
-> Anahtar dolabına bakar. Soruyu bu sefer o sorar:
+> Adam masaya tutunur. Uzun süre susar.
+> — Üç perşembedir açık çay verdin. Ben koyu içerim kızım. Açık içen sendin. Sesimi çıkarmadım.
+> Derya güler. Yirmi bir yıllık yanlış bir hatıra; düzeltilebilecek bir şey.
+> Anahtar dolabına bakar.
 > — 214 boş mu?
-> Adam güler.
 > — Boş.
 
-**[C13b] METİN** *(¬d_c_named)*
+**[C15a2] METİN · 214** *(d_c_named)* ✚
+> Merdivenleri birlikte çıkarlar; adam duvara dokunarak.
+> Kapının arkasında, kurşun kalemle: *D 4. D 5.*
+> — Duruyor mu?
+> — Duruyor.
+> Derya kapıya yaslanır. Adam elini onun başının üstüne koyar; çizgiyi göremez.
+> Derya kalemi alır. Kendi boyunu kendisi çizer:
+> *D 27.*
+
+**[C15b] METİN** *(¬d_c_named)*
 > — Veririm.
 > Adam başını sallar, gider, 74'e biner.
-> Gece üçte Derya kitabın son sayfasını açar:
-> *Bu perşembe bir çocuğa çarptım. Gözlerim artık seni görse de tanımaz. Gidiyorum. Gelirsen bil ki her perşembe buradaydım. Sinop, 0368...*
+> Gece üçte Derya son sayfayı açar:
+> *Bu perşembe bir çocuğa çarptım. Yirmi bir yıl önce de geç kalmıştım; içmiştim. Bu sefer ayıktım ama göremedim. Gidiyorum. Gelirsen bil ki her perşembe buradaydım. Sinop, 0368...*
 > Satırlar birbirine binmiş. Derya hepsini okur.
 
-**[C14] KART · DERYA · Beşinci hafta**
-> Nuri Bey bir zarf uzatır: kadrolu gece resepsiyonistliği sözleşmesi.
-> — Perşembeleri 214'ü kimseye verme. Sen de. Nedenini biliyorsun.
-> Derya ona bakar. Nuri Bey ilk günden beri biliyormuş.
-> ⟨d_c_opened⟩ Gülten Hanım'la konuştuğu gecenin ertesi günü Derya annesine her şeyi anlattı. Annesi önce ağladı, sonra kızdı, sonra çay koydu.
-> ⟨d_c_named⟩ Pazar günleri Sinop'tan bir telefon geliyor.
+**[C16] KART · DERYA · Beşinci hafta** ✎
+> Aynı hafta iki zarf: yayınevinden *kabul*, Nuri Bey'den bir sözleşme.
+> — Perşembeleri 214'ü kimseye verme. Nedenini biliyorsun.
+> — Babam.
+> — Bir de ben. O gece annene "Gelmeyecek" diyen bendim. Bir saat sonra geldi.
+> ⟨d_c_opened⟩ Annesine her şeyi anlatmıştı. Annesi ağlamış, kızmış, sonra çay koymuştu.
 
-- ◀ **"Bankada kalıyorum."** ⇢ C14b
-- **"Kabul."** ▶ → `d_stayed` ⇢ C14a
+- ◀ **"Bankada kalıyorum."** ⇢ C16b
+- **"Kabul."** ▶ → `d_stayed` ⇢ C16a
 
-**[C14a] METİN** *(d_stayed)*
+**[C16a] METİN** *(d_stayed)*
 > Derya imzalar. Masanın camının altına iki kâğıt koyar.
 > Birinde Sinop'un kodu: 0368. Ötekinde, sabah altıda bırakılmış bir peçete: *Gülten Aydın, Eskişehir.*
 
-**[C14b] METİN** *(¬d_stayed)*
-> Derya zarfı geri verir.
+**[C16b] METİN** *(¬d_stayed)* ✎
 > — Mert dönsün. Annesi... iyi bir kadın.
-> Nuri Bey bir şey demez. Zarfı çekmeceye koyar. Çekmeceyi kilitlemez.
+> Nuri Bey zarfı çekmeceye koyar. Çekmeceyi kilitlemez.
+> — Yirmi bir yıl önce bir saat erken vazgeçtim, der. Bir hafta daha düşün.
 
 ⇢ C kapısı kapanır.
 
 ---
 
 ## FİNAL — Son Perşembe
-*6 ekran · ~2 dk · Üç kapı da yaşandıktan sonra açılır.*
+*7 ekran · ~2,5 dk · Önce Mert'in, sonra Derya'nın üç hayatı.*
 
 **[F0] BÖLÜM**
 > SON PERŞEMBE
 > *Altıncı hafta · 23:40*
-> Fon başvurusunun bitmesine yirmi dört saat var.
+> Fon başvurusunun kapanmasına yirmi dört saat var.
 
-**[F1] METİN · A · FREN**
-> Mert masada.
-> ⟨a_taxi ∧ d_a_named⟩ Durakta iki kişi var. Aralarında boşluk yok. 74 geçiyor, ikisi de binmiyor.
-> ⟨a_taxi ∧ ¬d_a_named⟩ Durakta iki kişi var. Aralarında bir kişilik boşluk. Bu perşembe de öyle.
-> ⟨¬a_taxi ∧ d_a_called⟩ Durak boş. Mert bilmiyor ama Sinop'ta bir telefon bu saatte hâlâ meşgul.
-> ⟨¬a_taxi ∧ (a_book ∨ d_a_asked) ∧ ¬d_a_called⟩ Durak boş. Çekmecede artık kitap yok.
-> ⟨¬a_taxi ∧ ¬a_book ∧ ¬d_a_asked⟩ Durak boş. Çekmecede, faturaların altında bir ayı ve bir tren.
-> ⟨a_sent⟩ Ekranda bir e-posta: *Başvurunuz alınmıştır.* ⟨¬a_sent⟩ Laptop kapalı.
-> ⟨a_went⟩ Annesinden mesaj: *Dikişler alındı.* Mert hemen cevap yazar.
+**[F1] METİN · Fren** ✎
+> Mert masada. Telefonu ekranı yukarı bakıyor.
+> ⟨a_taxi ∧ d_a_named⟩ Durakta iki kişi var. Aralarında boşluk yok. 74 geçiyor; ikisi de binmiyor.
+> ⟨a_taxi ∧ ¬d_a_named⟩ Durakta iki kişi var, aralarında bir kişilik boşluk.
+> ⟨¬a_taxi ∧ (a_book ∨ d_a_asked)⟩ Durak boş. Çekmecede artık kitap yok.
+> ⟨¬a_taxi ∧ ¬a_book ∧ ¬d_a_asked⟩ Çekmecede, faturaların altında bir ayı ve bir tren.
+> ⟨a_truth⟩ Dün annesi telefonda, konuyla ilgisiz, otobüsün kaç saat sürdüğünü sordu. "Üç saat," dedi Mert.
+> ⟨a_sent⟩ Ekranda: *Başvurunuz alınmıştır.*
 
-**[F2] METİN · B · EKRAN**
-> Alçı dün çıktı. Bacağı ince ve bembeyaz.
-> *Lobi*'nin ikinci bölümü yükleniyor: %87.
+**[F2] METİN · Ekran** ✎
+> Alçı dün çıktı. *Lobi*'nin ikinci bölümü yükleniyor: %87.
 > ⟨b_used⟩ Oyunda Deniz adında bir resepsiyonist, bir tilki kitabını çekmeceye koyuyor.
-> ⟨b_left_out⟩ Oyunda kapı hâlâ boş. Ama artık bir anahtar deliği var.
-> ⟨d_stayed⟩ Öğleden sonra Nuri Bey aradı: *Oğlum, yerine birini aldım. Kızma.*
-> ⟨¬d_stayed⟩ Öğleden sonra Nuri Bey aradı: *Pazartesi başlıyorsun.*
-> ⟨b_heard⟩ Telefonu masada, ekranı yukarı bakıyor.
-> ⟨¬b_heard⟩ Annesinden mesaj: *Sen yorulma oğlum.* Mert ameliyatın hangi gün olduğunu hâlâ tam bilmiyor.
+> ⟨b_left_out⟩ Oyunda kapı hâlâ boş, ama artık bir anahtar deliği var.
+> ⟨b_shared⟩ Kart ekstresi masada, yarıya inmiş. Yanında Kaan'ın adı.
+> ⟨d_stayed⟩ Nuri Bey aradı: *Oğlum, yerine birini aldım. Kızma.*
+> ⟨¬d_stayed⟩ Nuri Bey aradı: *Pazartesi başlıyorsun.*
+> ⟨¬b_heard⟩ Eskişehir'de bir çekmecede, üstünde "Nuri Bey, Otel Lale" yazan bir kâğıt duruyor.
 
-**[F3] METİN · C · EV**
-> ⟨c_went⟩ Eskişehir. Annesinin mutfağı.
-> ⟨¬c_went⟩ Mert'in penceresi. Yarın Eskişehir'e gidecek.
-> Laptop çantası kapının yanında. Hâlâ.
+**[F3] METİN · Ev** ✎
+> ⟨c_went⟩ Eskişehir. Annesinin mutfağı. ⟨¬c_went⟩ Mert'in penceresi; yarın Eskişehir.
+> Laptop çantası kapının yanında.
 > **KAAN:** Bora'yla gönderdik. Senin üç satırını da koydum. Kızma.
-> ⟨c_confessed⟩ Annesi sabah sordu: "Otele dönecek misin?" Mert "Bilmiyorum," dedi. İlk defa doğru söylüyordu.
-> ⟨¬c_confessed⟩ Annesi sabah sordu: "Şirket ne diyor?" "Bekliyorlar." Annesi "Hı," dedi.
-> ⟨d_stayed⟩ Nuri Bey'den mesaj: *Yerine o kızı aldım.* Mert'in annesi yalnızca "İyi kız," der.
-> ⟨¬d_stayed⟩ Nuri Bey'den mesaj: *Masa seni bekliyor.*
+> ⟨c_confessed⟩ Annesi sordu: "Otele dönecek misin?" "Bilmiyorum." İlk defa doğruydu.
+> ⟨¬c_confessed⟩ Annesi sordu: "Şirket ne diyor?" "Bekliyorlar." "Hı."
+> ⟨d_stayed⟩ Nuri'den mesaj: *Yerine o kızı aldım.* Annesi: "İyi kız."
 > Annesi çay koyar. Açık.
 
-**[F4] METİN · Otel Lale, 23:40**
-> **Ekran:** Masada Derya. ⟨B:d_stayed⟩ Kadrolu. ⟨¬B:d_stayed⟩ Son perşembesi.
-> ⟨B:d_b_named⟩ Telefonu titrer: *Uyudun mu kızım?* Sinop'tan.
-> **Ev:** Masada Derya. ⟨C:d_stayed⟩ Camın altında iki kâğıt. ⟨¬C:d_stayed⟩ Son perşembesi.
-> ⟨C:d_c_named⟩ 214'ün ışığı yanıyor. Sinop'tan bir misafir var, bir geceliğine.
-> Tabelada ikinci L hâlâ yanmıyor. Kimse tamir ettirmedi. Artık kimse fark etmiyor bile.
+**[F4] METİN · Derya** ✚
+> **Fren:** ⟨d_a_told⟩ Evde, çevirinin otuzuncu sayfası. ⟨¬d_a_told⟩ Evde, on altıncı sayfa. Gözleri kapanıyor.
+> ⟨d_a_named ∨ d_a_called⟩ Telefon titrer: *Uyudun mu kızım?*
+> **Ekran:** Masada. ⟨B:d_stayed⟩ Kadrolu. ⟨¬B:d_stayed⟩ Son perşembesi.
+> **Ev:** Masada. ⟨C:d_c_named⟩ 214'ün ışığı yanıyor; Sinop'tan bir misafir, bir geceliğine.
+> ⟨¬C:d_c_named⟩ 214 boş.
 
-**[F5] SON**
+**[F5] METİN · Otel Lale**
+> Tabelada ikinci L hâlâ yanmıyor.
+> Kimse tamir ettirmedi. Artık kimse fark etmiyor bile.
+
+**[F6] SON**
 > Üç hayatta, aynı kavşakta, ışık sarıya döner.
 > Bir masada bir lamba yanıyor. Bir mutfakta bir çaydanlık. Bir ekranda bir yükleme çubuğu.
 > Döner kapı döner. Biri girer.
@@ -942,10 +1071,10 @@ Bu belge oyunda görünecek metnin kendisidir. Özet değildir. Her ekran, oyund
 
 | Bölüm | Görülen ekran (tek oyun) | Kart | Süre |
 | --- | --- | --- | --- |
-| Prolog | 11–12 | 2 | ~4 dk |
+| Prolog | 12 | 2 | ~4,5 dk |
 | Kırılma | 6–7 | 1 | ~2,5 dk |
-| A · Fren | 21–23 | 5–6 | ~7 dk |
-| B · Ekran | 20–22 | 4–5 | ~7 dk |
-| C · Ev | 22–23 | 6 | ~7 dk |
-| Final | 6 | 0 | ~2 dk |
-| **Toplam** | **~88** | **~19** | **~30 dk** |
+| A · Fren | 23–26 | 6–9 | ~8 dk |
+| B · Ekran | 24–26 | 5–6 | ~8,5 dk |
+| C · Ev | 26–28 | 7 | ~9 dk |
+| Final | 7 | 0 | ~2,5 dk |
+| **Toplam** | **~100** | **~23** | **~35 dk** |

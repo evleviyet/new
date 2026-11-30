@@ -1,61 +1,65 @@
 # BOŞ VARDİYA — Choice Matrix
+*Revizyon 02*
 
-Tek oyunda yaklaşık 19 kart görülür. Toplam 22 kart vardır; bazıları yalnızca belirli bir yolda açılır. Hiçbir seçimin "iyi" ya da "kötü" etiketi yoktur. Her satırda, her iki seçeneğin de bir şeye mal olduğu görülebilir.
+Toplam 26 kart var; tek oyunda 21–25, ortalama 23 kart görülür. Hiçbir seçimin "doğru" etiketi yok.
 
-**Sütunlar**
-- **Doğrudan:** Hemen sonraki ekranda olan.
-- **Gecikmeli:** Aynı dünyada, sonraki sahnelerde olan.
-- **Hayatlar arası:** Başka bir karakterin hayatında ya da başka bir dünyada görünen.
-- **Hiç öğrenilmeyen:** Karakterlerin bilmediği, yalnızca oyuncunun görebildiği.
+- **Doğrudan:** Bir sonraki ekranda görülen sonuç.
+- **Gecikmeli:** Aynı dünyada, daha sonra görülen sonuç.
+- **Kişiler arası:** Başka bir karakterin hayatında görülen sonuç.
+- **Hiç öğrenilmeyen:** Karakterin hiç bilmediği, yalnızca oyuncunun gördüğü sonuç.
 
-## Prolog ve Kırılma (üç dünyanın ortak kökü)
+## Prolog ve Kırılma
 
-| # | Kart | Bayrak yazmayan | Bayrak yazan | Doğrudan | Gecikmeli | Hayatlar arası | Hiç öğrenilmeyen |
+| # | Kart | Bayrak yazmayan | Bayrak yazan | Doğrudan | Gecikmeli | Kişiler arası | Hiç öğrenilmeyen |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | P3 Annem | Sonra ararım | Aç (`p_answered`) | Tahlili duyar ya da cevapsız aramaları görür. | A10 / B4a / C10'daki ilk tepki. | Gülten'in üç dünyadaki yalnızlığı; Mert'in ne kadar hazırlıksız yakalandığı. | Açmak hiçbir şeyi önlemez. |
-| 2 | P7 Saat | "On bir buçuk." | Çay götür (`p_tea`) | Selim'in görmediği ve bir kızı olduğu belli olur. | A2 seçenek metni; B2'deki fark ediş. | B10: Selim Mert'i "çayı getiren çocuk" olarak tanır. | Selim, Mert'in neden çay getirdiğini hiç sormaz. |
-| 3 | K3 Geç kaldın | Kask, anahtar, kapı | Nuri'ye yaz (`k_texted`) | "Yavaş gel." | A4'te Nuri'nin cümlesi. | B/C: Kaldırımda Nuri mi Derya mı olduğu → B9'da ses tanıma, C6'da "Yanındaydım." | `¬k_texted`: Mert, C'de kaldırımdaki kadının kim olduğunu hiç öğrenmez. |
+| 1 | P3 Annem | Sonra ararım | Aç (`p_answered`) | Tahlili duyar ya da cevapsız aramaları görür | A12, B6a, C12 | Gülten'in üç dünyadaki yalnızlığı | Açmak hiçbir şeyi önlemez |
+| 2 | P7 Saat | "On bir buçuk." | Çay (`p_tea`) ◀ | Selim'in gözleri ve "kızım" | A2, B2 | B11: "Çayı getiren çocuk"; açık çay zinciri | Selim, Mert'in neden çay getirdiğini sormaz |
+| 3 | K3 Geç kaldın | Kask | Nuri'ye yaz (`k_texted`) | "Yavaş gel." | A4 | B/C: kaldırımda Nuri mi Derya mı olduğu → B10 ses, C6 "Yanındaydım" | `¬k_texted`: Mert, C'de kaldırımdaki kadını hiç öğrenmez |
 
 ## A · FREN
 
-| # | Kart | Bayrak yazmayan | Bayrak yazan | Doğrudan | Gecikmeli | Hayatlar arası | Hiç öğrenilmeyen |
+| # | Kart | Bayrak yazmayan | Bayrak yazan | Doğrudan | Gecikmeli | Kişiler arası | Hiç öğrenilmeyen |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 4 | A2 Anahtar | "İyi geceler." | Taksi (`a_taxi`) | Selim taksiyle gider ya da arabayla. | A5/A6: otobüs ya da direk; A12: durakta ya da veda. | **Derya'nın bütün A yolu** bu karta bağlıdır: babasının yanında durmak ya da bir kitap almak. | Taksi, Selim'in direğe çarpmasını önler. Kimse bilmez. |
-| 5 | A9 Kendi dosyası | "Ulaşılamadı" | Banu Hanım (`d_a_told`) | Dosya amire geçer ya da atlanır. | A15: annesiyle konuşma ya da açılmamış ihtarname. | Nevin'in (aktarılan) tepkisi. | — |
-| 6 | A11 Pazartesi | Ara, para gönder | İzin iste (`a_went`) | Ameliyatta yanında ya da telefonda. | A11b: telefon artık yüzü yukarı. F1: "Dikişler alındı." | Nuri iki gece masaya oturur. | Gülten'in gülümseyip gülümsemediği. |
-| 7 | A14 Durak | Çekmecede kalsın | Karşıya götür (`a_book`) | Kitap Derya'ya geçer ya da geçmez. | A16-B ya da A16-N. | Derya'nın kitabı kimin elinden aldığı. | Mert, kitabın içindeki numarayla neler olduğunu hiç öğrenmez. |
-| 8 | A16-N Döner kapı | Eve dön | İçeri gir (`d_a_asked`) | 21 yıl sonra ilk kez lobide. | A16-B. | Mert'in pasifliğini Derya'nın adımı telafi eder. | — |
-| 9 | A16-T Otobüs | "Evet, 74." | "Baba. Benim." (`d_a_named`) | Selim tanır ya da otobüse biner. | F1: aralarındaki boşluk. | Selim'in hayatı (Sinop'a gitmez). | Mert pencereden izler, kim olduklarını hiç öğrenmez. |
-| 10 | A16-B Numara | Kaydet | Ara (`d_a_called`) | Hatice, sonra "Derya?" | F1. | Selim, Sinop'ta. | Mert bilmez. |
-| 11 | A17 Fon | "Bu sefer de olmadı." | Gönder (`a_sent`) | 4,2 MB / Bora. | F1: e-posta ya da kapalı laptop. | Kaan'ın yolu. | Fonun sonucu. |
+| 4 | A2 Anahtar | "İyi geceler." | Taksi (`a_taxi`) | Taksi / araba | A5, A6, A15 | **Derya'nın bütün A yolu** | Taksi direği önler |
+| 5 | A9 Kendi dosyası | "Ulaşılamadı" | Banu Hanım (`d_a_told`) | Dosya amire geçer | A18, F4 (çeviri ilerler) | A11'deki cümle; Nevin'le konuşma | — |
+| 6 | **A11 Senaryo** ✚ | Senaryoyu oku | Yapılandırma (`d_a_helped`) ◀ | "Adınız ne?" "Derya." | A13 (bilet parası), A16, A17a | **Mert:** borç hafifler, annesine gidebilir | İkisi de karşısındakinin kim olduğunu bilmez |
+| 7 | A13 Pazartesi | Para gönder | İzin iste (`a_went`) ◀ | Hastane ya da telefon | A14 açılır | Nuri iki gece masada oturur | — |
+| 8 | **A14 Narkoz** ✚ | "İstanbul'daydım." | Gerçek (`a_truth`) | Bir parmak kayar / uyur | F1: "Üç saat" | Gülten'in üç yıllık sorusu | Annesinin duyup duymadığı |
+| 9 | A17 Durak | Çekmecede kalsın | Karşıya götür (`a_book`) | Kitap Derya'ya | A19-B | Derya'nın kitabı kimden aldığı | Mert numarayla olanları bilmez |
+| 10 | A19-N Döner kapı | Eve dön | İçeri gir (`d_a_asked`) | 21 yıl sonra lobide | A19-B | Mert'in pasifliği Derya'nın adımıyla telafi edilir | — |
+| 11 | A19-T Otobüs | "Evet, 74." | "Baba." (`d_a_named`) | Yaş günü: "İçmiştim." | F1, F4 | Selim gitmez | Mert pencereden izler, bilmez |
+| 12 | A19-B Numara | Kaydet | Ara (`d_a_called`) ◀ | "Gitsin" / "İyi ki dedin." | F4 | Derya'nın 18 yıllık suçluluğu | Mert bilmez |
+| 13 | A20 Fon | "Olmadı." | Gönder (`a_sent`) | 4,2 MB / Bora | F1 | Kaan'ın Berlin kararı | Fonun sonucu |
 
 ## B · EKRAN
 
-| # | Kart | Bayrak yazmayan | Bayrak yazan | Doğrudan | Gecikmeli | Hayatlar arası | Hiç öğrenilmeyen |
+| # | Kart | Bayrak yazmayan | Bayrak yazan | Doğrudan | Gecikmeli | Kişiler arası | Hiç öğrenilmeyen |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 12 | B4 Kulaklık | "Hı hı anne." | Kulaklığı çıkar (`b_heard`) | Ameliyatı duyar ya da bir hatayı çözer. | B4b: Nermin teyzenin mesajı. F2: telefon ya da "Sen yorulma." | Gülten iki dünyada aynı cümleyi kurar; burada tek fark bir kulaklık. | `¬b_heard`: Mert hangi gün olduğunu hiç tam bilmez. |
-| 13 | B12 Yaka kartı | Fotoğrafı çek, sus | "Durakta. Daha gitmedi." (`b_told`) | Derya masayı bırakır ya da kitaba bakar. | B13 kartı açılır ya da kapanır. | **Derya'nın babasına adını söyleme imkânı bu karta bağlıdır.** | `¬b_told`: Derya, Mert'in her şeyi anladığını hiç bilmez. |
-| 14 | B13 Durak | Yanında dur | "Baba." (`d_b_named`) | Tanınma ya da "Hayırlı nöbetler kızım." | B15: Sinop'tan pazar aramaları. F4. | Mert 214'ün anahtarını verir. | — |
-| 15 | B14 Lobi | Kitabı çıkar (`b_left_out`) | Kalsın, isim değişsin (`b_used`) | Kapı boş kalır ya da Deniz/Sadık/tilki. | F2. | Derya'nın hikâyesi, haberi olmadan, bir oyuna girer. | Derya oyunu hiç oynamaz. |
-| 16 | B15 Kadro | "Bankada kalıyorum." | "Kabul." (`d_stayed`) | İstifa ve faiz ya da 214'e son bakış. | F2: Nuri'nin Mert'e telefonu. | **Mert'in işi.** | — |
+| 14 | B6 Kulaklık | "Hı hı." | Çıkar (`b_heard`) | Ameliyatı duyar ya da bir hatayı çözer | F2 | Gülten: "Sesin iyi geliyor" | Nuri'nin numarası çekmecede, iki durumda da |
+| 15 | B13 Yaka kartı | Sus | "Durakta." (`b_told`) | Derya çıkar ya da kitaba bakar | B14 açılır | **Derya'nın babasına gitme imkânı** | `¬b_told`: Derya, Mert'in anladığını bilmez |
+| 16 | B14 Durak | Yanında dur | "Baba." (`d_b_named`) | Dekontlar; 214'ün anahtarı | B18, F4 | Selim: pazar aramaları | — |
+| 17 | **B16 Borç** ✚ | "Benim borcum." | "Tamam." (`b_shared`) ◀ | Ucundan biri tutar / "Oyun ikimizin" | F2 | **Kaan:** Berlin birikimi | — |
+| 18 | B17 Lobi | — | Çıkar (`b_left_out`) ◀ / Kalsın (`b_used`) | Boş kapı / Deniz, Sadık, tilki | F2 | Derya'nın hikâyesi bir oyuna girer | Derya oyunu hiç görmez |
+| 19 | B18 Kadro | Bankada kal | Kabul (`d_stayed`) | İstifa ve çevirmenlik / 214'te D 4, D 5 | F2, F4 | **Mert'in işi** | — |
 
 ## C · EV
 
-| # | Kart | Bayrak yazmayan | Bayrak yazan | Doğrudan | Gecikmeli | Hayatlar arası | Hiç öğrenilmeyen |
+| # | Kart | Bayrak yazmayan | Bayrak yazan | Doğrudan | Gecikmeli | Kişiler arası | Hiç öğrenilmeyen |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 17 | C3 Telefon | "Gelme." | "Gel. Ama sabah gel." (`c_called_her`) | Annesi yine de gece otobüsüne biner. | C8'deki ilk cümle. | Gülten her iki durumda Otel Lale'ye düşer. Seçim yalnızca Mert'in istediğini söyleyip söylemediğini değiştirir. | Gelmesini isteyip istemediği hiçbir şeyi değiştirmez. Mert bunu bilmez. |
-| 18 | C7 Gece üç | "Para lazım." | Anlat (`d_c_opened`) | İki kadının gecesi. | C13: Gülten'in cümlesi kartta belirir. C14: Derya annesine anlatmıştır. | **Gülten'in sözü Derya'nın babasıyla anını etkiler; Derya'nın kararı da Gülten'in oğlunun işini etkiler.** | Mert bu konuşmayı hiç öğrenmez. |
-| 19 | C9 Örgü | "Bekliyorlar." | "Anne, şirket yok." (`c_confessed`) | "Biliyorum." ya da "Hı." | F3. | — | `¬c_confessed`: Mert, annesinin bildiğini hiç öğrenmez. |
-| 20 | C11 Otogar | "Sonra gelirim." | Bilet al (`c_went`) | Otobüste ya da peronda. | C11b: Mert otelin önünden geçer, içeri girmez. F3. | `¬c_went ∧ d_c_named`: Mert, Selim ile Derya'yı camdan görür. | Mert gördüğünün ne olduğunu bilmez. |
-| 21 | C13 Döner kapı | "Veririm." | "Gelen benim." (`d_c_named`) | Kapı yarıda durur ya da tam döner. | C14, F4. | C11b'deki görüntü. | `¬d_c_named`: Selim kitabı kızına verdiğini hiç bilmez. |
-| 22 | C14 Kadro | "Bankada kalıyorum." | "Kabul." (`d_stayed`) | Camın altında iki kâğıt ya da açık bırakılmış çekmece. | F3, F4. | **Mert'in işi.** | — |
+| 20 | **C3 Telefon** ✎ | "Evin önünde." | "Otogarın orada." (`c_half`) | "Evin önünde," diye tekrar eder | C4: Gülten'in yazıyla karşılaştırması | — | Mert, annesinin elinde yazının olduğunu bilmez; cevabı bir sınavdı |
+| 21 | C7 Gece üç | "Para lazım." | Anlat (`d_c_opened`) | İki itiraf; "Sen de, kızım." | C8, C12, C15, C16 | **İki yönlü:** Gülten ameliyatı erken söyler; Derya annesine anlatır | Mert bu geceyi hiç öğrenmez |
+| 22 | **C10 Çanta** ✚ | "İş şeyleri." | Göster (`c_showed`) ◀ | "Bu masa senin masan." | C11'in sorusu değişir | Gülten oğlunun çocukluk kapılarını tanır | — |
+| 23 | C11 Örgü | "Bekliyorlar." / "Bir süre." | "Şirket yok." (`c_confessed`) ◀ | Babanın gecesi: iki yarı | F3 | Gülten'in üç yıllık suçluluğu | `¬`: Mert annesinin bildiğini hiç öğrenmez |
+| 24 | C13 Otogar | "Sonra gelirim." | Bilet (`c_went`) ◀ | Otobüste / peronda | C13b: Mert oteli camdan görür | — | `¬c_went ∧ d_c_named`: Mert, Selim ile Derya'yı görür, anlamaz |
+| 25 | C15 Döner kapı | "Veririm." | "Gelen benim." (`d_c_named`) | Açık çay; D 27 | C16, F4 | Selim bir geceliğine 214'e döner | `¬`: Selim kitabı kızına verdiğini bilmez |
+| 26 | C16 Kadro | Bankada kal | Kabul (`d_stayed`) | Camın altında iki kâğıt / "Bir hafta daha düşün." | F3, F4 | **Mert'in işi** | — |
 
 ## Denge kontrolü
 
 | Ölçüt | Sonuç |
 | --- | --- |
-| Hiçbir sonuç olmayan kart | Yok. En zayıfı C3; sonucu bilinçli olarak yalnızca bir cümlede görünür (bkz. [08_QUALITY_REVIEW.md](08_QUALITY_REVIEW.md)). |
-| Bayrak yazan ("harekete geçen") seçeneğin hep aynı tarafta olması | **İlk taslakta sorundu:** 22 kartın 22'sinde bayrak yazan seçenek sağdaydı. Oyuncu bunu iki dakikada fark eder ve kaydırma yönü bir ahlak işaretine dönüşür. Revizyonda P7, A11, A16-B, B14 ve C9, C11'de bu seçenek sola alındı: 22 kartın 6'sı. Taraflar [06_SCENES.md](06_SCENES.md)'de ◀/▶ olarak işaretli. |
-| Bir karakterin kararının başka bir karakterin hayatını değiştirmesi | 8 kartta (2, 3, 4, 7, 13, 16, 18, 22). |
-| Sonucu hiç öğrenilmeyen karar | 11 kartta en az bir karakter için. |
-| Ahlak puanı ya da açıklama | Yok. |
+| Hiçbir sonucu olmayan kart | Yok. İlk sürümün en zayıfı C3'tü; yerine bir sınav kartı geldi (bkz. 10). |
+| Bayrak yazan seçeneğin solda olması | 9 kartta (◀ işaretli): P7, A11, A13, A19-B, B16, B17, C10, C11, C13. 26 kartın üçte biri. |
+| Başka bir karakterin hayatını değiştiren | 15 kart. Derya'nın kararlarından 5'i başkasını değiştiriyor: A11, A19-T, A19-B, C7 ve B18/C16. |
+| Sonucu hiç öğrenilmeyen | 16 kart, en az bir karakter için. |
+| Ahlak puanı | Yok. |

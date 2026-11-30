@@ -1,5 +1,7 @@
 # BOŞ VARDİYA — Narrative Map
 
+> **Not:** Bu belge Revizyon 01'e aittir. Revizyon 02'nin değişiklikleri ve denetimi için [10_REVISION_02_REPORT.md](10_REVISION_02_REPORT.md) dosyasına bakın. Güncel metin [06_SCENES.md](06_SCENES.md) dosyasındadır.
+
 Hikâyenin iskeleti: hangi sahne nerede, kimin gözünden anlatılıyor, hangi hayat neyi kazanıp neyi kaybediyor.
 
 ## 1. Genel yapı

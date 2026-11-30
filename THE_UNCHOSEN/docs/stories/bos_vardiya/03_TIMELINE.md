@@ -1,108 +1,124 @@
 # BOŞ VARDİYA — Timeline
+*Revizyon 02*
 
 **Zaman birimleri**
 - **H-1:** Prolog perşembesi.
-- **H0:** Kırılma perşembesi, yani kaza gecesi.
+- **H0:** Kaza gecesi.
 - **H1–H6:** Kazadan sonraki haftalar.
-- Perşembe gecesi vardiyası 23:00'te başlar, cuma 07:00'de biter.
+- **Saat düzeni:**
+  - Vardiya 23:00–07:00.
+  - Selim 20:00–23:40 lobide.
+  - 74 otobüsü 23:44'te, bir sonraki 00:25'te.
 
 ## 0. Hikâyeden önce (üç hayatta ortak)
 
 | Zaman | Olay | Kim biliyor | Kim bilmiyor | Neden | Neyi etkiler |
 | --- | --- | --- | --- | --- | --- |
-| ~30 yıl önce | Selim şehirlerarası şoför olur, seferler arası Otel Lale 214'te kalır. | Selim, Nuri | — | İş | 214'ün anlamı |
-| ~21 yıl önce, bir perşembe | Derya'nın 6. yaş günü. Selim iki saat geç ve içkili gelir; lobi boştur. Nuri, Nevin'e "Gelmeyecek" diye başını sallamıştır. | Selim, Nuri, Nevin | Derya (yalnızca beklediğini ve uyuyakaldığını hatırlar) | Selim'in içkisi | Kopuş; 214 ritüeli; Nuri'nin sessizliği |
-| 21 yıldır | Selim her perşembe 20:00–23:40 arasında koltukta oturur. | Selim, Nuri, Mert (4 yıldır, kim olduğunu bilmeden) | Derya, Nevin | Kefaret ve umut | Bütün hikâye |
-| ~15 yıl önce | Selim içkiyi bırakır. | Selim, Hatice | Derya | — | B10'daki kendini suçlamayan özür |
-| ~4 yıl önce | Mert'in girişimi batar; Otel Lale'de "geçici" olarak başlar. Annesine "yeni şirket" der. | Mert, Nuri, Kaan | Gülten | Utanç | C'nin itirafı; A ve B'deki "Şirket izin verdi mi?" |
-| ~3 yıl önce | Gülten dul kalır. *Lobi* projesi başlar. | — | — | — | Gülten'in yalnızlığı |
-| ~1 yıl önce | Nevin, otogarda çalışan bir komşudan Selim'in hâlâ perşembeleri geldiğini duyar ve Derya'ya söyler. Derya bazı perşembeler durakta beklemeye başlar. | Derya, Nevin (yalnızca haberi) | Selim, Nuri, Mert | Merak ve öfke | Derya'nın duraktaki varlığı (P8, K5) |
-| ~8 ay önce | Derya kendi bankasından 35.000 TL personel kredisi çeker. | Derya | Nevin | Kira ve diş tedavisi | A9 (kendi dosyası), B15/C14 (istifa ve faiz) |
-| Son aylar | Selim'in gözleri hızla kötüleşir. Doktor gece araç kullanmasını yasaklar. | Selim, doktoru | Herkes | Katarakt ve glokom | Kaza (B, C), kıl payı kurtuluş (A) |
+| 29 yıl önce | Selim (32) ve Nevin (25) evlenir. | — | — | — | — |
+| 27 yıl önce | Derya doğar. | — | — | — | — |
+| 23 yıl önce | Derya (4) zatürreyle hastanede. Selim 214'te, içkili ve ulaşılamaz. Nevin ayrılır. | Selim, Nevin, Nuri | Derya (hatırlamaz) | İçki, yol, sessizlik | Boşanma; B ve C'deki son sayfa ("içmiştim") |
+| 23–21 yıl önce | Selim 214'te yaşar. Görüş günü perşembe. Kapının arkasına "D 4" ve "D 5" çizilir. | Selim, Nuri, Derya (bulanık) | — | Firmanın anlaşması, Nuri'nin iyiliği | 214'ün anlamı; B18b, C15a2 |
+| 23–9 yıl önce | Selim her ay nafaka yatırır: 162 dekont, hiç eksik yok. | Selim, Nevin | Derya (H-1'e kadar) | Mahkeme kararı ve Selim'in gururu | P8b, B14a, A18 |
+| 21 yıl önce, perşembe | Altıncı yaş günü. Bolu'da arıza; otogarda "bir tek". 21:00'de Nuri: "Gelmeyecek." 22:00'de Selim gelir, elinde kitap; lobi boştur. | Selim, Nuri, Nevin | Derya (yalnızca "gelmedi"yi bilir) | İçki + Nuri'nin bir saat erken yargısı | Bütün bekleyiş; A19-Ta, C16 |
+| 21 yıl önce, bir sonraki perşembe | Selim ilk kez koltuğa oturur. | Selim, Nuri | Herkes | — | Ritüel |
+| 18 yıl önce | Okul kapısı. Derya (9): "Gitsin anne." | Selim, Derya, Nevin | — | Korku, sadakat | Selim'in "Gelirse gelsin" kuralı; A19-Ba, C7a |
+| 15 yıl önce | Selim içkiyi bırakır. | Selim, Hatice | Derya | — | B11'deki süssüz özür |
+| 6 yıl önce | Selim emekli olur. | — | — | — | — |
+| 5 yıl önce | Mert, Kaan ve Bora: Kuyruk Oyun. | — | — | — | — |
+| 4 yıl önce | Kuyruk batar. Mert, Bora'nın iki maaşını ve kirayı kartla öder. Otel Lale'de başlar. Annesine "yeni şirket" der. Selim'e glokom teşhisi konur. | Mert, Bora | Kaan, Gülten | Utanç, sorumluluk | P1, A10, B15, C5 |
+| 3 yıl önce | Mert'in babası: ağrı 23:00'te başlar. Gülten 02:00'de arar. Ölüm 04:10. Mert aramayı 05:00'te görür, "İstanbul'daydım" der. | Mert, Gülten (ikisi de kendi yarısını) | Birbirlerinin yarısı | Telefon yüzüstü; "işini bölmeyeyim" | P3b, P9, A13a, C11 |
+| 18 ay önce | Selim artık okuyamaz; kitabı ezbere bilir. | Selim | — | Katarakt | A15, B12 |
+| 1 yıl önce | Nevin'in şeker krizi. Derya'ya Selim'in perşembelerini söyler. Derya bazı perşembeler durağa gelmeye başlar. | Derya, Nevin | Selim, Nuri | Nevin'in özrü | Durak |
+| 8 ay önce | Derya kendi bankasından 35.000 TL kredi çeker. | Derya | Nevin | Kira, diş | A8, B18, C7a |
+| 6 ay önce | Doktor Selim'e gece araç kullanmayı yasaklar. | Selim | Herkes | — | Kaza |
+| H-2 | Derya'ya Mavi Kapı'nın deneme çevirisi gelir; teslim H6 cuma. | Derya | — | — | A7, B18, C16, F4 |
 
-## 1. Ortak gövde (Prolog ve Kırılma)
+## 1. Ortak gövde
 
 | Zaman | Olay | Kim biliyor | Kim bilmiyor | Neden | Neyi etkiler |
 | --- | --- | --- | --- | --- | --- |
-| H-1 per. 21:30 | Kaan fonun açıldığını yazar; son gün 7 hafta sonra cuma. | Mert, Kaan | — | — | A17, B14, F0 |
-| H-1 per. ~21:40 | Gülten arar, 4. kez. Açılırsa tahlilden söz eder. | `p_answered`: Mert | `¬p_answered`: Mert | Gülten'in kaygısı | A10, B4a, C10 metinleri |
-| H-1 per. 23:30 | Selim saati sorar, saat karşısındadır. Çay götürülürse görmediği ve bir kızı olduğu belli olur. | `p_tea`: Mert | Diğer herkes | Gözler | A2 seçenek metni, B2, B10 |
-| H-1 per. 23:40 | Selim kaldırıma fazla yaklaşır. Durakta bir kadın yürüyüp gider. | Oyuncu | Mert (görür ama unutur) | — | İpucu |
-| H0 per. 21:50 | Kaan "kapının arkasına bir şey koy" der; Mert'in aklına "masada başka biri" gelir. Yazmaya dalar. | Mert, Kaan | — | İlham | Gecikme → kaza; B'nin oyunu |
-| H0 per. 23:20 | Mert geç kaldığını fark eder. Nuri'ye yazabilir. | `k_texted`: Nuri | `¬k_texted`: Nuri (Mert'i her zamanki gibi geç sanır) | — | Kaldırımda kimin olduğu (B1, B6, C6) |
-| H0 per. 23:39–40 | Kavşak, sarı ışık. Selim 23:40'ta otelden çıkıp kavşağa girer. Derya duraktadır. | Derya (gözüyle görür) | — | Mert'in gecikmesi + Selim'in gözleri | Bütün dallar |
+| H-1 salı | Derya kira sözleşmesini ararken annesinin çekmecesinde dekontları bulur. | Derya | Nevin (sonra anlar) | Banka evrakı | P8b; K5'te karşıya geçmesi |
+| H-1 per. 21:30 | Bankadan gecikme bildirimi. Kaan: fon, 7 hafta, "son başvurum". | Mert | — | — | A10, A20, B15 |
+| H-1 per. ~21:40 | Gülten arar (`p_answered`). | Mert, ancak açarsa | — | — | A12, B6a, C12 |
+| H-1 per. 23:30 | Saat / çay (`p_tea`). | Mert | — | — | A2, B2, B11 |
+| H-1 per. 23:40 | Selim gider. Durakta zarflı kadın karşıya geçmez. "Gelecek perşembe." | Derya | Herkes | — | K5 |
+| H-1 cuma 04:10 | Mert telefonu çevirir; her gece olduğu gibi. | Mert | Herkes | Babasının saati | Motif |
+| H0 per. 21:50 | Kaan'ın ısrarı; Mert'in fikri: "masada başka biri". Yazmaya dalar. | Mert | — | İlham | Gecikme |
+| H0 per. 23:20 | Geç kaldığını fark eder (`k_texted`). | Nuri, ancak yazarsa | — | — | B1, B8, C6, A4 |
+| H0 per. 23:39–40 | Kavşak. Derya kaldırımdan ilk adımını atmıştır. | Derya | — | Gecikme + gözler + karar | Üç kapı |
 
 ## 2. A · FREN
 
 | Zaman | Olay | Kim biliyor | Kim bilmiyor | Neden | Neyi etkiler |
 | --- | --- | --- | --- | --- | --- |
-| H0 per. 23:40 | Kıl payı. Mert taksi çağırabilir (`a_taxi`). | Mert, Selim, Derya (duraktan) | Nuri | — | Selim'in bütün A yolu |
-| H0 per. 00:05 | Nuri, Selim'in adını söyler. | Mert | — | — | Mert artık adını biliyor |
-| H1 per. ~19:55 | `¬a_taxi`: Selim park ederken direğe çarpar, elini yaralar. | Selim | Herkes | Gözler | Sinop kararı (H3) |
-| H1 per. 19:40 | `a_taxi`: Selim ilk kez otobüsle gelir; 23:40'ta durakta Derya'nın yanında bekler. | Derya | Selim (onu tanımaz), Mert (görür ama anlamaz) | Arabanın satılması | A15-T, A16-T |
-| H1 (cumartesi gibi) | `a_taxi`: Araba satılır. | Nuri, Selim | Mert'e sonradan söylenir | — | — |
-| H2 sal. 16:20 | Derya kendi dosyasını ekranda görür (`d_a_told`). | Derya; `d_a_told` ise Banu Hanım | Nevin (`¬d_a_told`) | Gecikme 94 gün | A15'teki ihtarname ya da annesiyle konuşma |
-| H3 pzt. 13:00 | Kaan, Gülten'in haftaya pazartesi ameliyat olacağını söyler. | Mert, Kaan | — | Gülten Mert'e ulaşamaz | A11 |
-| H3 per. 23:40 | `¬a_taxi`: Selim kitabı Mert'e bırakır, Sinop'a gider (H3 cumartesi). | Mert | Derya | Direk + gözler | A13, A14 |
-| H3 per. 23:40 | `a_taxi`: Selim yine durakta, kadın yanında. | Mert (pencereden) | — | — | — |
-| H4 pzt. | Gülten ameliyat olur. `a_went`: Mert yanındadır. | Mert, Kaan, Nuri | — | — | F1 |
-| H4 per. 23:40 | `¬a_taxi`: Mert kitabı götürür (`a_book`) ya da Derya içeri girip sorar (`d_a_asked`) ya da kimse adım atmaz. | Taraflar | — | — | A16-B, F1 |
-| H4 per. 23:41 | `a_taxi`: Derya adını söyler (`d_a_named`) ya da söylemez. | Derya, Selim | Mert (hiçbir zaman) | — | F1 |
-| H4 per. gece | Derya numarayı arar (`d_a_called`) ya da aramaz. | Derya, Selim, Hatice | Mert | — | F1 |
-| H5 per. | Kaan son kez ister. Mert gönderir (`a_sent`) ya da göndermez. | Mert, Kaan | — | — | F1 |
-| H6 per. 23:40 | **FİNAL A** | | | | |
+| H0 23:40 | Kıl payı (`a_taxi`). Derya geri çekilir. | Mert, Selim, Derya | Nuri | — | Selim'in A yolu |
+| H0 00:05 | Nuri: "Selim iyi mi?" | Mert (adı öğrenir) | — | — | — |
+| H1 per. | Taksi: otobüs, durakta Derya. Taksi yok: direk, el yarası. | Taksi: Derya / Direk: Selim | Mert (direği bilmez) | — | A15, A17 |
+| H2 sal. 16:20 | Derya kendi dosyasını görür (`d_a_told`). | Derya; anlatırsa Banu | Nevin | — | A11 seçeneği, A18 |
+| H2 sal. 16:31 | Derya, Mert'i arar (`d_a_helped`). | Derya, Mert (adını) | İkisi de karşısındakinin kim olduğunu bilmez | Aynı banka: otelin maaş bankası | A13, A16, A17a |
+| H2 (gibi) | Mert şubeye gider, taksit yarıya iner (`d_a_helped`). | Mert | — | — | A13 |
+| H3 pzt. 13:00 | Kaan, ameliyat haberini getirir. | Mert, Kaan | — | Gülten oğluna ulaşamaz | A13 |
+| H3 per. 23:40 | Taksi yok: kitap Mert'te, Selim Sinop'a gider. Taksi: durakta yan yana. | Mert | Derya | — | A16, A17 |
+| H4 pzt. | Ameliyat (`a_went`). Narkoz: "Baban öldüğü gece..." (`a_truth`). | Mert; Gülten belki | — | — | F1 |
+| H4 per. 23:40 | Kitap karşıya (`a_book`) ya da Derya içeri girer (`d_a_asked`). Taksi yolunda: "Baba" (`d_a_named`). | Taraflar | Mert, taksi yolunda hiçbir şeyi bilmez | — | F1, F4 |
+| H4 per. gece | Telefon (`d_a_called`): "Gitsin." | Derya, Selim, Hatice | Mert | — | F4 |
+| H5 per. | Kaan: Berlin. Mert gönderir (`a_sent`) ya da göndermez. | Mert, Kaan | — | — | F1 |
+| H6 per. 23:40 | **FİNAL**. Derya'nın çevirisi yarın teslim. | | | | |
 
 ## 3. B · EKRAN
 
 | Zaman | Olay | Kim biliyor | Kim bilmiyor | Neden | Neyi etkiler |
 | --- | --- | --- | --- | --- | --- |
-| H0 per. 23:40 | Çarpışma. `k_texted`: Nuri koşar. `¬k_texted`: Derya diz çöker, Mert "Lale" der. | Derya (her iki durumda), Nuri | Gülten | — | B6, B9 |
-| H0 cuma | Mert hastanede; tutanakta Selim'in adı. | Mert | — | — | B10 |
-| H0 cuma | `k_texted`: Nuri kapıya ilan asar. `¬k_texted`: ilanı Derya H0 pazar sorarken görür. | Nuri, Derya | — | Boş vardiya | Derya işe girer |
-| H0 cuma | Selim karakolda ehliyetini bırakır. | Selim, polis | Derya | Gözler | Otobüsle gelmesi |
-| H0 cumartesi gibi | Mert Gülten'e "Merdivenden düştüm" der. | — | Gülten (gerçeği bilmez) | Yalanın devamı | — |
-| H1 per. | Derya'nın ilk vardiyası (geçici, per–paz geceleri). Nuri "Kılıç" soyadını görür. | Nuri | Derya (Nuri'nin bildiğini bilmez) | — | C14'teki açıklama (yalnızca C'de söylenir) |
-| H1 per. 23:00 | Selim'in ilk otobüslü perşembesi; on birde masaya geçen Derya ona çay verir. | Derya | Selim | — | B8 |
-| H2 gece 02:00 | Gülten ameliyatı söyler; Mert kulaklıktadır (`b_heard`). | `b_heard`: Mert | `¬b_heard`: Mert | Kulaklık | F2 |
-| H3 per. 22:30 | Mert lobiye fotoğraf çekmeye gelir. Selim özür diler. Selim kitabı Derya'ya bırakır. Mert yaka kartını okur (`b_told`). | Mert, Derya | Selim (kitabı kızına verdiğini) | Kaan'ın isteği | B13 |
-| H3 per. 23:42 | `b_told`: Derya durakta adını söyler (`d_b_named`) ya da susar. | Derya, Selim (named) | — | — | B15, F4 |
-| H3 cumartesi | Selim Sinop'a taşınır. | — | — | Hatice | — |
-| H4 pzt. | Gülten ameliyat olur; Nermin teyze yanındadır. | `b_heard`: Mert önceden | `¬b_heard`: Mert (mesajdan öğrenir) | — | F2 |
-| H5 | *Lobi* bölüm 2 neredeyse biter; kitap kalır mı (`b_used`)? Nuri Derya'ya kadro teklif eder (`d_stayed`). | Mert, Kaan / Derya, Nuri | Derya (oyundan haberi yok) | — | F2 |
-| H6 per. 23:40 | **FİNAL B.** Yükleme %87; fon son günü yarın. | | | | |
+| H0 23:41 | Çarpışma. `k_texted`: Nuri koşar. Aksi hâlde Derya diz çöker; dekontlar asfalta saçılır. | Derya, Nuri | — | — | B8, B10 |
+| H0 cuma | Tutanak: Selim Kılıç. Mert annesine "Merdivenden düştüm" der. | Mert | Gülten (henüz) | — | B4 |
+| H0 cuma | Nuri kapıya ilan asar. | Nuri | — | Boş vardiya | B8 |
+| H0 cmt. | Mert'in telefonu kırık. Nuri acil durum numarasından Gülten'i arar: "Masası bekliyor. Dört yıldır." | Gülten | Mert (hiç öğrenmez, ancak C'de itiraf ederse) | Nuri'nin iyi niyeti | B4, C4 |
+| H0 cuma | Selim ehliyetini bırakır. | Selim | — | — | B7 |
+| H1 per. | Derya'nın ilk vardiyası. "Kılıç." İlk açık çay. | Derya, Nuri, Selim (çayı) | Selim (kızı olduğunu) | — | B9, C15a |
+| H1 cuma | Yeni telefon. Mert annesine "Merdivenden düştüm" der; ama sesi canlı. Gülten gitmez. | Gülten | Mert (hiç öğrenmez) | Mert'in oyunu açmış olması | F2 |
+| H1–H2 | Mert ve Kaan her gece çalışır. | — | — | — | B15 |
+| H2 gece 02:00 | Kulaklık (`b_heard`). | Mert, ancak çıkarırsa | — | — | F2 |
+| H3 per. 22:30 | Mert lobide. Özür. Kitap. Yaka kartı (`b_told`). | Mert, Derya | Selim (kitabın kime gittiğini) | Kaan'ın isteği | B14 |
+| H3 per. 23:42 | Durak (`d_b_named`). Dekontlar. Mert 214'ün anahtarını verir. | Derya, Selim, Mert | — | — | B18, F4 |
+| H3 cmt. | Selim Sinop'a gider. | — | — | — | — |
+| H4 | Derya çeviriyi teslim eder. | Derya | — | Sessiz gece masası | B18 |
+| H4 pzt. | Ameliyat; yanında Nermin teyze. | `b_heard`: Mert | `¬b_heard`: Mert | — | F2 |
+| H4 cmt. | Kaan gelir. Berlin. Bora'nın anlattığı borç (`b_shared`). | Mert, Kaan | — | — | F2 |
+| H5 | *Lobi* bölüm 2 (`b_used`). Yayınevi kabulü ve Nuri'nin teklifi (`d_stayed`). | — | Derya (oyundan habersiz) | — | F2, F4 |
+| H6 per. 23:40 | **FİNAL**. Yükleme %87. | | | | |
 
 ## 4. C · EV
 
 | Zaman | Olay | Kim biliyor | Kim bilmiyor | Neden | Neyi etkiler |
 | --- | --- | --- | --- | --- | --- |
-| H0 per. 23:40 | Çarpışma; B ile aynı. | | | | |
-| H0 cmt. | Kaan İstanbul'dan gelir, Mert'i eve getirir. Laptop çantası kapının yanına konur. | Kaan | — | — | C8 (simit tabağı) |
-| H0 cuma–H1 per. | Nuri ilan asar; Derya H1 perşembe başlar ("Kılıç"). Aradaki geceleri Nuri kendisi tutar. | Nuri | — | — | C14 |
-| H1 per. | Selim'in ilk otobüslü perşembesi. | Derya | Selim | — | — |
-| H1 cuma | Gülten bir saat konuşur, kazayı öğrenir ve gece otobüsüne biner (`c_called_her` yalnızca söylenen sözü değiştirir). | Gülten | — | Bir annenin sesi duyması | C4 |
-| H1 cmt. 02:10 | Gülten Otel Lale'de; Derya ona Mert'in resepsiyonist olduğunu söyler. `¬k_texted`: kaldırımda olduğunu da söyler. | Gülten, Derya | Mert | Kaza haberi + otogar | C9 |
-| H1 cmt. 03:00 | Derya açılır (`d_c_opened`) ya da açılmaz. Gülten ameliyatı Derya'ya söyler (opened). | Derya, Gülten | Mert | — | C13, C14 |
-| H1 cmt. 06:00 | Gülten numarasını bir peçeteye yazar, "Söyleme, kendi söylesin" der. | Derya | Mert | — | C9 |
-| H1 cmt. 07:10 | Gülten kapıda, simitle. | — | — | — | — |
-| H2 | Mert itiraf eder (`c_confessed`) ya da etmez. | `c_confessed`: ikisi de her şeyi bilir | `¬c_confessed`: Mert, annesinin bildiğini hiç öğrenmez | — | F3 |
-| H1 pazar | `d_c_opened`: Derya annesine her şeyi anlatır. | Derya, Nevin | — | Gülten'in sözü | C14 |
-| H3 per. 19:00 | Selim, Hatice'ye "Bu son" der. | Selim, Hatice | — | — | C13 |
-| H3 per. 23:30 | Mert annesini otogara götürür (`c_went`). | — | — | Ön tetkik cuma | F3 |
-| H3 per. 23:40 | Selim kitabı Derya'ya bırakır. Derya "Gelen benim" der (`d_c_named`) ya da demez. | Derya, Selim | Mert | — | C14, F4 |
-| H3 per. ~23:50 | `¬c_went`: Mert otelin önünden geçer, içeri girmez. Koltuk boştur. | Mert | Derya (onu görmez) | — | — |
-| H4 pzt. | Gülten ameliyat olur. | — | — | — | F3 |
-| H5 | Nuri, Derya'ya kadroyu teklif eder ve "Nedenini biliyorsun" der (`d_stayed`). | Derya, Nuri | Mert | — | F3, F4 |
-| H6 cuma (yarın) | Kaan ve Bora başvuruyu gönderir. | Kaan | — | — | F3 |
-| H6 per. 23:40 | **FİNAL C** | | | | |
+| H0 | Çarpışma; B ile aynı. Kaan İstanbul'dan gelir. | | | | |
+| H1 per. | Derya'nın ilk vardiyası. | | | | |
+| H0 cmt. | Nuri Gülten'i arar (B ile aynı). Gülten Kaan'ı arar: "İyiyim teyze, yanındayım." Bir hafta bekler. | Gülten | Mert | — | C4 |
+| H1 cuma | Mert'in sesi boş. "Kaza nerede oldu?" (`c_half`). Gülten gece otobüsüne biner. | Gülten | Mert (Nuri'nin aradığını bilmez) | Mert'in oyunu açmamış olması | C4 |
+| H1 cmt. 02:10 | Gülten, Nuri'nin adını verdiği otele gider. Derya doğrular. "Üç saat, beş saat." | Gülten, Derya | Mert | Araştırma, tesadüf değil | C11 |
+| H1 cmt. 03:00 | İki kadın (`d_c_opened`): Gitsin, "işini bölmeyeyim", "Sen de, kızım." | Gülten, Derya | Mert | — | C8, C12, C15 |
+| H1 cmt. 06:00 | Peçete: "Kendi söylesin." | — | — | — | C16a |
+| H1 cmt. 07:10 | Simit. `d_c_opened`: ameliyat ilk sabah söylenir. | Mert | — | Derya'nın sözü | C12 |
+| H1 pazar | `d_c_opened`: Derya annesine her şeyi anlatır. | Derya, Nevin | — | Gülten'in sözü | C16 |
+| H2 | Annesi merdivende durur. "Kapı çizerdin." Laptop (`c_showed`). Örgü (`c_confessed`): babanın gecesi. | İkisi | `¬c_confessed`: Mert, annesinin bildiğini hiç öğrenmez | — | F3 |
+| H3 per. 19:00 | Selim, Hatice'ye "Bu son" der. | — | — | — | C15 |
+| H3 per. 23:30 | Otogar (`c_went`). | — | — | — | F3 |
+| H3 per. 23:40 | Kitap. "Gelen benim" (`d_c_named`). Açık çay. 214: D 27. | Derya, Selim | Mert (`¬c_went` ise camdan görür, anlamaz) | — | C13b, F4 |
+| H4 | Derya çeviriyi teslim eder. | | | | |
+| H4 pzt. | Ameliyat. | | | | |
+| H5 | Kabul. Nuri'nin itirafı (`d_stayed`). | Derya | — | — | F3, F4 |
+| H6 cuma | Kaan ve Bora başvurur. | | | | |
+| H6 per. 23:40 | **FİNAL**. 214'ün ışığı (`d_c_named`). | | | | |
 
-## 5. Bilgi asimetrileri (kim, neyi, hiçbir zaman öğrenmez)
+## 5. Hiç öğrenilmeyenler
 
-| Bilgi | Hiç öğrenmeyen | Hayat |
+| Bilgi | Kim öğrenmez | Hayat |
 | --- | --- | --- |
-| Taksinin Selim'i bir direkten kurtardığı | Herkes | A (`a_taxi`) |
-| Durakta yan yana duran iki kişinin baba ve kız olduğu | Mert | A (`a_taxi`) |
-| Annesinin oteli ve yalanı bildiği | Mert | C (`¬c_confessed`) |
-| Kitabı kızına verdiği | Selim | B/C, kızı adını söylemezse |
-| Oyunundaki "Deniz"in kendisi olduğu | Derya | B (`b_used`) |
-| Nuri'nin ilk günden beri bildiği | Derya | B (C'de öğrenir) |
-| Kaza gecesi kaldırımdaki kadının kim olduğu | Mert | C (`¬k_texted`) |
+| Taksinin Selim'i bir direkten kurtardığı | Herkes | A |
+| Tahsilattaki Derya ile durağa kitap götürdüğü kadının aynı kişi olduğu | Mert (sezebilir, emin olamaz) | A |
+| Annesinin narkozda duyduğu | Mert | A |
+| Annesinin Nuri'den her şeyi öğrendiği | Mert | B |
+| Annesinin bildiği | Mert | C, `¬c_confessed` |
+| Oyundaki Deniz'in kendisi olduğu | Derya | B, `b_used` |
+| Kitabı kızına verdiği | Selim | B/C, adını söylemezse |
+| 21 yıl önce "Gelmeyecek" diyenin Nuri olduğu | Derya | A ve B (yalnızca C'de öğrenir) |

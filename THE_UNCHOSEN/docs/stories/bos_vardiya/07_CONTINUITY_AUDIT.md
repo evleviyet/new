@@ -1,5 +1,7 @@
 # BOŞ VARDİYA — Continuity Audit
 
+> **Not:** Bu belge Revizyon 01'e aittir. Revizyon 02'nin değişiklikleri ve denetimi için [10_REVISION_02_REPORT.md](10_REVISION_02_REPORT.md) dosyasına bakın. Güncel metin [06_SCENES.md](06_SCENES.md) dosyasındadır.
+
 Story Bible, Timeline ve Sahne Metinleri karşılaştırıldı. Bayraklar mekanik olarak da kontrol edildi: sahne metnini tarayan küçük bir betik, yazılan ve okunan bayrakları ve kopuk ekran bağlantılarını listeledi. Betik scratchpad'de; depoya eklenmedi.
 
 ## 1. Mekanik kontrol

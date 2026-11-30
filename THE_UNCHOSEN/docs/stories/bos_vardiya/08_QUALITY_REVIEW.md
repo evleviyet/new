@@ -1,5 +1,7 @@
 # BOŞ VARDİYA — Kalite Kontrolü ve Öz Eleştiri
 
+> **Not:** Bu belge Revizyon 01'e aittir. Revizyon 02'nin değişiklikleri ve denetimi için [10_REVISION_02_REPORT.md](10_REVISION_02_REPORT.md) dosyasına bakın. Güncel metin [06_SCENES.md](06_SCENES.md) dosyasındadır.
+
 İlk tam taslak yazıldıktan sonra metin bir okur gözüyle yeniden okundu. Bu belge, neyin zayıf bulunduğunu, neyin yeniden yazıldığını ve neyin bilerek bırakıldığını kaydeder. [06_SCENES.md](06_SCENES.md)'deki metin, bu revizyonlardan **sonraki** hâlidir.
 
 ## 1. Yeniden yazılan sahneler
