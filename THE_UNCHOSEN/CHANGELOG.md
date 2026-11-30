@@ -1,5 +1,37 @@
 # Değişiklikler
 
+## 0.4.0 — Anlatı derinliği ve nedensel bağlar
+
+Görsel kimlik, atmosfer, müzik ve ara sahneler aynen korundu. Bu sürüm hikâyelerin birbirini doğurması üzerine.
+Belgeler: `docs/narrative/NARRATIVE_MAP.md` (analiz ve zincirler), `docs/narrative/CAUSAL_MAP.md` (otomatik), `docs/narrative/TEST_RESULTS.md`.
+
+- **Dünya gerçekleri** (`data/world.json`): Hayatlar arasında paylaşılan koşullar tek yerde tanımlanıyor; hikâyeler bunları `@gerçek` diye okuyor. Örnekler: `@debt_forgiven`, `@courier_saw_her_fear`, `@boy_saw_the_car_go`. Yaşanmış bir hayat `<hayat>:lived` olarak işaretleniyor; hayat yaşanmadıysa ona bağlı hiçbir gerçek doğru olamıyor.
+- **Seçenek varyantları:** Önceki kararlar seçenek açıyor ya da değiştiriyor.
+  - Kadın sırasını verdiyse "Bekle" yerine **"Arkasından koş"** çıkıyor.
+  - Kurye kadının korkusunu gördüyse babanın akşamında **"Bir havlu getir"** seçeneği açılıyor.
+- **Zincir A, sıra ve koşu:** Eczane önlüklü kadın markette çocuğa sırasını verir. Çocuk arabanın gittiğini görür ve arkasından koşar. Beyaz kamyonet onu ıslatır. Baba aynı anı kamyonetin içinden görür. Akşam oğlu anlatır, baba susar. Yirmi iki yıl sonra mektup gecesinde baba, kamyoneti kimin kullandığını oğluna hiç söylemediğini hatırlar.
+- **Zincir B, uyarı ve borç:** Yanlış Kapı'daki kadın, babanın borçlu olduğu eczanenin eczacısıdır. Kurye onu uyarırsa ya da merdivenin başında durursa (yeni karar), yirmi iki yıl sonra kız kardeş "Borç: 200 TL. Silindi. —S." yazan bir yaprak bulur. Altında babanın el yazısıyla "Neden?" yazar. Diğer olasılıklar da aynı yaprakta görünür: "ertesi gün ödendi" ya da "bir ay sonra ödendi".
+- **Zincir C, korku ve havlu:** Kuryenin gördüğü korku, akşam yeni bir seçeneğe dönüşür. Havlu getiren baba mektubunda bunun nedenini yazar.
+- **Zincir D, pencere:** Çocuğun gördüğü pencere gölgesi, babanın bölümünde bekleyen bir baba olarak geri gelir.
+- **Zincir E, döngü:** Oğul kırmızı ışıkta, Adam'ın ritmi ve Adam'ın satırlarıyla karşılaşır.
+- **Sonuçsuz kararlara sonuç:** "Bir saat daha kal", "Hemen eve koş", "Bekle, belki döner", camı indirmek ya da başını çevirmek, "Sonra ararım", "Önce sen oku", "Abine sor". Kalıntı bayraklar temizlendi.
+- **Yeni sahneler:**
+  - 200 TL: markette sıra (`c_queue`), koşu (`c_ran`, `c_after_run`).
+  - Yanlış Kapı: kadın kuryeyi tanır (`y_known`, `y_debt`), merdivende durmak (`y_stand`), kadın kuryeyi tanır (`s_knows`), ertesi sabah (`s_morning`).
+  - Son Mektup: eczane yaprağı (`k_receipt`).
+- **Düzeltilen çelişkiler:**
+  - Kuryenin "az önce" kırmızı ışığı (aslında iki saat önce).
+  - Elden verilen paket ile hiç açılmayan kapı.
+  - Kuryenin artık unutamayacağı bir yüz.
+  - Hiç görünmeyen üç varyant; biri 0.2'den kalmaydı.
+- **Araçlar:**
+  - `tools/story_logic.py`: oyunun koşul kurallarının Python ikizi.
+  - `tools/narrative_check.py`: hayatlar arası simülasyon ve nedensellik haritası.
+  - `tools/narrative_04.py`: tekrar çalıştırılabilir veri geçişi.
+  - `validate_story.py` seçenek varyantlarını ve dünya gerçeklerini anlıyor.
+- **Uyumluluk:** 0.3 ve 0.2 kayıtları açılıyor. Eski kayıtlara yaşanmış hayat işaretleri yüklenirken ekleniyor.
+- **Metin sığdırma:** Uzun paragraflar otomatik olarak biraz küçük puntoyla gösteriliyor; hiçbir metin kartın arkasında kalmıyor.
+
 ## 0.3.0 — Duygusal derinlik
 
 Yeni hikâye yok. Mevcut üç hayatın metinlerinden hiçbiri değişmedi ya da kısalmadı. Yeni içerik yalnızca `next` işaretçileri ve koşullu varyantlarla eklendi (`tools/add_depth_03.py`).

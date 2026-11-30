@@ -48,6 +48,14 @@ Yaşanan bir hayatın kapısı bir daha açılmaz. Diğer kapıların ardındaki
 
 **Gizli final.** Üç hayat da yaşandığında koridorun sonundaki kapı kendiliğinden aralanır. Peronda birbirini tanımayan üç kişi bekliyor; trenin kapıları açık. Binebilir ya da vazgeçebilirsin. İkisi de bir cevap vermez.
 
+### 0.4: Nedensel bağlar
+
+Üç hayat artık birbirini doğurur. Markette bir kadının çocuğa verdiği sıra, aynı akşam bir babanın susmasına ve yirmi iki yıl sonra bir mektubun sonuna kadar uzanır. Başka bir apartmanın merdiveninde verilen bir karar da yıllar sonra bir eczane yaprağına bir "Neden?" bırakır. Hiçbir karakter bütünü bilmez; oyuncu yaşadığı hayatlar kadarını görür.
+
+- **Anlatı haritası ve zincirler:** [`docs/narrative/NARRATIVE_MAP.md`](docs/narrative/NARRATIVE_MAP.md)
+- **Bütün karar ve sonuç bağları:** [`docs/narrative/CAUSAL_MAP.md`](docs/narrative/CAUSAL_MAP.md) (otomatik üretilir)
+- **Paylaşılan koşullar** ("dünya gerçekleri"): `data/world.json`
+
 ### 0.3: Duygusal derinlik
 
 Yeni hikâye eklenmedi; mevcut üç hayatın içinde daha uzun kalmak için yapıldı.
@@ -111,6 +119,9 @@ THE_UNCHOSEN/
 ├── assets/fonts/            Pixelify Sans, Lora (SIL OFL 1.1, lisansları yanında)
 └── tools/
     ├── validate_story.py    bütün oynanışları dolaşır, kopuk/erişilemez düğümü bulur
+    ├── narrative_check.py   üç hayatı bir arada simüle eder; sonuçsuz karar, ölü koşul, sızıntı arar; CAUSAL_MAP.md üretir
+    ├── story_logic.py       oyunun koşul kurallarının Python ikizi (araçların ortak modülü)
+    ├── narrative_04.py      0.4 veri geçişi: nedensel zincirler (tekrar çalıştırılabilir)
     ├── add_depth_03.py      0.3 veri geçişi: ara sahneler, sessizlikler, yankılar (tekrar çalıştırılabilir)
     ├── synth_audio.py       bütün sesleri sıfırdan sentezler (numpy + scipy + ffmpeg)
     ├── test_logic.gd        başsız mantık testleri (her hayatta 300 rastgele oynanış, kayıt/devam…)
@@ -122,8 +133,8 @@ THE_UNCHOSEN/
 
 ### Yeni bir hayat eklemek
 
-1. `data/stories/<id>.json` yaz. Ara sahne için `"type": "interlude"`, `"art"`, `"beats"` (metin ya da `{"text","if","variants"}`), isteğe bağlı `"walk": true` ve `"text_at": "top|middle|bottom"` kullan. Ağır bir karara `"pause": 2.5` eklersen ardından o kadar saniye sessizlik olur. Daha önce yaşanmış bir hayatın bayrakları `"<hayat>:<bayrak>"` adıyla okunabilir (örneğin `"200_tl:father_harsh"`). Bir düğüme `"sfx"` eklersen kart açılırken o ses çalar. Düğüm tipleri: `chapter`, `text`, `card` (sol/sağ seçenekli), `branch`, `ending`. Koşullar `{"bayrak": değer}` biçiminde yazılır ve hepsinin tutması gerekir; tanımsız bayrak `false` sayılır. `variants` içinde koşulu tutan ilk metin seçilir; geç gelen sonuçlar bu yolla yazılır.
-2. `python3 tools/validate_story.py data/stories/<id>.json -v` ile bütün yolları kontrol et.
+1. `data/stories/<id>.json` yaz. Birden fazla yerde gereken bir koşulu `data/world.json` içine gerçek olarak yaz ve `{"@ad": true}` diye oku. Bir seçeneği önceki kararlara bağlamak için seçeneğe `"variants": [{"if": {...}, "label": ..., "set": ..., "next": ...}]` ekle. Ara sahne için `"type": "interlude"`, `"art"`, `"beats"` (metin ya da `{"text","if","variants"}`), isteğe bağlı `"walk": true` ve `"text_at": "top|middle|bottom"` kullan. Ağır bir karara `"pause": 2.5` eklersen ardından o kadar saniye sessizlik olur. Daha önce yaşanmış bir hayatın bayrakları `"<hayat>:<bayrak>"` adıyla okunabilir (örneğin `"200_tl:father_harsh"`). Bir düğüme `"sfx"` eklersen kart açılırken o ses çalar. Düğüm tipleri: `chapter`, `text`, `card` (sol/sağ seçenekli), `branch`, `ending`. Koşullar `{"bayrak": değer}` biçiminde yazılır ve hepsinin tutması gerekir; tanımsız bayrak `false` sayılır. `variants` içinde koşulu tutan ilk metin seçilir; geç gelen sonuçlar bu yolla yazılır.
+2. `python3 tools/validate_story.py data/stories/<id>.json -v` ile bütün yolları, `python3 tools/narrative_check.py` ile hayatlar arası bağları kontrol et.
 3. `data/doors.json` içinde ilgili kapıya `"enterable": true` ve `"story": "res://data/stories/<id>.json"` ekle.
 4. Kartlardaki `art` anahtarları `scripts/peek_scene.gd` içindeki sahnelere karşılık gelir.
 
@@ -176,6 +187,7 @@ python3 tools/synth_audio.py assets/audio --samples /tmp/mos
 
 ```bash
 python3 tools/validate_story.py data/stories/200_tl.json
+python3 tools/narrative_check.py --games 30000
 godot --headless --path . --script res://tools/test_logic.gd
 TOUR_OUT=/tmp/shots xvfb-run godot --path . --rendering-driver opengl3 --resolution 720x1280 --script res://tools/screenshot_tour.gd
 ```

@@ -360,8 +360,17 @@ func _rich(text: String) -> String:
 	return out
 
 
+## Long passages get a slightly smaller size so nothing hides behind the card.
+func _fit_text() -> void:
+	var n := story_text.get_parsed_text().length()
+	var size := 32 if n <= 170 else (29 if n <= 220 else 27)
+	story_text.add_theme_font_size_override("normal_font_size", size)
+	story_text.add_theme_font_size_override("italics_font_size", size + 1)
+
+
 ## The text arrives at the pace of reading, not all at once.
 func _typewrite() -> void:
+	_fit_text()
 	if _reveal and _reveal.is_valid():
 		_reveal.kill()
 	story_text.visible_ratio = 0.0

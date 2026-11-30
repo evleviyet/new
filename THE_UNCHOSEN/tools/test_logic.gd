@@ -175,6 +175,67 @@ func _process(_d: float) -> bool:
 	check(" ".join(echoed).contains("O akşamki gibi"), "the rain of that evening comes back")
 	check(not " ".join(plain).contains("O akşamki gibi"), "nothing is remembered that was not lived")
 
+	# --- 0.4: the causal web -------------------------------------------
+	var at := func(life: String, nid: String, lf: Dictionary, own: Dictionary) -> Dictionary:
+		gm.life_flags = lf.duplicate(true)
+		sm.start(life, dm.get_door(life)["story"])
+		for k in own:
+			sm.flags[k] = own[k]
+		sm.node_id = nid
+		return sm.current()
+	# nothing from an unlived life comes true
+	at.call("son_mektup", "k_receipt", {}, {})
+	check(not sm.fact("debt_forgiven") and not sm.fact("courier_saw_her_fear"), "no world fact without its life")
+	check(not sm.flags.has("yanlis_kapi:lived"), "an unlived life leaves no mark")
+	# a warning on the stairs, twenty-two years later
+	var v: Dictionary = at.call("son_mektup", "k_receipt", {"yanlis_kapi": {"y_warned": true}}, {})
+	check(sm.flags.get("yanlis_kapi:lived", false), "a lived life is marked")
+	check(String(v["text"]).contains("Silindi. —S."), "the debt was forgiven by the woman he warned")
+	v = at.call("son_mektup", "k_receipt", {"200_tl": {"gift": true}}, {})
+	check(String(v["text"]).contains("ertesi günü"), "the note from the red light paid the debt next day")
+	v = at.call("son_mektup", "k_receipt", {"200_tl": {"brought_bag": true}}, {})
+	check(String(v["text"]).contains("bir ay sonra"), "an empty-handed evening paid a month late")
+	# her fear opens a choice for the father that evening
+	v = at.call("200_tl", "b4", {"yanlis_kapi": {"y_let_in": true, "y_handed": true}}, {"brought_bag": true})
+	check(v["right"] == "Bir havlu getir", "seeing her fear opens a new choice (%s)" % v["right"])
+	sm.choose("right")
+	check(sm.flags.get("father_tender", false) and sm.node_id == "b5", "the new choice has its own consequence")
+	v = at.call("200_tl", "b4", {}, {"brought_bag": true})
+	check(v["right"] == "Hiçbir şey söyleme", "without that day, the old choice stays")
+	# a place in the queue opens the run after the car
+	v = at.call("200_tl", "c_car_gone", {}, {"c_ahead": true, "errand": true, "man_left": true})
+	check(v["left"] == "Arkasından koş", "letting him ahead opens the run (%s)" % v["left"])
+	sm.choose("left")
+	check(sm.node_id == "c_ran" and sm.flags.get("c_ran", false), "the run happens")
+	v = at.call("200_tl", "b2", {}, {"c_ran": true, "errand": true, "father_honked": true, "man_left": true})
+	check(String(v["text"]).contains("ıslatıyorsun"), "the same splash seen from the pickup")
+	# own flags read the same way facts read them
+	at.call("200_tl", "b4", {}, {"c_ahead": true, "man_left": true})
+	check(sm.value_of("200_tl:c_ahead") == true and sm.fact("boy_saw_the_car_go"), "a life reads its own flags qualified")
+	sm.stop()
+	gm.life_flags.clear()
+
+	# --- a 0.3 save opens in 0.4 ------------------------------------------
+	var old03 := {
+		"version": 1,
+		"game": {"door_states": {"yanlis_kapi": {"peeks": 1, "turned_away": 0, "entered": true, "completed": true}},
+			"life_flags": {"yanlis_kapi": {"y_let_in": true, "y_handed": true}}, "finale_seen": false},
+		"story": {"door_id": "200_tl", "story_path": "res://data/stories/200_tl.json", "node_id": "b4",
+			"flags": {"errand": true, "brought_bag": true, "yanlis_kapi:y_let_in": true, "yanlis_kapi:y_handed": true}, "history": []},
+	}
+	var f03 := FileAccess.open(save.SAVE_PATH, FileAccess.WRITE)
+	f03.store_string(JSON.stringify(old03))
+	f03.close()
+	sm.stop()
+	gm.reset()
+	save.load_game()
+	check(sm.is_active() and sm.node_id == "b4", "0.3 save resumes")
+	check(sm.flags.get("yanlis_kapi:lived", false), "0.3 save gets its lived marks")
+	check(sm.current()["right"] == "Bir havlu getir", "0.3 save sees the 0.4 choice")
+	sm.stop()
+	gm.reset()
+	save.new_game()
+
 	# --- a 0.2 save still loads into 0.3 ---------------------------------
 	var old := {
 		"version": 1,

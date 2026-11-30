@@ -51,10 +51,7 @@
 			"text": "Camın önüne bir çocuk geliyor. Elinde mendil paketleri. Saçları yağmurdan alnına yapışmış.",
 			"left": {
 				"label": "Camı açma",
-				"next": "a3_closed",
-				"set": {
-					"window_closed": true
-				}
+				"next": "a3_closed"
 			},
 			"right": {
 				"label": "Camı indir",
@@ -76,10 +73,7 @@
 			},
 			"right": {
 				"label": "Camı indir",
-				"next": "a3_open",
-				"set": {
-					"window_closed": false
-				}
+				"next": "a3_open"
 			},
 			"sfx": "knock"
 		},
@@ -351,14 +345,14 @@
 			],
 			"left": {
 				"label": "Çikolatayı da al",
-				"next": "c_market3",
+				"next": "c_queue",
 				"set": {
 					"chocolate": true
 				}
 			},
 			"right": {
 				"label": "Sadece su ve ekmek",
-				"next": "c_market3"
+				"next": "c_queue"
 			}
 		},
 		"c_market3": {
@@ -367,7 +361,15 @@
 			"art": "market",
 			"text": "Kuyruk ilerlemiyor. Dışarıdan bir korna sesi geliyor. Bir tane daha.",
 			"next": "c_market_route",
-			"sfx": "horn"
+			"sfx": "horn",
+			"variants": [
+				{
+					"if": {
+						"c_ahead": true
+					},
+					"text": "Kasada paranı uzatırken dışarıdan bir korna sesi geliyor. Bir tane daha. Arkandaki kadın pencereye bakıyor."
+				}
+			]
 		},
 		"c_market_route": {
 			"type": "branch",
@@ -398,7 +400,19 @@
 				"next": "c_waiting",
 				"set": {
 					"waited_for_man": true
-				}
+				},
+				"variants": [
+					{
+						"if": {
+							"c_ahead": true
+						},
+						"label": "Arkasından koş",
+						"next": "c_ran",
+						"set": {
+							"c_ran": true
+						}
+					}
+				]
 			},
 			"right": {
 				"label": "Poşetle eve dön",
@@ -407,7 +421,15 @@
 					"brought_bag": true
 				}
 			},
-			"pause": 2.0
+			"pause": 2.0,
+			"variants": [
+				{
+					"if": {
+						"c_ahead": true
+					},
+					"text": "Dışarı çıkıyorsun. Işık yeşil. Arabanın stop lambaları köşeyi dönüyor."
+				}
+			]
 		},
 		"c_waiting": {
 			"type": "card",
@@ -505,6 +527,12 @@
 			"variants": [
 				{
 					"if": {
+						"c_ran": true
+					},
+					"text": "Öndeki araba sarsılarak hareket ediyor. Arkasından geçiyorsun. Kaldırımdan koşan bir çocuğu ıslatıyorsun; aynada küçülüyor. Aklında eczane."
+				},
+				{
+					"if": {
 						"errand": true,
 						"father_honked": true,
 						"pulled_over": false
@@ -535,6 +563,13 @@
 			"variants": [
 				{
 					"if": {
+						"c_ran": true,
+						"brought_bag": true
+					},
+					"text": "Akşam. Kapı açılıyor. Oğlun baştan aşağı ıslak; yüzünde çamur izleri. Elinde bir poşet."
+				},
+				{
+					"if": {
 						"returned_goods": true
 					},
 					"text": "Akşam. Kapı açılıyor. Oğlun sırılsıklam. Avucunu açıyor: katlanmış kâğıt paralar."
@@ -545,6 +580,13 @@
 						"chocolate": true
 					},
 					"text": "Akşam. Kapı açılıyor. Oğlun sırılsıklam. Elinde bir poşet: su, ıslak bir ekmek ve bir çikolata."
+				},
+				{
+					"if": {
+						"waited_for_man": true,
+						"brought_bag": true
+					},
+					"text": "Akşam, geç. Kapıyı sen açıyorsun; pencereden yokuşu kaç kez kontrol ettiğini saymadın. Oğlun sırılsıklam. Elinde bir poşet: su ve ıslak bir ekmek."
 				},
 				{
 					"if": {
@@ -560,9 +602,24 @@
 				},
 				{
 					"if": {
-						"gift": true
+						"gift": true,
+						"went_home_early": true
 					},
-					"text": "Akşam. Kapı açılıyor. Oğlun sırılsıklam. Avucunda dörde katlanmış bir 200 lira."
+					"text": "Akşam. Eve giriyorsun. Oğlun mutfakta, saçları kurumuş. Masada dörde katlanmış bir 200 lira; yanında kimse yok gibi duruyor."
+				},
+				{
+					"if": {
+						"gift": true,
+						"stayed_late": true
+					},
+					"text": "Akşam, geç. Kapıyı sen açıyorsun; bir saattir pencerede bekliyordun. Oğlun sırılsıklam. Avucunda dörde katlanmış bir 200 lira ve kırk lira bozukluk."
+				},
+				{
+					"if": {
+						"stayed_late": true,
+						"gift": false
+					},
+					"text": "Akşam, geç. Kapıyı sen açıyorsun; bir saattir pencerede bekliyordun. Oğlun sırılsıklam. Avucunda altmış beş lira."
 				}
 			],
 			"next": "b4",
@@ -577,9 +634,31 @@
 			"variants": [
 				{
 					"if": {
+						"c_ran": true,
+						"brought_bag": true
+					},
+					"text": "“Adamın arabası gidiyordu baba. Arkasından koştum. Bir beyaz kamyonet beni ıslattı.”"
+				},
+				{
+					"if": {
+						"@boy_saw_the_car_go": true,
+						"brought_bag": true,
+						"c_ran": false
+					},
+					"text": "“Bir adam 200 verdi, markete gönderdi. Çıktığımda arabası köşeyi dönüyordu baba. Arkasından beyaz bir kamyonet geçti.”"
+				},
+				{
+					"if": {
 						"returned_goods": true
 					},
 					"text": "“Bir adam verdi. Markete gönderdi, sonra gitti. Ben de aldıklarımı geri verdim.”"
+				},
+				{
+					"if": {
+						"waited_for_man": true,
+						"brought_bag": true
+					},
+					"text": "“Bir adam 200 verdi, markete gönderdi. Döndüğümde gitmişti. Yarım saat bekledim baba.”"
 				},
 				{
 					"if": {
@@ -592,6 +671,13 @@
 						"waited_long": true
 					},
 					"text": "“Adam bekledi baba. Üstü senin dedi.”\nSayıyorsun. 200 etmiyor."
+				},
+				{
+					"if": {
+						"stayed_late": true,
+						"gift": false
+					},
+					"text": "“Kimse almadı baba. Yağmur vardı. Bir saat daha kaldım.”"
 				},
 				{
 					"if": {
@@ -609,7 +695,18 @@
 			},
 			"right": {
 				"label": "Hiçbir şey söyleme",
-				"next": "b5"
+				"next": "b5",
+				"variants": [
+					{
+						"if": {
+							"@courier_saw_her_fear": true
+						},
+						"label": "Bir havlu getir",
+						"set": {
+							"father_tender": true
+						}
+					}
+				]
 			},
 			"pause": 3.0
 		},
@@ -619,6 +716,12 @@
 			"art": "home_inside",
 			"text": "Oğlun odasına gidiyor. Kapı kapanıyor. Masada ne getirdiyse öylece duruyor.",
 			"variants": [
+				{
+					"if": {
+						"father_tender": true
+					},
+					"text": "Bir havlu getiriyorsun. Saçlarını kuruluyorsun; oğlun kıpırdamadan duruyor. Ne olduğunu anlamıyor. Sen de anlatmıyorsun."
+				},
 				{
 					"if": {
 						"father_harsh": true,
@@ -750,6 +853,12 @@
 					"variants": [
 						{
 							"if": {
+								"c_ran": true
+							},
+							"text": "Çocuk o akşam bir arabanın arkasından koştu. Onu kimin ıslattığını hiç öğrenmedi."
+						},
+						{
+							"if": {
 								"father_harsh": true,
 								"returned_goods": true
 							},
@@ -775,6 +884,12 @@
 				},
 				{
 					"variants": [
+						{
+							"if": {
+								"father_tender": true
+							},
+							"text": "Baba o akşam bir havlu getirdi. Nedenini kimseye söylemedi."
+						},
 						{
 							"if": {
 								"father_harsh": true,
@@ -892,6 +1007,52 @@
 			],
 			"next": "b_ch",
 			"text_at": "middle"
+		},
+		"c_queue": {
+			"type": "card",
+			"perspective": "cocuk",
+			"art": "market",
+			"speaker": "Kadın",
+			"text": "Önündeki kadın sana dönüyor. Beyaz bir önlük, yakasında bir eczane rozeti. “Acelen var galiba. Önden geç.”",
+			"left": {
+				"label": "Önden geç",
+				"next": "c_market3",
+				"set": {
+					"c_ahead": true
+				}
+			},
+			"right": {
+				"label": "“Sıram gelsin.”",
+				"next": "c_market3"
+			}
+		},
+		"c_ran": {
+			"type": "text",
+			"perspective": "cocuk",
+			"art": "empty_street",
+			"sfx": "horn",
+			"text": "Köşeye kadar koşuyorsun. Araba ikinci ışıkta duruyor, sonra yeşil. Arkasından beyaz bir kamyonet geçiyor; su birikintisi yüzüne çarpıyor.",
+			"next": "c_after_run"
+		},
+		"c_after_run": {
+			"type": "card",
+			"perspective": "cocuk",
+			"art": "empty_street",
+			"text": "Poşet elinde, nefes nefese. Araba gitti. Kamyonet de.",
+			"left": {
+				"label": "Poşeti markete geri ver",
+				"next": "c_return",
+				"set": {
+					"returned_goods": true
+				}
+			},
+			"right": {
+				"label": "Eve dön",
+				"next": "c_walk",
+				"set": {
+					"brought_bag": true
+				}
+			}
 		}
 	},
 	"ambience": "rain"

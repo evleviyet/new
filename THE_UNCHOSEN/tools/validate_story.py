@@ -1,85 +1,98 @@
 #!/usr/bin/env python3
-"""Walks every possible playthrough of a story JSON and reports problems
+"""Walks every possible playthrough of one story and reports problems
 (missing targets, unreachable nodes, interludes without beats or art,
-silences that are too long).
+silences that are too long, unknown world facts).
 
-usage: python3 tools/validate_story.py data/stories/200_tl.json
-Same rules as scripts/story_manager.gd: "if" flags are AND-ed, a missing
-flag counts as false, first matching variant wins.
+usage: python3 tools/validate_story.py data/stories/200_tl.json [-v] [--lived LIFE:flag=1,...]
+Same rules as scripts/story_manager.gd (via tools/story_logic.py): flags are
+AND-ed, missing flags are false, the first matching variant wins, option
+variants can open or change a choice, @facts come from data/world.json.
+Other lives are not lived unless --lived gives their flags.
 """
 import json
+import os
 import sys
 from collections import Counter
 
-
-def matches(cond, flags):
-    return all(flags.get(k, False) == v for k, v in (cond or {}).items())
-
-
-def pick(node, flags):
-    for v in node.get("variants", []):
-        if matches(v.get("if"), flags):
-            return v["text"]
-    return node.get("text", "")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import story_logic as L  # noqa: E402
 
 
-def main(path):
+def parse_lived(arg):
+    lived = {}
+    for item in filter(None, arg.split(",")):
+        key, _, val = item.partition("=")
+        life, _, flag = key.partition(":")
+        lived.setdefault(life, {})
+        if flag:
+            lived[life][flag] = val not in ("0", "false", "")
+    return lived
+
+
+def main(path, verbose=False, lived=None):
     story = json.load(open(path, encoding="utf-8"))
+    sid = story["id"]
+    facts = L.load_world()
     nodes = story["nodes"]
     errors = []
     for nid, n in nodes.items():
-        for key in ("next",):
-            if key in n and n[key] not in nodes:
-                errors.append(f"{nid}: next -> missing {n[key]}")
+        targets = [n.get("next")] if "next" in n else []
         for side in ("left", "right"):
-            if side in n and n[side]["next"] not in nodes:
-                errors.append(f"{nid}: {side} -> missing {n[side]['next']}")
-        for c in n.get("cases", []):
-            if c["next"] not in nodes:
-                errors.append(f"{nid}: case -> missing {c['next']}")
+            if side in n:
+                targets.append(n[side]["next"])
+                targets += [v["next"] for v in n[side].get("variants", []) if "next" in v]
+        targets += [c["next"] for c in n.get("cases", [])]
+        for t in targets:
+            if t not in nodes:
+                errors.append(f"{nid}: -> missing {t}")
         if n.get("type") == "interlude":
-            beats = n.get("beats", [])
-            if len(beats) < 3:
+            if len(n.get("beats", [])) < 3:
                 errors.append(f"{nid}: interlude needs at least 3 beats")
             if not n.get("art"):
                 errors.append(f"{nid}: interlude needs art")
         if n.get("pause", 0) > 4:
             errors.append(f"{nid}: pause longer than 4s")
+
     seen = set()
     endings = Counter()
     decisions = []
     lengths = []
+    base = L.inherited(lived or {})
 
     def walk(nid, flags, cards, shown, depth):
-        if depth > 200:
+        if depth > 300:
             errors.append("loop near " + nid)
             return
         n = nodes[nid]
         seen.add(nid)
         flags = dict(flags)
         flags.update(n.get("set", {}))
+        ctx = L.Ctx(sid, flags, facts)
         t = n["type"]
         if t == "branch":
             for c in n["cases"]:
-                if matches(c["if"], flags):
+                if ctx.matches(c["if"]):
                     return walk(c["next"], flags, cards, shown, depth + 1)
             return walk(n["next"], flags, cards, shown, depth + 1)
         if t == "ending":
-            lines = tuple(pick(l, flags) for l in n["lines"])
+            lines = tuple(L.resolve(ctx, ln)[0] for ln in n["lines"])
             endings[lines] += 1
             decisions.append(cards)
             lengths.append(shown)
             return
         if t == "card":
             for side in ("left", "right"):
-                o = n[side]
+                o = L.option(ctx, n, side)
                 f2 = dict(flags)
                 f2.update(o.get("set", {}))
                 walk(o["next"], f2, cards + 1, shown + 1, depth + 1)
             return
         walk(n["next"], flags, cards, shown + 1, depth + 1)
 
-    walk(story["start"], {}, 0, 0, 0)
+    try:
+        walk(story["start"], base, 0, 0, 0)
+    except KeyError as e:
+        errors.append(str(e))
     unreached = sorted(set(nodes) - seen)
     print(f"nodes: {len(nodes)}  playthroughs: {len(decisions)}  distinct endings: {len(endings)}")
     print(f"decisions per run: {min(decisions)}-{max(decisions)}   screens per run: {min(lengths)}-{max(lengths)}")
@@ -87,11 +100,17 @@ def main(path):
         errors.append("unreachable: " + ", ".join(unreached))
     for e in errors:
         print("ERROR", e)
-    if "-v" in sys.argv:
+    if verbose:
         for lines, count in endings.most_common():
             print(count, "|", " / ".join(lines))
     return 1 if errors else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    args = sys.argv[1:]
+    lived = {}
+    if "--lived" in args:
+        i = args.index("--lived")
+        lived = parse_lived(args[i + 1])
+        del args[i:i + 2]
+    sys.exit(main(args[0], "-v" in args, lived))

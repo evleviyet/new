@@ -4,7 +4,7 @@ extends SceneTree
 
 var out := OS.get_environment("TOUR_OUT")
 var t := 0.0
-var shots := [13.5, 22.0, 26.0]
+var shots := [13.5, 22.0]
 var boarded := false
 
 

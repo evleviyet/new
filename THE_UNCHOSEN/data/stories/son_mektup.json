@@ -72,10 +72,7 @@
 			},
 			"right": {
 				"label": "“Oğlum, o akşam…”",
-				"next": "m3_evening",
-				"set": {
-					"m_evening": true
-				}
+				"next": "m3_evening"
 			}
 		},
 		"m3_small": {
@@ -85,10 +82,7 @@
 			"text": "Havadan sudan, kardeşinin çocuklarından yazıyorsun. İki sayfa oldu. Asıl cümle hâlâ yok.",
 			"left": {
 				"label": "Asıl cümleyi yaz",
-				"next": "m3_evening",
-				"set": {
-					"m_evening": true
-				}
+				"next": "m3_evening"
 			},
 			"right": {
 				"label": "Böyle kalsın",
@@ -159,10 +153,7 @@
 			"text": "Çalıyor. Bir. İki. Üç.",
 			"left": {
 				"label": "Kapat",
-				"next": "m6",
-				"set": {
-					"m_hung_up": true
-				}
+				"next": "m6"
 			},
 			"right": {
 				"label": "Bekle",
@@ -183,10 +174,7 @@
 			},
 			"right": {
 				"label": "Kapat",
-				"next": "m6",
-				"set": {
-					"m_hung_up": true
-				}
+				"next": "m6"
 			}
 		},
 		"m5c": {
@@ -255,6 +243,12 @@
 			"speaker": "Çocuk",
 			"text": "Kırmızı ışık. Camın önünde mendil satan bir çocuk. Saçları yağmurdan alnına yapışmış.",
 			"variants": [
+				{
+					"if": {
+						"200_tl:man_turned": true
+					},
+					"text": "Kırmızı ışık. Camın önünde mendil satan bir çocuk camı tıklatıyor. Bir kez. İki kez."
+				},
 				{
 					"if": {
 						"200_tl:gift": true
@@ -382,6 +376,13 @@
 				{
 					"if": {
 						"m_apology": true,
+						"200_tl:father_tender": true
+					},
+					"text": "“O akşam sana bir havlu getirdim ve hiçbir şey söylemedim. O gün bir kadının merdivende korktuğunu görmüştüm. Sana bunu hiç anlatmadım. Özür dilerim.”"
+				},
+				{
+					"if": {
+						"m_apology": true,
 						"200_tl:father_harsh": true
 					},
 					"text": "“O akşam sesimi yükselttim. Sen bir şeyi yanlış yaptığını sandın. Yanlış yapan bendim. Özür dilerim.”"
@@ -391,6 +392,13 @@
 						"m_apology": true
 					},
 					"text": "“O akşam için özür dilerim.” Hangi akşam olduğunu yazmamış. Yazmasına gerek yok."
+				},
+				{
+					"if": {
+						"m_explain": true,
+						"@debt_forgiven": true
+					},
+					"text": "“O akşam eczaneye borcumuz vardı. Ertesi sabah borç silinmişti; kim sildiyse bana bir şey sormadı. Ben de sana hiçbir şey sormadım. Sormalıydım.”"
 				},
 				{
 					"if": {
@@ -420,7 +428,21 @@
 			"perspective": "ogul",
 			"art": "uphill",
 			"text": "Eve giden yokuş. Bir pencerede ışık var. Senin pencerende değil.",
-			"next": "k_ch"
+			"next": "k_ch",
+			"variants": [
+				{
+					"if": {
+						"o_window": true
+					},
+					"text": "Eve giden yokuş. İçinde hafif, sıcak bir şey. Bir pencerede ışık var. Senin pencerende değil."
+				},
+				{
+					"if": {
+						"o_turned": true
+					},
+					"text": "Eve giden yokuş. Dikiz aynasında bir çocuk, bir sonraki arabanın camına yürüyor."
+				}
+			]
 		},
 		"k_ch": {
 			"type": "chapter",
@@ -434,7 +456,7 @@
 			"perspective": "kardes",
 			"art": "old_room",
 			"text": "Masa, kalem, kaloriferin üstünde kurumayı bekleyen bir şey yok artık. Evin kokusu hâlâ aynı.",
-			"next": "k_route"
+			"next": "k_receipt"
 		},
 		"k_route": {
 			"type": "branch",
@@ -461,10 +483,7 @@
 			"text": "Çekmecede bir zarf. Üstünde abinin adı. Pulu yapıştırılmış, hiç postalanmamış.",
 			"left": {
 				"label": "Abine götür",
-				"next": "k_choc",
-				"set": {
-					"k_deliver": true
-				}
+				"next": "k_choc"
 			},
 			"right": {
 				"label": "Önce sen oku",
@@ -512,14 +531,6 @@
 			"perspective": "kardes",
 			"art": "old_room",
 			"text": "Abin mektubu sana hiç göstermedi. Ama cüzdanında, dörde katlanmış bir kâğıt taşıyor.",
-			"variants": [
-				{
-					"if": {
-						"m_sent": false
-					},
-					"text": "Babanın yazdığı bir şey yok ortada. Sadece telefonunda, abinin numarasının yanında bir yıldız."
-				}
-			],
 			"next": "k_choc"
 		},
 		"k_choc": {
@@ -557,7 +568,21 @@
 					"k_slid": true
 				}
 			},
-			"pause": 3.0
+			"pause": 3.0,
+			"variants": [
+				{
+					"if": {
+						"k_asked": true
+					},
+					"text": "Abinin kapısının önündesin. Geçen ay sorduğunda “Açacağım” demişti. Altından ince bir ışık sızıyor."
+				},
+				{
+					"if": {
+						"k_read_first": true
+					},
+					"text": "Abinin kapısının önündesin. Zarfta ne yazdığını biliyorsun; o bilmiyor. Altından ince bir ışık sızıyor."
+				}
+			]
 		},
 		"end": {
 			"type": "ending",
@@ -610,6 +635,12 @@
 							"text": "Oğul zarfı açmadı. Açmamanın da bir cevap olduğunu düşündü."
 						},
 						{
+							"if": {
+								"o_later": true
+							},
+							"text": "Oğul sonra arayacaktı."
+						},
+						{
 							"if": {},
 							"text": "Oğul o yıl hiç mektup almadı."
 						}
@@ -617,6 +648,13 @@
 				},
 				{
 					"variants": [
+						{
+							"if": {
+								"k_read_first": true,
+								"k_slid": true
+							},
+							"text": "Kız kardeş okuduğu bir cümleyi kapının altından itti."
+						},
 						{
 							"if": {
 								"k_knocked": true
@@ -674,9 +712,62 @@
 					},
 					"text": "Bir apartman merdiveni geliyor aklına; yıllar önce bir yabancıya tuttuğun bir kapı. Neden şimdi?"
 				},
+				{
+					"if": {
+						"@boy_ran_after_the_car": true
+					},
+					"text": "O akşam oğlun “Bir beyaz kamyonet beni ıslattı” demişti. Kamyoneti kimin kullandığını ona hiç söylemedin."
+				},
+				{
+					"if": {
+						"@honk_sent_him_away": true,
+						"@boy_ran_after_the_car": false
+					},
+					"text": "Bir korna sesi geliyor aklına; bir kırmızı ışıkta, yıllar önce. Neden hep o akşamla birlikte geldiğini bilmiyorsun."
+				},
+				{
+					"if": {
+						"@debt_forgiven": true
+					},
+					"text": "Çekmecede yirmi iki yıllık bir eczane yaprağı: “Silindi. —S.” Nedenini hâlâ bilmiyorsun."
+				},
 				"Kâğıdın sonuna geldin. Gerisini kalem değil, sen bileceksin."
 			],
 			"next": "m4"
+		},
+		"k_receipt": {
+			"type": "text",
+			"perspective": "kardes",
+			"art": "drawer",
+			"text": "Faturaların arasında yirmi iki yıllık bir eczane defteri yaprağı: “Borç: 200 TL.” Bir ödeme tarihi yok.",
+			"variants": [
+				{
+					"if": {
+						"@debt_forgiven": true,
+						"@she_had_to_leave": true
+					},
+					"text": "Yirmi iki yıllık bir eczane yaprağı: “Borç: 200 TL.” Üstü çizilmiş: “Silindi. —S.” Tarih, o akşamın ertesi sabahı. O sabahtan sonra deftere S.’nin el yazısı hiç girmemiş. Altında babanın el yazısı: “Neden?”"
+				},
+				{
+					"if": {
+						"@debt_forgiven": true
+					},
+					"text": "Faturaların arasında yirmi iki yıllık bir eczane defteri yaprağı: “Borç: 200 TL.” Üstü tek çizgiyle çizilmiş. Yanında başka bir el yazısı: “Silindi. —S.” Altında babanın el yazısı: “Neden?”"
+				},
+				{
+					"if": {
+						"@debt_paid_next_day": true
+					},
+					"text": "Faturaların arasında yirmi iki yıllık bir eczane defteri yaprağı: “Borç: 200 TL.” Altında: “Ödendi.” Tarih, o yağmurlu akşamın ertesi günü."
+				},
+				{
+					"if": {
+						"@debt_paid_late": true
+					},
+					"text": "Faturaların arasında yirmi iki yıllık bir eczane defteri yaprağı: “Borç: 200 TL.” Altında: “Ödendi.” Tarih, bir ay sonra."
+				}
+			],
+			"next": "k_route"
 		}
 	}
 }

@@ -9,7 +9,15 @@ extends Node
 ## Variants:    the first entry whose "if" matches replaces the text — this
 ##              is how earlier choices come back later, sometimes through
 ##              someone else's eyes.
+## World facts:  "@name" conditions from data/world.json, shared by all lives.
+## Other lives:  "<life>:<flag>" — present only if that life was lived;
+##               "<life>:lived" marks it. Inside a life its own flags can be
+##               written either way, so facts read the same everywhere.
+## Options:      a card option may carry "variants" ({"if", "label", "set",
+##               "next"}): earlier choices open, close or change a choice.
 ## There are no meters and no scores. Choices only set flags.
+
+const WORLD_PATH := "res://data/world.json"
 
 signal node_changed
 
@@ -20,6 +28,7 @@ var node_id: String = ""
 var flags: Dictionary = {}
 ## [{ "node": id, "choice": "left"/"right"/"" }]
 var history: Array = []
+var _facts: Dictionary = {}
 
 
 func is_active() -> bool:
@@ -38,6 +47,7 @@ func start(id: String, path: String) -> void:
 	for life in GameManager.life_flags:
 		if life == id:
 			continue
+		flags["%s:lived" % life] = true
 		var lf: Dictionary = GameManager.life_flags[life]
 		for k in lf:
 			flags["%s:%s" % [life, k]] = lf[k]
@@ -73,10 +83,75 @@ func _node(id: String) -> Dictionary:
 func matches(cond: Variant) -> bool:
 	if typeof(cond) != TYPE_DICTIONARY:
 		return true
-	for k in cond:
-		if flags.get(k, false) != cond[k]:
+	for k: String in cond:
+		if value_of(k) != cond[k]:
 			return false
 	return true
+
+
+## The value of a flag, a qualified flag of any life, or a world fact.
+func value_of(key: String) -> Variant:
+	if key.begins_with("@"):
+		return fact(key.substr(1))
+	var i := key.find(":")
+	if i > 0 and key.substr(0, i) == door_id:
+		var own := key.substr(i + 1)
+		return true if own == "lived" else flags.get(own, false)
+	return flags.get(key, false)
+
+
+func fact(name: String) -> bool:
+	if _facts.is_empty():
+		_load_facts()
+	if not _facts.has(name):
+		push_error("StoryManager: unknown world fact @%s" % name)
+		return false
+	return _eval(_facts[name])
+
+
+func _eval(expr: Variant) -> bool:
+	if expr is String:
+		return fact(String(expr).trim_prefix("@"))
+	if typeof(expr) != TYPE_DICTIONARY:
+		return false
+	var d: Dictionary = expr
+	if d.has("all"):
+		for e: Variant in d["all"]:
+			if not _eval(e):
+				return false
+		return true
+	if d.has("any"):
+		for e: Variant in d["any"]:
+			if _eval(e):
+				return true
+		return false
+	if d.has("not"):
+		return not _eval(d["not"])
+	return matches(d)
+
+
+func _load_facts() -> void:
+	var f := FileAccess.open(WORLD_PATH, FileAccess.READ)
+	if f == null:
+		push_error("StoryManager: cannot open %s" % WORLD_PATH)
+		_facts = {"_": {}}
+		return
+	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	_facts = parsed.get("facts", {}) if typeof(parsed) == TYPE_DICTIONARY else {}
+
+
+## A card option after earlier choices have had their say.
+func option(n: Dictionary, side: String) -> Dictionary:
+	var base: Dictionary = n.get(side, {})
+	for v: Dictionary in base.get("variants", []):
+		if matches(v.get("if")):
+			var o := base.duplicate()
+			for k in v:
+				if k != "if":
+					o[k] = v[k]
+			o.erase("variants")
+			return o
+	return base
 
 
 func _apply(set_flags: Variant) -> void:
@@ -149,8 +224,8 @@ func current() -> Dictionary:
 	view["text"] = r["text"]
 	view["echo"] = r["echo"]
 	if view["type"] == "card":
-		view["left"] = String(n["left"]["label"])
-		view["right"] = String(n["right"]["label"])
+		view["left"] = String(option(n, "left")["label"])
+		view["right"] = String(option(n, "right")["label"])
 	if view["type"] == "interlude":
 		var beats: Array[Dictionary] = []
 		for b: Variant in n.get("beats", []):
@@ -180,7 +255,7 @@ func choose(side: String) -> void:
 	var n := _node(node_id)
 	if String(n.get("type", "")) != "card" or not n.has(side):
 		return
-	var o: Dictionary = n[side]
+	var o: Dictionary = option(n, side)
 	history.append({"node": node_id, "choice": side})
 	_apply(o.get("set"))
 	_enter(String(o["next"]))
@@ -228,6 +303,14 @@ func from_dict(d: Dictionary) -> void:
 		stop()
 		return
 	flags = d.get("flags", {}).duplicate(true)
+	# saves from 0.3 and earlier carry other lives' flags but no "lived" marks
+	for k: String in flags.keys():
+		var i := k.find(":")
+		if i > 0:
+			flags["%s:lived" % k.substr(0, i)] = true
+	for life in GameManager.life_flags:
+		if life != door_id:
+			flags["%s:lived" % life] = true
 	history = d.get("history", []).duplicate(true)
 	node_id = String(d.get("node_id", ""))
 	if _node(node_id).is_empty():
