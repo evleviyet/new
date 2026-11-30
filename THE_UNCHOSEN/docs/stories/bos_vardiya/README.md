@@ -15,6 +15,7 @@ THE UNCHOSEN için yeni bir hayat: anlatı tasarımı ve tam oyun metni.
 | 6 | [Scenes](06_SCENES.md) | **Tam oyun metni:** her ekranın diyaloğu, anlatımı, seçenekleri ve varyantları |
 | 7 | [Continuity Audit](07_CONTINUITY_AUDIT.md) | Bulunan 16 hata ve düzeltmeleri, bilgi akışı, nesnelerin yolu, tesadüf ve ton denetimi |
 | 8 | [Quality Review](08_QUALITY_REVIEW.md) | Öz eleştiri: 11 yeniden yazım (öncesi ve sonrası), bilerek bırakılanlar, kalan riskler |
+| 9 | [Production Plan](09_PRODUCTION_PLAN.md) | Onay sonrası: mevcut görsel ve seslerle eşleştirme, eksikler, adımlar |
 
 **Kısaca**
 - **Ana karakter:** Mert (29), gece resepsiyonisti.
