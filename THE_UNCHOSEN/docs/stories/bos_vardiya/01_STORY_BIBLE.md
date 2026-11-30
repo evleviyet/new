@@ -138,7 +138,7 @@ Hiçbir yol bütün parçaları göstermez. En çok parçayı, üç hayatta da D
 - **Hedefi:** Mavi Kapı Yayınları'nın deneme çevirisi: bir İskoç polisiye romanının ilk otuz sayfası. Teslim tarihi altıncı haftanın cuması; Kaan'ın fonuyla aynı gün. B ve C'de gece masası sayesinde dördüncü haftada teslim eder, beşinci haftada kabul alır. Kabul edilirse ilk kitabı olacak. Mütercim-tercümanlığı üçüncü sınıfta para yüzünden bırakmıştı. Bu, bırakmadığı tek şey.
 - **Problemi:** Annesinin kira borcu ve diş tedavisi için **kendi bankasından** çektiği 35.000 TL kredi. Üç taksit gecikti. Personelin kendi bankasına gecikmiş borcu disiplin konusu. Annesine "Hallettim" diyor.
 - **Çatışması:** Para ile hedef arasında sıkışmış. Babasına gitmek ile annesine sadakat arasında sıkışmış. Yalandan nefret ediyor ama her gün annesine yalan söylüyor.
-- **İşe girişi (B, C):**
+- **İşe girişi (B, C):** B'de B8–B9 sahneleriyle, C'de C3c'deki kısa anlatımla verilir. İki kol birbirine dayanmaz.
   - Kaza haftası kapıdaki el yazısı ilanı görür (`k_texted`) ya da yaralı çocuğu sormaya girdiğinde tezgâhta bulur.
   - Görüşmede borcunu açıkça söyler: "Üç ay durur. Borcum var."
   - Nuri kimliğindeki soyadını görür ve "Perşembe istemezsin herhalde" der. Bu, Derya'nın kim olduğunu bildiğinin tek işaretidir.

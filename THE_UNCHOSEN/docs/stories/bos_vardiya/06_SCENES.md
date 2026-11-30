@@ -1,5 +1,5 @@
 # BOŞ VARDİYA — Sahne Metinleri (tam oyun metni)
-*Revizyon 02*
+*Revizyon 02.2*
 
 Bu belge, oyunda görünecek metnin kendisidir. Her ekran bir düğüme karşılık gelir.
 
@@ -16,10 +16,24 @@ Bu belge, oyunda görünecek metnin kendisidir. Her ekran bir düğüme karşıl
 
 Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 
-**Revizyon 02'deki değişiklikler**
+**Revizyon 02'deki değişiklikler** *(Revizyon 02 ve 02.1)*
 - `✚` yeni ekran.
 - `✎` büyük ölçüde yeniden yazılmış ekran.
 - İşaretsiz ekranlar ilk sürümden korundu ya da yalnızca küçük düzeltme aldı.
+
+**Revizyon 02.2'deki değişiklikler**
+- `◆` bu turda değişen ekran.
+- Yalnızca beş ekran değişti: C2b, C3c (yeni), C10c, B14b, C15b.
+- Ayrıntılar: [10_REVISION_02_2_REPORT.md](10_REVISION_02_2_REPORT.md).
+
+**Revizyon geçmişi**
+
+| Revizyon | Kapsam | Rapor |
+| --- | --- | --- |
+| 01 | İlk tam metin | [08_QUALITY_REVIEW.md](08_QUALITY_REVIEW.md) |
+| 02 | Geçmiş, karakter derinliği, nedensellik | [10_REVISION_02_REPORT.md](10_REVISION_02_REPORT.md) |
+| 02.1 | Altı hedefli süreklilik düzeltmesi | [10_REVISION_02_REPORT.md](10_REVISION_02_REPORT.md), "Revizyon 02.1" bölümü |
+| 02.2 | Dört hedefli düzeltme | [10_REVISION_02_2_REPORT.md](10_REVISION_02_2_REPORT.md) |
 
 ---
 
@@ -684,10 +698,10 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 > 74 gelir, gider. Otele dönerler.
 > Mert, dört yıldır kimseye vermediği 214'ün anahtarını uzatır.
 
-**[B14b] METİN · 03:00** *(¬d_b_named)* ✎
+**[B14b] METİN · 03:00** *(¬d_b_named)* ✎ ◆
 > ⟨b_told⟩ Derya babasının yanında durur. 74 gelir. Kapı kapanmadan: "Hayırlı nöbetler kızım."
 > Gece üçte kitabın son sayfasını açar:
-> *Bu perşembe bir çocuğa çarptım. Yirmi bir yıl önce de geç kalmıştım; içmiştim. Bu sefer ayıktım ama göremedim. Gidiyorum. Gelirsen bil ki her perşembe buradaydım. Sinop, 0368...*
+> *Bu perşembe otelin önünde bir gence çarptım. Yirmi bir yıl önce de geç kalmıştım; içmiştim. Bu sefer ayıktım ama göremedim. Gidiyorum. Gelirsen bil ki her perşembe buradaydım. Sinop, 0368...*
 > Derya numarayı kâğıda yazar, yaka kartının arkasına koyar.
 
 **[B15] BÖLÜM · MERT · Dördüncü hafta, cumartesi** ✚
@@ -791,11 +805,11 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 > **KAAN:** Abi?
 > **KAAN:** Tamam, önce iyileş.
 
-**[C2b] BÖLÜM · SELİM · Birinci hafta, salı** ✚
+**[C2b] BÖLÜM · SELİM · Birinci hafta, salı** ✚ ◆
 > **SELİM**
 > Galerici arabanın etrafında dolanır.
 > — Sağ çamurluk ezik, far kırık. Kaza mı?
-> — Bir çocuğa çarptım. Ehliyetimi cuma günü karakolda bıraktım. Araba boşuna duruyor.
+> — Scooterlı bir gence çarptım. Ehliyetimi cuma günü karakolda bıraktım. Araba boşuna duruyor.
 > Galerici bir fiyat söyler. Selim pazarlık etmez.
 > Perşembe akşamı otogara ilk kez otobüsle gelir. On birde masaya bir kız geçer. Çay açık gelir. Selim sesini çıkarmaz.
 
@@ -819,6 +833,13 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 > — Evin önünde, der annesi. Tekrar eder gibi.
 > — Geliyorum.
 > — Gelme anne.
+
+**[C3c] BÖLÜM · DERYA · Birinci hafta, cuma gecesi** ✚ ◆
+> **DERYA**
+> İkinci vardiyası. Masada yarım bir deneme çevirisi, çantasında 162 dekont.
+> İşi bir ilanla buldu: ⟨k_texted⟩ kazadan iki gün sonra, otelin kapısında. ⟨¬k_texted⟩ kaza gecesi yanına diz çöktüğü yaralıyı sormaya girdiği gün, tezgâhta.
+> Borcunu söyledi; Nuri Bey yine de aldı. Bankaya söylemedi.
+> Dün akşam babası koltuktaydı. Bu gece koltuk boş.
 
 **[C4] BÖLÜM · GÜLTEN · Cumartesi, 02:10** ✎
 > **GÜLTEN**
@@ -907,12 +928,12 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 > Annesi başını sallar.
 > Çanta kapının yanında kalır. Üstünde artık bir simit tabağı yok; annesi kaldırmış. Mert bunu da ilk defa fark ediyor.
 
-**[C10c] METİN · Aynı gece, 04:05** ✚
+**[C10c] METİN · Aynı gece, 04:05** ✚ ◆
 > Mert uyuyamaz. Mutfakta ışık yanıyor.
 > Annesi masada, önünde soğumuş bir çay, gözü duvardaki saatte.
 > — Uyuyamadın mı?
 > — Uyanıyorum. Dördü on geçince yeniden uyuyabiliyorum. Üç yıldır.
-> Mert sandalyeyi çeker, oturur. Telefonu cebinde, yüzüstü.
+> Mert sandalyeyi çeker, oturur. Telefonunu cebinden çıkarıp masaya yüzüstü bırakır.
 > Saat 04:10'u geçer. İkisi de kalkmaz.
 > ⟨c_showed⟩ Salonda laptop hâlâ açık; ekranda açılmayan kapı.
 
@@ -1014,11 +1035,11 @@ Bir ekranda, görünen satırlar toplamı en fazla 70 kelimedir.
 > Derya kalemi alır. Kendi boyunu kendisi çizer:
 > *D 27.*
 
-**[C15b] METİN** *(¬d_c_named)*
+**[C15b] METİN** *(¬d_c_named)* ◆
 > — Veririm.
 > Adam başını sallar, gider, 74'e biner.
 > Gece üçte Derya son sayfayı açar:
-> *Bu perşembe bir çocuğa çarptım. Yirmi bir yıl önce de geç kalmıştım; içmiştim. Bu sefer ayıktım ama göremedim. Gidiyorum. Gelirsen bil ki her perşembe buradaydım. Sinop, 0368...*
+> *Bu perşembe otelin önünde bir gence çarptım. Yirmi bir yıl önce de geç kalmıştım; içmiştim. Bu sefer ayıktım ama göremedim. Gidiyorum. Gelirsen bil ki her perşembe buradaydım. Sinop, 0368...*
 > Satırlar birbirine binmiş. Derya hepsini okur.
 
 **[C16] KART · DERYA · Beşinci hafta** ✎

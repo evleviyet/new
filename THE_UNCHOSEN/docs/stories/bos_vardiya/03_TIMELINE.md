@@ -94,7 +94,9 @@
 | Zaman | Olay | Kim biliyor | Kim bilmiyor | Neden | Neyi etkiler |
 | --- | --- | --- | --- | --- | --- |
 | H0 | Çarpışma; B ile aynı. Kaan İstanbul'dan gelir. | | | | |
+| H0 cmt. / pazar | Derya ilanı görür ve işe girer; bankaya söylemez (B ile aynı geçmiş). C'de C3c'de kısaca anlatılır. | Derya, Nuri | Banka | Borç + çeviri zamanı | C3c, C5 |
 | H1 per. | Derya'nın ilk vardiyası. | | | | |
+| H1 cuma gecesi | Derya'nın ikinci vardiyası (C3c). | | | | |
 | H0 cmt. | Nuri Gülten'i arar (B ile aynı). Gülten Kaan'ı arar: "İyiyim teyze, yanındayım." Bir hafta bekler. | Gülten | Mert | — | C4 |
 | H1 cuma | Mert'in sesi boş. "Kaza nerede oldu?" (`c_half`). Gülten gece otobüsüne biner. | Gülten | Mert (Nuri'nin aradığını bilmez) | Mert'in oyunu açmamış olması | C4 |
 | H1 cmt. 02:10 | Gülten, Nuri'nin adını verdiği otele gider. Derya doğrular. "Üç saat, beş saat." | Gülten, Derya | Mert | Araştırma, tesadüf değil | C11 |
