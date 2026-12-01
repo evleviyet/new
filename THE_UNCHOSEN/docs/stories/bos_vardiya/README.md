@@ -20,6 +20,7 @@ THE UNCHOSEN için yeni bir hayat: anlatı tasarımı ve tam oyun metni.
 | 11 | [Uygulama Planı](11_IMPLEMENTATION_PLAN.md) | Aşama 0: proje incelemesi, mimari, eşleştirme, motor eklentileri, testler, aşamalar, karar bekleyen konular |
 | 12–14 | [Aşama 1](12_STAGE1_REPORT.md) · [Aşama 2](13_STAGE2_REPORT.md) · [Aşama 3](14_STAGE3_REPORT.md) | Motor eklentileri, hikâye verisi, koridor kapısı |
 | 15 | [Oynanabilir Sürüm 0.5.0](15_PLAYABLE_BUILD_REPORT.md) | **Test raporu:** görseller, sesler, testler, derlemeler, açık konular |
+| — | [Dışa aktarım](disa_aktarim/00_OKUBENI.md) | **Hikâyenin tamamı, başka bir model için:** metin, seçimler, sonuçlar, karakterler, sonlar, dallanma mantığı (`tools/bv_export.py`) |
 
 **Kısaca**
 - **Ana karakter:** Mert (29), gece resepsiyonisti.
