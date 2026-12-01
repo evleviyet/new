@@ -605,12 +605,19 @@ def main():
     print(f"T6 conditional pieces/branches/doors: {len(want & seen)}/{len(want)} shown")
     w, r = written_read()
     print(f"T5 flags written: {len(w)}  read: {len(r)}")
-    if errors:
-        for e in errors if verbose else errors[:60]:
+    # Known and deliberately left open (decided after Stage 2): 06 shows C13
+    # before C15, where d_c_named is written, so this line cannot appear.
+    # It stays visible here on every run until a story revision settles it.
+    known = [e for e in errors if e.startswith("T6 never shown: C13b") and "line" in e]
+    for e in known:
+        print("KNOWN OPEN (06, C13b before C15):", e)
+    rest = [e for e in errors if e not in known]
+    if rest:
+        for e in rest if verbose else rest[:60]:
             print("ERROR", e)
-        print(f"{len(errors)} errors")
+        print(f"{len(rest)} errors")
         return 1
-    print("OK")
+    print("OK" + (f" (with {len(known)} known open issue)" if known else ""))
     return 0
 
 

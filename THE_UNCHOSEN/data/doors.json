@@ -103,6 +103,30 @@
 			"sound_more": "Aynı isim bir kez daha okunuyor. Kimse kalkmıyor."
 		},
 		{
+			"id": "bos_vardiya",
+			"title": "Boş Vardiya",
+			"wall": "left",
+			"z": 5.95,
+			"door_color": [
+				0.16,
+				0.13,
+				0.11
+			],
+			"light_color": [
+				1.0,
+				0.8,
+				0.52
+			],
+			"light_pattern": "fluorescent",
+			"peek_style": "red_light",
+			"sound": "Lobi boş. Buzdolabı uğulduyor.",
+			"moment": "Otogarın ışıkları, bir kavşak, bir trafik lambası.",
+			"enterable": true,
+			"loop": "door_fluorescent",
+			"story": "res://data/stories/bos_vardiya.json",
+			"finale": false
+		},
+		{
 			"id": "son_tren",
 			"title": "Son Tren",
 			"wall": "end",

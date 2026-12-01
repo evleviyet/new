@@ -37,6 +37,9 @@ func _normalize(raw: Dictionary) -> Dictionary:
 	d["z"] = float(d.get("z", 3.0))
 	d["wall"] = String(d.get("wall", "left"))
 	d["enterable"] = bool(d.get("enterable", false))
+	# Does this life belong to the corridor's own ending (Son Tren)? The
+	# three lives of 0.4 do; a life that stands alone (Boş Vardiya) says false.
+	d["finale"] = bool(d.get("finale", true))
 	d["light_pattern"] = String(d.get("light_pattern", "steady"))
 	d["peek_style"] = String(d.get("peek_style", ""))
 	for key in ["title", "sound", "moment", "entry_text", "sound_after", "moment_after", "loop", "story", "sound_more", "token"]:

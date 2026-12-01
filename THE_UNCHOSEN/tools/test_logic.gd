@@ -33,7 +33,8 @@ func _process(_d: float) -> bool:
 
 	# --- doors -----------------------------------------------------------
 	var doors: Array = dm.get_doors()
-	check(doors.size() == 5, "five doors")
+	# 0.5: the five doors of 0.4 and Boş Vardiya, which stands alone
+	check(doors.size() == 6, "six doors (the five of 0.4 and Boş Vardiya)")
 	var enterable := 0
 	for d: Dictionary in doors:
 		if d["enterable"]:
@@ -41,7 +42,10 @@ func _process(_d: float) -> bool:
 			check(FileAccess.file_exists(d["story"]), "story file exists for " + d["id"])
 		check(d["sound"] != "" and d["moment"] != "", "door texts for " + d["id"])
 		check(ResourceLoader.exists("res://assets/audio/%s.ogg" % d["loop"]), "door loop sound for " + d["id"])
-	check(enterable == 3, "three lives can be entered")
+	check(enterable == 4, "four lives can be entered")
+	var corridor_lives: Array = doors.filter(func(d): return d["enterable"] and d["finale"]).map(func(d): return d["id"])
+	check(corridor_lives == ["200_tl", "son_mektup", "yanlis_kapi"], "the corridor's ending still counts the three lives of 0.4")
+	check(String(doors[doors.size() - 1]["id"]) == "son_tren", "Son Tren is still the last door (the finale opens it)")
 	var path: String = dm.get_door("200_tl")["story"]
 
 	# --- audio -----------------------------------------------------------

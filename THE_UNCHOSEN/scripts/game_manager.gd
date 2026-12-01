@@ -29,9 +29,11 @@ func reset() -> void:
 	finale_seen = false
 
 
+## Every life that leads to the corridor's ending has been lived. A door
+## with "finale": false (a life that stands alone) is not counted.
 func all_lives_completed() -> bool:
 	for d: Dictionary in DoorManager.get_doors():
-		if d["enterable"] and not bool(get_state(d["id"])["completed"]):
+		if d["enterable"] and d["finale"] and not bool(get_state(d["id"])["completed"]):
 			return false
 	return true
 
@@ -47,11 +49,18 @@ func get_state(id: String) -> Dictionary:
 	return st
 
 
+## One of the corridor's own lives has been lived (the doors then tell what
+## came after). A life that stands alone does not change the other doors.
 func any_story_completed() -> bool:
 	for id in door_states:
-		if bool(door_states[id].get("completed", false)):
+		if bool(door_states[id].get("completed", false)) and _counts(id):
 			return true
 	return false
+
+
+func _counts(id: String) -> bool:
+	var d: Dictionary = DoorManager.get_door(id)
+	return d.is_empty() or bool(d.get("finale", true))
 
 
 func mark_peeked(id: String) -> void:
