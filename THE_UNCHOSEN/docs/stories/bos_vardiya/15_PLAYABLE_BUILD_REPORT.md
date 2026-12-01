@@ -52,3 +52,4 @@ Gerçek oyunda ekran görüntüsüyle oynanış:
 4. **Koridor hafızası:** Yaşanmış hayatların uzaktan gelen sesleri Boş Vardiya için eklenmedi. Eklemek 0.4 koridorunun davranışını değiştirirdi.
 5. **B10:** Kapı sesi çalmıyor, çünkü ses o ekranın ikinci sayfasına düşüyor. Ses yalnızca ilk sayfada çalıyor. Küçük bir sorun.
 6. **Süre:** Bir oyun 155–174 ekran sürüyor; uzunluk kararı sende.
+7. **Anahtar:** Yaşanmış kapının anahtarı, kapıya yakın bakışta "Geri dön" düğmesinin arkasında kısmen kalıyor; koridordan bakınca görünüyor. Diğer kapıların eşyalarıyla aynı yerde çiziliyor.
