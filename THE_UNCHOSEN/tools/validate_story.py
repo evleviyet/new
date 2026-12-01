@@ -106,10 +106,54 @@ def main(path, verbose=False, lived=None):
                 return
         walk(n["next"], flags, cards, shown + 1, depth + 1)
 
+    def sample(runs=3000):
+        """Stories with a hub (door order x every card) are too many to walk
+        one by one: play many random games instead, with the same checks."""
+        import random
+        rng = random.Random(5)
+        for _ in range(runs):
+            nid, flags, cards, shown = story["start"], dict(base), 0, 0
+            for _step in range(5000):
+                n = nodes[nid]
+                seen.add(nid)
+                flags.update(n.get("set", {}))
+                ctx = L.Ctx(sid, flags, facts)
+                t = n["type"]
+                if t == "branch":
+                    nid = next((c["next"] for c in n["cases"] if ctx.matches(c["if"])), n["next"])
+                    continue
+                if t == "ending":
+                    lines = tuple(r[0] for r in (L.resolve(ctx, ln) for ln in n["lines"]) if r is not None)
+                    endings[lines] += 1
+                    decisions.append(cards)
+                    lengths.append(shown)
+                    break
+                shown += 1
+                if t == "card":
+                    o = L.option(ctx, n, rng.choice(["left", "right"]))
+                    flags.update(o.get("set", {}))
+                    cards += 1
+                    nid = o["next"]
+                elif t == "hub" and L.hub_options(ctx, n):
+                    _, o = rng.choice(L.hub_options(ctx, n))
+                    flags.update(o.get("set", {}))
+                    cards += 1
+                    nid = o["next"]
+                else:
+                    nid = n["next"]
+            else:
+                errors.append("a sampled game did not end")
+
+    has_hub = any(n.get("type") == "hub" for n in nodes.values())
     try:
-        walk(story["start"], base, 0, 0, 0)
+        if has_hub:
+            sample()
+        else:
+            walk(story["start"], base, 0, 0, 0)
     except KeyError as e:
         errors.append(str(e))
+    if has_hub:
+        print("(hub story: 3000 sampled games instead of every playthrough)")
     unreached = sorted(set(nodes) - seen)
     print(f"nodes: {len(nodes)}  playthroughs: {len(decisions)}  distinct endings: {len(endings)}")
     print(f"decisions per run: {min(decisions)}-{max(decisions)}   screens per run: {min(lengths)}-{max(lengths)}")

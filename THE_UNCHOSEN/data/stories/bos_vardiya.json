@@ -1,0 +1,3464 @@
+{
+	"_doc": "Built by tools/bv_build.py from docs/stories/bos_vardiya/06_SCENES.md. Do not edit by hand.",
+	"id": "bos_vardiya",
+	"title": "Boş Vardiya",
+	"start": "P0",
+	"ambience": "rain",
+	"perspectives": {
+		"mert": {
+			"name": "Mert",
+			"color": [
+				0.62,
+				0.74,
+				0.92
+			]
+		},
+		"derya": {
+			"name": "Derya",
+			"color": [
+				0.93,
+				0.68,
+				0.5
+			]
+		},
+		"selim": {
+			"name": "Selim",
+			"color": [
+				0.8,
+				0.74,
+				0.58
+			]
+		},
+		"gulten": {
+			"name": "Gülten",
+			"color": [
+				0.86,
+				0.64,
+				0.76
+			]
+		}
+	},
+	"nodes": {
+		"P0": {
+			"type": "chapter",
+			"perspective": "mert",
+			"title": "PROLOG",
+			"text": "Bir önceki perşembe",
+			"next": "P0~2",
+			"doc": "P0"
+		},
+		"P0~2": {
+			"type": "chapter",
+			"perspective": "mert",
+			"title": "MERT",
+			"text": [
+				"Yirmi dokuz yaşında. Otel Lale'de gece resepsiyonisti.",
+				"Dört yıldır. Geçici olarak."
+			],
+			"next": "P1",
+			"doc": "P0"
+		},
+		"P1": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "Mert'in odası, 21:30",
+			"type": "text",
+			"text": "Masada bir laptop. Yanında yarısı yenmiş, soğumuş bir tost.",
+			"next": "P1~2",
+			"doc": "P1"
+		},
+		"P1~2": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "Mert'in odası, 21:30",
+			"type": "text",
+			"text": [
+				"Ekranda bir klasör: Lobi_son_SON. İçinde tek bir bölüm var: bir otel lobisi, bir masa ve kimsenin girmediği bir kapı.",
+				"Üç yıldır o kapının arkasına tek satır yazmadı.",
+				"Köşede bir bildirim: Yıldız Bank: Asgari ödemeniz 3 gün gecikmiştir.",
+				"Batan şirketin son iki maaşı hâlâ bu kartta."
+			],
+			"next": "P2",
+			"doc": "P1"
+		},
+		"P2": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"Telefon titrer.",
+				"KAAN: Fon başvurusu açıldı. Son gün yedi hafta sonra, cuma."
+			],
+			"next": "P2~2",
+			"doc": "P2"
+		},
+		"P2~2": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"KAAN: Bir bölüm daha yaz, gerisini ben çizerim. Bu benim son başvurum abi.",
+				"Mert \"son\" kelimesini bir abartı sayar. Cevap yazmaz.",
+				"Kaan'ın ekranında iki mavi tik."
+			],
+			"next": "P3",
+			"doc": "P2"
+		},
+		"P3": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"type": "card",
+			"text": [
+				"Telefon yine titrer. Bu sefer arama.",
+				"ANNEM",
+				"Bu hafta dördüncü kez."
+			],
+			"left": {
+				"label": "Sonra ararım",
+				"next": "P3b"
+			},
+			"right": {
+				"label": "Aç",
+				"next": "P3a",
+				"set": {
+					"p_answered": true
+				}
+			},
+			"doc": "P3"
+		},
+		"P3a": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"— Oğlum, yemek yedin mi?",
+				"— Yedim anne.",
+				"— Şirket nasıl? Yoruyorlar mı seni?",
+				"— Yoğun. Normal.",
+				"— Ben bugün bir tahlil verdim. Önemli bir şey değil, söyleyeyim dedim."
+			],
+			"next": "P3a~2",
+			"doc": "P3a"
+		},
+		"P3a~2": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"— Ne tahlili?",
+				"— Kadın şeyleri işte. Sen işine bak.",
+				"Annesi kapatır. Mert bir süre \"şirket\" kelimesini düşünür, sonra tahlili.",
+				"Önce şirketi."
+			],
+			"next": "P4",
+			"doc": "P3a"
+		},
+		"P3b": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"type": "text",
+			"text": "Telefon susar.",
+			"next": "P3b~2",
+			"doc": "P3b"
+		},
+		"P3b~2": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"Ekranda: 1 cevapsız arama. Altında, dünden: 2 cevapsız arama.",
+				"Mert telefonu yüzüstü masaya bırakır.",
+				"Üç yıl önceki bir geceden beri geceleri hep böyle durur.",
+				"Sonra ararım."
+			],
+			"next": "P4",
+			"doc": "P3b"
+		},
+		"P4": {
+			"perspective": "mert",
+			"art": "red_light",
+			"type": "interlude",
+			"beats": [
+				"Eski bir scooter. Islak asfalt.",
+				"Otogarın ışıkları, bir kavşak, bir trafik lambası.",
+				"Tabelada OTEL LALE yazması gerekiyor.",
+				"İkinci L yanmıyor. Dört yıldır yanmıyor."
+			],
+			"next": "P5",
+			"doc": "P4"
+		},
+		"P5": {
+			"perspective": "mert",
+			"art": "old_room",
+			"speaker": "Lobi, 22:55",
+			"type": "text",
+			"text": [
+				"Nuri Bey anahtarları masaya bırakır, paltosunu giyer. Her perşembe aynı cümleyi kurar:",
+				"— Perşembe. 214'ü kimseye verme."
+			],
+			"next": "P5~2",
+			"doc": "P5"
+		},
+		"P5~2": {
+			"perspective": "mert",
+			"art": "old_room",
+			"speaker": "Lobi, 22:55",
+			"type": "text",
+			"text": [
+				"İlk yıl Mert \"Neden?\" diye sormuştu.",
+				"— Vermeyiver, demişti Nuri Bey.",
+				"Mert bir daha sormadı."
+			],
+			"next": "P6",
+			"doc": "P5"
+		},
+		"P6": {
+			"perspective": "mert",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"Pencerenin yanındaki koltukta yaşlı bir adam oturuyor. Gözü döner kapıda.",
+				"Paltosunun üstünde, kenarları yumuşamış bir çocuk kitabı. Hiç açmıyor.",
+				"Oda kiralamaz. Saat sekizde gelir, gece yarısından önce gider."
+			],
+			"next": "P6~2",
+			"doc": "P6"
+		},
+		"P6~2": {
+			"perspective": "mert",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"Mert ona içinden \"perşembe amcası\" der. Adını bilmiyor.",
+				"— 214 boş mu evlat?",
+				"— Boş.",
+				"— İyi."
+			],
+			"next": "P7",
+			"doc": "P6"
+		},
+		"P7": {
+			"perspective": "mert",
+			"art": "old_room",
+			"type": "card",
+			"text": [
+				"23:30. Adam bileğine bakar, sonra duvara, sonra Mert'e.",
+				"— Saat kaç oldu evlat? Gözlüğümü unutmuşum.",
+				"Duvardaki saat tam karşısında."
+			],
+			"left": {
+				"label": "Bir çay götür",
+				"next": "P7a",
+				"set": {
+					"p_tea": true
+				}
+			},
+			"right": {
+				"label": "\"On bir buçuk.\"",
+				"next": "P8"
+			},
+			"doc": "P7"
+		},
+		"P7a": {
+			"perspective": "mert",
+			"art": "old_room",
+			"type": "text",
+			"text": "Mert çayı sehpaya bırakır. Kendi içtiği gibi, açık.",
+			"next": "P7a~2",
+			"doc": "P7a"
+		},
+		"P7a~2": {
+			"perspective": "mert",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"Adam bardağı bulmak için elini sehpanın üstünde gezdirir. Bulunca iki eliyle tutar.",
+				"— Sağ ol. Kızım da böyle açık içerdi.",
+				"— Kızınız mı var?",
+				"Adam cevap vermez, kapıya bakar.",
+				"\"On bir buçuk,\" der Mert sonunda. Adam başını sallar, sanki saati hiç sormamış gibi."
+			],
+			"next": "P8",
+			"doc": "P7a"
+		},
+		"P8": {
+			"perspective": "mert",
+			"art": "old_room",
+			"speaker": "23:40",
+			"type": "text",
+			"text": "Adam kalkar, paltosunu giyer.",
+			"next": "P8~2",
+			"doc": "P8"
+		},
+		"P8~2": {
+			"perspective": "mert",
+			"art": "old_room",
+			"speaker": "23:40",
+			"type": "text",
+			"text": [
+				"— Hayırlı nöbetler.",
+				"Döner kapı döner. Adam kaldırıma çıkar; kenara olması gerekenden bir adım fazla yaklaşır. Sonra arabasına biner.",
+				"Karşıdaki durakta bir kadın var. Elinde kalın bir zarf.",
+				"Mert ikisini de görür. İkisini de hemen unutur."
+			],
+			"next": "P8b",
+			"doc": "P8"
+		},
+		"P8b": {
+			"perspective": "mert",
+			"art": "empty_street",
+			"speaker": "Durak, 23:41",
+			"type": "text",
+			"text": [
+				"Durakta bekleyen kadın zarfı açmaz. İçinde ne olduğunu biliyor.",
+				"Yüz altmış iki banka dekontu. On üç buçuk yıl, her ay. Hiçbiri eksik değil. Gönderen hep aynı ad."
+			],
+			"next": "P8b~2",
+			"doc": "P8b"
+		},
+		"P8b~2": {
+			"perspective": "mert",
+			"art": "empty_street",
+			"speaker": "Durak, 23:41",
+			"type": "text",
+			"text": [
+				"Annesi yalan söylememişti. Yalnızca hiç söylememişti.",
+				"Kadın otobüse binmez, yürür.",
+				"Gelecek perşembe karşıya geçecek."
+			],
+			"next": "P9",
+			"doc": "P8b"
+		},
+		"P9": {
+			"perspective": "mert",
+			"art": "old_room",
+			"speaker": "03:00",
+			"type": "text",
+			"text": "Lobi boş. Buzdolabı uğulduyor.",
+			"next": "P9~2",
+			"doc": "P9"
+		},
+		"P9~2": {
+			"perspective": "mert",
+			"art": "old_room",
+			"speaker": "03:00",
+			"type": "text",
+			"text": [
+				"Mert laptopu açar ve kapının arkasına üç satır yazar:",
+				"kapi.acik = true",
+				"# sonra ne olacak",
+				"# bilmiyorum",
+				"Kaydeder, kapatır."
+			],
+			"next": "P9~3",
+			"doc": "P9"
+		},
+		"P9~3": {
+			"perspective": "mert",
+			"art": "old_room",
+			"speaker": "03:00",
+			"type": "text",
+			"text": "Telefon masada, yüzüstü. Saat 04:10'u geçince çevirir, her gece. Kimse bilmiyor.",
+			"next": "K0",
+			"doc": "P9"
+		},
+		"K0": {
+			"type": "chapter",
+			"perspective": "mert",
+			"title": "BİR HAFTA SONRA",
+			"text": "Perşembe",
+			"next": "K1",
+			"doc": "K0"
+		},
+		"K1": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "21:50",
+			"type": "text",
+			"text": [
+				"Kaan görüntülü arıyor. Arkasında stüdyonun mor ışıkları var.",
+				"— Abi, kapının arkasına bir şey koy artık. Ne olursa. Bir oda, bir koridor, bir kedi."
+			],
+			"next": "K1~2",
+			"doc": "K1"
+		},
+		"K1~2": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "21:50",
+			"type": "text",
+			"text": [
+				"— Koyacağım.",
+				"— Üç yıldır koyacaksın.",
+				"Kapatınca Mert ekrandaki kapıya bakar. Aklına bir şey gelir: kapının arkasında yine aynı lobi. Ama masada o yok.",
+				"Defterine yazar: masada başka biri."
+			],
+			"next": "K2",
+			"doc": "K1"
+		},
+		"K2": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": [
+				"Yazmaya başlar. İlk defa bir şey akıyor.",
+				"Masa. Lamba. Yeni bir resepsiyonist ve onun ilk gecesi.",
+				"Saat 22:50 olur. Mert fark etmez.",
+				"Saat 23:20 olur. Fark eder."
+			],
+			"next": "K3",
+			"doc": "K2"
+		},
+		"K3": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "card",
+			"text": [
+				"Vardiya 23:00'te başladı. Nuri Bey masada, paltosu üstünde, bekliyor.",
+				"Telefon şarjda. Kask kapının yanında."
+			],
+			"left": {
+				"label": "Kask, anahtar, kapı",
+				"next": "K4"
+			},
+			"right": {
+				"label": "Nuri Bey'e yaz",
+				"next": "K3a",
+				"set": {
+					"k_texted": true
+				}
+			},
+			"doc": "K3"
+		},
+		"K3a": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": [
+				"MERT: Geliyorum abi, on beş dakika. Kusura bakma.",
+				"NURİ: Yavaş gel.",
+				"Mert kaskı alır."
+			],
+			"next": "K4",
+			"doc": "K3a"
+		},
+		"K4": {
+			"perspective": "mert",
+			"art": "red_light",
+			"type": "interlude",
+			"beats": [
+				"Islak asfalt. Otogarın ışıkları.",
+				"Kavşakta ışık sarı.",
+				"Geçerim, der Mert. Gaz verir.",
+				"Soldan bir far. Çok yakın."
+			],
+			"sfx": "horn",
+			"next": "K5",
+			"doc": "K4"
+		},
+		"K5": {
+			"perspective": "mert",
+			"art": "red_light",
+			"speaker": "Kavşak",
+			"type": "text",
+			"text": [
+				"Her şey durur.",
+				"Farın ışığı. Havada asılı kalmış yağmur. Kaldırımdan yola ilk adımını atmış, elinde zarf tutan bir kadın.",
+				"Direksiyona eğilmiş yaşlı bir adam. Perşembe amcası."
+			],
+			"next": "K5~hub",
+			"doc": "K5"
+		},
+		"K5~hub": {
+			"perspective": "mert",
+			"art": "red_light",
+			"speaker": "Kavşak",
+			"type": "hub",
+			"text": [
+				"Kavşağın ortasında üç kapı var.",
+				{
+					"text": "A · FREN: Mert frene basar. Zamanında.",
+					"if": {
+						"a_done": false
+					}
+				},
+				{
+					"text": "B · EKRAN: Mert frene basar. Geç. Sonra bir yatak, bir ekran.",
+					"if": {
+						"b_done": false
+					}
+				},
+				{
+					"text": "C · EV: Mert frene basar. Geç. Sonra bir yatak, bir pencere.",
+					"if": {
+						"c_done": false
+					}
+				}
+			],
+			"options": [
+				{
+					"label": "FREN",
+					"if": {
+						"a_done": false
+					},
+					"next": "A0"
+				},
+				{
+					"label": "EKRAN",
+					"if": {
+						"b_done": false
+					},
+					"next": "B0"
+				},
+				{
+					"label": "EV",
+					"if": {
+						"c_done": false
+					},
+					"next": "C0"
+				}
+			],
+			"next": "F0",
+			"doc": "K5"
+		},
+		"A0": {
+			"type": "chapter",
+			"perspective": "mert",
+			"title": "A · FREN",
+			"text": "Kaza olmadı.",
+			"next": "A1",
+			"doc": "A0"
+		},
+		"A1": {
+			"perspective": "mert",
+			"art": "red_light",
+			"speaker": "23:40",
+			"type": "text",
+			"text": [
+				"Lastikler bağırır. Scooter yan yatar ama düşmez.",
+				"Arabanın tamponu Mert'in dizinden bir karış ötede durur.",
+				"Silecekler çalışıyor. Başka hiçbir şey çalışmıyor.",
+				"Kapı açılır. Perşembe amcası eliyle kaportaya dayanarak iner.",
+				"— Görmedim seni evlat. Vallahi görmedim."
+			],
+			"next": "A2",
+			"doc": "A1"
+		},
+		"A2": {
+			"perspective": "mert",
+			"art": "red_light",
+			"type": "card",
+			"text": [
+				"Adamın elleri titriyor. Anahtar hâlâ elinde.",
+				{
+					"text": "Mert bir hafta önceki çayı hatırlar: bardağı bulmak için sehpanın üstünde gezinen el.",
+					"if": {
+						"p_tea": true
+					}
+				},
+				{
+					"text": "Adam arabanın kapısını bulmak için elini iki kez uzatır.",
+					"if": {
+						"p_tea": false
+					}
+				}
+			],
+			"left": {
+				"label": "\"Bir şey olmadı amca. İyi geceler.\"",
+				"next": "A3b"
+			},
+			"right": {
+				"label": "\"Gözleriniz görmüyor, değil mi? Taksi çağırayım.\"",
+				"next": "A3a",
+				"set": {
+					"a_taxi": true
+				},
+				"variants": [
+					{
+						"if": {
+							"p_tea": false
+						},
+						"label": "\"Arabayı bırakın. Taksi çağırayım.\""
+					}
+				]
+			},
+			"doc": "A2"
+		},
+		"A3a": {
+			"perspective": "mert",
+			"art": "red_light",
+			"type": "text",
+			"text": [
+				"Taksi gelir. Adam binmeden anahtarı Mert'in avucuna bırakır.",
+				"— Nuri'ye ver. Ben sonra alırım.",
+				"Gelip almayacak. Araba bir hafta sonra satılacak.",
+				"Yola bir adım atmış bir kadın, zarfını göğsüne bastırmış duruyor. Taksi gidince kaldırıma geri çıkar ve yürür."
+			],
+			"next": "A4",
+			"doc": "A3a"
+		},
+		"A3b": {
+			"perspective": "mert",
+			"art": "red_light",
+			"type": "text",
+			"text": "Adam arabasına biner. Dikkatle, çok dikkatle uzaklaşır.",
+			"next": "A3b~2",
+			"doc": "A3b"
+		},
+		"A3b~2": {
+			"perspective": "mert",
+			"art": "red_light",
+			"type": "text",
+			"text": [
+				"Mert scooterı kaldırıma çeker. Dizleri ancak şimdi titremeye başlar.",
+				"Kaldırımın kenarında bir kadın, elini ağzına götürmüş. Diğer elinde bir zarf.",
+				"Mert ona bakınca kadın başını çevirir. Karşıya geçmez."
+			],
+			"next": "A4",
+			"doc": "A3b"
+		},
+		"A4": {
+			"perspective": "mert",
+			"art": "old_room",
+			"speaker": "Lobi, 00:05",
+			"type": "text",
+			"text": [
+				"Nuri Bey bir şey sormaz. Mert'in yüzüne bakar, çaydanlığı ocağa koyar.",
+				{
+					"text": "— Yavaş gel dedim ben sana.",
+					"if": {
+						"k_texted": true
+					}
+				},
+				{
+					"text": "— Geç kalacaksan haber ver. Merak ediyorum.",
+					"if": {
+						"k_texted": false
+					}
+				},
+				"Kapıda durur."
+			],
+			"next": "A4~2",
+			"doc": "A4"
+		},
+		"A4~2": {
+			"perspective": "mert",
+			"art": "old_room",
+			"speaker": "Lobi, 00:05",
+			"type": "text",
+			"text": [
+				"— Selim iyi mi?",
+				"— Kim?",
+				"— Koltuktaki.",
+				"Mert dört yıl sonra ilk defa adamın adını duyar.",
+				"— İyi."
+			],
+			"next": "A5",
+			"doc": "A4"
+		},
+		"A5": {
+			"type": "chapter",
+			"perspective": "selim",
+			"title": "SELİM",
+			"text": "Birinci hafta, perşembe",
+			"next": "A5~2",
+			"doc": "A5"
+		},
+		"A5~2": {
+			"perspective": "selim",
+			"art": "home_inside",
+			"speaker": "Birinci hafta, perşembe",
+			"type": "text",
+			"text": [
+				"Altmış bir yaşında. Yirmi bir yıldır her perşembe buradaydı. Yalnızca bir kez geç kalmıştı.",
+				{
+					"text": "Otobüs 19:40'ta otogara girer. Otuz yıl otobüs kullandı; ilk defa yolcu. Kucağındaki kitabın ilk cümlesini içinden söyler: Gece treni her istasyonda bir dakika durur.",
+					"if": {
+						"a_taxi": true
+					}
+				},
+				{
+					"text": "Arabayı otelin arkasına geri geri park ederken bir şey çarpar: önce metal, sonra cam. Bir direk. Sol elinden kan sızar. Mendili bastırır. Kimse görmedi.",
+					"if": {
+						"a_taxi": false
+					}
+				}
+			],
+			"next": "A6",
+			"doc": "A5"
+		},
+		"A6": {
+			"perspective": "selim",
+			"art": "old_room",
+			"speaker": "Lobi, 23:40",
+			"type": "text",
+			"text": [
+				{
+					"text": "Adam kalkar. Döner kapıdan çıkınca bu sefer arabaya değil, karşıya, durağa yürür.",
+					"if": {
+						"a_taxi": true
+					}
+				},
+				{
+					"text": "Durakta bir kadın var. Adam yanında durur. Aralarında bir kişilik boşluk. 74 gelir. Adam biner. Kadın binmez.",
+					"if": {
+						"a_taxi": true
+					}
+				},
+				{
+					"text": "Adam kalkarken sol elini cebinden çıkarmaz.",
+					"if": {
+						"a_taxi": false
+					}
+				},
+				{
+					"text": "— Elinize ne oldu?",
+					"if": {
+						"a_taxi": false
+					}
+				},
+				{
+					"text": "— Kapıya sıkıştı.",
+					"if": {
+						"a_taxi": false
+					}
+				},
+				{
+					"text": "Pencereden bakınca arabanın arka lambasının kırık olduğu görünüyor.",
+					"if": {
+						"a_taxi": false
+					}
+				}
+			],
+			"next": "A7",
+			"doc": "A6"
+		},
+		"A7": {
+			"type": "chapter",
+			"perspective": "derya",
+			"title": "DERYA",
+			"text": [
+				"İkinci hafta, salı",
+				"Yirmi yedi yaşında. Gündüz Yıldız Bank'ın tahsilat hattında çalışıyor. Ekibi Otogar şubesinin müşterilerini arıyor: esnaf, şoförler, otel çalışanları.",
+				"Gece bir yayınevi için deneme çevirisi yapıyor: bir polisiyenin ilk otuz sayfası, altıncı haftanın cumasına kadar. Kabul edilirse ilk kitabı olacak.",
+				"Dün gece sekizinci sayfada uyuyakaldı.",
+				"Saat 16:20. Bugünkü 140. arama."
+			],
+			"next": "A8",
+			"doc": "A7"
+		},
+		"A8": {
+			"perspective": "derya",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"Ekranda bir sonraki isim belirir.",
+				"KILIÇ, DERYA. Gecikme: 94 gün. Tutar: 7.812,40 TL.",
+				"Kendi adı.",
+				"Kulaklıkta hat sinyali bekliyor. Yan masada Ece mandalina soyuyor. Kimse bakmıyor."
+			],
+			"next": "A9",
+			"doc": "A8"
+		},
+		"A9": {
+			"perspective": "derya",
+			"art": "phone_table",
+			"type": "card",
+			"text": "Sistem, bu numarayı atlamak için bir gerekçe istiyor.",
+			"left": {
+				"label": "\"Ulaşılamadı\" yaz",
+				"next": "A9b"
+			},
+			"right": {
+				"label": "Banu Hanım'a git",
+				"next": "A9a",
+				"set": {
+					"d_a_told": true
+				}
+			},
+			"doc": "A9"
+		},
+		"A9a": {
+			"perspective": "derya",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"Banu Hanım dosyaya bakar, sonra Derya'ya.",
+				"— Kendi personel kredin mi bu?"
+			],
+			"next": "A9a~2",
+			"doc": "A9a"
+		},
+		"A9a~2": {
+			"perspective": "derya",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"— Annemin dişleri için. Bir de kira.",
+				"— Annen biliyor mu?",
+				"— Hallettim dedim.",
+				"Banu Hanım bir süre susar. Sonra dosyayı kendi listesine aktarır.",
+				"— Yapılandırma dilekçesi yaz. Bugün."
+			],
+			"next": "A10",
+			"doc": "A9a"
+		},
+		"A9b": {
+			"perspective": "derya",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"Derya \"Ulaşılamadı\" yazar.",
+				"Bir bakıma doğru da."
+			],
+			"next": "A10",
+			"doc": "A9b"
+		},
+		"A10": {
+			"perspective": "derya",
+			"art": "phone_table",
+			"speaker": "16:31",
+			"type": "text",
+			"text": [
+				"Bir sonraki isim:",
+				"AYDIN, MERT. Kredi kartı. Gecikme: 34 gün. 22.400 TL. İşyeri: Lale Turizm."
+			],
+			"next": "A10~2",
+			"doc": "A10"
+		},
+		"A10~2": {
+			"perspective": "derya",
+			"art": "phone_table",
+			"speaker": "16:31",
+			"type": "text",
+			"text": [
+				"Lale. Bir yıldır karşısındaki durakta beklediği otel.",
+				"Telefon uzun çalar. Sonra uykulu bir erkek sesi:",
+				"— Efendim?"
+			],
+			"next": "A11",
+			"doc": "A10"
+		},
+		"A11": {
+			"perspective": "derya",
+			"art": "phone_table",
+			"type": "card",
+			"text": [
+				"Gündüz uyuyan biri. Gece çalışanlar böyle açar; Derya bunu bilir.",
+				"Ekrandaki senaryo: Yasal takip sürecinin başlayacağını hatırlatırız."
+			],
+			"left": {
+				"label": "\"Size bir şey söyleyeyim: yapılandırma diye bir şey var.\"",
+				"next": "A11a",
+				"set": {
+					"d_a_helped": true
+				},
+				"variants": [
+					{
+						"if": {
+							"d_a_told": true
+						},
+						"label": "\"Yapılandırma hakkınız var. Ben de bugün dilekçe verdim.\""
+					}
+				]
+			},
+			"right": {
+				"label": "Senaryoyu oku",
+				"next": "A11b"
+			},
+			"doc": [
+				"A10",
+				"A11"
+			],
+			"speaker": "16:31"
+		},
+		"A11a": {
+			"perspective": "derya",
+			"art": "phone_table",
+			"type": "text",
+			"text": "— Şubeye gidin, kart borcunu taksitli krediye çevirsinler. Onay birkaç gün sürer; ilk taksit üç ay sonra başlar. Bunu size ben söylemedim.",
+			"next": "A11a~2",
+			"doc": "A11a"
+		},
+		"A11a~2": {
+			"perspective": "derya",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"Hattın öbür ucunda uzun bir sessizlik.",
+				"— Sağ olun. Adınız ne?",
+				"— Derya.",
+				"Hat kapanır. Derya bir sonraki ismi açmadan önce bir dakika bekler.",
+				"Sistem bunu \"mola\" diye kaydeder."
+			],
+			"next": "A12",
+			"doc": "A11a"
+		},
+		"A11b": {
+			"perspective": "derya",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"— Ödemenizin gecikmesi hâlinde yasal takip sürecinin başlayacağını hatırlatırız.",
+				"— Biliyorum, der ses. Biliyorum.",
+				"Hat kapanır.",
+				"Derya bir sonraki ismi açar. Sesi hiç değişmez. Bunu iyi yapıyor; iyi yapmasından nefret ediyor."
+			],
+			"next": "A12",
+			"doc": "A11b"
+		},
+		"A12": {
+			"type": "chapter",
+			"perspective": "mert",
+			"title": "MERT",
+			"text": [
+				"Üçüncü hafta, pazartesi, 13:00",
+				"Mert uyuyor. Telefon üçüncü kez çalınca açar.",
+				"— Abi, annen aradı beni.",
+				"— Seni mi? Nereden..."
+			],
+			"next": "A12~2",
+			"doc": "A12"
+		},
+		"A12~2": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"speaker": "Üçüncü hafta, pazartesi, 13:00",
+			"type": "text",
+			"text": [
+				"— Üniversitedeki numaram duruyormuş. Sana ulaşamıyormuş. Haftaya pazartesi ameliyat oluyormuş. Küçükmüş. Sana söylememi istemedi.",
+				{
+					"text": "Kadın şeyleri işte. Önemli değil demişti.",
+					"if": {
+						"p_answered": true
+					}
+				},
+				{
+					"text": "Ekranda on bir cevapsız arama. Hepsi ANNEM.",
+					"if": {
+						"p_answered": false
+					}
+				}
+			],
+			"next": "A13",
+			"doc": "A12"
+		},
+		"A13": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"type": "card",
+			"text": [
+				"Ameliyat pazartesi sabahı, Eskişehir'de. Pazar ve pazartesi geceleri vardiya var.",
+				{
+					"text": "Geçen çarşamba şubeye gitti; cuma onay geldi. Bu ay ödeme yok, maaşın tamamı elinde. Bilet parası var.",
+					"if": {
+						"d_a_helped": true
+					}
+				},
+				{
+					"text": "Kart bloke. Bilet için Nuri Bey'den avans istemesi gerekecek. Avans istemek, izin istemekten zor.",
+					"if": {
+						"d_a_helped": false
+					}
+				}
+			],
+			"left": {
+				"label": "Nuri Bey'den izin iste",
+				"next": "A13a",
+				"set": {
+					"a_went": true
+				}
+			},
+			"right": {
+				"label": "Ara, para gönder",
+				"next": "A13b"
+			},
+			"doc": "A13"
+		},
+		"A13a": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": [
+				{
+					"text": "Nuri Bey \"Git,\" der. Avansı da sormadan uzatır.",
+					"variants": [
+						{
+							"if": {
+								"d_a_helped": true
+							},
+							"text": "Nuri Bey \"Git,\" der."
+						}
+					]
+				}
+			],
+			"next": "A14",
+			"doc": "A13a"
+		},
+		"A13b": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"Mert annesine para gönderir. Açıklamaya \"geçmiş olsun\" yazar, siler, \"annecim\" yazar.",
+				"Pazartesi sabah dokuzda arar; açılmaz. On birde Kaan yazar: Çıktı. İyi. Uyuyor.",
+				"O gece Mert telefonu masaya ekranı yukarı bakacak şekilde koyar. 04:10'da bile.",
+				"Dört yılda ilk defa."
+			],
+			"next": "A15",
+			"doc": "A13b"
+		},
+		"A14": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "card",
+			"text": [
+				"İki gece masada kendisi oturur.",
+				"Ameliyattan sonra Mert yatağın ucunda. Annesi narkozdan yarı uyanık, gözleri kapalı:",
+				"— Baban öldüğü gece... sen İstanbul'daydın. Otobüs bulamamıştın.",
+				"Bir soru değil. Bir cümle. Ama sonunda bir boşluk var."
+			],
+			"left": {
+				"label": "\"İstanbul'daydım anne.\"",
+				"next": "A14b"
+			},
+			"right": {
+				"label": "\"Üç saat ötedeydim. Bir otelin masasında. Telefon yüzüstüydü.\"",
+				"next": "A14a",
+				"set": {
+					"a_truth": true
+				}
+			},
+			"doc": [
+				"A13a",
+				"A14"
+			]
+		},
+		"A14a": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": [
+				"Annesi gözlerini açmaz.",
+				"Battaniyenin üstündeki eli, oğlunun eline doğru bir parmak kayar. Orada durur.",
+				"Sabah hiçbir şey hatırlamaz.",
+				"Ya da hatırlamadığını söyler. Mert bunu hiçbir zaman kesin bilemeyecek."
+			],
+			"next": "A15",
+			"doc": "A14a"
+		},
+		"A14b": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": [
+				"— İstanbul'daydım anne.",
+				"Annesi başını sallar, uyur.",
+				"Mert pencereye bakar. Üç yıldır aynı cümle. Her seferinde biraz daha kolay çıkıyor.",
+				"Kolay çıkması onu korkutuyor."
+			],
+			"next": "A15",
+			"doc": "A14b"
+		},
+		"A15~y": {
+			"perspective": "mert",
+			"art": "old_room",
+			"speaker": "Üçüncü hafta, perşembe, 23:40",
+			"type": "text",
+			"text": [
+				"Adam bu gece de otobüsle gelir. 214 boş mu? Boş. İyi.",
+				"23:40'ta durağa yürür. Kadın orada. Aynı direk, aralarında bir kişilik boşluk.",
+				"Mert pencereden bakar. Neden gözünü alamadığını bilmez."
+			],
+			"next": "A18",
+			"doc": "A15"
+		},
+		"A15~n": {
+			"perspective": "mert",
+			"art": "old_room",
+			"speaker": "Üçüncü hafta, perşembe, 23:40",
+			"type": "text",
+			"text": [
+				"Adam bu gece paltosunu hiç çıkarmamış. Sol elinde sargı.",
+				"Masaya gelir, kitabı bırakır: kapağında bir ayı ve bir tren."
+			],
+			"next": "A15~n~2",
+			"doc": "A15"
+		},
+		"A15~n~2": {
+			"perspective": "mert",
+			"art": "old_room",
+			"speaker": "Üçüncü hafta, perşembe, 23:40",
+			"type": "text",
+			"text": [
+				"— Sinop'a gidiyorum. Gözler artık... Okuyamıyorum bile. Ezberledim ama.",
+				"— Gelirse verirsiniz.",
+				"— Kim gelirse?",
+				"— Gelen."
+			],
+			"next": "A16",
+			"doc": "A15"
+		},
+		"A15": {
+			"type": "branch",
+			"doc": "A15",
+			"cases": [
+				{
+					"if": {
+						"a_taxi": true
+					},
+					"next": "A15~y"
+				}
+			],
+			"next": "A15~n"
+		},
+		"A16": {
+			"perspective": "mert",
+			"art": "drawer",
+			"speaker": "03:00",
+			"type": "text",
+			"text": [
+				"Mert kitabı açar. İlk sayfada eski bir mürekkep:",
+				"Derya'ya, altı yaşına. Babası."
+			],
+			"next": "A16~2",
+			"doc": "A16"
+		},
+		"A16~2": {
+			"perspective": "mert",
+			"art": "drawer",
+			"speaker": "03:00",
+			"type": "text",
+			"text": [
+				"İlk cümle: Gece treni her istasyonda bir dakika durur. Ayıcık her seferinde inip inmemeye karar verir.",
+				"Son sayfada titrek bir numara: 0368...",
+				{
+					"text": "Geçen hafta bankadan arayan kadın da \"Derya\" demişti. Yaygın bir ad.",
+					"if": {
+						"d_a_helped": true
+					}
+				},
+				{
+					"text": "Mert hiçbir Derya tanımıyor.",
+					"if": {
+						"d_a_helped": false
+					}
+				}
+			],
+			"next": "A17",
+			"doc": "A16"
+		},
+		"A17": {
+			"perspective": "mert",
+			"art": "empty_street",
+			"speaker": "Dördüncü hafta, perşembe, 23:40",
+			"type": "card",
+			"text": [
+				"Koltuk boş. Adam artık gelmiyor.",
+				"Durakta yine o kadın var. Dört hafta önce kavşakta elini ağzına götüren kadın.",
+				"Otobüsleri birer birer kaçırıyor.",
+				"Kitap çekmecede."
+			],
+			"left": {
+				"label": "Kitap çekmecede kalsın",
+				"next": "A17b"
+			},
+			"right": {
+				"label": "Kitabı karşıya götür",
+				"next": "A17a",
+				"set": {
+					"a_book": true
+				}
+			},
+			"doc": "A17"
+		},
+		"A17a": {
+			"perspective": "mert",
+			"art": "empty_street",
+			"type": "text",
+			"text": [
+				"Mert yolun karşısına geçer. Kadın bir adım geri çekilir.",
+				"— Pardon. Siz Derya mısınız?",
+				{
+					"text": "Kadın bir an duraksar. Ses tanıdık. Lale Turizm, diye geçer aklından; sonra geçer.",
+					"if": {
+						"d_a_helped": true
+					}
+				}
+			],
+			"next": "A17a~2",
+			"doc": "A17a"
+		},
+		"A17a~2": {
+			"perspective": "mert",
+			"art": "empty_street",
+			"type": "text",
+			"text": [
+				"Mert kitabı uzatır.",
+				"— Koltuktaki amca bıraktı. \"Gelirse verirsiniz,\" dedi.",
+				"Kadın önce almaz. Sonra alır. 74 gelir; bu sefer biner."
+			],
+			"next": "A18",
+			"doc": "A17a"
+		},
+		"A17b": {
+			"perspective": "mert",
+			"art": "empty_street",
+			"type": "text",
+			"text": [
+				"Kitap çekmecede, faturaların altında kalır.",
+				"Kadın 23:44 otobüsüne binmez. Kaldırımda durup otele bakar."
+			],
+			"next": "A18",
+			"doc": "A17b"
+		},
+		"A18": {
+			"type": "chapter",
+			"perspective": "derya",
+			"title": "DERYA",
+			"text": "Dördüncü hafta, perşembe",
+			"next": "A18~2",
+			"doc": "A18"
+		},
+		"A18~br": {
+			"type": "branch",
+			"cases": [
+				{
+					"if": {
+						"a_taxi": true
+					},
+					"next": "A19-T"
+				},
+				{
+					"if": {
+						"a_book": true
+					},
+					"next": "A19-B"
+				}
+			],
+			"next": "A19-N"
+		},
+		"A18~2": {
+			"perspective": "derya",
+			"art": "empty_street",
+			"speaker": "Dördüncü hafta, perşembe",
+			"type": "text",
+			"text": [
+				{
+					"text": "Yapılandırma onaylandı. Annesine doğrusunu söyledi. Annesi bağırmadı, yalnızca \"Dekontları buldun demek,\" dedi. Çeviri yirminci sayfada.",
+					"if": {
+						"d_a_told": true
+					}
+				},
+				{
+					"text": "Çantasında ikinci ihtarname var. Çeviri on ikinci sayfada; artık geceleri uyuyamıyor.",
+					"if": {
+						"d_a_told": false
+					}
+				},
+				{
+					"text": "Dört perşembedir babası yanında duruyor. Kokusu hâlâ aynı: kolonya ve mazot. Yüzüne bakıyor ama onu görmüyor.",
+					"if": {
+						"a_taxi": true
+					}
+				},
+				{
+					"text": "Otobüste kitabı açar. Kendi adı, babasının el yazısı.",
+					"if": {
+						"a_book": true
+					}
+				},
+				{
+					"text": "Bu perşembe koltuk boş. Yirmi bir yıldır ilk defa.",
+					"if": {
+						"a_taxi": false,
+						"a_book": false
+					}
+				}
+			],
+			"next": "A18~br",
+			"doc": "A18"
+		},
+		"A19-T": {
+			"perspective": "derya",
+			"art": "empty_street",
+			"type": "card",
+			"text": [
+				"— Kızım, gelen 74 mü? Göremedim.",
+				"Kızım. Herkese böyle diyor."
+			],
+			"left": {
+				"label": "\"Evet, 74.\"",
+				"next": "A19-Tb"
+			},
+			"right": {
+				"label": "\"Baba. Benim, Derya.\"",
+				"next": "A19-Ta",
+				"set": {
+					"d_a_named": true
+				}
+			},
+			"doc": "A19-T"
+		},
+		"A19-N": {
+			"perspective": "derya",
+			"art": "drawer",
+			"type": "card",
+			"text": [
+				"İçeride genç bir resepsiyonist.",
+				"Yirmi bir yıldır o kapıdan girmedi."
+			],
+			"left": {
+				"label": "Eve dön",
+				"next": "A19-Nb"
+			},
+			"right": {
+				"label": "İçeri gir, sor",
+				"next": "A19-Na",
+				"set": {
+					"d_a_asked": true
+				}
+			},
+			"doc": "A19-N"
+		},
+		"A19-B": {
+			"perspective": "derya",
+			"art": "letter",
+			"type": "card",
+			"text": "Gece yarısı. Kitabın son sayfası. Titrek bir el yazısıyla bir numara: 0368...",
+			"left": {
+				"label": "Ara",
+				"next": "A19-Ba",
+				"set": {
+					"d_a_called": true
+				}
+			},
+			"right": {
+				"label": "Kaydet, arama",
+				"next": "A19-Bb"
+			},
+			"doc": "A19-B"
+		},
+		"A19-Ta": {
+			"perspective": "derya",
+			"art": "empty_street",
+			"type": "text",
+			"text": [
+				"Adam kımıldamaz. Otobüs gelir, gider.",
+				"— Derya?"
+			],
+			"next": "A19-Ta~2",
+			"doc": "A19-Ta"
+		},
+		"A19-Ta~2": {
+			"perspective": "derya",
+			"art": "empty_street",
+			"type": "text",
+			"text": [
+				"Eli havada kalır; sonunda kızının omzunu bulur.",
+				"— O gün geldim. Saat ondaydı. Lobi boştu.",
+				"— Biliyorum. İçmiştin.",
+				"— İçmiştim.",
+				"Başka bir şey söylemez: ne bir neden, ne bir özür. Derya şaşırır. Tam istediği buymuş.",
+				"Sonraki otobüs 00:25'te. İkisi de binmez."
+			],
+			"next": "A20",
+			"doc": "A19-Ta"
+		},
+		"A19-Tb": {
+			"perspective": "derya",
+			"art": "empty_street",
+			"type": "text",
+			"text": "— Evet, 74.",
+			"next": "A19-Tb~2",
+			"doc": "A19-Tb"
+		},
+		"A19-Tb~2": {
+			"perspective": "derya",
+			"art": "empty_street",
+			"type": "text",
+			"text": [
+				"Adam teşekkür eder, biner. Pencereye değil, önüne bakıyor.",
+				"Derya otobüs köşeyi dönene kadar bekler.",
+				"Haftaya da gelecek. Haftaya söyleyecek.",
+				"Belki."
+			],
+			"next": "A20",
+			"doc": "A19-Tb"
+		},
+		"A19-Na": {
+			"perspective": "derya",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"Masadaki genç adam başını kaldırır.",
+				"— Pencerenin yanındaki koltukta bir amca otururdu. Perşembeleri.",
+				"Adam bir süre ona bakar. Sonra çekmeceyi açar.",
+				"— Sinop'a gitti. Bunu bıraktı. \"Gelirse verirsiniz,\" dedi.",
+				"Faturaların altından bir ayı ve bir tren çıkar."
+			],
+			"next": "A19-B",
+			"doc": "A19-Na"
+		},
+		"A19-Nb": {
+			"perspective": "derya",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"Derya eve yürür. Bir sonraki perşembe gelmez, ondan sonraki de.",
+				"Kitap çekmecede, faturaların altında kalır."
+			],
+			"next": "A20",
+			"doc": "A19-Nb"
+		},
+		"A19-Ba": {
+			"perspective": "derya",
+			"art": "letter",
+			"type": "text",
+			"text": [
+				"Üçüncü çalışta bir kadın açar.",
+				"— Abim yattı. Kim arıyor?",
+				"— Kızı.",
+				"Bir kapı açılır. Çok yakından bir ses: \"Derya?\""
+			],
+			"next": "A19-Ba~2",
+			"doc": "A19-Ba"
+		},
+		"A19-Ba~2": {
+			"perspective": "derya",
+			"art": "letter",
+			"type": "text",
+			"text": [
+				"— Okul kapısı, der Derya. Dokuz yaşındaydım. \"Gitsin\" dedim.",
+				"— Hatırlıyorum.",
+				"— Özür dilerim.",
+				"— Sen mi? Ben o gün de içmiştim kızım. İyi ki dedin."
+			],
+			"next": "A20",
+			"doc": "A19-Ba"
+		},
+		"A19-Bb": {
+			"perspective": "derya",
+			"art": "letter",
+			"type": "text",
+			"text": [
+				"Numarayı telefonuna \"S.\" diye kaydeder.",
+				"Aramaz. Silmez de.",
+				"Bazı geceler o tek harfe bakıyor. Kayıtlı olması yetiyor gibi."
+			],
+			"next": "A20",
+			"doc": "A19-Bb"
+		},
+		"A20": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"speaker": "Beşinci hafta, perşembe",
+			"type": "card",
+			"text": [
+				"KAAN: Abi, gelecek cuma son gün. Bir şey söyleyeyim: Berlin'den teklif var. Fon çıkmazsa gidiyorum.",
+				"Lobi_son_SON'da hâlâ o üç satır var. Bir de kaza gecesi başlanmış yarım bir sahne: masada başka biri."
+			],
+			"left": {
+				"label": "\"Bu sefer de olmadı.\"",
+				"next": "A20b"
+			},
+			"right": {
+				"label": "Olduğu kadarını gönder",
+				"next": "A20a",
+				"set": {
+					"a_sent": true
+				}
+			},
+			"doc": "A20"
+		},
+		"A20a": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"type": "text",
+			"text": "Mert klasörü sıkıştırır: 4,2 MB. Üç yıl bu kadar tutuyor.",
+			"set": {
+				"a_done": true
+			},
+			"next": "A20a~2",
+			"doc": "A20a"
+		},
+		"A20a~2": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"Gönder.",
+				"KAAN: Geldi. Bakıyorum.",
+				"Gece ikide bir mesaj daha:",
+				"KAAN: Kapının arkasına ne koyacağını buldun mu?",
+				"Mert \"Hayır\" yazar. Silmez, gönderir."
+			],
+			"next": "K5~hub",
+			"doc": "A20a"
+		},
+		"A20b": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"Mert klasörü açar, kapatır.",
+				"KAAN: Tamam abi. Bora'yla giriyorum. Kızma.",
+				"Bora. Son iki maaşını kartından ödediği çocuk. Mert kızmaz.",
+				"Kızmamak, dört yıldır en iyi yaptığı şey."
+			],
+			"set": {
+				"a_done": true
+			},
+			"next": "K5~hub",
+			"doc": "A20b"
+		},
+		"B0": {
+			"type": "chapter",
+			"perspective": "mert",
+			"title": "B · EKRAN",
+			"text": "Kaza oldu.",
+			"next": "B1",
+			"doc": "B0"
+		},
+		"B1": {
+			"perspective": "mert",
+			"art": "red_light",
+			"type": "interlude",
+			"beats": [
+				"Islak asfalt yanağının altında. Bir far, yan yatmış.",
+				{
+					"text": "Biri koşarak geliyor. Nuri Bey; paltosu açık, ayağında terlikler.",
+					"if": {
+						"k_texted": true
+					}
+				},
+				{
+					"text": "— Kımıldama oğlum. Kımıldama.",
+					"if": {
+						"k_texted": true
+					}
+				},
+				{
+					"text": "Yanında asfaltta küçük, aynı boyda kâğıtlar. Biri onları toplamadan önce diz çöküyor; bir kadın.",
+					"if": {
+						"k_texted": false
+					}
+				},
+				{
+					"text": "— Seni bekleyen var mı? Kimi arayayım?",
+					"if": {
+						"k_texted": false
+					}
+				},
+				{
+					"text": "— Lale. İşe geç kaldım.",
+					"if": {
+						"k_texted": false
+					}
+				},
+				"Sonra siren."
+			],
+			"next": "B2",
+			"doc": "B1"
+		},
+		"B2": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "Hastane, cuma",
+			"type": "text",
+			"text": [
+				"Sol bacak, kaval kemiği. Altı hafta alçı.",
+				"Komodinde polis tutanağı: Karşı taraf: Selim Kılıç, 61. Alkol: yok. Beyan: \"Görmedim.\"",
+				"Perşembe amcası. Mert adını ilk defa bir tutanakta okuyor.",
+				{
+					"text": "Saat kaç diye sormuştu. Saat tam karşısındaydı.",
+					"if": {
+						"p_tea": true
+					}
+				}
+			],
+			"next": "B3",
+			"doc": "B2"
+		},
+		"B3": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "Ev, cumartesi",
+			"type": "text",
+			"text": "Telefonun ekranı kazada kırılmış; yenisi bir hafta sonra gelecek. Kimse ona ulaşamıyor, o da kimseye.",
+			"next": "B3~2",
+			"doc": "B3"
+		},
+		"B3~2": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "Ev, cumartesi",
+			"type": "text",
+			"text": [
+				"Altı hafta. Tavana bakar.",
+				"Sonra yatağın yanındaki laptopa. Açar.",
+				"Lobi_son_SON. Defterdeki satır: masada başka biri.",
+				"İlk satırı yazar. Sonra ikincisini."
+			],
+			"next": "B3b",
+			"doc": "B3"
+		},
+		"B3b": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"speaker": "Birinci hafta, cuma",
+			"type": "text",
+			"text": [
+				"Yeni telefon. İlk arayan annesi.",
+				"— Bacağım burkuldu anne. Merdivenden düştüm."
+			],
+			"next": "B3b~2",
+			"doc": "B3b"
+		},
+		"B3b~2": {
+			"perspective": "mert",
+			"art": "phone_table",
+			"speaker": "Birinci hafta, cuma",
+			"type": "text",
+			"text": [
+				"— Merdivenden.",
+				"— Uzaktan çalışıyorum zaten. Hatta... bir şey yapıyorum. Bir oyun. Bir lobi var, bir kapı var.",
+				"Bir saat anlatır. Annesi arada bir \"Hı\" der.",
+				"Sorulmayan her şeyi anlatır. Sorulan tek şeye yalan söylemiştir."
+			],
+			"next": "B4",
+			"doc": "B3b"
+		},
+		"B4": {
+			"type": "chapter",
+			"perspective": "gulten",
+			"title": "GÜLTEN",
+			"text": [
+				"Aynı gün, Eskişehir",
+				"Geçen cumartesi tanımadığı bir adam aradı: Nuri Bey, Otel Lale. Oğlunuz kazayı atlattı, hanımefendi. Bacağı kırık ama iyi. Masası onu bekliyor; dört yıldır bir gece aksatmadı.",
+				"Oğlu bugün \"Burkuldu, merdivenden\" dedi. Sonra bir saat bir oyun anlattı. Sesi yıllardır ilk defa canlı.",
+				"Gülten, Nuri Bey'in numarasını yazdığı kâğıdı çekmeceye koyar.",
+				"Gitmeyecek. Sesi iyi."
+			],
+			"next": "B5",
+			"doc": "B4"
+		},
+		"B5": {
+			"perspective": "gulten",
+			"art": "home_inside",
+			"speaker": "Birinci ve ikinci hafta",
+			"type": "text",
+			"text": [
+				"Mert her gün yazıyor. Kaan geceleri görüntülü bağlanıp çiziyor, Kuyruk günlerindeki gibi.",
+				"— Kapının arkasında ne var abi?"
+			],
+			"next": "B5~2",
+			"doc": "B5"
+		},
+		"B5~2": {
+			"perspective": "gulten",
+			"art": "home_inside",
+			"speaker": "Birinci ve ikinci hafta",
+			"type": "text",
+			"text": [
+				"— Masada başka biri. Kim olduğunu bilmiyorum.",
+				"— Git bak o zaman. Gerçek bir lobi lazım: gece, ses kaydı, fotoğraf.",
+				"Mert alçıya bakar.",
+				"— Bakarız."
+			],
+			"next": "B6",
+			"doc": "B5"
+		},
+		"B6": {
+			"perspective": "gulten",
+			"art": "phone_table",
+			"speaker": "İkinci hafta, gece 02:00",
+			"type": "card",
+			"text": [
+				"Kod yüzlerce satırı buluyor. Kulaklıkta Kaan'ın gönderdiği müzik.",
+				"Telefon hoparlörde, annesi konuşuyor. Mert arada bir \"hı hı\" diyor.",
+				"— ...pazartesi... sabah yedide yatış... sen gelme, Nermin teyzen gelir..."
+			],
+			"left": {
+				"label": "\"Hı hı anne.\"",
+				"next": "B6b"
+			},
+			"right": {
+				"label": "Kulaklığı çıkar",
+				"next": "B6a",
+				"set": {
+					"b_heard": true
+				}
+			},
+			"doc": "B6"
+		},
+		"B6a": {
+			"perspective": "gulten",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"— Anne, dur. Ne pazartesisi?",
+				"Annesi bir süre susar."
+			],
+			"next": "B6a~2",
+			"doc": "B6a"
+		},
+		"B6a~2": {
+			"perspective": "gulten",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"— Küçük bir ameliyat. İki hafta sonra.",
+				{
+					"text": "— Tahlil?",
+					"if": {
+						"p_answered": true
+					}
+				},
+				{
+					"text": "— Tahlil.",
+					"if": {
+						"p_answered": true
+					}
+				},
+				{
+					"text": "— Ne zamandan beri biliyorsun?",
+					"if": {
+						"p_answered": false
+					}
+				},
+				{
+					"text": "— Bir süredir. Sen meşguldün.",
+					"if": {
+						"p_answered": false
+					}
+				},
+				"— Geleyim.",
+				"— O bacakla mı? Sen işine bak. Sesin iyi geliyor."
+			],
+			"next": "B7",
+			"doc": "B6a"
+		},
+		"B6b": {
+			"perspective": "gulten",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"— Tamam mı oğlum?",
+				"— Tamam anne.",
+				"Tam o anda bir hatayı çözer. Mutludur.",
+				"Neye \"tamam\" dediğini iki hafta sonra Nermin teyzesinin mesajından öğrenecek:",
+				"Annen ameliyattan çıktı, merak etme."
+			],
+			"next": "B7",
+			"doc": "B6b"
+		},
+		"B7": {
+			"type": "chapter",
+			"perspective": "selim",
+			"title": "SELİM",
+			"text": [
+				"Birinci hafta",
+				"Karakolda polis memuru genç ve kibar.",
+				"— Amca, şu levhayı okuyabilir misin?",
+				"Selim levhaya bakar: bir beyazlık, bir kırmızılık. Ehliyetini masaya bırakır, kimse istemeden.",
+				"Perşembe akşamı otobüsle gelir. On birde masaya bir kız geçer."
+			],
+			"next": "B7~2",
+			"doc": "B7"
+		},
+		"B7~2": {
+			"perspective": "selim",
+			"art": "home_inside",
+			"speaker": "Birinci hafta",
+			"type": "text",
+			"text": [
+				"— Çay ister misiniz?",
+				"Çay açık gelir. Selim koyu içer. Bir şey demez. İçer."
+			],
+			"next": "B8",
+			"doc": "B7"
+		},
+		"B8": {
+			"type": "chapter",
+			"perspective": "derya",
+			"title": "DERYA",
+			"text": "Kaza haftası",
+			"next": "B8~2",
+			"doc": "B8"
+		},
+		"B8~2": {
+			"perspective": "derya",
+			"art": "home_inside",
+			"speaker": "Kaza haftası",
+			"type": "text",
+			"text": [
+				"Üç taksiti gecikmiş bir kredi, yarım bir deneme çevirisi ve çantasında 162 dekont.",
+				{
+					"text": "Kaza gecesi yolun ortasında donup kalmıştı. Cumartesi aynı kaldırıma döndü. Otelin kapısında el yazısıyla bir ilan: GECE RESEPSİYONİSTİ ARANIYOR. ACİL.",
+					"if": {
+						"k_texted": true
+					}
+				},
+				{
+					"text": "Kaza gecesi kaldırımda diz çökmüş, dekontları asfalttan tek tek toplamıştı. Pazar günü çocuğu sormaya girdi. Masada üç gecedir uyumamış bir adam; tezgâhta el yazısıyla bir ilan.",
+					"if": {
+						"k_texted": false
+					}
+				}
+			],
+			"next": "B9",
+			"doc": "B8"
+		},
+		"B9": {
+			"perspective": "derya",
+			"art": "old_room",
+			"speaker": "Görüşme",
+			"type": "text",
+			"text": [
+				"— Gündüz ne iş yapıyorsun?",
+				"— Bankada. Tahsilat.",
+				"— Gündüz çalışan gece duramaz.",
+				"— Üç ay durur. Borcum var."
+			],
+			"next": "B9~2",
+			"doc": "B9"
+		},
+		"B9~2": {
+			"perspective": "derya",
+			"art": "old_room",
+			"speaker": "Görüşme",
+			"type": "text",
+			"text": [
+				"Nuri Bey kimliğine uzun bakar.",
+				"— Kılıç.",
+				"— Yaygın soyadı.",
+				"— Öyle. Perşembe istemezsin herhalde.",
+				"— Perşembe olur.",
+				"Bankaya söylemeyecek. İkinci iş yasak."
+			],
+			"next": "B9b",
+			"doc": "B9"
+		},
+		"B9b": {
+			"perspective": "derya",
+			"art": "old_room",
+			"speaker": "Birinci hafta, perşembe, 23:00",
+			"type": "text",
+			"text": [
+				"Gündüz bankada, gece burada. Haftada dört gece. Masa sessiz; çeviri gece ilerliyor.",
+				"Babası koltukta. Derya çayı sehpaya bırakır; babası bardağı arayarak bulur, iki eliyle tutar."
+			],
+			"next": "B9b~2",
+			"doc": "B9b"
+		},
+		"B9b~2": {
+			"perspective": "derya",
+			"art": "old_room",
+			"speaker": "Birinci hafta, perşembe, 23:00",
+			"type": "text",
+			"text": [
+				"— 214 boş mu kızım?",
+				"— Boş.",
+				"— İyi.",
+				"Derya masaya döner. Elleri titriyor."
+			],
+			"next": "B10",
+			"doc": "B9b"
+		},
+		"B10": {
+			"type": "chapter",
+			"perspective": "mert",
+			"title": "MERT",
+			"text": [
+				"Üçüncü hafta, perşembe, 22:30",
+				"Mert koltuk değnekleriyle otogarın dibine iner. Neden perşembe olduğunu bilmiyor. Belki biliyor.",
+				"Döner kapı. Masada bir kız; önünde bir roman, yanında el yazısıyla dolu bir defter. Yaka kartında: DERYA."
+			],
+			"next": "B10~2",
+			"doc": "B10"
+		},
+		"B10~2": {
+			"perspective": "mert",
+			"art": "old_room",
+			"speaker": "Üçüncü hafta, perşembe, 22:30",
+			"type": "text",
+			"text": [
+				{
+					"text": "— Bacağın... Pardon. Hoş geldiniz. Kaldırımdaki ses.",
+					"if": {
+						"k_texted": false
+					}
+				},
+				{
+					"text": "— Ben Mert. Burada çalışıyordum.",
+					"if": {
+						"k_texted": true
+					}
+				},
+				"Dört yıl uyuklayarak geçirdiği masada biri çalışıyor."
+			],
+			"next": "B11",
+			"doc": "B10"
+		},
+		"B11": {
+			"perspective": "mert",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"Koltukta perşembe amcası, değneklerin sesine başını çevirir.",
+				{
+					"text": "— Çayı getiren çocuk. Sen misin?",
+					"if": {
+						"p_tea": true
+					}
+				},
+				{
+					"text": "Adı tutanakta okumuştu. Şimdi sesini duyuyor.",
+					"if": {
+						"p_tea": false
+					}
+				},
+				"Selim zorlukla kalkar."
+			],
+			"next": "B11~2",
+			"doc": "B11"
+		},
+		"B11~2": {
+			"perspective": "mert",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"— Görmedim seni. Görmedim, ama çarptım. İkisi de doğru.",
+				"— Sarıda geçiyordum, der Mert sonunda. O da doğru.",
+				"Masanın arkasında Derya, elindeki kalemi bırakmayı unutmuş."
+			],
+			"next": "B12",
+			"doc": "B11"
+		},
+		"B12": {
+			"perspective": "mert",
+			"art": "old_room",
+			"speaker": "23:40",
+			"type": "text",
+			"text": [
+				"Selim masaya gelir, kitabı çıkarır. Açmadan ilk cümlesini söyler:",
+				"— \"Gece treni her istasyonda bir dakika durur.\" Okuyamıyorum artık. Ezberledim."
+			],
+			"next": "B12~2",
+			"doc": "B12"
+		},
+		"B12~2": {
+			"perspective": "mert",
+			"art": "old_room",
+			"speaker": "23:40",
+			"type": "text",
+			"text": [
+				"Kitabı kızının önüne koyar.",
+				"— Sinop'a gidiyorum kızım. Gelirse verirsiniz.",
+				"— Kim gelirse?",
+				"— Gelen.",
+				"Döner kapı döner."
+			],
+			"next": "B13",
+			"doc": "B12"
+		},
+		"B13": {
+			"perspective": "mert",
+			"art": "old_room",
+			"type": "card",
+			"text": [
+				"Kitap masada açık kalmış. İlk sayfada: Derya'ya, altı yaşına. Babası.",
+				"Mert yaka kartına bakar, sonra kızın yüzüne. Kız kitaba bakıyor ama dokunmuyor.",
+				"Pencereden durak görünüyor. Bir adam. 74'ün gelmesine dört dakika var."
+			],
+			"left": {
+				"label": "Fotoğrafı çek, sus",
+				"next": "B13b"
+			},
+			"right": {
+				"label": "\"Durakta. Daha gitmedi.\"",
+				"next": "B14",
+				"set": {
+					"b_told": true
+				}
+			},
+			"doc": "B13"
+		},
+		"B13b": {
+			"perspective": "mert",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"Mert lobinin fotoğrafını çeker: boş koltuk, döner kapı, masa ve masanın arkasında kitaba bakan kız.",
+				"Otobüs geçer. Kız başını kaldırmaz.",
+				"Fotoğrafı Kaan'a göndermez. Telefonunda kalır."
+			],
+			"next": "B14b",
+			"doc": "B13b"
+		},
+		"B14": {
+			"perspective": "derya",
+			"art": "empty_street",
+			"speaker": "Durak, 23:42",
+			"type": "card",
+			"text": [
+				"Derya ona bakar. \"Nereden biliyorsun?\" demez.",
+				"Kitabı ve çantasındaki zarfı alır, masayı bırakıp çıkar.",
+				"Durakta babası direğe yaslanmış, gelen otobüsün numarasını seçmeye çalışıyor."
+			],
+			"left": {
+				"label": "Yanında dur, hiçbir şey deme",
+				"next": "B14b"
+			},
+			"right": {
+				"label": "\"Baba.\"",
+				"next": "B14a",
+				"set": {
+					"d_b_named": true
+				}
+			},
+			"doc": "B14"
+		},
+		"B14a": {
+			"perspective": "derya",
+			"art": "empty_street",
+			"type": "text",
+			"text": [
+				"Adam döner.",
+				"— Masadaki kız... sendin.",
+				"— Üç haftadır. Bir de bunu buldum."
+			],
+			"next": "B14a~2",
+			"doc": "B14a"
+		},
+		"B14a~2": {
+			"perspective": "derya",
+			"art": "empty_street",
+			"type": "text",
+			"text": [
+				"Zarfı onun eline koyar. Adam kâğıtları parmaklarıyla sayar gibi yapar.",
+				"— Yüz altmış iki, der Derya. Hiçbiri eksik değil.",
+				"— Annen saklamış.",
+				"74 gelir, gider. Otele dönerler.",
+				"Mert, dört yıldır kimseye vermediği 214'ün anahtarını uzatır."
+			],
+			"next": "B15",
+			"doc": "B14a"
+		},
+		"B14b~2": {
+			"perspective": "derya",
+			"art": "letter",
+			"speaker": "03:00",
+			"type": "text",
+			"text": [
+				"Gece üçte kitabın son sayfasını açar:",
+				"Bu perşembe otelin önünde bir gence çarptım. Yirmi bir yıl önce de geç kalmıştım; içmiştim. Bu sefer ayıktım ama göremedim. Gidiyorum. Gelirsen bil ki her perşembe buradaydım. Sinop, 0368..."
+			],
+			"next": "B14b~3",
+			"doc": "B14b"
+		},
+		"B14b~3": {
+			"perspective": "derya",
+			"art": "letter",
+			"speaker": "03:00",
+			"type": "text",
+			"text": "Derya numarayı kâğıda yazar, yaka kartının arkasına koyar.",
+			"next": "B15",
+			"doc": "B14b"
+		},
+		"B14b~1": {
+			"perspective": "derya",
+			"art": "letter",
+			"speaker": "03:00",
+			"type": "text",
+			"text": [
+				{
+					"text": "Derya babasının yanında durur. 74 gelir. Kapı kapanmadan: \"Hayırlı nöbetler kızım.\"",
+					"if": {
+						"b_told": true
+					}
+				}
+			],
+			"next": "B14b~2",
+			"doc": "B14b"
+		},
+		"B14b": {
+			"type": "branch",
+			"doc": "B14b",
+			"cases": [
+				{
+					"if": {
+						"b_told": true
+					},
+					"next": "B14b~1"
+				}
+			],
+			"next": "B14b~2"
+		},
+		"B15": {
+			"type": "chapter",
+			"perspective": "mert",
+			"title": "MERT",
+			"text": [
+				"Dördüncü hafta, cumartesi",
+				"Kaan İstanbul'dan gelir, kanepede uyur. İki laptop, bir masa; Kuyruk günleri gibi.",
+				"Gece üçte Kaan ekrana bakmadan konuşur:",
+				"— Berlin'den teklif var. Fon çıkmazsa gidiyorum.",
+				"— Söylemedin."
+			],
+			"next": "B15~2",
+			"doc": "B15"
+		},
+		"B15~2": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "Dördüncü hafta, cumartesi",
+			"type": "text",
+			"text": [
+				"— Sen de söylemedin. Bora'nın son iki maaşını kartından ödemişsin. Bora anlattı.",
+				"Mert bir şey demez. Kod derleniyor."
+			],
+			"next": "B16",
+			"doc": "B15"
+		},
+		"B16": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "card",
+			"text": [
+				"Kaan telefonunu uzatır. Banka uygulaması açık.",
+				"— Yarısını ben yatırıyorum. Ben de oradaydım abi."
+			],
+			"left": {
+				"label": "\"Tamam.\"",
+				"next": "B16a",
+				"set": {
+					"b_shared": true
+				}
+			},
+			"right": {
+				"label": "\"Benim borcum.\"",
+				"next": "B16b"
+			},
+			"doc": "B16"
+		},
+		"B16a": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": [
+				"\"Tamam\" kelimesi ağzından zor çıkar.",
+				"Kaan butona basar.",
+				"Dört yıldır taşıdığı şeyin ucundan biri tutuyor.",
+				"Hafif geliyor. Utandıracak kadar hafif."
+			],
+			"next": "B17",
+			"doc": "B16a"
+		},
+		"B16b": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": [
+				"— Benim borcum.",
+				"Kaan telefonu cebine koyar.",
+				"— Tamam. Ama oyun ikimizin.",
+				"Mert başını sallar. Bunu kabul edebiliyor; parayı edemiyor."
+			],
+			"next": "B17",
+			"doc": "B16b"
+		},
+		"B17": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "Beşinci hafta",
+			"type": "card",
+			"text": [
+				"Lobi'nin ikinci bölümü neredeyse bitti: masada çeviri yapan bir resepsiyonist, koltukta yaşlı bir adam, bir çocuk kitabı.",
+				"Kaan görüntülü aramada ekranı uzun süre izler.",
+				"— Bu çok iyi. Nereden buldun?",
+				"Gerçek bir şeyi koyarsa oyun iyi olacak. Mert bunu biliyor. Bunu bilmek hoşuna gitmiyor."
+			],
+			"left": {
+				"label": "Kitabı çıkar. Onların.",
+				"next": "B17a",
+				"set": {
+					"b_left_out": true
+				}
+			},
+			"right": {
+				"label": "Kalsın, isimleri değiştir",
+				"next": "B17b",
+				"set": {
+					"b_used": true
+				}
+			},
+			"doc": "B17"
+		},
+		"B17a": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": [
+				"Mert kitabı, kızı ve adamı oyundan siler.",
+				"Kapının arkası yine boş kalır. Ama artık neden boş olduğunu biliyor.",
+				"KAAN: Olsun abi. Boş kapı da güzel. Gerçekten."
+			],
+			"next": "B18",
+			"doc": "B17a"
+		},
+		"B17b": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": [
+				"Resepsiyonistin adı Deniz olur, adamınki Sadık. Kitabın kapağında ayı yerine bir tilki.",
+				"KAAN: Tamam.",
+				"Kaan başka bir şey yazmaz. Mert bunun iyi bir işaret olduğunu bilir."
+			],
+			"next": "B18",
+			"doc": "B17b"
+		},
+		"B18": {
+			"perspective": "derya",
+			"art": "old_room",
+			"speaker": "Beşinci hafta",
+			"type": "text",
+			"text": "Aynı hafta iki zarf. Gece masasında erken biten denemeye yayınevinden: Kabul edilmiştir. Nuri Bey'den: kadrolu gece resepsiyonistliği.",
+			"next": "B18~2",
+			"doc": "B18"
+		},
+		"B18~2": {
+			"perspective": "derya",
+			"art": "old_room",
+			"speaker": "Beşinci hafta",
+			"type": "card",
+			"text": [
+				"— Mert dönmeyecek mi?",
+				"— Bacağını bilmem. Sen titizsin. Perşembeleri masa boş kalmasın.",
+				"Bankada amiri ikinci kez uyardı: Ekranın başında uyuyorsun.",
+				{
+					"text": "Pazar günleri Sinop'tan bir telefon geliyor.",
+					"if": {
+						"d_b_named": true
+					}
+				}
+			],
+			"left": {
+				"label": "\"Bankada kalıyorum.\"",
+				"next": "B18b"
+			},
+			"right": {
+				"label": "\"Kabul.\"",
+				"next": "B18a",
+				"set": {
+					"d_b_stayed": true
+				}
+			},
+			"doc": "B18"
+		},
+		"B18a": {
+			"perspective": "derya",
+			"art": "old_room",
+			"type": "text",
+			"text": "Banka maaşı daha yüksek. Kredi personel faizinden çıkacak, taksit büyüyecek. Hesapladı. Gece masası çeviriye yetiyor.",
+			"set": {
+				"b_done": true
+			},
+			"next": "B18a~2",
+			"doc": "B18a"
+		},
+		"B18a~2": {
+			"perspective": "derya",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"İmzalar.",
+				"Annesini arar: \"Bir otelde çalışıyorum. Gece. Bir de çevirmen oldum.\"",
+				"Annesi uzun süre susar. Sonra sorar:",
+				"— Hangi otel?"
+			],
+			"next": "K5~hub",
+			"doc": "B18a"
+		},
+		"B18b": {
+			"perspective": "derya",
+			"art": "door_inside",
+			"type": "text",
+			"text": [
+				"— Mert'in yeri.",
+				"Nuri Bey başını sallar. Çeviri öğle aralarında, otobüslerde sürecek."
+			],
+			"set": {
+				"b_done": true
+			},
+			"next": "B18b~2",
+			"doc": "B18b"
+		},
+		"B18b~2": {
+			"perspective": "derya",
+			"art": "door_inside",
+			"type": "text",
+			"text": [
+				"Son gece 214'ün kapısını açar. Kapının arkasında, kurşun kalemle: D 4. D 5. Altıncısı yok.",
+				"Kalemi çıkarır. Çizmez.",
+				"Kapıyı kapatır."
+			],
+			"next": "K5~hub",
+			"doc": "B18b"
+		},
+		"C0": {
+			"type": "chapter",
+			"perspective": "mert",
+			"title": "C · EV",
+			"text": "Kaza oldu.",
+			"next": "C1",
+			"doc": "C0"
+		},
+		"C1": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "interlude",
+			"beats": [
+				"Sol bacak, kaval kemiği. Altı hafta alçı.",
+				"Kaan İstanbul'dan gelmiş; onu taksiyle eve getirir. Telefonun ekranı kırılmış. Laptop çantası sırtındaydı; laptopun ekranı sağlam.",
+				"Mert çantayı kapının yanına koyar.",
+				"Açmaz."
+			],
+			"next": "C2",
+			"doc": "C1"
+		},
+		"C2": {
+			"perspective": "mert",
+			"art": "window_street",
+			"speaker": "Birinci hafta",
+			"type": "text",
+			"text": "Karşı apartmanın balkonunda bir kadın her sabah çamaşır asıyor. Mert saatleri onun çamaşırlarıyla sayıyor.",
+			"next": "C2~2",
+			"doc": "C2"
+		},
+		"C2~2": {
+			"perspective": "mert",
+			"art": "window_street",
+			"speaker": "Birinci hafta",
+			"type": "text",
+			"text": [
+				"Çanta kapının yanında duruyor.",
+				"Telefonun kırık ekranında Kaan'ın mesajları:",
+				"KAAN: Abi yazdın mı?",
+				"KAAN: Abi?",
+				"KAAN: Tamam, önce iyileş."
+			],
+			"next": "C2b",
+			"doc": "C2"
+		},
+		"C2b": {
+			"type": "chapter",
+			"perspective": "selim",
+			"title": "SELİM",
+			"text": [
+				"Birinci hafta, salı",
+				"Galerici arabanın etrafında dolanır.",
+				"— Sağ çamurluk ezik, far kırık. Kaza mı?",
+				"— Scooterlı bir gence çarptım. Ehliyetimi cuma günü karakolda bıraktım. Araba boşuna duruyor.",
+				"Galerici bir fiyat söyler. Selim pazarlık etmez."
+			],
+			"next": "C2b~2",
+			"doc": "C2b"
+		},
+		"C2b~2": {
+			"perspective": "selim",
+			"art": "empty_street",
+			"speaker": "Birinci hafta, salı",
+			"type": "text",
+			"text": "Perşembe akşamı otogara ilk kez otobüsle gelir. On birde masaya bir kız geçer. Çay açık gelir. Selim sesini çıkarmaz.",
+			"next": "C3",
+			"doc": "C2b"
+		},
+		"C3": {
+			"perspective": "selim",
+			"art": "phone_table",
+			"speaker": "Birinci hafta, cuma",
+			"type": "card",
+			"text": [
+				"Yeni telefon. İlk arayan annesi. Mert açar; başka yapacak işi yok. Bir saat konuşurlar. Sesi boş; bunu kendisi de duyuyor.",
+				"— Küçük bir kaza geçirdim anne. Bacak.",
+				"— Kaza nerede oldu oğlum?"
+			],
+			"left": {
+				"label": "\"Evin önünde.\"",
+				"next": "C3b"
+			},
+			"right": {
+				"label": "\"Otogarın orada.\"",
+				"next": "C3a",
+				"set": {
+					"c_half": true
+				}
+			},
+			"doc": "C3"
+		},
+		"C3a": {
+			"perspective": "selim",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"— Otogarın orada mı? Gece?",
+				"— İş... dönüşüydü.",
+				"Annesi bir süre susar.",
+				"— Geliyorum.",
+				"— Gelme anne."
+			],
+			"next": "C3c",
+			"doc": "C3a"
+		},
+		"C3b": {
+			"perspective": "selim",
+			"art": "phone_table",
+			"type": "text",
+			"text": [
+				"— Evin önünde. Bir araba.",
+				"— Evin önünde, der annesi. Tekrar eder gibi.",
+				"— Geliyorum.",
+				"— Gelme anne."
+			],
+			"next": "C3c",
+			"doc": "C3b"
+		},
+		"C3c": {
+			"type": "chapter",
+			"perspective": "derya",
+			"title": "DERYA",
+			"text": [
+				"Birinci hafta, cuma gecesi",
+				"İkinci vardiyası. Masada yarım bir deneme çevirisi, çantasında 162 dekont."
+			],
+			"next": "C3c~2",
+			"doc": "C3c"
+		},
+		"C3c~2": {
+			"perspective": "derya",
+			"art": "home_inside",
+			"speaker": "Birinci hafta, cuma gecesi",
+			"type": "text",
+			"text": [
+				{
+					"text": "İşi bir ilanla buldu: kaza gecesi yanına diz çöktüğü yaralıyı sormaya girdiği gün, tezgâhta.",
+					"variants": [
+						{
+							"if": {
+								"k_texted": true
+							},
+							"text": "İşi bir ilanla buldu: kazadan iki gün sonra, otelin kapısında."
+						}
+					]
+				}
+			],
+			"next": "C3c~3",
+			"doc": "C3c"
+		},
+		"C3c~3": {
+			"perspective": "derya",
+			"art": "home_inside",
+			"speaker": "Birinci hafta, cuma gecesi",
+			"type": "text",
+			"text": [
+				"Borcunu söyledi; Nuri Bey yine de aldı. Bankaya söylemedi.",
+				"Dün akşam babası koltuktaydı. Bu gece koltuk boş."
+			],
+			"next": "C4",
+			"doc": "C3c"
+		},
+		"C4": {
+			"type": "chapter",
+			"perspective": "gulten",
+			"title": "GÜLTEN",
+			"text": [
+				"Cumartesi, 02:10",
+				"Altmış yaşında. Otuz yıl ilkokul öğretmenliği yaptı.",
+				"Bir hafta önce Nuri Bey adında biri aradı: Oğlunuz kazayı atlattı. Bacağı kırık ama iyi. Masası bekliyor.",
+				"Kaan'ı aradı; \"İyiyim teyze, yanındayım,\" dedi. Bir hafta oğlunun kendisinin söylemesini bekledi."
+			],
+			"next": "C4~2",
+			"doc": "C4"
+		},
+		"C4~2": {
+			"perspective": "gulten",
+			"art": "home_inside",
+			"speaker": "Cumartesi, 02:10",
+			"type": "text",
+			"text": [
+				{
+					"text": "\"Otogarın orada,\" dedi. Yalan değildi. Hepsi de değildi.",
+					"if": {
+						"c_half": true
+					}
+				},
+				{
+					"text": "\"Evin önünde,\" dedi.",
+					"if": {
+						"c_half": false
+					}
+				},
+				"Otogarın karşısında bir tabela: OTEL ALE."
+			],
+			"next": "C5",
+			"doc": "C4"
+		},
+		"C5": {
+			"perspective": "gulten",
+			"art": "old_room",
+			"speaker": "Otel Lale",
+			"type": "text",
+			"text": [
+				"Masada genç bir kız, önünde bir defter.",
+				"— Bir gece. Sabaha kadar.",
+				"Kız formu uzatır. Gülten gözlüğünü takar, yazmaz."
+			],
+			"next": "C5~2",
+			"doc": "C5"
+		},
+		"C5~2": {
+			"perspective": "gulten",
+			"art": "old_room",
+			"speaker": "Otel Lale",
+			"type": "text",
+			"text": [
+				"— Mert Aydın burada mı çalışıyor?",
+				"Kız kalemi bırakır.",
+				"— Çalışıyordu. Kaza geçirdi. Ben onun yerine bakıyorum, geçici olarak.",
+				"— Ne iş yapıyordu?",
+				"— Gece resepsiyonistiydi. Dört yıldır."
+			],
+			"next": "C6",
+			"doc": "C5"
+		},
+		"C6": {
+			"perspective": "gulten",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"Gülten formu doldurur: adres, imza, tarih.",
+				"Bir hesap yapar. Buradan Eskişehir'e üç saat. İstanbul'dan beş.",
+				"Üç yıl önceki bir gece. İki saatlik bir fark.",
+				{
+					"text": "— O gece kaldırımda yanındaydım, der kız. \"Lale,\" dedi. \"İşe geç kaldım.\"",
+					"if": {
+						"k_texted": false
+					}
+				},
+				{
+					"text": "Gülten kızın elini tutar. Bir şey söylemez.",
+					"if": {
+						"k_texted": false
+					}
+				}
+			],
+			"next": "C7",
+			"doc": "C6"
+		},
+		"C7": {
+			"perspective": "gulten",
+			"art": "old_room",
+			"type": "card",
+			"text": [
+				"Gülten odaya çıkmamış. Pencerenin yanındaki koltukta oturuyor, perşembe amcasının koltuğunda. Bilmiyor.",
+				"Derya iki çay koyar, birini götürür.",
+				"— Sen niye gece çalışıyorsun kızım? Gündüz de çalışıyorsun, belli."
+			],
+			"left": {
+				"label": "\"Para lazım.\"",
+				"next": "C7b"
+			},
+			"right": {
+				"label": "Anlat",
+				"next": "C7a",
+				"set": {
+					"d_c_opened": true
+				}
+			},
+			"doc": "C7"
+		},
+		"C7a": {
+			"perspective": "gulten",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"Derya anlatır: krediyi, \"Hallettim\"i, dekontları. Sonra, kimse sormadan, babasını, bu koltuğu, \"Gitsin\"i.",
+				"Gülten çayı iki eliyle tutar.",
+				"— Kocamın ağrısı on birde başladı. Oğlumu ikiye kadar aramadım; işini bölmeyeyim dedim. Bir de ameliyat olacağım. Onu da söylemedim."
+			],
+			"next": "C7a~2",
+			"doc": "C7a"
+		},
+		"C7a~2": {
+			"perspective": "gulten",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"— Söyleyin. Bir kere.",
+				"Gülten güler.",
+				"— Sen de, kızım."
+			],
+			"next": "C7c",
+			"doc": "C7a"
+		},
+		"C7b": {
+			"perspective": "gulten",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"— Para lazım.",
+				"Gülten başını sallar, başka bir şey sormaz. Öğretmen; ne zaman sormaması gerektiğini bilir."
+			],
+			"next": "C7c",
+			"doc": "C7b"
+		},
+		"C7c": {
+			"perspective": "gulten",
+			"art": "old_room",
+			"speaker": "06:00",
+			"type": "text",
+			"text": "Gülten kalkar, bardağını tezgâha bırakır. Bir peçeteye numarasını yazar: Gülten Aydın, Eskişehir.",
+			"next": "C7c~2",
+			"doc": "C7c"
+		},
+		"C7c~2": {
+			"perspective": "gulten",
+			"art": "old_room",
+			"speaker": "06:00",
+			"type": "text",
+			"text": [
+				"— Bir şey isteyeceğim kızım. Mert'e beni gördüğünü söyleme. Bildiğimi de.",
+				"— Neden?",
+				"— Kendi söylesin."
+			],
+			"next": "C8",
+			"doc": "C7c"
+		},
+		"C8": {
+			"type": "chapter",
+			"perspective": "mert",
+			"title": "MERT",
+			"text": [
+				"Cumartesi, 07:10",
+				"Kapı çalar. Annesi, elinde bir poşet simitle.",
+				"— Gelme demiştim.",
+				"— Duydum."
+			],
+			"next": "C8~2",
+			"doc": "C8"
+		},
+		"C8~2": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "Cumartesi, 07:10",
+			"type": "text",
+			"text": [
+				"Mutfağı bulur, çaydanlığı bulur. Laptop çantasını görür, sormaz. Simit tabağını çantanın üstüne koyar.",
+				{
+					"text": "Çay demlenirken arkası dönük söyler:",
+					"if": {
+						"d_c_opened": true
+					}
+				},
+				{
+					"text": "— Üç pazartesi sonra küçük bir ameliyat olacağım. Bunu söylemeye geldim. Bir de seni görmeye.",
+					"if": {
+						"d_c_opened": true
+					}
+				}
+			],
+			"next": "C10",
+			"doc": "C8"
+		},
+		"C10": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "card",
+			"text": [
+				"Annesi merdivenleri birer birer çıkıyor; ikinci katta duruyor. Mert bunu ilk defa görüyor.",
+				"Akşam annesi laptop çantasına bakar.",
+				"— Küçükken defterlere kapı çizerdin. Arkasını hiç çizmezdin. Hatırlıyor musun?",
+				"— Hatırlıyorum.",
+				"— O çantada da bir kapı var mı?"
+			],
+			"left": {
+				"label": "Çantayı aç, göster",
+				"next": "C10a",
+				"set": {
+					"c_showed": true
+				}
+			},
+			"right": {
+				"label": "\"İş şeyleri, anne.\"",
+				"next": "C10b"
+			},
+			"doc": [
+				"C9",
+				"C10"
+			],
+			"speaker": "İkinci hafta"
+		},
+		"C10a": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": [
+				"Laptop iki haftadır ilk kez açılıyor. Lobi_son_SON.",
+				"Annesi gözlüğünü takar, ok tuşlarına basar: bir lobi, bir masa, açılmayan bir kapı."
+			],
+			"next": "C10a~2",
+			"doc": "C10a"
+		},
+		"C10a~2": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": [
+				"— Bu masa senin masan, değil mi?",
+				"Mert \"Evet\" der. Tek kelime.",
+				"Annesi kapıya bir kez daha basar.",
+				"— Açılmıyor.",
+				"— Arkasını yazmadım.",
+				"— Hiç yazmazdın."
+			],
+			"next": "C10c",
+			"doc": "C10a"
+		},
+		"C10b": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": [
+				"— İş şeyleri, anne.",
+				"Annesi başını sallar.",
+				"Çanta kapının yanında kalır. Üstünde artık bir simit tabağı yok; annesi kaldırmış. Mert bunu da ilk defa fark ediyor."
+			],
+			"next": "C10c",
+			"doc": "C10b"
+		},
+		"C10c": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "Aynı gece, 04:05",
+			"type": "text",
+			"text": [
+				"Mert uyuyamaz. Mutfakta ışık yanıyor.",
+				"Annesi masada, önünde soğumuş bir çay, gözü duvardaki saatte.",
+				"— Uyuyamadın mı?"
+			],
+			"next": "C10c~2",
+			"doc": "C10c"
+		},
+		"C10c~2": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "Aynı gece, 04:05",
+			"type": "text",
+			"text": [
+				"— Uyanıyorum. Dördü on geçince yeniden uyuyabiliyorum. Üç yıldır.",
+				"Mert sandalyeyi çeker, oturur. Telefonunu cebinden çıkarıp masaya yüzüstü bırakır.",
+				"Saat 04:10'u geçer. İkisi de kalkmaz.",
+				{
+					"text": "Salonda laptop hâlâ açık; ekranda açılmayan kapı.",
+					"if": {
+						"c_showed": true
+					}
+				}
+			],
+			"next": "C11",
+			"doc": "C10c"
+		},
+		"C11": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "Ertesi akşam",
+			"type": "card",
+			"text": [
+				"Televizyonun sesi kısık. İkisi de dün geceden beri saatten söz etmedi. Annesi, alçının ucundan taşan parmaklar için çorap örüyor.",
+				{
+					"text": "— O masada dört yıl mı oturdun?",
+					"if": {
+						"c_showed": true
+					}
+				},
+				{
+					"text": "— İşe ne zaman dönersin? Şirket bekliyor mu?",
+					"if": {
+						"c_showed": false
+					}
+				}
+			],
+			"left": {
+				"label": "\"Anne, şirket yok.\"",
+				"next": "C11a",
+				"set": {
+					"c_confessed": true
+				}
+			},
+			"right": {
+				"label": "\"Bekliyorlar.\"",
+				"next": "C11b",
+				"variants": [
+					{
+						"if": {
+							"c_showed": true
+						},
+						"label": "\"Bir süre, anne.\""
+					}
+				]
+			},
+			"doc": "C11"
+		},
+		"C11a": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": "— Dört yıl önce kapandı. Otogarın dibinde bir otel. Gece.",
+			"next": "C11a~2",
+			"doc": "C11a"
+		},
+		"C11a~2": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": [
+				"— Biliyorum. Kazadan iki gün sonra Nuri Bey aradı. Bir hafta senin söylemeni bekledim.",
+				"Mert bir süre bir şey demez. Sonra asıl cümle gelir:",
+				"— Babam öldüğü gece İstanbul'da değildim. Masadaydım, üç saat ötede. Telefon yüzüstüydü.",
+				"Annesi şişleri ilk kez bırakır."
+			],
+			"next": "C11a2",
+			"doc": "C11a"
+		},
+		"C11a2": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": [
+				"— Ben de seni ikiye kadar aramadım. Ağrısı on birde başlamıştı. İşini bölmeyeyim dedim.",
+				"Bir süre ikisi de halıya düşen yumağa bakar.",
+				"— Dört onda gitti, oğlum. İkide açsaydın da yetişemezdin.",
+				"— Neden hiç sormadın?",
+				"— Sen diyesin diye."
+			],
+			"next": "C12",
+			"doc": "C11a2"
+		},
+		"C11b": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": "— Bekliyorlar.",
+			"next": "C11b~2",
+			"doc": "C11b"
+		},
+		"C11b~2": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"type": "text",
+			"text": [
+				"— Hı.",
+				"Annesi bir sıra daha örer.",
+				"O gece mutfakta bir kâğıda iki sayı yazar: 3 ve 5. Sonra kâğıdı buruşturur.",
+				"Mert annesinin bildiğini hiçbir zaman öğrenmeyecek."
+			],
+			"next": "C12",
+			"doc": "C11b"
+		},
+		"C12": {
+			"perspective": "mert",
+			"art": "suitcase",
+			"speaker": "Üçüncü hafta, perşembe",
+			"type": "text",
+			"text": [
+				"Annesi bavulunu kapatıyor. Cuma sabahı Eskişehir'de ön tetkik var.",
+				{
+					"text": "Ameliyatı ilk sabah söylemişti. Bugün yalnızca saatini söyler: pazartesi, yedi.",
+					"if": {
+						"d_c_opened": true
+					}
+				},
+				{
+					"text": "— Pazartesi küçük bir ameliyat olacağım.",
+					"if": {
+						"d_c_opened": false
+					}
+				},
+				{
+					"text": "— Tahlil? — Tahlil.",
+					"if": {
+						"d_c_opened": false,
+						"p_answered": true
+					}
+				},
+				{
+					"text": "— Ne ameliyatı? — Bir şey alacaklar. Küçük.",
+					"if": {
+						"d_c_opened": false,
+						"p_answered": false
+					}
+				},
+				{
+					"text": "— Söyleyecektim, söyleyemedim. Senden öğrenmişim demek.",
+					"if": {
+						"d_c_opened": false
+					}
+				}
+			],
+			"next": "C13",
+			"doc": "C12"
+		},
+		"C13": {
+			"perspective": "mert",
+			"art": "suitcase",
+			"type": "card",
+			"text": [
+				"Son otobüs 23:59'da. Mert alçılı bacağıyla annesini perona kadar getirdi.",
+				"Annesinin bileti cebinde. Mert'in cebinde bir şey yok."
+			],
+			"left": {
+				"label": "Gişeye git, bir bilet al",
+				"next": "C13a",
+				"set": {
+					"c_went": true
+				}
+			},
+			"right": {
+				"label": "\"Ameliyattan sonra gelirim.\"",
+				"next": "C13b"
+			},
+			"doc": "C13"
+		},
+		"C13a": {
+			"perspective": "mert",
+			"art": "car_window",
+			"type": "text",
+			"text": [
+				"Mert bacağını koridora uzatır. Muavin üç kez üstünden atlar.",
+				"Otobüs kavşaktan dönerken camda bir an OTEL ALE görünür.",
+				"Eskişehir'e girerken annesi başını onun omzuna koyar, uyuyor numarası yapar. Mert de yapar.",
+				"Laptop evde kaldı, kapının yanında."
+			],
+			"next": "C14",
+			"doc": "C13a"
+		},
+		"C13b": {
+			"perspective": "mert",
+			"art": "suitcase",
+			"type": "text",
+			"text": "Annesi camdan el sallar, Mert de. Otobüs gidene kadar ikisi de elini indirmez.",
+			"next": "C13b~2",
+			"doc": "C13b"
+		},
+		"C13b~2": {
+			"perspective": "mert",
+			"art": "suitcase",
+			"type": "text",
+			"text": [
+				"Dönerken otelin önünden geçer.",
+				{
+					"text": "Masada bir kız oturuyor. Pencerenin yanındaki koltuk boş.",
+					"if": {
+						"d_c_named": false
+					}
+				},
+				{
+					"text": "Masada bir kız, karşısında perşembe amcası. İkisi de gülüyor.",
+					"if": {
+						"d_c_named": true
+					}
+				},
+				"İçeri girmez.",
+				"Pazartesi öğlen Nermin teyzesinden mesaj: Çıktı. İyi."
+			],
+			"next": "C14",
+			"doc": "C13b"
+		},
+		"C14": {
+			"type": "chapter",
+			"perspective": "selim",
+			"title": "SELİM",
+			"text": [
+				"Üçüncü hafta, perşembe, 19:00",
+				"Telefonda kız kardeşi Hatice:",
+				"— Ehliyeti verdin, arabayı sattın. Daha ne bekliyorsun abi? Gel artık.",
+				"— Bir perşembe daha.",
+				"— Üç perşembedir \"bir perşembe daha\" diyorsun."
+			],
+			"next": "C14~2",
+			"doc": "C14"
+		},
+		"C14~2": {
+			"perspective": "selim",
+			"art": "window_street",
+			"speaker": "Üçüncü hafta, perşembe, 19:00",
+			"type": "text",
+			"text": [
+				"— Bu son.",
+				"Kitabı çantasına koyar. Son sayfaya dün gece bir şeyler yazdı. Satırlar birbirine binmiş olabilir. Göremiyor."
+			],
+			"next": "C15",
+			"doc": "C14"
+		},
+		"C15": {
+			"perspective": "derya",
+			"art": "old_room",
+			"speaker": "Üçüncü hafta, perşembe, 23:40",
+			"type": "text",
+			"text": [
+				"Babası masaya gelir, kitabı bırakır.",
+				"— Kızım, Sinop'a gidiyorum. Gelirse verirsiniz."
+			],
+			"next": "C15~2",
+			"doc": "C15"
+		},
+		"C15~2": {
+			"perspective": "derya",
+			"art": "old_room",
+			"speaker": "Üçüncü hafta, perşembe, 23:40",
+			"type": "card",
+			"text": [
+				"— Kim gelirse?",
+				"— Gelen.",
+				{
+					"text": "Kulağında Gülten Hanım'ın sesi: Sen de, kızım.",
+					"if": {
+						"d_c_opened": true
+					}
+				},
+				"Babası döner kapıya yürüyor."
+			],
+			"left": {
+				"label": "\"Veririm.\"",
+				"next": "C15b"
+			},
+			"right": {
+				"label": "\"Baba. Gelen benim.\"",
+				"next": "C15a",
+				"set": {
+					"d_c_named": true
+				}
+			},
+			"doc": "C15"
+		},
+		"C15a": {
+			"perspective": "derya",
+			"art": "old_room",
+			"type": "text",
+			"text": "Döner kapı yarıda durur.",
+			"next": "C15a~2",
+			"doc": "C15a"
+		},
+		"C15a~2": {
+			"perspective": "derya",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"— Ne dedin?",
+				"— Gelen benim. Derya.",
+				"Adam masaya tutunur. Uzun süre susar.",
+				"— Üç perşembedir açık çay verdin. Ben koyu içerim kızım. Açık içen sendin. Sesimi çıkarmadım."
+			],
+			"next": "C15a~3",
+			"doc": "C15a"
+		},
+		"C15a~3": {
+			"perspective": "derya",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"Derya güler. Yirmi bir yıllık yanlış bir hatıra; düzeltilebilecek bir şey.",
+				"Anahtar dolabına bakar.",
+				"— 214 boş mu?",
+				"— Boş."
+			],
+			"next": "C15a2",
+			"doc": "C15a"
+		},
+		"C15a2": {
+			"perspective": "derya",
+			"art": "stairwell",
+			"speaker": "214",
+			"type": "text",
+			"text": [
+				"Merdivenleri birlikte çıkarlar; adam duvara dokunarak.",
+				"Kapının arkasında, kurşun kalemle: D 4. D 5.",
+				"— Duruyor mu?"
+			],
+			"next": "C15a2~2",
+			"doc": "C15a2"
+		},
+		"C15a2~2": {
+			"perspective": "derya",
+			"art": "stairwell",
+			"speaker": "214",
+			"type": "text",
+			"text": [
+				"— Duruyor.",
+				"Derya kapıya yaslanır. Adam elini onun başının üstüne koyar; çizgiyi göremez.",
+				"Derya kalemi alır. Kendi boyunu kendisi çizer:",
+				"D 27."
+			],
+			"next": "C16",
+			"doc": "C15a2"
+		},
+		"C15b": {
+			"perspective": "derya",
+			"art": "letter",
+			"type": "text",
+			"text": [
+				"— Veririm.",
+				"Adam başını sallar, gider, 74'e biner."
+			],
+			"next": "C15b~2",
+			"doc": "C15b"
+		},
+		"C15b~2": {
+			"perspective": "derya",
+			"art": "letter",
+			"type": "text",
+			"text": [
+				"Gece üçte Derya son sayfayı açar:",
+				"Bu perşembe otelin önünde bir gence çarptım. Yirmi bir yıl önce de geç kalmıştım; içmiştim. Bu sefer ayıktım ama göremedim. Gidiyorum. Gelirsen bil ki her perşembe buradaydım. Sinop, 0368...",
+				"Satırlar birbirine binmiş. Derya hepsini okur."
+			],
+			"next": "C16",
+			"doc": "C15b"
+		},
+		"C16": {
+			"perspective": "derya",
+			"art": "old_room",
+			"speaker": "Beşinci hafta",
+			"type": "text",
+			"text": [
+				"Aynı hafta iki zarf: yayınevinden kabul, Nuri Bey'den bir sözleşme.",
+				"— Perşembeleri 214'ü kimseye verme. Nedenini biliyorsun."
+			],
+			"next": "C16~2",
+			"doc": "C16"
+		},
+		"C16~2": {
+			"perspective": "derya",
+			"art": "old_room",
+			"speaker": "Beşinci hafta",
+			"type": "card",
+			"text": [
+				"— Babam.",
+				"— Bir de ben. O gece annene \"Gelmeyecek\" diyen bendim. Bir saat sonra geldi.",
+				{
+					"text": "Annesine her şeyi anlatmıştı. Annesi ağlamış, kızmış, sonra çay koymuştu.",
+					"if": {
+						"d_c_opened": true
+					}
+				}
+			],
+			"left": {
+				"label": "\"Bankada kalıyorum.\"",
+				"next": "C16b"
+			},
+			"right": {
+				"label": "\"Kabul.\"",
+				"next": "C16a",
+				"set": {
+					"d_c_stayed": true
+				}
+			},
+			"doc": "C16"
+		},
+		"C16a": {
+			"perspective": "derya",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"Derya imzalar. Masanın camının altına iki kâğıt koyar.",
+				"Birinde Sinop'un kodu: 0368. Ötekinde, sabah altıda bırakılmış bir peçete: Gülten Aydın, Eskişehir."
+			],
+			"set": {
+				"c_done": true
+			},
+			"next": "K5~hub",
+			"doc": "C16a"
+		},
+		"C16b": {
+			"perspective": "derya",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				"— Mert dönsün. Annesi... iyi bir kadın.",
+				"Nuri Bey zarfı çekmeceye koyar. Çekmeceyi kilitlemez.",
+				"— Yirmi bir yıl önce bir saat erken vazgeçtim, der. Bir hafta daha düşün."
+			],
+			"set": {
+				"c_done": true
+			},
+			"next": "K5~hub",
+			"doc": "C16b"
+		},
+		"F0": {
+			"type": "chapter",
+			"perspective": "mert",
+			"title": "SON PERŞEMBE",
+			"text": [
+				"Altıncı hafta · 23:40",
+				"Fon başvurusunun kapanmasına yirmi dört saat var."
+			],
+			"next": "F1",
+			"doc": "F0"
+		},
+		"F1": {
+			"perspective": "mert",
+			"art": "empty_street",
+			"speaker": "Fren",
+			"type": "text",
+			"text": [
+				"Mert masada. Telefonu ekranı yukarı bakıyor.",
+				{
+					"text": "Durakta iki kişi var. Aralarında boşluk yok. 74 geçiyor; ikisi de binmiyor.",
+					"if": {
+						"a_taxi": true,
+						"d_a_named": true
+					}
+				},
+				{
+					"text": "Durakta iki kişi var, aralarında bir kişilik boşluk.",
+					"if": {
+						"a_taxi": true,
+						"d_a_named": false
+					}
+				},
+				{
+					"text": "Durak boş. Çekmecede artık kitap yok.",
+					"if": {
+						"a_taxi": false,
+						"a_book": true
+					}
+				},
+				{
+					"text": "Durak boş. Çekmecede artık kitap yok.",
+					"if": {
+						"a_taxi": false,
+						"d_a_asked": true
+					}
+				},
+				{
+					"text": "Çekmecede, faturaların altında bir ayı ve bir tren.",
+					"if": {
+						"a_taxi": false,
+						"a_book": false,
+						"d_a_asked": false
+					}
+				},
+				{
+					"text": "Dün annesi telefonda, konuyla ilgisiz, otobüsün kaç saat sürdüğünü sordu. \"Üç saat,\" dedi Mert.",
+					"if": {
+						"a_truth": true
+					}
+				},
+				{
+					"text": "Ekranda: Başvurunuz alınmıştır.",
+					"if": {
+						"a_sent": true
+					}
+				}
+			],
+			"next": "F2",
+			"doc": "F1"
+		},
+		"F2": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "Ekran",
+			"type": "text",
+			"text": [
+				"Alçı dün çıktı. Lobi'nin ikinci bölümü yükleniyor: %87.",
+				{
+					"text": "Oyunda Deniz adında bir resepsiyonist, bir tilki kitabını çekmeceye koyuyor.",
+					"if": {
+						"b_used": true
+					}
+				},
+				{
+					"text": "Oyunda kapı hâlâ boş, ama artık bir anahtar deliği var.",
+					"if": {
+						"b_left_out": true
+					}
+				}
+			],
+			"next": "F2~2",
+			"doc": "F2"
+		},
+		"F2~2": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "Ekran",
+			"type": "text",
+			"text": [
+				{
+					"text": "Kart ekstresi masada, yarıya inmiş. Yanında Kaan'ın adı.",
+					"if": {
+						"b_shared": true
+					}
+				},
+				{
+					"text": "Nuri Bey aradı: Oğlum, yerine birini aldım. Kızma.",
+					"if": {
+						"d_b_stayed": true
+					}
+				},
+				{
+					"text": "Nuri Bey aradı: Pazartesi başlıyorsun.",
+					"if": {
+						"d_b_stayed": false
+					}
+				},
+				{
+					"text": "Eskişehir'de bir çekmecede, üstünde \"Nuri Bey, Otel Lale\" yazan bir kâğıt duruyor.",
+					"if": {
+						"b_heard": false
+					}
+				}
+			],
+			"next": "F3",
+			"doc": "F2"
+		},
+		"F3": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "Ev",
+			"type": "text",
+			"text": [
+				{
+					"text": "Mert'in penceresi; yarın Eskişehir.",
+					"variants": [
+						{
+							"if": {
+								"c_went": true
+							},
+							"text": "Eskişehir. Annesinin mutfağı."
+						}
+					]
+				},
+				"Laptop çantası kapının yanında.",
+				"KAAN: Bora'yla gönderdik. Senin üç satırını da koydum. Kızma."
+			],
+			"next": "F3~2",
+			"doc": "F3"
+		},
+		"F3~2": {
+			"perspective": "mert",
+			"art": "home_inside",
+			"speaker": "Ev",
+			"type": "text",
+			"text": [
+				{
+					"text": "Annesi sordu: \"Otele dönecek misin?\" \"Bilmiyorum.\" İlk defa doğruydu.",
+					"if": {
+						"c_confessed": true
+					}
+				},
+				{
+					"text": "Annesi sordu: \"Şirket ne diyor?\" \"Bekliyorlar.\" \"Hı.\"",
+					"if": {
+						"c_confessed": false
+					}
+				},
+				{
+					"text": "Nuri'den mesaj: Yerine o kızı aldım. Annesi: \"İyi kız.\"",
+					"if": {
+						"d_c_stayed": true
+					}
+				},
+				"Annesi çay koyar. Açık."
+			],
+			"next": "F4",
+			"doc": "F3"
+		},
+		"F4": {
+			"perspective": "derya",
+			"art": "old_room",
+			"type": "text",
+			"text": [
+				{
+					"text": "Fren: Evde, on altıncı sayfa. Gözleri kapanıyor.",
+					"variants": [
+						{
+							"if": {
+								"d_a_told": true
+							},
+							"text": "Fren: Evde, çevirinin otuzuncu sayfası."
+						}
+					]
+				},
+				{
+					"text": "Telefon titrer: Uyudun mu kızım?",
+					"if": {
+						"d_a_named": true
+					}
+				},
+				{
+					"text": "Telefon titrer: Uyudun mu kızım?",
+					"if": {
+						"d_a_called": true
+					}
+				},
+				{
+					"text": "Ekran: Masada. Son perşembesi.",
+					"variants": [
+						{
+							"if": {
+								"d_b_stayed": true
+							},
+							"text": "Ekran: Masada. Kadrolu."
+						}
+					]
+				},
+				{
+					"text": "Ev: Masada.",
+					"variants": [
+						{
+							"if": {
+								"d_c_named": true
+							},
+							"text": "Ev: Masada. 214'ün ışığı yanıyor; Sinop'tan bir misafir, bir geceliğine."
+						}
+					]
+				},
+				{
+					"text": "214 boş.",
+					"if": {
+						"d_c_named": false
+					}
+				}
+			],
+			"next": "F5",
+			"doc": "F4"
+		},
+		"F5": {
+			"perspective": "derya",
+			"art": "old_room",
+			"speaker": "Otel Lale",
+			"type": "text",
+			"text": [
+				"Tabelada ikinci L hâlâ yanmıyor.",
+				"Kimse tamir ettirmedi. Artık kimse fark etmiyor bile."
+			],
+			"next": "F6",
+			"doc": "F5"
+		},
+		"F6": {
+			"type": "ending",
+			"perspective": "derya",
+			"doc": "F6",
+			"lines": [
+				"Üç hayatta, aynı kavşakta, ışık sarıya döner.",
+				"Bir masada bir lamba yanıyor. Bir mutfakta bir çaydanlık. Bir ekranda bir yükleme çubuğu.",
+				"Döner kapı döner. Biri girer.",
+				"Kim olduğunu görmeden kapı kapanır."
+			],
+			"closing": "BOŞ VARDİYA"
+		}
+	}
+}
