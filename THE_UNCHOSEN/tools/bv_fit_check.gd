@@ -11,7 +11,7 @@ extends SceneTree
 #   - page text: must fit above the card (StoryText, after _fit_text)
 #   - chapter text: must fit under the title
 #   - hub: its text above the card, its door labels on one line each
-#   - card options: the two buttons keep their height
+#   - card options: each label fits its (grown) button, buttons stay on screen
 # Prints every overflow. Exit code 1 if there is one.
 
 const STORY := "res://data/stories/bos_vardiya.json"
@@ -125,6 +125,7 @@ func _layout(job: Dictionary) -> void:
 	if v["type"] == "card":
 		scene.left_btn.text = "← " + String(v["left"])
 		scene.right_btn.text = String(v["right"]) + " →"
+		scene._fit_choices()
 	if v["type"] == "hub":
 		scene._show_hub(v["options"])
 
@@ -147,10 +148,15 @@ func _measure(job: Dictionary) -> void:
 	if h > room:
 		problems.append("%s text %.0f px > %.0f px  %s" % [id, h, room, job["flags"]])
 	if v["type"] == "card":
+		# the buttons grow to the longest option (story_scene._fit_choices):
+		# every label must fit its button and the buttons must stay on screen
+		var bottom: float = scene.choices.get_global_rect().end.y
+		if bottom > 1280.0 - 4.0:
+			problems.append("%s options end at %.0f px, off screen" % [id, bottom])
 		for b: Button in [scene.left_btn, scene.right_btn]:
 			var need: float = b.get_combined_minimum_size().y
-			if need > 110.0:
-				problems.append("%s option '%s' needs %.0f px > 110" % [id, b.text, need])
+			if need > b.size.y + 0.5:
+				problems.append("%s option '%s' needs %.0f px > %.0f" % [id, b.text, need, b.size.y])
 	if v["type"] == "hub":
 		for b: Button in scene._hub_box.get_children():
 			if b.is_queued_for_deletion():

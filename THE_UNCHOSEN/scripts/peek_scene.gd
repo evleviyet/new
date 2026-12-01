@@ -59,6 +59,46 @@ func _draw() -> void:
 			_draw_waiting()
 		"train":
 			_draw_train()
+		"bv_crossing":
+			_draw_bv_crossing(false)
+		"bv_crossing_car":
+			_draw_bv_crossing(true)
+		"bv_lobby":
+			_draw_bv_lobby("selim")
+		"bv_lobby_empty":
+			_draw_bv_lobby("")
+		"bv_lobby_laptop":
+			_draw_bv_lobby("laptop")
+		"bv_stop":
+			_draw_bv_stop(false)
+		"bv_stop_two":
+			_draw_bv_stop(true)
+		"bv_flat":
+			_draw_bv_flat(true)
+		"bv_flat_dark":
+			_draw_bv_flat(false)
+		"bv_phone_annem":
+			_draw_bv_phone("ANNEM")
+		"bv_phone_kaan":
+			_draw_bv_phone("KAAN")
+		"bv_call":
+			_draw_bv_call()
+		"bv_hospital":
+			_draw_bv_hospital()
+		"bv_kitchen":
+			_draw_bv_kitchen()
+		"bv_214":
+			_draw_bv_214()
+		"bv_book":
+			_draw_bv_book(false)
+		"bv_book_open":
+			_draw_bv_book(true)
+		"bv_bus":
+			_draw_bv_bus()
+		"bv_street":
+			_draw_bv_street()
+		"bv_selim_room":
+			_draw_bv_selim_room()
 		"car_interior":
 			_draw_car_interior(false)
 		"car_interior_green":
@@ -1252,3 +1292,411 @@ func _draw_stair_wait() -> void:
 		if dark:
 			# his phone lights his chin in the dark
 			_rect(fx + 0.01, fy - 0.10, fx + 0.03, fy - 0.085, Color(0.7, 0.85, 1.0))
+
+
+# --- BOŞ VARDİYA --------------------------------------------------------------
+# A small hotel by a bus terminal, a crossing, a stop across the road, a flat,
+# a kitchen in Eskişehir. The same night palette as the corridor: deep blue,
+# tungsten amber, a cold tube light, rain on everything.
+
+const BV_AMBER := Color(1.0, 0.76, 0.44)
+const BV_TUBE := Color(0.72, 0.95, 0.85)
+const BV_SIGN := Color(1.0, 0.42, 0.30)
+
+
+func _bv_rain_glass(rect: Rect2) -> void:
+	_drops(rect, Color(0.8, 0.85, 1.0, 0.16))
+
+
+## The sign with its dead second L: OTEL ALE.
+func _bv_sign(x: float, y: float, size: float) -> void:
+	var s := _s()
+	var f := 0.85 + 0.15 * sin(t * 3.1) * sin(t * 1.7)
+	_glow(_p(x + 0.12, y), s.x * 0.22, BV_SIGN, 0.9 * f)
+	var fs := int(s.x * size)
+	draw_string(ThemeDB.fallback_font, _p(x, y + 0.015), "OTEL", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1.0, 0.75, 0.62) * Color(f, f, f))
+	draw_string(ThemeDB.fallback_font, _p(x + size * 2.55, y + 0.015), "L", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.16, 0.10, 0.10))
+	draw_string(ThemeDB.fallback_font, _p(x + size * 3.15, y + 0.015), "ALE", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1.0, 0.75, 0.62) * Color(f, f, f))
+
+
+func _bv_traffic_light(x: float, y: float, which: String) -> void:
+	var s := _s()
+	_rect(x - 0.005, y + 0.08, x + 0.005, 0.66, Color(0.03, 0.03, 0.04))
+	_rect(x - 0.04, y - 0.02, x + 0.04, y + 0.16, Color(0.04, 0.04, 0.05))
+	var cols := {"red": Color(1.0, 0.14, 0.08), "yellow": Color(1.0, 0.72, 0.12)}
+	var c: Color = cols[which]
+	var at := _p(x, y + (0.015 if which == "red" else 0.065))
+	var pulse := 0.9 + 0.1 * sin(t * 1.4)
+	_glow(at, s.x * 0.30, c, 1.5 * pulse)
+	draw_circle(at, s.x * 0.022, c.lightened(0.3))
+	for k in [0.015, 0.065, 0.115]:
+		if absf(_p(x, y + k).y - at.y) > 1.0:
+			draw_circle(_p(x, y + k), s.x * 0.018, Color(0.06, 0.05, 0.04))
+	draw_polygon(PackedVector2Array([_p(x - 0.04, 0.68), _p(x + 0.04, 0.68), _p(x + 0.12, 1.0), _p(x - 0.10, 1.0)]),
+		PackedColorArray([Color(c, 0.28 * pulse), Color(c, 0.28 * pulse), Color(c, 0.0), Color(c, 0.0)]))
+
+
+func _bv_road(top: float) -> void:
+	_gradient(Color(0.05, 0.04, 0.06), Color(0.015, 0.015, 0.02), top, 1.0)
+	for i in 5:
+		_rect(0.08 + i * 0.2, top + 0.14, 0.16 + i * 0.2, top + 0.155, Color(0.55, 0.55, 0.50, 0.35))
+
+
+func _draw_bv_crossing(car: bool) -> void:
+	var s := _s()
+	_gradient(Color(0.02, 0.025, 0.07), Color(0.07, 0.04, 0.07), 0.0, 0.62)
+	for c in _city:
+		draw_circle(_p(c.x, c.y), 2.0 + 3.0 * c.z, Color(1.0, 0.8, 0.55, 0.10 * c.z))
+	# the hotel on the left, four floors, a few lit rooms, the sign
+	_rect(0.0, 0.10, 0.34, 0.62, Color(0.05, 0.045, 0.05))
+	_lit_windows(0.14, 0.50, 214, Color(BV_AMBER, 0.5))
+	_bv_sign(0.03, 0.08, 0.055)
+	_rect(0.10, 0.48, 0.24, 0.62, Color(0.85, 0.70, 0.45, 0.55))
+	# the stop across the road, someone in it
+	_rect(0.72, 0.40, 0.98, 0.42, Color(0.10, 0.10, 0.12))
+	_rect(0.73, 0.42, 0.735, 0.62, Color(0.10, 0.10, 0.12))
+	_rect(0.965, 0.42, 0.97, 0.62, Color(0.10, 0.10, 0.12))
+	_rect(0.74, 0.43, 0.96, 0.60, Color(0.30, 0.38, 0.45, 0.18))
+	_person_rim(_p(0.86, 0.62), s.y * 0.15, Color(0.02, 0.02, 0.03), Color(0.75, 0.80, 0.95, 0.5))
+	_bv_road(0.62)
+	_bv_traffic_light(0.56, 0.16, "yellow" if car else "red")
+	if car:
+		# headlights from the left, too close
+		var f := 0.9 + 0.1 * sin(t * 6.0)
+		_glow(_p(0.08, 0.74), s.x * 0.55, Color(1.0, 0.95, 0.80), 1.8 * f)
+		_glow(_p(0.24, 0.75), s.x * 0.40, Color(1.0, 0.95, 0.80), 1.4 * f)
+		draw_polygon(PackedVector2Array([_p(0.0, 0.70), _p(0.30, 0.73), _p(1.0, 0.92), _p(1.0, 1.0), _p(0.0, 1.0)]),
+			PackedColorArray([Color(1, 0.95, 0.8, 0.30), Color(1, 0.95, 0.8, 0.25), Color(1, 0.95, 0.8, 0.0), Color(1, 0.95, 0.8, 0.0), Color(1, 0.95, 0.8, 0.10)]))
+	else:
+		# a scooter's small light, waiting
+		_glow(_p(0.40, 0.84), s.x * 0.14, Color(1.0, 0.92, 0.75), 1.0)
+		_rect(0.36, 0.82, 0.44, 0.86, Color(0.03, 0.03, 0.035))
+	_rain_layer(Color(0.7, 0.7, 0.9, 0.22), 90)
+
+
+## The lobby: desk and lamp, key board, the armchair by the window, the
+## revolving door. who: "selim" (in the chair), "" (empty chair), "laptop".
+func _draw_bv_lobby(who: String) -> void:
+	var s := _s()
+	var f := _flicker(5.0, 0.06)
+	_gradient(Color(0.07, 0.055, 0.045), Color(0.03, 0.024, 0.02))
+	# tube light on the ceiling, cold, a little unsure
+	var tube := 0.75 + 0.25 * (1.0 if fposmod(t * 0.23, 1.0) < 0.95 else 0.2)
+	_rect(0.30, 0.03, 0.62, 0.045, Color(BV_TUBE, 0.9 * tube))
+	_glow(_p(0.46, 0.04), s.x * 0.5, BV_TUBE, 0.35 * tube)
+	# window on the right: the street, rain, the stop's light
+	_rect(0.62, 0.14, 0.96, 0.62, Color(0.03, 0.04, 0.07))
+	_glow(_p(0.86, 0.30), s.x * 0.18, Color(0.7, 0.8, 1.0), 0.5)
+	_rain_layer(Color(0.7, 0.75, 0.95, 0.18), 40, 0.5)
+	_bv_rain_glass(Rect2(0.62, 0.14, 0.34, 0.48))
+	_rect(0.62, 0.14, 0.96, 0.155, Color(0.13, 0.10, 0.08))
+	_rect(0.78, 0.14, 0.79, 0.62, Color(0.13, 0.10, 0.08))
+	_rect(0.60, 0.62, 0.98, 0.65, Color(0.13, 0.10, 0.08))
+	# the armchair
+	var chair := Color(0.22, 0.12, 0.09)
+	_rect(0.70, 0.64, 0.92, 0.84, chair)
+	_rect(0.68, 0.70, 0.72, 0.86, chair.darkened(0.2))
+	_rect(0.90, 0.70, 0.94, 0.86, chair.darkened(0.2))
+	_rect(0.72, 0.56, 0.90, 0.66, chair.darkened(0.1))
+	if who == "selim":
+		var man := Color(0.025, 0.02, 0.02)
+		draw_circle(_p(0.80, 0.55), s.x * 0.04, man)
+		_poly([Vector2(0.72, 0.76), Vector2(0.74, 0.59), Vector2(0.86, 0.59), Vector2(0.88, 0.76)], man)
+		# coat on his knees, and the book on the coat
+		_rect(0.73, 0.74, 0.90, 0.78, Color(0.12, 0.10, 0.09))
+		_rect(0.77, 0.725, 0.84, 0.745, Color(0.55, 0.32, 0.20))
+	# revolving door on the left, dark glass turning
+	_rect(0.02, 0.18, 0.20, 0.86, Color(0.05, 0.05, 0.06))
+	var turn := fmod(t * 0.15, 1.0)
+	for k in 3:
+		var x := 0.03 + fmod(turn + k / 3.0, 1.0) * 0.16
+		_rect(x, 0.20, x + 0.006, 0.84, Color(0.4, 0.45, 0.55, 0.35))
+	_rect(0.02, 0.86, 0.20, 0.87, Color(BV_AMBER, 0.5))
+	# key board behind the desk
+	_rect(0.26, 0.22, 0.52, 0.42, Color(0.12, 0.08, 0.06))
+	for r in 3:
+		for c in 6:
+			var kx := 0.28 + c * 0.04
+			var ky := 0.25 + r * 0.06
+			draw_circle(_p(kx, ky), maxf(1.0, s.x * 0.005), Color(0.45, 0.38, 0.25))
+			if not (r == 1 and c == 3):
+				_rect(kx - 0.005, ky + 0.008, kx + 0.005, ky + 0.035, Color(0.75, 0.62, 0.35))
+	# the desk and its lamp
+	_glow(_p(0.40, 0.56), s.x * 0.40, BV_AMBER, 1.2 * f)
+	_poly([Vector2(0.34, 0.56), Vector2(0.46, 0.56), Vector2(0.43, 0.50), Vector2(0.37, 0.50)], Color(0.10, 0.07, 0.04))
+	_rect(0.22, 0.62, 0.58, 0.86, Color(0.17, 0.11, 0.07))
+	_rect(0.22, 0.60, 0.58, 0.63, Color(0.30, 0.20, 0.12) * Color(f, f, f))
+	if who == "laptop":
+		_glow(_p(0.32, 0.58), s.x * 0.18, Color(0.6, 0.75, 1.0), 0.9)
+		_poly([Vector2(0.26, 0.60), Vector2(0.38, 0.60), Vector2(0.37, 0.52), Vector2(0.27, 0.52)], Color(0.55, 0.70, 0.95))
+		_rect(0.30, 0.545, 0.315, 0.585, Color(0.10, 0.12, 0.20))
+	_rect(0.0, 0.86, 1.0, 1.0, Color(0.06, 0.045, 0.035))
+	_rect(0.0, 0.86, 1.0, 0.87, Color(BV_AMBER, 0.12 * f))
+
+
+## The stop across from the hotel. two: an old man stands near her.
+func _draw_bv_stop(two: bool) -> void:
+	var s := _s()
+	_gradient(Color(0.02, 0.03, 0.06), Color(0.05, 0.05, 0.08), 0.0, 0.66)
+	_lit_windows(0.10, 0.40, 74, Color(BV_AMBER, 0.25))
+	_bv_sign(0.06, 0.12, 0.045)
+	_bv_road(0.66)
+	# streetlight
+	_rect(0.12, 0.18, 0.13, 0.68, Color(0.02, 0.02, 0.03))
+	_glow(_p(0.13, 0.19), s.x * 0.35, BV_AMBER, 1.2)
+	# shelter
+	_rect(0.30, 0.30, 0.96, 0.33, Color(0.10, 0.10, 0.12))
+	_rect(0.31, 0.33, 0.32, 0.68, Color(0.10, 0.10, 0.12))
+	_rect(0.94, 0.33, 0.95, 0.68, Color(0.10, 0.10, 0.12))
+	_rect(0.33, 0.34, 0.93, 0.64, Color(0.35, 0.45, 0.55, 0.12))
+	_rect(0.80, 0.36, 0.90, 0.44, Color(0.85, 0.85, 0.70))
+	draw_string(ThemeDB.fallback_font, _p(0.815, 0.425), "74", HORIZONTAL_ALIGNMENT_LEFT, -1, int(s.x * 0.06), Color(0.10, 0.10, 0.12))
+	var rim := Color(0.8, 0.82, 0.95, 0.45)
+	_person_rim(_p(0.50, 0.68), s.y * 0.26, Color(0.02, 0.02, 0.03), rim)
+	# the envelope she holds to her chest
+	_rect(0.48, 0.51, 0.53, 0.545, Color(0.80, 0.76, 0.62))
+	if two:
+		_person_rim(_p(0.74, 0.68), s.y * 0.27, Color(0.025, 0.02, 0.02), Color(BV_AMBER, 0.4))
+	_rain_layer(Color(0.7, 0.75, 0.9, 0.22), 85)
+
+
+## Mert's room: a desk, the laptop's light or, closed, the bag by the door.
+func _draw_bv_flat(lit: bool) -> void:
+	var s := _s()
+	_gradient(Color(0.035, 0.035, 0.05), Color(0.02, 0.018, 0.022))
+	# window, a block across the road, rain
+	_rect(0.56, 0.10, 0.92, 0.48, Color(0.04, 0.05, 0.08))
+	_lit_windows(0.14, 0.40, 29, Color(BV_AMBER, 0.35))
+	_rain_layer(Color(0.7, 0.75, 0.95, 0.14), 30, 0.45)
+	_bv_rain_glass(Rect2(0.56, 0.10, 0.36, 0.38))
+	_rect(0.56, 0.10, 0.92, 0.115, Color(0.10, 0.09, 0.10))
+	_rect(0.735, 0.10, 0.745, 0.48, Color(0.10, 0.09, 0.10))
+	_rect(0.54, 0.48, 0.94, 0.50, Color(0.10, 0.09, 0.10))
+	# the door, a line of hall light under it
+	_rect(0.04, 0.18, 0.22, 0.86, Color(0.07, 0.06, 0.06))
+	_rect(0.04, 0.855, 0.22, 0.862, Color(BV_AMBER, 0.6))
+	# desk
+	_rect(0.30, 0.66, 0.92, 0.69, Color(0.15, 0.10, 0.07))
+	_rect(0.32, 0.69, 0.34, 0.88, Color(0.10, 0.07, 0.05))
+	_rect(0.88, 0.69, 0.90, 0.88, Color(0.10, 0.07, 0.05))
+	if lit:
+		var f := 0.9 + 0.1 * sin(t * 2.3)
+		_glow(_p(0.60, 0.58), s.x * 0.42, Color(0.55, 0.70, 1.0), 1.1 * f)
+		_poly([Vector2(0.48, 0.66), Vector2(0.72, 0.66), Vector2(0.70, 0.52), Vector2(0.50, 0.52)], Color(0.45, 0.58, 0.85) * Color(f, f, f))
+		# on the screen: a lobby and its door, nobody behind it
+		_rect(0.53, 0.55, 0.67, 0.63, Color(0.12, 0.14, 0.24))
+		_rect(0.61, 0.56, 0.645, 0.625, Color(0.03, 0.03, 0.06))
+		_rect(0.55, 0.60, 0.59, 0.615, Color(0.35, 0.25, 0.15))
+		_rect(0.46, 0.66, 0.74, 0.675, Color(0.10, 0.10, 0.12))
+		# a cold toast, a phone face down
+		_rect(0.34, 0.645, 0.42, 0.66, Color(0.62, 0.45, 0.25))
+		_rect(0.78, 0.65, 0.86, 0.66, Color(0.05, 0.05, 0.06))
+	else:
+		_glow(_p(0.74, 0.30), s.x * 0.35, Color(0.6, 0.7, 1.0), 0.35)
+		# the laptop bag by the door, untouched
+		_rect(0.24, 0.74, 0.36, 0.86, Color(0.10, 0.10, 0.12))
+		_rect(0.27, 0.70, 0.33, 0.74, Color(0.06, 0.06, 0.07))
+		_rect(0.0, 0.86, 1.0, 1.0, Color(0.035, 0.03, 0.035))
+		return
+	_rect(0.0, 0.88, 1.0, 1.0, Color(0.035, 0.03, 0.035))
+
+
+## A phone on a table, ringing; its screen says who.
+func _draw_bv_phone(who: String) -> void:
+	var s := _s()
+	var f := _flicker(6.0, 0.08)
+	_desk_lamp(f)
+	var ring := 0.5 + 0.5 * sin(t * 9.0)
+	var shake := Vector2(sin(t * 60.0), 0) * s.x * 0.003 * ring
+	var a := _p(0.40, 0.56) + shake
+	var b := _p(0.62, 0.86) + shake
+	draw_rect(Rect2(a, b - a), Color(0.04, 0.04, 0.05))
+	var sa := a + Vector2(s.x * 0.015, s.y * 0.02)
+	var sb := b - Vector2(s.x * 0.015, s.y * 0.05)
+	draw_rect(Rect2(sa, sb - sa), Color(0.45 + 0.3 * ring, 0.68, 0.92))
+	_glow((a + b) * 0.5, s.x * 0.26, Color(0.6, 0.8, 1.0), 0.5 + 0.6 * ring)
+	draw_string(ThemeDB.fallback_font, sa + Vector2(s.x * 0.012, s.y * 0.09), who, HORIZONTAL_ALIGNMENT_LEFT, -1, int(s.x * 0.042), Color(0.04, 0.07, 0.12))
+
+
+## The collections floor: a monitor with a list, a headset, partitions.
+func _draw_bv_call() -> void:
+	var s := _s()
+	_gradient(Color(0.06, 0.07, 0.08), Color(0.03, 0.035, 0.04))
+	for i in 3:
+		_rect(0.10 + i * 0.30, 0.02, 0.26 + i * 0.30, 0.035, Color(BV_TUBE, 0.8))
+	_glow(_p(0.5, 0.03), s.x * 0.6, BV_TUBE, 0.3)
+	# partitions, other heads above them
+	_rect(0.0, 0.40, 1.0, 0.52, Color(0.16, 0.18, 0.20))
+	for x in [0.12, 0.80]:
+		draw_circle(_p(x, 0.37), s.x * 0.035, Color(0.04, 0.045, 0.05))
+	# her monitor and its list; one line is red: her own name
+	_rect(0.24, 0.46, 0.76, 0.78, Color(0.03, 0.03, 0.035))
+	_rect(0.26, 0.48, 0.74, 0.75, Color(0.62, 0.72, 0.80))
+	_glow(_p(0.5, 0.62), s.x * 0.35, Color(0.6, 0.75, 0.9), 0.6)
+	for i in 7:
+		var c := Color(0.20, 0.24, 0.30) if i != 3 else Color(0.80, 0.15, 0.12)
+		_rect(0.29, 0.51 + i * 0.033, 0.29 + (0.40 if i != 3 else 0.30), 0.52 + i * 0.033, c)
+	_rect(0.47, 0.78, 0.53, 0.83, Color(0.05, 0.05, 0.06))
+	_rect(0.0, 0.83, 1.0, 1.0, Color(0.12, 0.13, 0.14))
+	# headset on the desk
+	draw_arc(_p(0.84, 0.86), s.x * 0.06, PI, TAU, 12, Color(0.03, 0.03, 0.03), 3.0)
+	draw_circle(_p(0.78, 0.86), s.x * 0.02, Color(0.03, 0.03, 0.03))
+	draw_circle(_p(0.90, 0.86), s.x * 0.02, Color(0.03, 0.03, 0.03))
+
+
+## A hospital room at night: the bed, a leg in plaster, the blinds.
+func _draw_bv_hospital() -> void:
+	var s := _s()
+	_gradient(Color(0.05, 0.07, 0.08), Color(0.02, 0.03, 0.035))
+	_rect(0.60, 0.10, 0.94, 0.44, Color(0.10, 0.14, 0.20))
+	for i in 9:
+		_rect(0.60, 0.12 + i * 0.036, 0.94, 0.13 + i * 0.036, Color(0.20, 0.24, 0.28))
+	_glow(_p(0.30, 0.10), s.x * 0.4, BV_TUBE, 0.45)
+	# drip stand
+	_rect(0.16, 0.16, 0.17, 0.80, Color(0.35, 0.38, 0.40))
+	_rect(0.14, 0.18, 0.19, 0.26, Color(0.75, 0.85, 0.90, 0.7))
+	# bed, sheet, a raised leg in white plaster
+	_rect(0.22, 0.60, 0.96, 0.70, Color(0.70, 0.74, 0.76))
+	_rect(0.22, 0.70, 0.96, 0.74, Color(0.25, 0.28, 0.30))
+	_rect(0.24, 0.52, 0.40, 0.60, Color(0.85, 0.87, 0.88))
+	_poly([Vector2(0.62, 0.60), Vector2(0.92, 0.52), Vector2(0.93, 0.56), Vector2(0.64, 0.64)], Color(0.92, 0.92, 0.90))
+	draw_circle(_p(0.32, 0.50), s.x * 0.04, Color(0.08, 0.07, 0.07))
+	var blink := 1.0 if fposmod(t, 1.2) < 0.15 else 0.4
+	draw_circle(_p(0.10, 0.62), maxf(1.5, s.x * 0.008), Color(0.3, 1.0, 0.5, blink))
+	_rect(0.0, 0.84, 1.0, 1.0, Color(0.06, 0.07, 0.075))
+
+
+## Eskişehir, a kitchen before dawn: two glasses of tea, the clock at ten past four.
+func _draw_bv_kitchen() -> void:
+	var s := _s()
+	var f := _flicker(4.0, 0.05)
+	_gradient(Color(0.09, 0.07, 0.05), Color(0.04, 0.03, 0.025))
+	_glow(_p(0.45, 0.12), s.x * 0.5, BV_AMBER, 1.1 * f)
+	draw_line(_p(0.45, 0.0), _p(0.45, 0.10), Color(0.02, 0.02, 0.02), 1.0)
+	draw_circle(_p(0.45, 0.12), s.x * 0.018, Color(1.0, 0.92, 0.75))
+	# window, still dark
+	_rect(0.64, 0.16, 0.92, 0.46, Color(0.03, 0.04, 0.08))
+	_rect(0.775, 0.16, 0.785, 0.46, Color(0.18, 0.14, 0.10))
+	_bv_rain_glass(Rect2(0.64, 0.16, 0.28, 0.30))
+	# clock: 04:10
+	var c := _p(0.22, 0.24)
+	var r := s.x * 0.07
+	draw_circle(c, r, Color(0.85, 0.80, 0.68))
+	draw_arc(c, r, 0, TAU, 24, Color(0.15, 0.10, 0.06), 2.0)
+	var hour := -PI / 2 + TAU * (4.17 / 12.0)
+	var minute := -PI / 2 + TAU * (10.0 / 60.0)
+	draw_line(c, c + Vector2(cos(hour), sin(hour)) * r * 0.5, Color(0.1, 0.07, 0.05), 2.5)
+	draw_line(c, c + Vector2(cos(minute), sin(minute)) * r * 0.8, Color(0.1, 0.07, 0.05), 1.5)
+	# stove and a teapot, steam
+	_rect(0.64, 0.56, 0.94, 0.62, Color(0.25, 0.24, 0.22))
+	_rect(0.72, 0.48, 0.86, 0.56, Color(0.70, 0.45, 0.25))
+	for i in 3:
+		var y := fmod(t * 0.08 + i * 0.33, 1.0)
+		draw_circle(_p(0.79 + sin(t + i) * 0.02, 0.46 - y * 0.18), s.x * (0.015 + y * 0.02), Color(1, 1, 1, 0.10 * (1.0 - y)))
+	# table, two thin-waisted glasses of tea, one pale
+	_rect(0.06, 0.66, 0.60, 0.69, Color(0.22, 0.15, 0.10))
+	_rect(0.08, 0.69, 0.10, 0.88, Color(0.15, 0.10, 0.06))
+	_rect(0.56, 0.69, 0.58, 0.88, Color(0.15, 0.10, 0.06))
+	for g in [[0.24, Color(0.75, 0.30, 0.10, 0.85)], [0.40, Color(0.95, 0.62, 0.28, 0.75)]]:
+		var x: float = g[0]
+		_poly([Vector2(x - 0.025, 0.58), Vector2(x + 0.025, 0.58), Vector2(x + 0.012, 0.62), Vector2(x + 0.022, 0.66),
+			Vector2(x - 0.022, 0.66), Vector2(x - 0.012, 0.62)], g[1])
+	_rect(0.0, 0.88, 1.0, 1.0, Color(0.06, 0.045, 0.035))
+
+
+## Room 214, the back of its door: pencil lines, D 4, D 5 — and, if she said it, D 27.
+func _draw_bv_214() -> void:
+	var s := _s()
+	_gradient(Color(0.10, 0.085, 0.07), Color(0.05, 0.04, 0.035))
+	_glow(_p(0.80, 0.10), s.x * 0.45, BV_AMBER, 0.7)
+	_rect(0.24, 0.04, 0.76, 0.94, Color(0.30, 0.24, 0.17))
+	_rect(0.26, 0.06, 0.74, 0.92, Color(0.34, 0.27, 0.19))
+	_rect(0.30, 0.48, 0.36, 0.52, Color(0.65, 0.55, 0.35))
+	draw_string(ThemeDB.fallback_font, _p(0.62, 0.14), "214", HORIZONTAL_ALIGNMENT_LEFT, -1, int(s.x * 0.045), Color(0.60, 0.50, 0.32))
+	var marks := [[0.70, "D 4"], [0.62, "D 5"]]
+	if _f("d_c_named"):
+		marks.append([0.22, "D 27"])
+	for m in marks:
+		var y: float = m[0]
+		draw_line(_p(0.44, y), _p(0.56, y), Color(0.10, 0.08, 0.07, 0.85), 1.5)
+		draw_string(ThemeDB.fallback_font, _p(0.57, y + 0.012), m[1], HORIZONTAL_ALIGNMENT_LEFT, -1, int(s.x * 0.04), Color(0.10, 0.08, 0.07, 0.85))
+	_rect(0.0, 0.94, 1.0, 1.0, Color(0.07, 0.055, 0.045))
+
+
+## The children's book: a bear, a night train. open: the first page, in ink.
+func _draw_bv_book(open: bool) -> void:
+	var s := _s()
+	var f := _flicker(6.0, 0.06)
+	_desk_lamp(f)
+	if not open:
+		_poly([Vector2(0.30, 0.60), Vector2(0.70, 0.58), Vector2(0.72, 0.88), Vector2(0.32, 0.90)], Color(0.20, 0.30, 0.45) * Color(f, f, f))
+		_poly([Vector2(0.30, 0.60), Vector2(0.33, 0.60), Vector2(0.35, 0.90), Vector2(0.32, 0.90)], Color(0.12, 0.16, 0.25))
+		# soft corners: twenty years of carrying
+		draw_circle(_p(0.48, 0.70), s.x * 0.05, Color(0.62, 0.42, 0.25))
+		draw_circle(_p(0.455, 0.665), s.x * 0.016, Color(0.62, 0.42, 0.25))
+		draw_circle(_p(0.505, 0.665), s.x * 0.016, Color(0.62, 0.42, 0.25))
+		_rect(0.44, 0.78, 0.68, 0.82, Color(0.80, 0.20, 0.16))
+		for i in 4:
+			_rect(0.46 + i * 0.05, 0.79, 0.48 + i * 0.05, 0.805, Color(1.0, 0.85, 0.45))
+		draw_circle(_p(0.62, 0.66), s.x * 0.014, Color(1.0, 0.95, 0.7))
+	else:
+		_poly([Vector2(0.14, 0.60), Vector2(0.50, 0.62), Vector2(0.50, 0.92), Vector2(0.15, 0.90)], Color(0.86, 0.82, 0.70) * Color(f, f, f))
+		_poly([Vector2(0.50, 0.62), Vector2(0.86, 0.60), Vector2(0.85, 0.90), Vector2(0.50, 0.92)], Color(0.82, 0.78, 0.66) * Color(f, f, f))
+		for i in 3:
+			draw_line(_p(0.20, 0.68 + i * 0.04), _p(0.20 + (0.24 if i < 2 else 0.12), 0.685 + i * 0.04), Color(0.15, 0.15, 0.35, 0.75), 1.0)
+		for i in 5:
+			draw_line(_p(0.55, 0.67 + i * 0.04), _p(0.55 + (0.25 if i < 4 else 0.10), 0.665 + i * 0.04), Color(0.15, 0.12, 0.10, 0.6), 1.0)
+
+
+## A night bus window: seats, the glass, lights going by.
+func _draw_bv_bus() -> void:
+	var s := _s()
+	_gradient(Color(0.03, 0.035, 0.05), Color(0.015, 0.015, 0.02))
+	_rect(0.06, 0.12, 0.94, 0.56, Color(0.02, 0.025, 0.05))
+	for i in 6:
+		var x := fmod(i * 0.21 - t * 0.12, 1.0)
+		_glow(_p(0.06 + x * 0.88, 0.38), s.x * 0.10, BV_AMBER, 0.6)
+	_bv_rain_glass(Rect2(0.06, 0.12, 0.88, 0.44))
+	_rect(0.06, 0.56, 0.94, 0.60, Color(0.08, 0.08, 0.10))
+	_rect(0.06, 0.60, 0.48, 0.90, Color(0.16, 0.12, 0.20))
+	_rect(0.52, 0.60, 0.94, 0.90, Color(0.16, 0.12, 0.20))
+	draw_circle(_p(0.70, 0.54), s.x * 0.045, Color(0.03, 0.03, 0.035))
+	draw_circle(_p(0.62, 0.56), s.x * 0.04, Color(0.025, 0.025, 0.03))
+	_rect(0.0, 0.90, 1.0, 1.0, Color(0.04, 0.04, 0.05))
+
+
+## A plain night street: a lamp, a parked old car with a dented wing.
+func _draw_bv_street() -> void:
+	var s := _s()
+	_gradient(Color(0.025, 0.03, 0.06), Color(0.05, 0.05, 0.07), 0.0, 0.64)
+	_lit_windows(0.10, 0.48, 61, Color(BV_AMBER, 0.28))
+	_bv_road(0.64)
+	_rect(0.78, 0.20, 0.79, 0.66, Color(0.02, 0.02, 0.03))
+	_glow(_p(0.785, 0.21), s.x * 0.32, BV_AMBER, 1.1)
+	var car := Color(0.20, 0.18, 0.15)
+	draw_colored_polygon(PackedVector2Array([_p(0.12, 0.80), _p(0.12, 0.72), _p(0.24, 0.70), _p(0.32, 0.63),
+		_p(0.56, 0.63), _p(0.66, 0.70), _p(0.74, 0.72), _p(0.74, 0.80)]), car)
+	_poly([Vector2(0.34, 0.645), Vector2(0.54, 0.645), Vector2(0.62, 0.70), Vector2(0.28, 0.70)], Color(0.08, 0.09, 0.12))
+	_poly([Vector2(0.66, 0.72), Vector2(0.74, 0.73), Vector2(0.72, 0.77)], Color(0.10, 0.09, 0.08))
+	draw_circle(_p(0.26, 0.80), s.x * 0.045, Color(0.01, 0.01, 0.01))
+	draw_circle(_p(0.62, 0.80), s.x * 0.045, Color(0.01, 0.01, 0.01))
+	_rain_layer(Color(0.7, 0.75, 0.9, 0.20), 70)
+
+
+## Selim's room: a chair, a small lamp, the book on the table, the phone.
+func _draw_bv_selim_room() -> void:
+	var s := _s()
+	var f := _flicker(3.0, 0.05)
+	_gradient(Color(0.06, 0.05, 0.04), Color(0.025, 0.02, 0.018))
+	_glow(_p(0.66, 0.50), s.x * 0.40, BV_AMBER, 1.0 * f)
+	_poly([Vector2(0.60, 0.50), Vector2(0.72, 0.50), Vector2(0.69, 0.44), Vector2(0.63, 0.44)], Color(0.40, 0.25, 0.15))
+	_rect(0.52, 0.56, 0.86, 0.59, Color(0.20, 0.13, 0.08))
+	_rect(0.56, 0.59, 0.58, 0.86, Color(0.14, 0.09, 0.06))
+	_rect(0.80, 0.59, 0.82, 0.86, Color(0.14, 0.09, 0.06))
+	_rect(0.60, 0.535, 0.70, 0.56, Color(0.20, 0.30, 0.45))
+	_rect(0.74, 0.54, 0.79, 0.56, Color(0.05, 0.05, 0.06))
+	var man := Color(0.025, 0.02, 0.02)
+	_rect(0.14, 0.60, 0.40, 0.86, Color(0.18, 0.11, 0.08))
+	draw_circle(_p(0.28, 0.45), s.x * 0.045, man)
+	_poly([Vector2(0.18, 0.66), Vector2(0.20, 0.50), Vector2(0.36, 0.50), Vector2(0.38, 0.66)], man)
+	_rect(0.0, 0.86, 1.0, 1.0, Color(0.05, 0.04, 0.03))

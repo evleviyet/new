@@ -3,7 +3,8 @@
 	"id": "bos_vardiya",
 	"title": "Boş Vardiya",
 	"start": "P0",
-	"ambience": "rain",
+	"ambience": "lobby",
+	"echo": "positive",
 	"perspectives": {
 		"mert": {
 			"name": "Mert",
@@ -60,22 +61,24 @@
 		},
 		"P1": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"speaker": "Mert'in odası, 21:30",
 			"type": "text",
-			"text": "Masada bir laptop. Yanında yarısı yenmiş, soğumuş bir tost.",
+			"text": [
+				"Masada bir laptop. Yanında yarısı yenmiş, soğumuş bir tost.",
+				"Ekranda bir klasör: *Lobi_son_SON*. İçinde tek bir bölüm var: bir otel lobisi, bir masa ve kimsenin girmediği bir kapı."
+			],
 			"next": "P1~2",
 			"doc": "P1"
 		},
 		"P1~2": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"speaker": "Mert'in odası, 21:30",
 			"type": "text",
 			"text": [
-				"Ekranda bir klasör: Lobi_son_SON. İçinde tek bir bölüm var: bir otel lobisi, bir masa ve kimsenin girmediği bir kapı.",
 				"Üç yıldır o kapının arkasına tek satır yazmadı.",
-				"Köşede bir bildirim: Yıldız Bank: Asgari ödemeniz 3 gün gecikmiştir.",
+				"Köşede bir bildirim: *Yıldız Bank: Asgari ödemeniz 3 gün gecikmiştir.*",
 				"Batan şirketin son iki maaşı hâlâ bu kartta."
 			],
 			"next": "P2",
@@ -83,7 +86,8 @@
 		},
 		"P2": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_phone_kaan",
+			"sfx": "tap",
 			"type": "text",
 			"text": [
 				"Telefon titrer.",
@@ -94,7 +98,7 @@
 		},
 		"P2~2": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_phone_kaan",
 			"type": "text",
 			"text": [
 				"KAAN: Bir bölüm daha yaz, gerisini ben çizerim. Bu benim son başvurum abi.",
@@ -106,7 +110,8 @@
 		},
 		"P3": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_phone_annem",
+			"sfx": "tap",
 			"type": "card",
 			"text": [
 				"Telefon yine titrer. Bu sefer arama.",
@@ -128,7 +133,7 @@
 		},
 		"P3a": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_phone_annem",
 			"type": "text",
 			"text": [
 				"— Oğlum, yemek yedin mi?",
@@ -142,7 +147,7 @@
 		},
 		"P3a~2": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_phone_annem",
 			"type": "text",
 			"text": [
 				"— Ne tahlili?",
@@ -155,7 +160,7 @@
 		},
 		"P3b": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_flat",
 			"type": "text",
 			"text": "Telefon susar.",
 			"next": "P3b~2",
@@ -163,20 +168,21 @@
 		},
 		"P3b~2": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_flat",
 			"type": "text",
 			"text": [
-				"Ekranda: 1 cevapsız arama. Altında, dünden: 2 cevapsız arama.",
+				"Ekranda: *1 cevapsız arama.* Altında, dünden: *2 cevapsız arama.*",
 				"Mert telefonu yüzüstü masaya bırakır.",
 				"Üç yıl önceki bir geceden beri geceleri hep böyle durur.",
-				"Sonra ararım."
+				"*Sonra ararım.*"
 			],
 			"next": "P4",
 			"doc": "P3b"
 		},
 		"P4": {
 			"perspective": "mert",
-			"art": "red_light",
+			"art": "bv_crossing",
+			"speaker": "22:40",
 			"type": "interlude",
 			"beats": [
 				"Eski bir scooter. Islak asfalt.",
@@ -189,7 +195,7 @@
 		},
 		"P5": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"speaker": "Lobi, 22:55",
 			"type": "text",
 			"text": [
@@ -201,7 +207,7 @@
 		},
 		"P5~2": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"speaker": "Lobi, 22:55",
 			"type": "text",
 			"text": [
@@ -214,7 +220,7 @@
 		},
 		"P6": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"type": "text",
 			"text": [
 				"Pencerenin yanındaki koltukta yaşlı bir adam oturuyor. Gözü döner kapıda.",
@@ -226,7 +232,7 @@
 		},
 		"P6~2": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"type": "text",
 			"text": [
 				"Mert ona içinden \"perşembe amcası\" der. Adını bilmiyor.",
@@ -239,7 +245,7 @@
 		},
 		"P7": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"type": "card",
 			"text": [
 				"23:30. Adam bileğine bakar, sonra duvara, sonra Mert'e.",
@@ -261,7 +267,7 @@
 		},
 		"P7a": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"type": "text",
 			"text": "Mert çayı sehpaya bırakır. Kendi içtiği gibi, açık.",
 			"next": "P7a~2",
@@ -269,7 +275,7 @@
 		},
 		"P7a~2": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"type": "text",
 			"text": [
 				"Adam bardağı bulmak için elini sehpanın üstünde gezdirir. Bulunca iki eliyle tutar.",
@@ -283,7 +289,7 @@
 		},
 		"P8": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_crossing",
 			"speaker": "23:40",
 			"type": "text",
 			"text": "Adam kalkar, paltosunu giyer.",
@@ -292,7 +298,7 @@
 		},
 		"P8~2": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_crossing",
 			"speaker": "23:40",
 			"type": "text",
 			"text": [
@@ -306,7 +312,7 @@
 		},
 		"P8b": {
 			"perspective": "mert",
-			"art": "empty_street",
+			"art": "bv_stop",
 			"speaker": "Durak, 23:41",
 			"type": "text",
 			"text": [
@@ -318,7 +324,7 @@
 		},
 		"P8b~2": {
 			"perspective": "mert",
-			"art": "empty_street",
+			"art": "bv_stop",
 			"speaker": "Durak, 23:41",
 			"type": "text",
 			"text": [
@@ -331,8 +337,9 @@
 		},
 		"P9": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby_laptop",
 			"speaker": "03:00",
+			"sfx": "keys",
 			"type": "text",
 			"text": "Lobi boş. Buzdolabı uğulduyor.",
 			"next": "P9~2",
@@ -340,7 +347,7 @@
 		},
 		"P9~2": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby_laptop",
 			"speaker": "03:00",
 			"type": "text",
 			"text": [
@@ -355,7 +362,7 @@
 		},
 		"P9~3": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby_laptop",
 			"speaker": "03:00",
 			"type": "text",
 			"text": "Telefon masada, yüzüstü. Saat 04:10'u geçince çevirir, her gece. Kimse bilmiyor.",
@@ -372,7 +379,7 @@
 		},
 		"K1": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"speaker": "21:50",
 			"type": "text",
 			"text": [
@@ -384,21 +391,22 @@
 		},
 		"K1~2": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"speaker": "21:50",
 			"type": "text",
 			"text": [
 				"— Koyacağım.",
 				"— Üç yıldır koyacaksın.",
 				"Kapatınca Mert ekrandaki kapıya bakar. Aklına bir şey gelir: kapının arkasında yine aynı lobi. Ama masada o yok.",
-				"Defterine yazar: masada başka biri."
+				"Defterine yazar: *masada başka biri.*"
 			],
 			"next": "K2",
 			"doc": "K1"
 		},
 		"K2": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
+			"sfx": "keys",
 			"type": "text",
 			"text": [
 				"Yazmaya başlar. İlk defa bir şey akıyor.",
@@ -411,7 +419,7 @@
 		},
 		"K3": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"type": "card",
 			"text": [
 				"Vardiya 23:00'te başladı. Nuri Bey masada, paltosu üstünde, bekliyor.",
@@ -432,7 +440,7 @@
 		},
 		"K3a": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"type": "text",
 			"text": [
 				"MERT: Geliyorum abi, on beş dakika. Kusura bakma.",
@@ -444,21 +452,22 @@
 		},
 		"K4": {
 			"perspective": "mert",
-			"art": "red_light",
+			"art": "bv_crossing_car",
+			"speaker": "23:39",
+			"sfx": "horn",
 			"type": "interlude",
 			"beats": [
 				"Islak asfalt. Otogarın ışıkları.",
 				"Kavşakta ışık sarı.",
-				"Geçerim, der Mert. Gaz verir.",
+				"*Geçerim,* der Mert. Gaz verir.",
 				"Soldan bir far. Çok yakın."
 			],
-			"sfx": "horn",
 			"next": "K5",
 			"doc": "K4"
 		},
 		"K5": {
 			"perspective": "mert",
-			"art": "red_light",
+			"art": "bv_crossing_car",
 			"speaker": "Kavşak",
 			"type": "text",
 			"text": [
@@ -471,7 +480,7 @@
 		},
 		"K5~hub": {
 			"perspective": "mert",
-			"art": "red_light",
+			"art": "bv_crossing_car",
 			"speaker": "Kavşak",
 			"type": "hub",
 			"text": [
@@ -519,6 +528,7 @@
 				}
 			],
 			"next": "F0",
+			"echo": false,
 			"doc": "K5"
 		},
 		"A0": {
@@ -531,8 +541,9 @@
 		},
 		"A1": {
 			"perspective": "mert",
-			"art": "red_light",
+			"art": "bv_crossing_car",
 			"speaker": "23:40",
+			"sfx": "car_door",
 			"type": "text",
 			"text": [
 				"Lastikler bağırır. Scooter yan yatar ama düşmez.",
@@ -546,7 +557,7 @@
 		},
 		"A2": {
 			"perspective": "mert",
-			"art": "red_light",
+			"art": "bv_crossing_car",
 			"type": "card",
 			"text": [
 				"Adamın elleri titriyor. Anahtar hâlâ elinde.",
@@ -586,7 +597,7 @@
 		},
 		"A3a": {
 			"perspective": "mert",
-			"art": "red_light",
+			"art": "bv_crossing",
 			"type": "text",
 			"text": [
 				"Taksi gelir. Adam binmeden anahtarı Mert'in avucuna bırakır.",
@@ -599,7 +610,7 @@
 		},
 		"A3b": {
 			"perspective": "mert",
-			"art": "red_light",
+			"art": "bv_crossing",
 			"type": "text",
 			"text": "Adam arabasına biner. Dikkatle, çok dikkatle uzaklaşır.",
 			"next": "A3b~2",
@@ -607,7 +618,7 @@
 		},
 		"A3b~2": {
 			"perspective": "mert",
-			"art": "red_light",
+			"art": "bv_crossing",
 			"type": "text",
 			"text": [
 				"Mert scooterı kaldırıma çeker. Dizleri ancak şimdi titremeye başlar.",
@@ -619,8 +630,9 @@
 		},
 		"A4": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"speaker": "Lobi, 00:05",
+			"sfx": "kettle",
 			"type": "text",
 			"text": [
 				"Nuri Bey bir şey sormaz. Mert'in yüzüne bakar, çaydanlığı ocağa koyar.",
@@ -643,7 +655,7 @@
 		},
 		"A4~2": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"speaker": "Lobi, 00:05",
 			"type": "text",
 			"text": [
@@ -666,13 +678,13 @@
 		},
 		"A5~2": {
 			"perspective": "selim",
-			"art": "home_inside",
+			"art": "bv_street",
 			"speaker": "Birinci hafta, perşembe",
 			"type": "text",
 			"text": [
 				"Altmış bir yaşında. Yirmi bir yıldır her perşembe buradaydı. Yalnızca bir kez geç kalmıştı.",
 				{
-					"text": "Otobüs 19:40'ta otogara girer. Otuz yıl otobüs kullandı; ilk defa yolcu. Kucağındaki kitabın ilk cümlesini içinden söyler: Gece treni her istasyonda bir dakika durur.",
+					"text": "Otobüs 19:40'ta otogara girer. Otuz yıl otobüs kullandı; ilk defa yolcu. Kucağındaki kitabın ilk cümlesini içinden söyler: *Gece treni her istasyonda bir dakika durur.*",
 					"if": {
 						"a_taxi": true
 					}
@@ -689,7 +701,7 @@
 		},
 		"A6": {
 			"perspective": "selim",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"speaker": "Lobi, 23:40",
 			"type": "text",
 			"text": [
@@ -749,11 +761,11 @@
 		},
 		"A8": {
 			"perspective": "derya",
-			"art": "phone_table",
+			"art": "bv_call",
 			"type": "text",
 			"text": [
 				"Ekranda bir sonraki isim belirir.",
-				"KILIÇ, DERYA. Gecikme: 94 gün. Tutar: 7.812,40 TL.",
+				"*KILIÇ, DERYA. Gecikme: 94 gün. Tutar: 7.812,40 TL.*",
 				"Kendi adı.",
 				"Kulaklıkta hat sinyali bekliyor. Yan masada Ece mandalina soyuyor. Kimse bakmıyor."
 			],
@@ -762,7 +774,7 @@
 		},
 		"A9": {
 			"perspective": "derya",
-			"art": "phone_table",
+			"art": "bv_call",
 			"type": "card",
 			"text": "Sistem, bu numarayı atlamak için bir gerekçe istiyor.",
 			"left": {
@@ -780,7 +792,7 @@
 		},
 		"A9a": {
 			"perspective": "derya",
-			"art": "phone_table",
+			"art": "bv_call",
 			"type": "text",
 			"text": [
 				"Banu Hanım dosyaya bakar, sonra Derya'ya.",
@@ -791,7 +803,7 @@
 		},
 		"A9a~2": {
 			"perspective": "derya",
-			"art": "phone_table",
+			"art": "bv_call",
 			"type": "text",
 			"text": [
 				"— Annemin dişleri için. Bir de kira.",
@@ -805,7 +817,7 @@
 		},
 		"A9b": {
 			"perspective": "derya",
-			"art": "phone_table",
+			"art": "bv_call",
 			"type": "text",
 			"text": [
 				"Derya \"Ulaşılamadı\" yazar.",
@@ -816,19 +828,19 @@
 		},
 		"A10": {
 			"perspective": "derya",
-			"art": "phone_table",
+			"art": "bv_call",
 			"speaker": "16:31",
 			"type": "text",
 			"text": [
 				"Bir sonraki isim:",
-				"AYDIN, MERT. Kredi kartı. Gecikme: 34 gün. 22.400 TL. İşyeri: Lale Turizm."
+				"*AYDIN, MERT. Kredi kartı. Gecikme: 34 gün. 22.400 TL. İşyeri: Lale Turizm.*"
 			],
 			"next": "A10~2",
 			"doc": "A10"
 		},
 		"A10~2": {
 			"perspective": "derya",
-			"art": "phone_table",
+			"art": "bv_call",
 			"speaker": "16:31",
 			"type": "text",
 			"text": [
@@ -841,11 +853,11 @@
 		},
 		"A11": {
 			"perspective": "derya",
-			"art": "phone_table",
+			"art": "bv_call",
 			"type": "card",
 			"text": [
 				"Gündüz uyuyan biri. Gece çalışanlar böyle açar; Derya bunu bilir.",
-				"Ekrandaki senaryo: Yasal takip sürecinin başlayacağını hatırlatırız."
+				"Ekrandaki senaryo: *Yasal takip sürecinin başlayacağını hatırlatırız.*"
 			],
 			"left": {
 				"label": "\"Size bir şey söyleyeyim: yapılandırma diye bir şey var.\"",
@@ -874,7 +886,7 @@
 		},
 		"A11a": {
 			"perspective": "derya",
-			"art": "phone_table",
+			"art": "bv_call",
 			"type": "text",
 			"text": "— Şubeye gidin, kart borcunu taksitli krediye çevirsinler. Onay birkaç gün sürer; ilk taksit üç ay sonra başlar. Bunu size ben söylemedim.",
 			"next": "A11a~2",
@@ -882,7 +894,7 @@
 		},
 		"A11a~2": {
 			"perspective": "derya",
-			"art": "phone_table",
+			"art": "bv_call",
 			"type": "text",
 			"text": [
 				"Hattın öbür ucunda uzun bir sessizlik.",
@@ -896,7 +908,7 @@
 		},
 		"A11b": {
 			"perspective": "derya",
-			"art": "phone_table",
+			"art": "bv_call",
 			"type": "text",
 			"text": [
 				"— Ödemenizin gecikmesi hâlinde yasal takip sürecinin başlayacağını hatırlatırız.",
@@ -922,13 +934,13 @@
 		},
 		"A12~2": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_phone_kaan",
 			"speaker": "Üçüncü hafta, pazartesi, 13:00",
 			"type": "text",
 			"text": [
 				"— Üniversitedeki numaram duruyormuş. Sana ulaşamıyormuş. Haftaya pazartesi ameliyat oluyormuş. Küçükmüş. Sana söylememi istemedi.",
 				{
-					"text": "Kadın şeyleri işte. Önemli değil demişti.",
+					"text": "*Kadın şeyleri işte.* Önemli değil demişti.",
 					"if": {
 						"p_answered": true
 					}
@@ -945,7 +957,7 @@
 		},
 		"A13": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_lobby_empty",
 			"type": "card",
 			"text": [
 				"Ameliyat pazartesi sabahı, Eskişehir'de. Pazar ve pazartesi geceleri vardiya var.",
@@ -977,7 +989,7 @@
 		},
 		"A13a": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_hospital",
 			"type": "text",
 			"text": [
 				{
@@ -997,11 +1009,18 @@
 		},
 		"A13b": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_lobby_empty",
+			"type": "text",
+			"text": "Mert annesine para gönderir. Açıklamaya \"geçmiş olsun\" yazar, siler, \"annecim\" yazar.",
+			"next": "A13b~2",
+			"doc": "A13b"
+		},
+		"A13b~2": {
+			"perspective": "mert",
+			"art": "bv_lobby_empty",
 			"type": "text",
 			"text": [
-				"Mert annesine para gönderir. Açıklamaya \"geçmiş olsun\" yazar, siler, \"annecim\" yazar.",
-				"Pazartesi sabah dokuzda arar; açılmaz. On birde Kaan yazar: Çıktı. İyi. Uyuyor.",
+				"Pazartesi sabah dokuzda arar; açılmaz. On birde Kaan yazar: *Çıktı. İyi. Uyuyor.*",
 				"O gece Mert telefonu masaya ekranı yukarı bakacak şekilde koyar. 04:10'da bile.",
 				"Dört yılda ilk defa."
 			],
@@ -1010,7 +1029,7 @@
 		},
 		"A14": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_hospital",
 			"type": "card",
 			"text": [
 				"İki gece masada kendisi oturur.",
@@ -1036,7 +1055,7 @@
 		},
 		"A14a": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_hospital",
 			"type": "text",
 			"text": [
 				"Annesi gözlerini açmaz.",
@@ -1049,7 +1068,7 @@
 		},
 		"A14b": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_hospital",
 			"type": "text",
 			"text": [
 				"— İstanbul'daydım anne.",
@@ -1062,11 +1081,11 @@
 		},
 		"A15~y": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"speaker": "Üçüncü hafta, perşembe, 23:40",
 			"type": "text",
 			"text": [
-				"Adam bu gece de otobüsle gelir. 214 boş mu? Boş. İyi.",
+				"Adam bu gece de otobüsle gelir. *214 boş mu? Boş. İyi.*",
 				"23:40'ta durağa yürür. Kadın orada. Aynı direk, aralarında bir kişilik boşluk.",
 				"Mert pencereden bakar. Neden gözünü alamadığını bilmez."
 			],
@@ -1075,7 +1094,7 @@
 		},
 		"A15~n": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"speaker": "Üçüncü hafta, perşembe, 23:40",
 			"type": "text",
 			"text": [
@@ -1087,7 +1106,7 @@
 		},
 		"A15~n~2": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"speaker": "Üçüncü hafta, perşembe, 23:40",
 			"type": "text",
 			"text": [
@@ -1114,23 +1133,24 @@
 		},
 		"A16": {
 			"perspective": "mert",
-			"art": "drawer",
+			"art": "bv_book_open",
 			"speaker": "03:00",
+			"sfx": "paper",
 			"type": "text",
 			"text": [
 				"Mert kitabı açar. İlk sayfada eski bir mürekkep:",
-				"Derya'ya, altı yaşına. Babası."
+				"*Derya'ya, altı yaşına. Babası.*"
 			],
 			"next": "A16~2",
 			"doc": "A16"
 		},
 		"A16~2": {
 			"perspective": "mert",
-			"art": "drawer",
+			"art": "bv_book_open",
 			"speaker": "03:00",
 			"type": "text",
 			"text": [
-				"İlk cümle: Gece treni her istasyonda bir dakika durur. Ayıcık her seferinde inip inmemeye karar verir.",
+				"İlk cümle: *Gece treni her istasyonda bir dakika durur. Ayıcık her seferinde inip inmemeye karar verir.*",
 				"Son sayfada titrek bir numara: 0368...",
 				{
 					"text": "Geçen hafta bankadan arayan kadın da \"Derya\" demişti. Yaygın bir ad.",
@@ -1150,7 +1170,7 @@
 		},
 		"A17": {
 			"perspective": "mert",
-			"art": "empty_street",
+			"art": "bv_stop",
 			"speaker": "Dördüncü hafta, perşembe, 23:40",
 			"type": "card",
 			"text": [
@@ -1174,13 +1194,13 @@
 		},
 		"A17a": {
 			"perspective": "mert",
-			"art": "empty_street",
+			"art": "bv_stop",
 			"type": "text",
 			"text": [
 				"Mert yolun karşısına geçer. Kadın bir adım geri çekilir.",
 				"— Pardon. Siz Derya mısınız?",
 				{
-					"text": "Kadın bir an duraksar. Ses tanıdık. Lale Turizm, diye geçer aklından; sonra geçer.",
+					"text": "Kadın bir an duraksar. Ses tanıdık. *Lale Turizm,* diye geçer aklından; sonra geçer.",
 					"if": {
 						"d_a_helped": true
 					}
@@ -1191,7 +1211,7 @@
 		},
 		"A17a~2": {
 			"perspective": "mert",
-			"art": "empty_street",
+			"art": "bv_stop",
 			"type": "text",
 			"text": [
 				"Mert kitabı uzatır.",
@@ -1203,7 +1223,7 @@
 		},
 		"A17b": {
 			"perspective": "mert",
-			"art": "empty_street",
+			"art": "bv_stop",
 			"type": "text",
 			"text": [
 				"Kitap çekmecede, faturaların altında kalır.",
@@ -1240,7 +1260,7 @@
 		},
 		"A18~2": {
 			"perspective": "derya",
-			"art": "empty_street",
+			"art": "bv_stop",
 			"speaker": "Dördüncü hafta, perşembe",
 			"type": "text",
 			"text": [
@@ -1281,11 +1301,11 @@
 		},
 		"A19-T": {
 			"perspective": "derya",
-			"art": "empty_street",
+			"art": "bv_stop_two",
 			"type": "card",
 			"text": [
 				"— Kızım, gelen 74 mü? Göremedim.",
-				"Kızım. Herkese böyle diyor."
+				"*Kızım.* Herkese böyle diyor."
 			],
 			"left": {
 				"label": "\"Evet, 74.\"",
@@ -1302,7 +1322,7 @@
 		},
 		"A19-N": {
 			"perspective": "derya",
-			"art": "drawer",
+			"art": "bv_lobby_empty",
 			"type": "card",
 			"text": [
 				"İçeride genç bir resepsiyonist.",
@@ -1323,7 +1343,8 @@
 		},
 		"A19-B": {
 			"perspective": "derya",
-			"art": "letter",
+			"art": "bv_book_open",
+			"sfx": "paper",
 			"type": "card",
 			"text": "Gece yarısı. Kitabın son sayfası. Titrek bir el yazısıyla bir numara: 0368...",
 			"left": {
@@ -1341,7 +1362,7 @@
 		},
 		"A19-Ta": {
 			"perspective": "derya",
-			"art": "empty_street",
+			"art": "bv_stop_two",
 			"type": "text",
 			"text": [
 				"Adam kımıldamaz. Otobüs gelir, gider.",
@@ -1352,7 +1373,7 @@
 		},
 		"A19-Ta~2": {
 			"perspective": "derya",
-			"art": "empty_street",
+			"art": "bv_stop_two",
 			"type": "text",
 			"text": [
 				"Eli havada kalır; sonunda kızının omzunu bulur.",
@@ -1367,7 +1388,7 @@
 		},
 		"A19-Tb": {
 			"perspective": "derya",
-			"art": "empty_street",
+			"art": "bv_stop_two",
 			"type": "text",
 			"text": "— Evet, 74.",
 			"next": "A19-Tb~2",
@@ -1375,7 +1396,7 @@
 		},
 		"A19-Tb~2": {
 			"perspective": "derya",
-			"art": "empty_street",
+			"art": "bv_stop_two",
 			"type": "text",
 			"text": [
 				"Adam teşekkür eder, biner. Pencereye değil, önüne bakıyor.",
@@ -1388,7 +1409,7 @@
 		},
 		"A19-Na": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"type": "text",
 			"text": [
 				"Masadaki genç adam başını kaldırır.",
@@ -1402,7 +1423,7 @@
 		},
 		"A19-Nb": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_stop",
 			"type": "text",
 			"text": [
 				"Derya eve yürür. Bir sonraki perşembe gelmez, ondan sonraki de.",
@@ -1413,7 +1434,7 @@
 		},
 		"A19-Ba": {
 			"perspective": "derya",
-			"art": "letter",
+			"art": "bv_book_open",
 			"type": "text",
 			"text": [
 				"Üçüncü çalışta bir kadın açar.",
@@ -1426,7 +1447,7 @@
 		},
 		"A19-Ba~2": {
 			"perspective": "derya",
-			"art": "letter",
+			"art": "bv_book_open",
 			"type": "text",
 			"text": [
 				"— Okul kapısı, der Derya. Dokuz yaşındaydım. \"Gitsin\" dedim.",
@@ -1439,7 +1460,7 @@
 		},
 		"A19-Bb": {
 			"perspective": "derya",
-			"art": "letter",
+			"art": "bv_book",
 			"type": "text",
 			"text": [
 				"Numarayı telefonuna \"S.\" diye kaydeder.",
@@ -1451,12 +1472,12 @@
 		},
 		"A20": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_phone_kaan",
 			"speaker": "Beşinci hafta, perşembe",
 			"type": "card",
 			"text": [
 				"KAAN: Abi, gelecek cuma son gün. Bir şey söyleyeyim: Berlin'den teklif var. Fon çıkmazsa gidiyorum.",
-				"Lobi_son_SON'da hâlâ o üç satır var. Bir de kaza gecesi başlanmış yarım bir sahne: masada başka biri."
+				"*Lobi_son_SON*'da hâlâ o üç satır var. Bir de kaza gecesi başlanmış yarım bir sahne: *masada başka biri.*"
 			],
 			"left": {
 				"label": "\"Bu sefer de olmadı.\"",
@@ -1473,7 +1494,7 @@
 		},
 		"A20a": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_lobby_laptop",
 			"type": "text",
 			"text": "Mert klasörü sıkıştırır: 4,2 MB. Üç yıl bu kadar tutuyor.",
 			"set": {
@@ -1484,10 +1505,10 @@
 		},
 		"A20a~2": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_lobby_laptop",
 			"type": "text",
 			"text": [
-				"Gönder.",
+				"*Gönder.*",
 				"KAAN: Geldi. Bakıyorum.",
 				"Gece ikide bir mesaj daha:",
 				"KAAN: Kapının arkasına ne koyacağını buldun mu?",
@@ -1498,7 +1519,7 @@
 		},
 		"A20b": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_lobby_laptop",
 			"type": "text",
 			"text": [
 				"Mert klasörü açar, kapatır.",
@@ -1522,7 +1543,9 @@
 		},
 		"B1": {
 			"perspective": "mert",
-			"art": "red_light",
+			"art": "bv_crossing_car",
+			"speaker": "Kaldırım, 23:41",
+			"sfx": "siren",
 			"type": "interlude",
 			"beats": [
 				"Islak asfalt yanağının altında. Bir far, yan yatmış.",
@@ -1563,12 +1586,12 @@
 		},
 		"B2": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_hospital",
 			"speaker": "Hastane, cuma",
 			"type": "text",
 			"text": [
 				"Sol bacak, kaval kemiği. Altı hafta alçı.",
-				"Komodinde polis tutanağı: Karşı taraf: Selim Kılıç, 61. Alkol: yok. Beyan: \"Görmedim.\"",
+				"Komodinde polis tutanağı: *Karşı taraf: Selim Kılıç, 61. Alkol: yok. Beyan: \"Görmedim.\"*",
 				"Perşembe amcası. Mert adını ilk defa bir tutanakta okuyor.",
 				{
 					"text": "Saat kaç diye sormuştu. Saat tam karşısındaydı.",
@@ -1582,7 +1605,7 @@
 		},
 		"B3": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"speaker": "Ev, cumartesi",
 			"type": "text",
 			"text": "Telefonun ekranı kazada kırılmış; yenisi bir hafta sonra gelecek. Kimse ona ulaşamıyor, o da kimseye.",
@@ -1591,13 +1614,13 @@
 		},
 		"B3~2": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"speaker": "Ev, cumartesi",
 			"type": "text",
 			"text": [
 				"Altı hafta. Tavana bakar.",
 				"Sonra yatağın yanındaki laptopa. Açar.",
-				"Lobi_son_SON. Defterdeki satır: masada başka biri.",
+				"*Lobi_son_SON.* Defterdeki satır: *masada başka biri.*",
 				"İlk satırı yazar. Sonra ikincisini."
 			],
 			"next": "B3b",
@@ -1605,8 +1628,9 @@
 		},
 		"B3b": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_phone_annem",
 			"speaker": "Birinci hafta, cuma",
+			"sfx": "tap",
 			"type": "text",
 			"text": [
 				"Yeni telefon. İlk arayan annesi.",
@@ -1617,7 +1641,7 @@
 		},
 		"B3b~2": {
 			"perspective": "mert",
-			"art": "phone_table",
+			"art": "bv_phone_annem",
 			"speaker": "Birinci hafta, cuma",
 			"type": "text",
 			"text": [
@@ -1645,8 +1669,9 @@
 		},
 		"B5": {
 			"perspective": "gulten",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"speaker": "Birinci ve ikinci hafta",
+			"sfx": "keys",
 			"type": "text",
 			"text": [
 				"Mert her gün yazıyor. Kaan geceleri görüntülü bağlanıp çiziyor, Kuyruk günlerindeki gibi.",
@@ -1657,7 +1682,7 @@
 		},
 		"B5~2": {
 			"perspective": "gulten",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"speaker": "Birinci ve ikinci hafta",
 			"type": "text",
 			"text": [
@@ -1671,7 +1696,7 @@
 		},
 		"B6": {
 			"perspective": "gulten",
-			"art": "phone_table",
+			"art": "bv_flat",
 			"speaker": "İkinci hafta, gece 02:00",
 			"type": "card",
 			"text": [
@@ -1694,7 +1719,7 @@
 		},
 		"B6a": {
 			"perspective": "gulten",
-			"art": "phone_table",
+			"art": "bv_flat",
 			"type": "text",
 			"text": [
 				"— Anne, dur. Ne pazartesisi?",
@@ -1705,7 +1730,7 @@
 		},
 		"B6a~2": {
 			"perspective": "gulten",
-			"art": "phone_table",
+			"art": "bv_flat",
 			"type": "text",
 			"text": [
 				"— Küçük bir ameliyat. İki hafta sonra.",
@@ -1741,14 +1766,14 @@
 		},
 		"B6b": {
 			"perspective": "gulten",
-			"art": "phone_table",
+			"art": "bv_flat",
 			"type": "text",
 			"text": [
 				"— Tamam mı oğlum?",
 				"— Tamam anne.",
 				"Tam o anda bir hatayı çözer. Mutludur.",
 				"Neye \"tamam\" dediğini iki hafta sonra Nermin teyzesinin mesajından öğrenecek:",
-				"Annen ameliyattan çıktı, merak etme."
+				"*Annen ameliyattan çıktı, merak etme.*"
 			],
 			"next": "B7",
 			"doc": "B6b"
@@ -1769,7 +1794,7 @@
 		},
 		"B7~2": {
 			"perspective": "selim",
-			"art": "home_inside",
+			"art": "bv_lobby",
 			"speaker": "Birinci hafta",
 			"type": "text",
 			"text": [
@@ -1789,13 +1814,13 @@
 		},
 		"B8~2": {
 			"perspective": "derya",
-			"art": "home_inside",
+			"art": "bv_lobby_empty",
 			"speaker": "Kaza haftası",
 			"type": "text",
 			"text": [
 				"Üç taksiti gecikmiş bir kredi, yarım bir deneme çevirisi ve çantasında 162 dekont.",
 				{
-					"text": "Kaza gecesi yolun ortasında donup kalmıştı. Cumartesi aynı kaldırıma döndü. Otelin kapısında el yazısıyla bir ilan: GECE RESEPSİYONİSTİ ARANIYOR. ACİL.",
+					"text": "Kaza gecesi yolun ortasında donup kalmıştı. Cumartesi aynı kaldırıma döndü. Otelin kapısında el yazısıyla bir ilan: *GECE RESEPSİYONİSTİ ARANIYOR. ACİL.*",
 					"if": {
 						"k_texted": true
 					}
@@ -1812,7 +1837,7 @@
 		},
 		"B9": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"speaker": "Görüşme",
 			"type": "text",
 			"text": [
@@ -1826,7 +1851,7 @@
 		},
 		"B9~2": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"speaker": "Görüşme",
 			"type": "text",
 			"text": [
@@ -1842,7 +1867,7 @@
 		},
 		"B9b": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"speaker": "Birinci hafta, perşembe, 23:00",
 			"type": "text",
 			"text": [
@@ -1854,7 +1879,7 @@
 		},
 		"B9b~2": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"speaker": "Birinci hafta, perşembe, 23:00",
 			"type": "text",
 			"text": [
@@ -1880,7 +1905,7 @@
 		},
 		"B10~2": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"speaker": "Üçüncü hafta, perşembe, 22:30",
 			"type": "text",
 			"text": [
@@ -1903,7 +1928,7 @@
 		},
 		"B11": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"type": "text",
 			"text": [
 				"Koltukta perşembe amcası, değneklerin sesine başını çevirir.",
@@ -1926,7 +1951,7 @@
 		},
 		"B11~2": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"type": "text",
 			"text": [
 				"— Görmedim seni. Görmedim, ama çarptım. İkisi de doğru.",
@@ -1938,8 +1963,9 @@
 		},
 		"B12": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_book",
 			"speaker": "23:40",
+			"sfx": "paper",
 			"type": "text",
 			"text": [
 				"Selim masaya gelir, kitabı çıkarır. Açmadan ilk cümlesini söyler:",
@@ -1950,7 +1976,7 @@
 		},
 		"B12~2": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_book",
 			"speaker": "23:40",
 			"type": "text",
 			"text": [
@@ -1965,10 +1991,10 @@
 		},
 		"B13": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_book_open",
 			"type": "card",
 			"text": [
-				"Kitap masada açık kalmış. İlk sayfada: Derya'ya, altı yaşına. Babası.",
+				"Kitap masada açık kalmış. İlk sayfada: *Derya'ya, altı yaşına. Babası.*",
 				"Mert yaka kartına bakar, sonra kızın yüzüne. Kız kitaba bakıyor ama dokunmuyor.",
 				"Pencereden durak görünüyor. Bir adam. 74'ün gelmesine dört dakika var."
 			],
@@ -1987,7 +2013,7 @@
 		},
 		"B13b": {
 			"perspective": "mert",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"type": "text",
 			"text": [
 				"Mert lobinin fotoğrafını çeker: boş koltuk, döner kapı, masa ve masanın arkasında kitaba bakan kız.",
@@ -1999,7 +2025,7 @@
 		},
 		"B14": {
 			"perspective": "derya",
-			"art": "empty_street",
+			"art": "bv_stop_two",
 			"speaker": "Durak, 23:42",
 			"type": "card",
 			"text": [
@@ -2022,7 +2048,7 @@
 		},
 		"B14a": {
 			"perspective": "derya",
-			"art": "empty_street",
+			"art": "bv_stop_two",
 			"type": "text",
 			"text": [
 				"Adam döner.",
@@ -2034,7 +2060,7 @@
 		},
 		"B14a~2": {
 			"perspective": "derya",
-			"art": "empty_street",
+			"art": "bv_stop_two",
 			"type": "text",
 			"text": [
 				"Zarfı onun eline koyar. Adam kâğıtları parmaklarıyla sayar gibi yapar.",
@@ -2048,19 +2074,19 @@
 		},
 		"B14b~2": {
 			"perspective": "derya",
-			"art": "letter",
+			"art": "bv_book_open",
 			"speaker": "03:00",
 			"type": "text",
 			"text": [
 				"Gece üçte kitabın son sayfasını açar:",
-				"Bu perşembe otelin önünde bir gence çarptım. Yirmi bir yıl önce de geç kalmıştım; içmiştim. Bu sefer ayıktım ama göremedim. Gidiyorum. Gelirsen bil ki her perşembe buradaydım. Sinop, 0368..."
+				"*Bu perşembe otelin önünde bir gence çarptım. Yirmi bir yıl önce de geç kalmıştım; içmiştim. Bu sefer ayıktım ama göremedim. Gidiyorum. Gelirsen bil ki her perşembe buradaydım. Sinop, 0368...*"
 			],
 			"next": "B14b~3",
 			"doc": "B14b"
 		},
 		"B14b~3": {
 			"perspective": "derya",
-			"art": "letter",
+			"art": "bv_book_open",
 			"speaker": "03:00",
 			"type": "text",
 			"text": "Derya numarayı kâğıda yazar, yaka kartının arkasına koyar.",
@@ -2069,7 +2095,7 @@
 		},
 		"B14b~1": {
 			"perspective": "derya",
-			"art": "letter",
+			"art": "bv_book_open",
 			"speaker": "03:00",
 			"type": "text",
 			"text": [
@@ -2112,7 +2138,7 @@
 		},
 		"B15~2": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"speaker": "Dördüncü hafta, cumartesi",
 			"type": "text",
 			"text": [
@@ -2124,7 +2150,7 @@
 		},
 		"B16": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"type": "card",
 			"text": [
 				"Kaan telefonunu uzatır. Banka uygulaması açık.",
@@ -2145,7 +2171,7 @@
 		},
 		"B16a": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"type": "text",
 			"text": [
 				"\"Tamam\" kelimesi ağzından zor çıkar.",
@@ -2158,7 +2184,7 @@
 		},
 		"B16b": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"type": "text",
 			"text": [
 				"— Benim borcum.",
@@ -2171,11 +2197,19 @@
 		},
 		"B17": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
+			"speaker": "Beşinci hafta",
+			"type": "text",
+			"text": "*Lobi*'nin ikinci bölümü neredeyse bitti: masada çeviri yapan bir resepsiyonist, koltukta yaşlı bir adam, bir çocuk kitabı.",
+			"next": "B17~2",
+			"doc": "B17"
+		},
+		"B17~2": {
+			"perspective": "mert",
+			"art": "bv_flat",
 			"speaker": "Beşinci hafta",
 			"type": "card",
 			"text": [
-				"Lobi'nin ikinci bölümü neredeyse bitti: masada çeviri yapan bir resepsiyonist, koltukta yaşlı bir adam, bir çocuk kitabı.",
 				"Kaan görüntülü aramada ekranı uzun süre izler.",
 				"— Bu çok iyi. Nereden buldun?",
 				"Gerçek bir şeyi koyarsa oyun iyi olacak. Mert bunu biliyor. Bunu bilmek hoşuna gitmiyor."
@@ -2198,7 +2232,7 @@
 		},
 		"B17a": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"type": "text",
 			"text": [
 				"Mert kitabı, kızı ve adamı oyundan siler.",
@@ -2210,7 +2244,7 @@
 		},
 		"B17b": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"type": "text",
 			"text": [
 				"Resepsiyonistin adı Deniz olur, adamınki Sadık. Kitabın kapağında ayı yerine bir tilki.",
@@ -2222,22 +2256,22 @@
 		},
 		"B18": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"speaker": "Beşinci hafta",
 			"type": "text",
-			"text": "Aynı hafta iki zarf. Gece masasında erken biten denemeye yayınevinden: Kabul edilmiştir. Nuri Bey'den: kadrolu gece resepsiyonistliği.",
+			"text": "Aynı hafta iki zarf. Gece masasında erken biten denemeye yayınevinden: *Kabul edilmiştir.* Nuri Bey'den: kadrolu gece resepsiyonistliği.",
 			"next": "B18~2",
 			"doc": "B18"
 		},
 		"B18~2": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"speaker": "Beşinci hafta",
 			"type": "card",
 			"text": [
 				"— Mert dönmeyecek mi?",
 				"— Bacağını bilmem. Sen titizsin. Perşembeleri masa boş kalmasın.",
-				"Bankada amiri ikinci kez uyardı: Ekranın başında uyuyorsun.",
+				"Bankada amiri ikinci kez uyardı: *Ekranın başında uyuyorsun.*",
 				{
 					"text": "Pazar günleri Sinop'tan bir telefon geliyor.",
 					"if": {
@@ -2260,7 +2294,7 @@
 		},
 		"B18a": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"type": "text",
 			"text": "Banka maaşı daha yüksek. Kredi personel faizinden çıkacak, taksit büyüyecek. Hesapladı. Gece masası çeviriye yetiyor.",
 			"set": {
@@ -2271,7 +2305,7 @@
 		},
 		"B18a~2": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"type": "text",
 			"text": [
 				"İmzalar.",
@@ -2284,7 +2318,7 @@
 		},
 		"B18b": {
 			"perspective": "derya",
-			"art": "door_inside",
+			"art": "bv_214",
 			"type": "text",
 			"text": [
 				"— Mert'in yeri.",
@@ -2298,10 +2332,10 @@
 		},
 		"B18b~2": {
 			"perspective": "derya",
-			"art": "door_inside",
+			"art": "bv_214",
 			"type": "text",
 			"text": [
-				"Son gece 214'ün kapısını açar. Kapının arkasında, kurşun kalemle: D 4. D 5. Altıncısı yok.",
+				"Son gece 214'ün kapısını açar. Kapının arkasında, kurşun kalemle: *D 4. D 5.* Altıncısı yok.",
 				"Kalemi çıkarır. Çizmez.",
 				"Kapıyı kapatır."
 			],
@@ -2318,7 +2352,8 @@
 		},
 		"C1": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_hospital",
+			"speaker": "Hastane, cumartesi",
 			"type": "interlude",
 			"beats": [
 				"Sol bacak, kaval kemiği. Altı hafta alçı.",
@@ -2331,7 +2366,7 @@
 		},
 		"C2": {
 			"perspective": "mert",
-			"art": "window_street",
+			"art": "bv_flat_dark",
 			"speaker": "Birinci hafta",
 			"type": "text",
 			"text": "Karşı apartmanın balkonunda bir kadın her sabah çamaşır asıyor. Mert saatleri onun çamaşırlarıyla sayıyor.",
@@ -2340,7 +2375,7 @@
 		},
 		"C2~2": {
 			"perspective": "mert",
-			"art": "window_street",
+			"art": "bv_flat_dark",
 			"speaker": "Birinci hafta",
 			"type": "text",
 			"text": [
@@ -2369,7 +2404,7 @@
 		},
 		"C2b~2": {
 			"perspective": "selim",
-			"art": "empty_street",
+			"art": "bv_street",
 			"speaker": "Birinci hafta, salı",
 			"type": "text",
 			"text": "Perşembe akşamı otogara ilk kez otobüsle gelir. On birde masaya bir kız geçer. Çay açık gelir. Selim sesini çıkarmaz.",
@@ -2378,8 +2413,9 @@
 		},
 		"C3": {
 			"perspective": "selim",
-			"art": "phone_table",
+			"art": "bv_phone_annem",
 			"speaker": "Birinci hafta, cuma",
+			"sfx": "tap",
 			"type": "card",
 			"text": [
 				"Yeni telefon. İlk arayan annesi. Mert açar; başka yapacak işi yok. Bir saat konuşurlar. Sesi boş; bunu kendisi de duyuyor.",
@@ -2401,7 +2437,7 @@
 		},
 		"C3a": {
 			"perspective": "selim",
-			"art": "phone_table",
+			"art": "bv_phone_annem",
 			"type": "text",
 			"text": [
 				"— Otogarın orada mı? Gece?",
@@ -2415,7 +2451,7 @@
 		},
 		"C3b": {
 			"perspective": "selim",
-			"art": "phone_table",
+			"art": "bv_phone_annem",
 			"type": "text",
 			"text": [
 				"— Evin önünde. Bir araba.",
@@ -2439,7 +2475,7 @@
 		},
 		"C3c~2": {
 			"perspective": "derya",
-			"art": "home_inside",
+			"art": "bv_lobby_empty",
 			"speaker": "Birinci hafta, cuma gecesi",
 			"type": "text",
 			"text": [
@@ -2460,7 +2496,7 @@
 		},
 		"C3c~3": {
 			"perspective": "derya",
-			"art": "home_inside",
+			"art": "bv_lobby_empty",
 			"speaker": "Birinci hafta, cuma gecesi",
 			"type": "text",
 			"text": [
@@ -2485,7 +2521,7 @@
 		},
 		"C4~2": {
 			"perspective": "gulten",
-			"art": "home_inside",
+			"art": "bv_crossing",
 			"speaker": "Cumartesi, 02:10",
 			"type": "text",
 			"text": [
@@ -2508,8 +2544,9 @@
 		},
 		"C5": {
 			"perspective": "gulten",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"speaker": "Otel Lale",
+			"sfx": "door_open",
 			"type": "text",
 			"text": [
 				"Masada genç bir kız, önünde bir defter.",
@@ -2521,7 +2558,7 @@
 		},
 		"C5~2": {
 			"perspective": "gulten",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"speaker": "Otel Lale",
 			"type": "text",
 			"text": [
@@ -2536,7 +2573,7 @@
 		},
 		"C6": {
 			"perspective": "gulten",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"type": "text",
 			"text": [
 				"Gülten formu doldurur: adres, imza, tarih.",
@@ -2560,7 +2597,7 @@
 		},
 		"C7": {
 			"perspective": "gulten",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"type": "card",
 			"text": [
 				"Gülten odaya çıkmamış. Pencerenin yanındaki koltukta oturuyor, perşembe amcasının koltuğunda. Bilmiyor.",
@@ -2582,7 +2619,7 @@
 		},
 		"C7a": {
 			"perspective": "gulten",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"type": "text",
 			"text": [
 				"Derya anlatır: krediyi, \"Hallettim\"i, dekontları. Sonra, kimse sormadan, babasını, bu koltuğu, \"Gitsin\"i.",
@@ -2594,7 +2631,7 @@
 		},
 		"C7a~2": {
 			"perspective": "gulten",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"type": "text",
 			"text": [
 				"— Söyleyin. Bir kere.",
@@ -2606,7 +2643,7 @@
 		},
 		"C7b": {
 			"perspective": "gulten",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"type": "text",
 			"text": [
 				"— Para lazım.",
@@ -2617,16 +2654,16 @@
 		},
 		"C7c": {
 			"perspective": "gulten",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"speaker": "06:00",
 			"type": "text",
-			"text": "Gülten kalkar, bardağını tezgâha bırakır. Bir peçeteye numarasını yazar: Gülten Aydın, Eskişehir.",
+			"text": "Gülten kalkar, bardağını tezgâha bırakır. Bir peçeteye numarasını yazar: *Gülten Aydın, Eskişehir.*",
 			"next": "C7c~2",
 			"doc": "C7c"
 		},
 		"C7c~2": {
 			"perspective": "gulten",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"speaker": "06:00",
 			"type": "text",
 			"text": [
@@ -2652,7 +2689,7 @@
 		},
 		"C8~2": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat_dark",
 			"speaker": "Cumartesi, 07:10",
 			"type": "text",
 			"text": [
@@ -2675,7 +2712,7 @@
 		},
 		"C10": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat_dark",
 			"type": "card",
 			"text": [
 				"Annesi merdivenleri birer birer çıkıyor; ikinci katta duruyor. Mert bunu ilk defa görüyor.",
@@ -2703,10 +2740,10 @@
 		},
 		"C10a": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"type": "text",
 			"text": [
-				"Laptop iki haftadır ilk kez açılıyor. Lobi_son_SON.",
+				"Laptop iki haftadır ilk kez açılıyor. *Lobi_son_SON.*",
 				"Annesi gözlüğünü takar, ok tuşlarına basar: bir lobi, bir masa, açılmayan bir kapı."
 			],
 			"next": "C10a~2",
@@ -2714,7 +2751,7 @@
 		},
 		"C10a~2": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"type": "text",
 			"text": [
 				"— Bu masa senin masan, değil mi?",
@@ -2729,7 +2766,7 @@
 		},
 		"C10b": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat_dark",
 			"type": "text",
 			"text": [
 				"— İş şeyleri, anne.",
@@ -2741,7 +2778,7 @@
 		},
 		"C10c": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_kitchen",
 			"speaker": "Aynı gece, 04:05",
 			"type": "text",
 			"text": [
@@ -2754,7 +2791,7 @@
 		},
 		"C10c~2": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_kitchen",
 			"speaker": "Aynı gece, 04:05",
 			"type": "text",
 			"text": [
@@ -2773,7 +2810,7 @@
 		},
 		"C11": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat_dark",
 			"speaker": "Ertesi akşam",
 			"type": "card",
 			"text": [
@@ -2814,7 +2851,7 @@
 		},
 		"C11a": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat_dark",
 			"type": "text",
 			"text": "— Dört yıl önce kapandı. Otogarın dibinde bir otel. Gece.",
 			"next": "C11a~2",
@@ -2822,7 +2859,7 @@
 		},
 		"C11a~2": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat_dark",
 			"type": "text",
 			"text": [
 				"— Biliyorum. Kazadan iki gün sonra Nuri Bey aradı. Bir hafta senin söylemeni bekledim.",
@@ -2835,7 +2872,7 @@
 		},
 		"C11a2": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat_dark",
 			"type": "text",
 			"text": [
 				"— Ben de seni ikiye kadar aramadım. Ağrısı on birde başlamıştı. İşini bölmeyeyim dedim.",
@@ -2849,7 +2886,7 @@
 		},
 		"C11b": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat_dark",
 			"type": "text",
 			"text": "— Bekliyorlar.",
 			"next": "C11b~2",
@@ -2857,12 +2894,12 @@
 		},
 		"C11b~2": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat_dark",
 			"type": "text",
 			"text": [
 				"— Hı.",
 				"Annesi bir sıra daha örer.",
-				"O gece mutfakta bir kâğıda iki sayı yazar: 3 ve 5. Sonra kâğıdı buruşturur.",
+				"O gece mutfakta bir kâğıda iki sayı yazar: *3* ve *5*. Sonra kâğıdı buruşturur.",
 				"Mert annesinin bildiğini hiçbir zaman öğrenmeyecek."
 			],
 			"next": "C12",
@@ -2913,7 +2950,7 @@
 		},
 		"C13": {
 			"perspective": "mert",
-			"art": "suitcase",
+			"art": "bv_bus",
 			"type": "card",
 			"text": [
 				"Son otobüs 23:59'da. Mert alçılı bacağıyla annesini perona kadar getirdi.",
@@ -2934,7 +2971,7 @@
 		},
 		"C13a": {
 			"perspective": "mert",
-			"art": "car_window",
+			"art": "bv_bus",
 			"type": "text",
 			"text": [
 				"Mert bacağını koridora uzatır. Muavin üç kez üstünden atlar.",
@@ -2947,7 +2984,7 @@
 		},
 		"C13b": {
 			"perspective": "mert",
-			"art": "suitcase",
+			"art": "bv_crossing",
 			"type": "text",
 			"text": "Annesi camdan el sallar, Mert de. Otobüs gidene kadar ikisi de elini indirmez.",
 			"next": "C13b~2",
@@ -2955,7 +2992,7 @@
 		},
 		"C13b~2": {
 			"perspective": "mert",
-			"art": "suitcase",
+			"art": "bv_crossing",
 			"type": "text",
 			"text": [
 				"Dönerken otelin önünden geçer.",
@@ -2972,7 +3009,7 @@
 					}
 				},
 				"İçeri girmez.",
-				"Pazartesi öğlen Nermin teyzesinden mesaj: Çıktı. İyi."
+				"Pazartesi öğlen Nermin teyzesinden mesaj: *Çıktı. İyi.*"
 			],
 			"next": "C14",
 			"doc": "C13b"
@@ -2993,7 +3030,7 @@
 		},
 		"C14~2": {
 			"perspective": "selim",
-			"art": "window_street",
+			"art": "bv_selim_room",
 			"speaker": "Üçüncü hafta, perşembe, 19:00",
 			"type": "text",
 			"text": [
@@ -3005,7 +3042,7 @@
 		},
 		"C15": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"speaker": "Üçüncü hafta, perşembe, 23:40",
 			"type": "text",
 			"text": [
@@ -3017,14 +3054,14 @@
 		},
 		"C15~2": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"speaker": "Üçüncü hafta, perşembe, 23:40",
 			"type": "card",
 			"text": [
 				"— Kim gelirse?",
 				"— Gelen.",
 				{
-					"text": "Kulağında Gülten Hanım'ın sesi: Sen de, kızım.",
+					"text": "Kulağında Gülten Hanım'ın sesi: *Sen de, kızım.*",
 					"if": {
 						"d_c_opened": true
 					}
@@ -3046,7 +3083,7 @@
 		},
 		"C15a": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"type": "text",
 			"text": "Döner kapı yarıda durur.",
 			"next": "C15a~2",
@@ -3054,7 +3091,7 @@
 		},
 		"C15a~2": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"type": "text",
 			"text": [
 				"— Ne dedin?",
@@ -3067,7 +3104,7 @@
 		},
 		"C15a~3": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby",
 			"type": "text",
 			"text": [
 				"Derya güler. Yirmi bir yıllık yanlış bir hatıra; düzeltilebilecek bir şey.",
@@ -3080,12 +3117,13 @@
 		},
 		"C15a2": {
 			"perspective": "derya",
-			"art": "stairwell",
+			"art": "bv_214",
 			"speaker": "214",
+			"sfx": "steps",
 			"type": "text",
 			"text": [
 				"Merdivenleri birlikte çıkarlar; adam duvara dokunarak.",
-				"Kapının arkasında, kurşun kalemle: D 4. D 5.",
+				"Kapının arkasında, kurşun kalemle: *D 4. D 5.*",
 				"— Duruyor mu?"
 			],
 			"next": "C15a2~2",
@@ -3093,21 +3131,22 @@
 		},
 		"C15a2~2": {
 			"perspective": "derya",
-			"art": "stairwell",
+			"art": "bv_214",
 			"speaker": "214",
 			"type": "text",
 			"text": [
 				"— Duruyor.",
 				"Derya kapıya yaslanır. Adam elini onun başının üstüne koyar; çizgiyi göremez.",
 				"Derya kalemi alır. Kendi boyunu kendisi çizer:",
-				"D 27."
+				"*D 27.*"
 			],
 			"next": "C16",
 			"doc": "C15a2"
 		},
 		"C15b": {
 			"perspective": "derya",
-			"art": "letter",
+			"art": "bv_book_open",
+			"sfx": "paper",
 			"type": "text",
 			"text": [
 				"— Veririm.",
@@ -3118,23 +3157,30 @@
 		},
 		"C15b~2": {
 			"perspective": "derya",
-			"art": "letter",
+			"art": "bv_book_open",
 			"type": "text",
 			"text": [
 				"Gece üçte Derya son sayfayı açar:",
-				"Bu perşembe otelin önünde bir gence çarptım. Yirmi bir yıl önce de geç kalmıştım; içmiştim. Bu sefer ayıktım ama göremedim. Gidiyorum. Gelirsen bil ki her perşembe buradaydım. Sinop, 0368...",
-				"Satırlar birbirine binmiş. Derya hepsini okur."
+				"*Bu perşembe otelin önünde bir gence çarptım. Yirmi bir yıl önce de geç kalmıştım; içmiştim. Bu sefer ayıktım ama göremedim. Gidiyorum. Gelirsen bil ki her perşembe buradaydım. Sinop, 0368...*"
 			],
+			"next": "C15b~3",
+			"doc": "C15b"
+		},
+		"C15b~3": {
+			"perspective": "derya",
+			"art": "bv_book_open",
+			"type": "text",
+			"text": "Satırlar birbirine binmiş. Derya hepsini okur.",
 			"next": "C16",
 			"doc": "C15b"
 		},
 		"C16": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"speaker": "Beşinci hafta",
 			"type": "text",
 			"text": [
-				"Aynı hafta iki zarf: yayınevinden kabul, Nuri Bey'den bir sözleşme.",
+				"Aynı hafta iki zarf: yayınevinden *kabul*, Nuri Bey'den bir sözleşme.",
 				"— Perşembeleri 214'ü kimseye verme. Nedenini biliyorsun."
 			],
 			"next": "C16~2",
@@ -3142,7 +3188,7 @@
 		},
 		"C16~2": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"speaker": "Beşinci hafta",
 			"type": "card",
 			"text": [
@@ -3170,11 +3216,11 @@
 		},
 		"C16a": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"type": "text",
 			"text": [
 				"Derya imzalar. Masanın camının altına iki kâğıt koyar.",
-				"Birinde Sinop'un kodu: 0368. Ötekinde, sabah altıda bırakılmış bir peçete: Gülten Aydın, Eskişehir."
+				"Birinde Sinop'un kodu: 0368. Ötekinde, sabah altıda bırakılmış bir peçete: *Gülten Aydın, Eskişehir.*"
 			],
 			"set": {
 				"c_done": true
@@ -3184,7 +3230,7 @@
 		},
 		"C16b": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"type": "text",
 			"text": [
 				"— Mert dönsün. Annesi... iyi bir kadın.",
@@ -3210,7 +3256,7 @@
 		},
 		"F1": {
 			"perspective": "mert",
-			"art": "empty_street",
+			"art": "bv_lobby_laptop",
 			"speaker": "Fren",
 			"type": "text",
 			"text": [
@@ -3258,7 +3304,7 @@
 					}
 				},
 				{
-					"text": "Ekranda: Başvurunuz alınmıştır.",
+					"text": "Ekranda: *Başvurunuz alınmıştır.*",
 					"if": {
 						"a_sent": true
 					}
@@ -3269,11 +3315,11 @@
 		},
 		"F2": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"speaker": "Ekran",
 			"type": "text",
 			"text": [
-				"Alçı dün çıktı. Lobi'nin ikinci bölümü yükleniyor: %87.",
+				"Alçı dün çıktı. *Lobi*'nin ikinci bölümü yükleniyor: %87.",
 				{
 					"text": "Oyunda Deniz adında bir resepsiyonist, bir tilki kitabını çekmeceye koyuyor.",
 					"if": {
@@ -3292,7 +3338,7 @@
 		},
 		"F2~2": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_flat",
 			"speaker": "Ekran",
 			"type": "text",
 			"text": [
@@ -3303,13 +3349,13 @@
 					}
 				},
 				{
-					"text": "Nuri Bey aradı: Oğlum, yerine birini aldım. Kızma.",
+					"text": "Nuri Bey aradı: *Oğlum, yerine birini aldım. Kızma.*",
 					"if": {
 						"d_b_stayed": true
 					}
 				},
 				{
-					"text": "Nuri Bey aradı: Pazartesi başlıyorsun.",
+					"text": "Nuri Bey aradı: *Pazartesi başlıyorsun.*",
 					"if": {
 						"d_b_stayed": false
 					}
@@ -3326,7 +3372,7 @@
 		},
 		"F3": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_kitchen",
 			"speaker": "Ev",
 			"type": "text",
 			"text": [
@@ -3349,7 +3395,7 @@
 		},
 		"F3~2": {
 			"perspective": "mert",
-			"art": "home_inside",
+			"art": "bv_kitchen",
 			"speaker": "Ev",
 			"type": "text",
 			"text": [
@@ -3366,7 +3412,7 @@
 					}
 				},
 				{
-					"text": "Nuri'den mesaj: Yerine o kızı aldım. Annesi: \"İyi kız.\"",
+					"text": "Nuri'den mesaj: *Yerine o kızı aldım.* Annesi: \"İyi kız.\"",
 					"if": {
 						"d_c_stayed": true
 					}
@@ -3378,7 +3424,7 @@
 		},
 		"F4": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_lobby_empty",
 			"type": "text",
 			"text": [
 				{
@@ -3393,13 +3439,13 @@
 					]
 				},
 				{
-					"text": "Telefon titrer: Uyudun mu kızım?",
+					"text": "Telefon titrer: *Uyudun mu kızım?*",
 					"if": {
 						"d_a_named": true
 					}
 				},
 				{
-					"text": "Telefon titrer: Uyudun mu kızım?",
+					"text": "Telefon titrer: *Uyudun mu kızım?*",
 					"if": {
 						"d_a_called": true
 					}
@@ -3438,7 +3484,7 @@
 		},
 		"F5": {
 			"perspective": "derya",
-			"art": "old_room",
+			"art": "bv_crossing",
 			"speaker": "Otel Lale",
 			"type": "text",
 			"text": [

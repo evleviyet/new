@@ -188,7 +188,7 @@ def check_fidelity(screens, order):
                 texts = [t for l in n["lines"] for t in all_strings(l)] + [n["closing"]]
             for t in texts:
                 for piece in t.split("\n"):
-                    shown.append((nid, piece))
+                    shown.append((nid, piece.replace("*", "")))   # *italic* marks are not words
             if n["type"] == "chapter":
                 shown.append((nid, "#title " + n["title"]))
             if "speaker" in n and words_here:
@@ -323,7 +323,9 @@ class Game:
         self.chars = 0
 
     def ctx(self):
-        return L.Ctx("bos_vardiya", self.flags, facts)
+        c = L.Ctx("bos_vardiya", self.flags, facts)
+        c.echo_positive = story.get("echo") == "positive"
+        return c
 
     def mark_text(self, nid, value, path="t"):
         """Mark which conditional pieces of a text value are shown."""
@@ -386,6 +388,8 @@ class Game:
                 self.mark_text(nid, n.get("text", ""))
                 if t != "chapter" and not text.strip():
                     err(f"T6 {nid}: empty screen with flags {self.flags}")
+            if n.get("echo", True) is False:
+                echo = False
             self.screens += 1
             self.chars += len(text)
             if echo:

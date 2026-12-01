@@ -118,13 +118,14 @@
 				0.52
 			],
 			"light_pattern": "fluorescent",
-			"peek_style": "red_light",
-			"sound": "Lobi boş. Buzdolabı uğulduyor.",
-			"moment": "Otogarın ışıkları, bir kavşak, bir trafik lambası.",
+			"peek_style": "bv_lobby",
+			"sound": "Telefon titrer.",
+			"moment": "Pencerenin yanındaki koltukta yaşlı bir adam oturuyor. Gözü döner kapıda.",
 			"enterable": true,
 			"loop": "door_fluorescent",
 			"story": "res://data/stories/bos_vardiya.json",
-			"finale": false
+			"finale": false,
+			"token": "key"
 		},
 		{
 			"id": "son_tren",

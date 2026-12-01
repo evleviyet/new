@@ -22,6 +22,11 @@ extends Node
 ## Hub:          a node of up to three doors ("options": [{"label", "if",
 ##               "set", "next"}]); only the options whose "if" holds are
 ##               offered. With none left it is passed like a text ("next").
+## Echo:         a shown text whose condition holds "echoes" an earlier
+##               choice (a sound, a warmer colour). A story may set
+##               "echo": "positive": then only a condition with a flag that
+##               is true echoes (something that was done, not left undone).
+##               A node may set "echo": false (a hub's own doors).
 ## There are no meters and no scores. Choices only set flags.
 
 const HUB_MAX := 3
@@ -38,6 +43,8 @@ var flags: Dictionary = {}
 ## [{ "node": id, "choice": "left"/"right"/"" }]
 var history: Array = []
 var _facts: Dictionary = {}
+## "echo": "positive" in the story: only conditions with a true flag echo.
+var _echo_positive := false
 
 
 func is_active() -> bool:
@@ -82,6 +89,7 @@ func _load(path: String) -> bool:
 		push_error("StoryManager: %s is not valid JSON" % path)
 		return false
 	story = parsed
+	_echo_positive = String(story.get("echo", "")) == "positive"
 	return true
 
 
@@ -207,16 +215,28 @@ func resolve(entry: Variant) -> Dictionary:
 	var e: Dictionary = entry
 	if e.has("if") and not matches(e["if"]):
 		return {}
-	var own_echo: bool = e.has("if") and not (e["if"] as Dictionary).is_empty()
+	var own_echo: bool = e.has("if") and _echoes(e["if"])
 	var body := _body(e.get("text", ""))
 	var out := {"text": body["text"], "echo": own_echo or body["echo"]}
 	for v: Dictionary in e.get("variants", []):
 		if matches(v.get("if")):
 			var vb := _body(v["text"])
 			out["text"] = vb["text"]
-			out["echo"] = own_echo or not (v.get("if", {}) as Dictionary).is_empty() or vb["echo"]
+			out["echo"] = own_echo or _echoes(v.get("if", {})) or vb["echo"]
 			break
 	return out
+
+
+## Does a condition that holds count as an echo of an earlier choice?
+func _echoes(cond: Variant) -> bool:
+	if typeof(cond) != TYPE_DICTIONARY or (cond as Dictionary).is_empty():
+		return false
+	if not _echo_positive:
+		return true
+	for k in cond:
+		if cond[k] == true:
+			return true
+	return false
 
 
 ## The text of an entry: a string as it is, a list as its shown lines.
@@ -292,6 +312,10 @@ func current() -> Dictionary:
 				lines.append(String(rl["text"]))
 		view["lines"] = lines
 		view["closing"] = String(n.get("closing", ""))
+	if n.get("echo", true) == false:
+		view["echo"] = false
+		for b: Dictionary in view.get("beats", []):
+			b["echo"] = false
 	var p: Dictionary = story.get("perspectives", {}).get(view["perspective"], {})
 	view["perspective_name"] = String(p.get("name", ""))
 	var col: Array = p.get("color", [0.9, 0.9, 0.9])

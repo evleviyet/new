@@ -251,6 +251,11 @@ func _draw_token() -> void:
 		"envelope":
 			_floor_quad(f + right * 0.05, 0.20, 0.13, Color(0.82, 0.78, 0.66))
 			_floor_quad(f + right * 0.11 - normal * 0.03, 0.03, 0.03, Color(0.70, 0.22, 0.18))
+		"key":
+			# room 214's key: a brass ring, the key, a red number tag
+			_floor_quad(f + right * 0.02, 0.05, 0.05, Color(0.70, 0.56, 0.28))
+			_floor_quad(f + right * 0.08, 0.08, 0.018, Color(0.75, 0.60, 0.30))
+			_floor_quad(f - right * 0.05 + normal * 0.02, 0.07, 0.04, Color(0.62, 0.16, 0.12))
 		"flowers":
 			_floor_quad(f, 0.22, 0.03, Color(0.12, 0.25, 0.10))
 			for i in 4:

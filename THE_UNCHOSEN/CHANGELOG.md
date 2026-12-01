@@ -1,5 +1,16 @@
 # Değişiklikler
 
+## 0.5.0 — Boş Vardiya (oynanabilir sürüm)
+
+Hikâye metni Revizyon 02.2'den birebir aktarıldı (`docs/stories/bos_vardiya/06_SCENES.md`); hiçbir cümle değiştirilmedi.
+
+- **Koridorda yeni kapı:** BOŞ VARDİYA (Son Tren'den önce). Son Tren finali yine yalnızca 0.4'ün üç hayatını sayar.
+- **Hayat:** Prolog → Kırılma → FREN / EKRAN / EV (istenen sırada, her biri bir kez) → Son Perşembe.
+- **Motor:** Satır koşulları, kapı seçim ekranı (en fazla 3 seçenek), uzun seçeneklerde büyüyen düğmeler, *italik* metin, ara sahnelerde saat/yer satırı. Yankı yalnızca olumlu bir koşulda çalar; kapı seçiminde kapalıdır. Eski hayatların davranışı aynıdır.
+- **Görseller:** Yeni sahneler mevcut piksel dili, palet ve dither ile çizildi: otel lobisi, kavşak, durak, daire, telefon, çağrı merkezi, hastane, mutfak, 214 numaralı oda, kitap, otobüs, sokak, Selim'in odası. Kapı aralığı artık otel lobisini gösterir; yaşanmış kapının önünde bir anahtar durur.
+- **Sesler:** Anahtar, siren, çaydanlık ve lobi ambiyansı (sentez).
+- **Araçlar:** `tools/bv_build.py` (belgeden oyun verisi), `tools/bv_check.py` (metin sadakati), `tools/bv_fit_check.gd` (ekrana sığma), `tools/test_bos_vardiya.gd`.
+
 ## 0.4.0 — Anlatı derinliği ve nedensel bağlar
 
 Görsel kimlik, atmosfer, müzik ve ara sahneler aynen korundu. Bu sürüm hikâyelerin birbirini doğurması üzerine.

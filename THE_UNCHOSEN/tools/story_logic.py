@@ -34,6 +34,16 @@ class Ctx:
                 return True if flag == "lived" else self.flags.get(flag, False)
         return self.flags.get(key, False)
 
+    echo_positive = False   # set from a story's "echo": "positive"
+
+    def echoes(self, cond):
+        """Same as StoryManager._echoes."""
+        if not cond:
+            return False
+        if not self.echo_positive:
+            return True
+        return any(v is True for v in cond.values())
+
     def matches(self, cond):
         if not isinstance(cond, dict):
             return True
@@ -70,12 +80,12 @@ def resolve(ctx, entry):
         return text, echo, -1
     if "if" in entry and not ctx.matches(entry["if"]):
         return None
-    own_echo = bool(entry.get("if"))
+    own_echo = ctx.echoes(entry.get("if"))
     text, echo = _body(ctx, entry.get("text", ""))
     for i, v in enumerate(entry.get("variants", [])):
         if ctx.matches(v.get("if")):
             vtext, vecho = _body(ctx, v["text"])
-            return vtext, own_echo or bool(v.get("if")) or vecho, i
+            return vtext, own_echo or ctx.echoes(v.get("if")) or vecho, i
     return text, own_echo or echo, -1
 
 

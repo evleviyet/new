@@ -70,24 +70,46 @@ ROUTE = {
 # where a door is lived: entering these screens marks it done
 DONE_AT = {"A20a": "A", "A20b": "A", "B18a": "B", "B18b": "B", "C16a": "C", "C16b": "C"}
 
-# Temporary art (Stage 4 replaces it with the scenes listed in the plan).
+# The picture of every screen: Boş Vardiya's own scenes in scripts/peek_scene.gd
+# (bv_*), drawn in the corridor's palette. "suitcase" is the one older scene
+# that fits as it is.
 ART = {
-    "old_room": "P5 P6 P7 P7a P8 P9 A4 A6 A15 A19-Na A19-Nb B9 B9b B10 B11 B12 B13 B13b B18 B18a "
-                "C5 C6 C7 C7a C7b C7c C15 C15a C16 C16a C16b F4 F5",
-    "phone_table": "P2 P3 P3a P3b A7 A8 A9 A9a A9b A10 A11 A11a A11b A12 A13 A13b A20 A20a A20b "
-                   "B3b B4 B6 B6a B6b C3 C3a C3b",
-    "red_light": "P4 K4 K5 A1 A2 A3a A3b B1",
-    "empty_street": "P8b A17 A17a A17b A18 A19-T A19-Ta A19-Tb B14 B14a C2b F1",
-    "drawer": "A16 A19-N",
-    "letter": "A19-B A19-Ba A19-Bb B14b C15b",
-    "suitcase": "C12 C13 C13b",
-    "car_window": "C13a",
-    "stairwell": "C15a2",
-    "door_inside": "B18b",
-    "window_street": "C2 C14",
+    "bv_flat": "P1 P3b K1 K2 K3 K3a B3 B5 B6 B6a B6b B15 B16 B16a B16b B17 B17a B17b C10a F2",
+    "bv_flat_dark": "C2 C8 C9 C10 C10b C11 C11a C11a2 C11b",
+    "bv_phone_kaan": "P2 A12 A20",
+    "bv_phone_annem": "P3 P3a B3b C3 C3a C3b",
+    "bv_crossing": "P4 P8 A3a A3b C4 C13b F5",
+    "bv_crossing_car": "K4 K5 A1 A2 B1",
+    "bv_lobby": "P5 P6 P7 P7a A6 A15 B7 B9b B10 B11 C7 C7a C7b C15 C15a",
+    "bv_lobby_empty": "A4 A13 A13b A19-N A19-Na B8 B9 B13b B18 B18a C3c C5 C6 C7c C16 C16a C16b F4",
+    "bv_lobby_laptop": "P9 A20a A20b F1",
+    "bv_stop": "P8b A17 A17a A17b A18 A19-Nb",
+    "bv_stop_two": "A19-T A19-Ta A19-Tb B14 B14a",
+    "bv_street": "A5 C2b",
+    "bv_call": "A7 A8 A9 A9a A9b A10 A11 A11a A11b",
+    "bv_hospital": "A13a A14 A14a A14b B2 C1",
+    "bv_kitchen": "B4 C10c F3",
+    "bv_book": "B12 A19-Bb",
+    "bv_book_open": "A16 A19-B A19-Ba B13 B14b C15b",
+    "bv_214": "B18b C15a2",
+    "bv_bus": "C13 C13a",
+    "bv_selim_room": "C14",
+    "suitcase": "C12",
 }
 ART_OF = {sid: art for art, ids in ART.items() for sid in ids.split()}
-DEFAULT_ART = "home_inside"
+DEFAULT_ART = "bv_lobby_empty"
+
+# Sounds that the text itself names (all in assets/audio).
+SFX = {
+    "P2": "tap", "P3": "tap", "A12": "tap", "B3b": "tap", "C3": "tap",   # a phone
+    "P9": "keys", "K2": "keys", "B5": "keys",                            # typing
+    "K4": "horn",                                                         # the crossing
+    "B1": "siren",                                                        # far away
+    "A4": "kettle", "C8": "kettle",                                       # tea
+    "B10": "door_open", "C5": "door_open",                                # the revolving door
+    "A16": "paper", "B12": "paper", "C15b": "paper", "A19-B": "paper",    # the book
+    "C15a2": "steps", "A1": "car_door",
+}
 
 HEAD = re.compile(r"^\*\*\[(?P<id>[^\]]+)\] (?P<type>BÖLÜM|METİN|KART|ARA SAHNE|DALLANMA|SON)"
                   r"(?: · (?P<meta>[^*]*?))?\*\*(?P<rest>.*)$")
@@ -100,6 +122,25 @@ ARROW = re.compile(r"⇢ ([A-Z][A-Za-z0-9\-]*)")
 def clean(s):
     """Markdown off, words untouched: **bold**, *italic* and `code` marks go."""
     return s.replace("**", "").replace("*", "").replace("`", "").strip()
+
+
+def clean_em(s):
+    """For text the story scene shows: *italic* stays as *…*, the rest goes."""
+    return s.replace("**", "").replace("`", "").strip()
+
+
+def strip_em(v):
+    """A text value without *italic* marks (for labels that cannot show them)."""
+    if isinstance(v, str):
+        return v.replace("*", "")
+    if isinstance(v, list):
+        return [strip_em(e) for e in v]
+    out = dict(v)
+    if "text" in out:
+        out["text"] = strip_em(out["text"])
+    if "variants" in out:
+        out["variants"] = [dict(x, text=strip_em(x["text"])) for x in out["variants"]]
+    return out
 
 
 def parse_doc(path=DOC):
@@ -245,10 +286,10 @@ def parse_line(line, section):
     pre = toks[0].strip()
     segs = [(toks[i], toks[i + 1].strip()) for i in range(1, len(toks), 2)]
     if not segs:
-        return [clean(line)]
+        return [clean_em(line)]
     if pre == "" and len(segs) == 1:
         cond, text = segs[0]
-        return [{"text": clean(text), "if": c} for c in dnf(cond, section)]
+        return [{"text": clean_em(text), "if": c} for c in dnf(cond, section)]
     # inline: each segment's condition must be one flag (or its negation)
     lits = []
     for cond, _ in segs:
@@ -261,8 +302,8 @@ def parse_line(line, section):
     texts = {}
     for vals in itertools.product([False, True], repeat=len(flags)):
         a = dict(zip(flags, vals))
-        parts = [clean(pre)] if pre else []
-        parts += [clean(t) for (c, t), l in zip(segs, lits) if all(a[k] == v for k, v in l.items())]
+        parts = [clean_em(pre)] if pre else []
+        parts += [clean_em(t) for (c, t), l in zip(segs, lits) if all(a[k] == v for k, v in l.items())]
         texts[vals] = " ".join(p for p in parts if p)
         variants.append({"if": a, "text": texts[vals]})
     base = texts[tuple(False for _ in flags)]
@@ -305,18 +346,31 @@ def font_for(n):
 _FONTS = {}
 
 
-def _font(size):
-    if size not in _FONTS:
+def _font(size, italic=False):
+    key = (size, italic)
+    if key not in _FONTS:
         from PIL import ImageFont
-        _FONTS[size] = ImageFont.truetype(os.path.join(ROOT, "assets", "fonts", "Lora.ttf"), size)
-    return _FONTS[size]
+        name = "Lora-Italic.ttf" if italic else "Lora.ttf"
+        _FONTS[key] = ImageFont.truetype(os.path.join(ROOT, "assets", "fonts", name), size)
+    return _FONTS[key]
+
+
+def _span_len(text, size):
+    """Width of a line that may hold *italic* spans (story_scene.gd: italics at size + 1)."""
+    w, it = 0.0, False
+    for i, part in enumerate(text.split("*")):
+        if i:
+            it = not it
+        if part:
+            w += _font(size + 1, True).getlength(part) if it else _font(size).getlength(part)
+    return w
 
 
 _HEIGHTS = {}
 
 
 def est_height(text):
-    """Word-wrap with the game's own font (Lora) at the size _fit_text picks."""
+    """Word-wrap with the game's own fonts (Lora, Lora-Italic) at the size _fit_text picks."""
     if text in _HEIGHTS:
         return _HEIGHTS[text]
     _HEIGHTS[text] = h = _est_height(text)
@@ -324,17 +378,28 @@ def est_height(text):
 
 
 def _est_height(text):
-    size = font_for(len(text))
-    f = _font(size)
+    size = font_for(len(text.replace("*", "")))
     lh = size + 19.0                      # line height measured in the game: 27->46, 29->48, 32->52 px
+    if "*" in text:
+        lh += 2.0                         # the italic face is set one point larger
     width = TEXT_W - 10.0
     rows = 0
     for para in text.split("\n"):
+        # an italic span stays italic across the words of its line
+        words, it = [], False
+        for w in para.split(" "):
+            pieces = w.split("*")
+            mark = ""
+            for i, pc in enumerate(pieces):
+                if i:
+                    it = not it
+                mark += ("*" + pc + "*") if (it and pc) else pc
+            words.append(mark)
         line = ""
         r = 1
-        for w in para.split(" "):
+        for w in words:
             cand = (line + " " + w) if line else w
-            if f.getlength(cand) <= width:
+            if _span_len(cand, size) <= width:
                 line = cand
             else:
                 r += 1
@@ -465,7 +530,7 @@ def paginate(es, budget=TEXT_H, allow_skip=False):
     # cost of a page = (overflow, 1 per page, 0.5 per cut inside a paragraph)
     def ends_sentence(e):
         texts = [e] if isinstance(e, str) else [e["text"]] + [v["text"] for v in e.get("variants", [])]
-        return all(t.rstrip()[-1:] in ".!?…”\"'»)" for t in texts if t)
+        return all(t.rstrip().rstrip("*")[-1:] in ".!?…”\"'»)" for t in texts if t)
 
     # a page may end only after a finished sentence (not after "…yazar:")
     can_end = [False] + [ends_sentence(flat[j - 1]) for j in range(1, n + 1)]
@@ -551,6 +616,8 @@ def build():
                 else:
                     n["next"] = last_next
             n.setdefault("doc", sid)
+            if i > 0:
+                n.pop("sfx", None)      # a sound plays once, on the screen's first page
             nodes[nid] = n
         return ids
 
@@ -570,6 +637,8 @@ def build():
         base = {"perspective": persp, "art": art}
         if cap:
             base["speaker"] = cap
+        if sid in SFX:
+            base["sfx"] = SFX[sid]
         nxt = after(sid)
         first_set = {DONE[DONE_AT[sid]]: True} if sid in DONE_AT else None
 
@@ -608,8 +677,8 @@ def build():
                 # never leave only conditional lines behind (they could all be hidden)
                 while take > 0 and bes[take:] and all(conditional(x) or x == "" for x in bes[take:]):
                     take -= 1
-                ch = {"type": "chapter", "perspective": persp, "title": title_line,
-                      "text": text_value(head + bes[:take]) if head + bes[:take] else ""}
+                ch = {"type": "chapter", "perspective": persp, "title": title_line.replace("*", ""),
+                      "text": strip_em(text_value(head + bes[:take])) if head + bes[:take] else ""}
                 pages.append(ch)
                 rest = bes[take:]
                 while rest and rest[0] == "":
@@ -626,9 +695,6 @@ def build():
 
         if s["type"] == "ARA SAHNE":
             n = dict(base, type="interlude", beats=[e for e in es if e != ""])
-            n.pop("speaker", None)
-            if sid == "K4":
-                n["sfx"] = "horn"
             chain(sid, [n], nxt)
             continue
 
@@ -655,7 +721,8 @@ def build():
             pages = []
             for pg in paginate(pre):
                 pages.append(dict(base, type="text", text=text_value(pg)))
-            hub = dict(base, type="hub", text=[hub_line] + descs, options=options, next="F0")
+            # the doors are the crossing itself, not an earlier choice: no echo
+            hub = dict(base, type="hub", text=[hub_line] + descs, options=options, next="F0", echo=False)
             ids = chain(sid, pages, sid + "~hub")
             hub["doc"] = sid
             nodes[sid + "~hub"] = hub
@@ -763,7 +830,8 @@ def build():
         "id": "bos_vardiya",
         "title": "Boş Vardiya",
         "start": "P0",
-        "ambience": "rain",
+        "ambience": "lobby",
+        "echo": "positive",
         "perspectives": PERSPECTIVES,
         "nodes": nodes,
     }

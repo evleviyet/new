@@ -178,6 +178,7 @@ func _show_card(view: Dictionary) -> void:
 		card.right_label = view["right"]
 		left_btn.text = "← " + String(view["left"])
 		right_btn.text = String(view["right"]) + " →"
+		_fit_choices()
 		var decided := 0
 		for h: Dictionary in StoryManager.history:
 			if h.get("choice", "") != "":
@@ -407,8 +408,11 @@ func _leave_life() -> void:
 
 
 ## Spoken words — anything between “ ” — are set in italics, warmer.
+## Words between *asterisks* (a message, a line of a book) are in italics too.
 func _rich(text: String) -> String:
 	var t := text.replace("[", "[lb]")
+	var em := RegEx.create_from_string("\\*([^*\\n]+)\\*")
+	t = em.sub(t, "[i]$1[/i]", true)
 	# keep amounts whole: "200 TL" never breaks across lines
 	var re := RegEx.create_from_string("(\\d) (TL|lira)")
 	t = re.sub(t, "$1\u00a0$2", true)
@@ -426,6 +430,27 @@ func _rich(text: String) -> String:
 	if inside:
 		out += "[/color][/i]"
 	return out
+
+
+## A long option keeps its size and its words: the buttons grow downwards
+## instead, so every line shows. Short options keep the old height.
+const CHOICES_TOP := -190.0
+const CHOICES_BOTTOM := -70.0
+
+
+func _fit_choices() -> void:
+	choices.offset_top = CHOICES_TOP
+	choices.offset_bottom = CHOICES_BOTTOM
+	var need := 110.0
+	for b: Button in [left_btn, right_btn]:
+		var f: Font = b.get_theme_font("font")
+		var w := (choices.size.x - 20.0) * 0.5 - 24.0
+		var lines := f.get_multiline_string_size(b.text, HORIZONTAL_ALIGNMENT_CENTER, w, 27).y
+		need = maxf(need, lines + 40.0)
+	# grow downward; if the longest option would leave the screen, grow upward too
+	var bottom := minf(CHOICES_TOP + need + 10.0, -24.0)
+	choices.offset_bottom = bottom
+	choices.offset_top = minf(CHOICES_TOP, bottom - need - 10.0)
 
 
 ## Long passages get a slightly smaller size so nothing hides behind the card.
@@ -478,7 +503,11 @@ func _show_interlude(view: Dictionary) -> void:
 	_fade(chapter_box, 0.0, 0.5)
 	_fade(background, 0.0, 0.6)
 	_fade(choices, 0.0, 0.3)
-	_fade(speaker, 0.0, 0.3)
+	# where and when, if the moment says (a small caption, as on the cards)
+	speaker.text = String(view.get("speaker", ""))
+	_fade(speaker, 0.7 if speaker.text != "" else 0.0, 0.6)
+	if String(view.get("sfx", "")) != "":
+		AudioManager.sfx(view["sfx"], -3.0)
 	perspective.text = String(view["perspective_name"]).to_upper()
 	perspective.add_theme_color_override("font_color", view["perspective_color"])
 	_fade(perspective, 0.85, 0.6)

@@ -2,6 +2,7 @@ extends SceneTree
 # Dev-only: renders every scene style at card resolution into one sheet.
 #   GALLERY_OUT=/tmp/g.png xvfb-run godot --path . --rendering-driver opengl3 --script res://tools/art_gallery.gd
 # GALLERY_FLAGS="y_let_in,chocolate" sets story flags for flag-aware scenes.
+# GALLERY_STYLES="bv_lobby,bv_stop" renders only these styles.
 
 const STYLES := ["red_light", "letter", "wrong_door", "waiting", "train", "car_interior", "car_interior_green",
 	"car_window", "car_window_open", "glass_reflection", "market", "empty_street", "uphill", "pickup_cab",
@@ -20,7 +21,10 @@ func _initialize() -> void:
 	for f in OS.get_environment("GALLERY_FLAGS").split(",", false):
 		flags[f] = true
 	var scene: PackedScene = load("res://scenes/peek_scene.tscn")
-	for st: String in STYLES:
+	var styles: Array = STYLES
+	if OS.get_environment("GALLERY_STYLES") != "":
+		styles = Array(OS.get_environment("GALLERY_STYLES").split(",", false))
+	for st: String in styles:
 		var vp := SubViewport.new()
 		vp.size = Vector2i(CELL, CELL)
 		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS

@@ -622,6 +622,59 @@ def sfx_horn():
     return norm(reverb(lp(out, 2500), 1.5, 0.35), 0.5)
 
 
+# --- BOŞ VARDİYA ------------------------------------------------------------
+
+def sfx_keys():
+    """A few keys typed at night, hesitating."""
+    sec = 2.6
+    out = np.zeros(int(SR * sec))
+    at = 0.05
+    for i in range(9):
+        click = bp(noise(0.03), 1800, 7000) * env_ad(int(SR * 0.03), 0.0005, 0.008)
+        thock = lp(noise(0.05), 600) * env_ad(int(SR * 0.05), 0.001, 0.02) * 0.6
+        place(out, click * (0.7 + 0.3 * rng.random()), at)
+        place(out, thock, at)
+        at += 0.09 + 0.16 * rng.random() + (0.5 if i == 5 else 0.0)
+    return norm(reverb(out, 0.6, 0.12, 6000), 0.28)
+
+
+def sfx_siren():
+    """An ambulance far away, behind rain, coming no closer."""
+    sec = 6.0
+    t = t_axis(sec)
+    f = 760 + 230 * (np.sin(2 * np.pi * t / 0.9) > 0)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = np.sin(ph) + 0.3 * np.sin(2 * ph)
+    env = np.minimum(1.0, t / 1.5) * np.minimum(1.0, (sec - t) / 2.0)
+    x = lp(tone * env, 1400) * 0.5 + lp(rain(sec, 0.5), 2500) * 0.3
+    return norm(reverb(x, 3.0, 0.55, 2000), 0.22)
+
+
+def sfx_kettle():
+    """A small kettle starting to sing on a stove."""
+    sec = 4.0
+    t = t_axis(sec)
+    boil = bp(noise(sec), 200, 1500) * (0.4 + 0.6 * t / sec)
+    whistle = np.sin(2 * np.pi * (1900 + 120 * t / sec) * t) * np.clip((t - 1.8) / 1.6, 0, 1) * 0.35
+    x = (boil + whistle) * np.minimum(1.0, (sec - t) / 0.6)
+    return norm(reverb(x, 1.0, 0.2, 5000), 0.3)
+
+
+def amb_lobby():
+    """Boş Vardiya: a small hotel lobby at night. A fridge, a tube light,
+    rain behind the glass, now and then a bus leaving the terminal."""
+    sec = 40
+    t = t_axis(sec)
+    hum = (np.sin(2 * np.pi * 50 * t) * 0.5 + np.sin(2 * np.pi * 100 * t) * 0.25) * 0.08
+    tube = bp(noise(sec), 3000, 6000) * 0.015 * (1 + 0.3 * np.sin(2 * np.pi * t / 7.0))
+    rainy = lp(rain(sec, 0.6), 1100) * 0.35
+    x = hum + tube + rainy
+    for at in (9.0, 27.0):
+        bus = lp(noise(6.0), 180) * np.sin(np.pi * np.linspace(0, 1, int(SR * 6.0))) ** 2 * 0.5
+        place(x, bus, at)
+    return norm(loopable(x, 2.0), 0.3)
+
+
 SOUNDS = {
     "car_window": from_rec("VEHWndw_CarWindowOpen", 0.5),
     "coins": from_rec("OBJCoin_CoinDrop", 0.5),
@@ -652,6 +705,10 @@ SOUNDS = {
     "tap": sfx_tap,
     "echo": sfx_echo,
     "chapter": sfx_chapter,
+    "keys": sfx_keys,             # Boş Vardiya
+    "siren": sfx_siren,
+    "kettle": sfx_kettle,
+    "lobby": amb_lobby,           # ambience inside Boş Vardiya
 }
 
 if __name__ == "__main__":
