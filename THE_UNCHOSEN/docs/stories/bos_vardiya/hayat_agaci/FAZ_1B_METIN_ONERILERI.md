@@ -1,6 +1,6 @@
 # 19 · Faz 1b: Kök Dallanma ve Liste Metin Önerileri
 
-*Revizyon 13 · Durum: **öneri, onay bekliyor.***
+*Revizyon 13 · Durum: Ö-1, Ö-2, Ö-4, Ö-6, Ö-7 **onaylandı** (V-50). Ö-3 ve Ö-5 için düzeltme önerileri: [20. belge](FAZ_1B_DUZELTMELER.md); bu belgedeki Ö-3 ve Ö-5 metinleri onların yerine geçmez, karşılaştırma için kalır.*
 
 Bu belge yalnızca öneridir.
 - `06_SCENES.md`, JSON, kod, oyun verisi, görsel ve ses değişmedi.

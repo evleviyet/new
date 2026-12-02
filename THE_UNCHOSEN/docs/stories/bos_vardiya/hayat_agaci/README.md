@@ -1,4 +1,4 @@
-# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 13)
+# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 14)
 
 *Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, oyun verisi, sahne metni, görsel ve ses değiştirilmedi.*
 
@@ -12,7 +12,7 @@
 | 4 | [KARAKTERLERIN_ALTERNATIF_HAYATLARI.md](KARAKTERLERIN_ALTERNATIF_HAYATLARI.md) | Karakter başına çekirdek, kollar ve bağımsız hayat |
 | 5 | [OYUN_ICINDE_OYUN.md](OYUN_ICINDE_OYUN.md) | Lobi ile 200 TL, Son Mektup ve Yanlış Kapı: Mert'le başlangıç, açılma koşulları, oyun anı, anlaşılma merdiveni |
 | 6 | [TEKNIK_SISTEM_ONERISI.md](TEKNIK_SISTEM_ONERISI.md) | Veri modeli, karar günlüğü, kayıt v2, açılış koridorunun kapı durumları, ağaç ekranı, doğrulama |
-| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-49), onay bekleyen kararlar, riskler, üretim planı |
+| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-50), onay bekleyen kararlar, riskler, üretim planı |
 | 8 | [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_KAPIYA_KADAR_DENEYIM.md) | Oyunun açılışından ilk oyun-içi kapının açılmasına kadar adım adım deneyim; oyuncunun ne zaman neyi keşfettiği; koridor atmosferinin korunması |
 | 9 | [REVIZYON_4_INCELEMELER.md](REVIZYON_4_INCELEMELER.md) | Kazanın iki kararlı zinciri (dört durum); K-24 için tek kapı, koridor ve melez karşılaştırması; Derya'nın B ve C'sinin kendi olaylarıyla ayrışması; ilk kapı süresi ve kapalı oyun anı |
 | 10 | [REVIZYON_5_NETLESTIRMELER.md](REVIZYON_5_NETLESTIRMELER.md) | Kaan'ın mesajının dört akışı ekran ekran; K-24 (c)'nin onaylanan deneyimi; Derya'nın B ve C'sinin nedensel haritası (kararlar, ilişkiler, sonraki hayat); kapalı anın hata gibi değil bilinçli bir an gibi hissettirilmesi; temel hedefe göre denetim |
@@ -24,7 +24,8 @@
 | 16 | [ANA_DOKUMAN_UYUM_RAPORU.md](ANA_DOKUMAN_UYUM_RAPORU.md) | Ana dokümanın (Sürüm 0.1) kod ve kaynaklarla karşılaştırılması: bölüm bölüm doğrulama, çelişkiler, örtük kararlar, kesin veri modeli (kayıt sürüm 2), sürüm 1'den göç, motor etkisi, faz sırası, test planı, riskler, K-44 … K-50 |
 | 17 | [FAZ_0_ENVANTER.md](FAZ_0_ENVANTER.md) | Faz 0: Godot 4.7 testleri ve turlar (hepsi geçti), kod envanteri, veri akışı, sürüm 1 kayıt örnekleri, kayıt güvenliği, çelişen noktalar |
 | 18 | [FAZ_1A_VERI_MODELI.md](FAZ_1A_VERI_MODELI.md) | Faz 1a: kayıt sürüm 2 şeması, yaşanışın yaşam döngüsü, ağaç tanımı taslağı, ortak bölümün ölçümü, konum kuralı, göç ve sonuçları, 0.4 günlük ölçümü, doğrulama kuralları, örnek kayıtlar, K-51 … K-53 |
-| 19 | [FAZ_1B_METIN_ONERILERI.md](FAZ_1B_METIN_ONERILERI.md) | **Yeni.** Faz 1b: kök dallanma (Ç2 · Söz, K1b, K3a, K4, Ç3) ve Liste (B9, B14c–e, B18, F4) metin önerileri; her metin için nedensellik, A/B/C etkisi, oyuncunun bildiği ve bilmediği, karakter tutarlılığı; dört kaza akışının benzetimi; kelime sayımı; uygulama planı; K-54 |
+| 19 | [FAZ_1B_METIN_ONERILERI.md](FAZ_1B_METIN_ONERILERI.md) | Faz 1b: kök dallanma (Ç2 · Söz, K1b, K3a, K4, Ç3) ve Liste (B9, B14c–e, B18, F4) metin önerileri; her metin için nedensellik, A/B/C etkisi, oyuncunun bildiği ve bilmediği, karakter tutarlılığı; dört kaza akışının benzetimi; kelime sayımı; uygulama planı; K-54 |
+| 20 | [FAZ_1B_DUZELTMELER.md](FAZ_1B_DUZELTMELER.md) | **Yeni.** Ö-3 ve Ö-5 düzeltmeleri: K3'ün sol etiketiyle telefonun konumu (K4 aynı kalır); B9'da bordro, Yıldız Bank otogar şubesi ve Derya'nın ekibi arasındaki ilişki; eski/yeni tam metinler, gerekçeler, dört akış ve Liste bileşimleri |
 | — | [ANA_DOKUMAN_0.2.md](ANA_DOKUMAN_0.2.md) | **Yeni. Üst şartname.** Ana dokümanın düzeltilmiş ve onaylı kararlarla güncellenmiş sürümü |
 | — | [ANA_DOKUMAN_0.1_KULLANICI.txt](ANA_DOKUMAN_0.1_KULLANICI.txt) | Ana dokümanın yapıştırıldığı gibi kopyası (Sürüm 0.1) |
 
@@ -34,6 +35,15 @@
 - **[YORUM]** kaynaktan çıkarım;
 - **[ÖNERİ]** onay bekleyen tasarım;
 - **[TAHMİN]** ölçülmemiş süre ya da olasılık.
+
+## Revizyon 14: Faz 1b onayları ve Ö-3, Ö-5 düzeltmeleri
+- **V-50:** Ö-1, Ö-2, Ö-4 ((a) etiketleri), Ö-6 ve Ö-7 onaylandı. Bunlara yeni değişiklik önerilmez.
+- **Ö-3′ (20. belge §1):** K3'ün sol etiketi "Telefon, kask, anahtar, kapı" olur. Mert telefonu kapıdan çıkarken kask ve anahtarla birlikte alır. K4'ün metni, koşulu ve dallanması değişmez. Etiket hem kıl payına hem kazaya giden tarafta aynı olduğu için hiçbir şeyi işaret etmez.
+- **Ö-5′ (20. belge §2):** B9'da Nuri: "Veririm. Bordroya yazıyorum; maaşlar Yıldız Bank otogar şubesinden." Anlatıcı: Derya'nın ekibi o şubenin müşterilerini, otel çalışanlarını da arıyor. Derya: "Olur." Annesi öğrenmeyecek. "Bunu biliyor." ima ettiği için kaldırıldı.
+- [ÖLÇÜM] Dört akışta telefonun yeri ekranda görülüyor. Liste bileşimlerinin dördü B9 ile tutarlı. K3 21, K4 en çok 19, B9 67 kelime.
+- **Onay bekleyen:** Ö-3′ ve Ö-5′, ayrı ayrı.
+
+**Değişenler (Revizyon 14):** Yeni belge: 20. Güncellendi: belge 7 (V-50, K-54), 19. belgenin durumu, 0.2 §19.5, README. `06_SCENES.md`, JSON, kod, Story Bible, görsel ve ses değişmedi.
 
 ## Revizyon 13: K-51 … K-53 ve Faz 1b önerileri
 - **Kararlar:**
