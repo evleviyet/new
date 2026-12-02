@@ -7,6 +7,8 @@
 
 *Kimse sebepsiz yere öldürülmez ya da ortadan kaldırılmaz. Yeni hayatlarda kimsenin geçmişi değişmez.*
 
+*Revizyon 2: Son bölüm (§10) eklendi. Mert'in hayatındaki kişiler, onun oyunundaki (THE UNCHOSEN) hikâyelere nasıl malzeme olur?*
+
 ## 0. Genel kural [ÖNERİ]
 
 1. **Çekirdek sabit:** Hikâye başlamadan önce olan her şey (03 §0) her hayatta aynıdır.
@@ -177,3 +179,26 @@ Bu ağaç Mert'in. Ama kaynakta Derya'nın kararları da hayatını değiştiriy
 - Aynı JSON kullanılır; ağaç tanımı değişir (6. belge §3).
 
 Bu yeni metin gerektirmez; yeni bir **bakış** gerektirir. Ancak birinci ağaç oturduktan sonra değerlendirilmeli.
+
+---
+
+## 10. Mert yazar olarak: kim, hangi hikâyeye malzeme olur? [YORUM + ÖNERİ, Revizyon 2]
+
+Kural: İki katman karakter paylaşmaz. 0.4'ün kişileri BV'de görünmez; BV'nin kişileri 0.4'te görünmez. Ama Mert'in oyunundaki herkes, Mert'in tanıdığı birinden ya da yaşadığı bir şeyden **yapılmıştır**. Kaynak bu bağları söylemiyor; iki tarafı da kaynakta duruyor.
+
+| BV'deki kişi | Mert'in oyunundaki yankısı | Ortak damar |
+| --- | --- | --- |
+| **Selim** (61) | Son Mektup'un babası (60). Yanlış Kapı'da kapıda bekleyen çiçekli adam. Son Tren: onun kitabının treni. | Geç kalmış bir baba; her perşembe kapıda beklemek; bir çocuk kitabı |
+| **Derya** (27) | Son Mektup'un kız kardeşi (28). Yanlış Kapı'nın yeni şehirde yeniden başlayan kadını (29). | Herkesin söylemediğini taşıyan; tanınan bir yabancı |
+| **Mert** (29) | 200 TL'nin geç kaldığı toplantıya yetişmeye çalışan adamı. Son Mektup'un kırmızı ışıktaki oğlu. Yanlış Kapı'nın son teslimatına geç kalan kuryesi. | Bekleyemeyen, geç kalan, camın içinden bakan |
+| **Mert'in babası** | Son Mektup'un yazılmış mektubu (Mert'in babasından mektup yok) | Yazılmamış söz |
+| **Gülten** | Bekleme Salonu'nda telefonunu çevirip arayamayan kadın | 02:00, 04:10 |
+| **Nuri** | Yanlış Kapı'nın kapı deliğinden bakan komşusu (70) | Yıllarca kapıyı izleyen, bir kez konuşan ya da hiç konuşmayan |
+| **Kaan, Bora** | 200 TL'nin borcu (Bora'nın maaşları) | Kimin borcu? |
+
+**Bağımsızlık korunur:**
+- Hiçbir BV karakteri 0.4'teki yankısını bilmez.
+- Derya, Deniz'in kendisi olduğunu hiç öğrenmez [KAYNAK 03 §5].
+- Selim, bir oyunda kitabının tilkiye döndüğünü hiç bilmez.
+
+Bu, kaynağın "hiç öğrenilmeyenler" tablosunun iki katmanlı hali.

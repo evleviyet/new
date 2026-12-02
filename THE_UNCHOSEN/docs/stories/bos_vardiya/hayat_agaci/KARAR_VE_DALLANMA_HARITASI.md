@@ -1,20 +1,35 @@
 # 3 · Karar ve Dallanma Haritası
 
-*Her karar için neden ve sonuç; hangi kararın hayat, hangisinin dal, hangisinin iz olduğu. **[KAYNAK]** mevcut metin, **[ÖNERİ]** onay bekleyen tasarımdır.*
+*Revizyon 2.*
+
+*Her karar için neden ve sonuç:*
+- *hangi kararın hayat, hangisinin dal, hangisinin ince dal olduğu;*
+- *Mert'in oyununun hangi kararlarla büyüdüğü.*
+
+***[KAYNAK]** mevcut metin, **[ÖLÇÜM]** veri üzerinde ölçüm, **[ÖNERİ]** onay bekleyen tasarımdır.*
 
 ## 1. Bugünkü harita [KAYNAK + ÖLÇÜM]
 
 ```
-GÖVDE ── P3 ── P7 ── K1 ── K2 ── K3 ── K4 ── K5 ═╦═ A (kartlar: A2 A9 A11 A13 A14 A17 A19-* A20) ═╗
-                                                 ╠═ B (B6 B13 B14 B16 B17 B18)                    ╠═ FİNAL (üçü de yaşanınca)
-                                                 ╚═ C (C3 C7 C10 C11 C13 C15 C16)                 ╝
+GÖVDE ── P3 ── P7 ── K1 ── K2 ── K3 ── K4 ── K5 ═╦═ A (A2 A9 A11 A13 A14 A17 A19-* A20) ═╗
+                                                 ╠═ B (B6 B13 B14 B16 B17 B18)            ╠═ FİNAL (üçü yaşanınca)
+                                                 ╚═ C (C3 C7 C10 C11 C13 C15 C16)         ╝
 ```
-- **K5:** Oyuncunun kapıyı seçtiği tek gerçek çatal; bir olay seçimi.
-- **Kartlar:** 1–5 ekran ayrışıp yola geri döner (1. belge §2.3).
+- K5'te oyuncu kapıyı, yani olayı, seçiyor.
+- Kartlar 1–5 ekran ayrışıp yola dönüyor (1. belge §2.3).
+
+**Bugünkü içerikteki farklı karar yolları [ÖLÇÜM]** (bütün kombinasyonlar tek tek gezilerek):
+
+| Hayat | Hayatın içindeki farklı yollar | Gövde dahil (P3 × P7 × K3) |
+| --- | --- | --- |
+| A · FREN | 168 | 1.344 |
+| B · EKRAN | 48 | 384 |
+| C · EV | 128 | 1.024 |
+| **Toplam** | **344** | **2.752** |
+
+Her karar dönülebilir olunca (senin kararın) ağaç bugünkü içerikle bile 2.752 ayrı yol taşıyor. Bu yüzden ağaç **kalınlığa göre** çizilir (§4): her yol kayıtlı ve dönülebilir, ama harita okunur kalır.
 
 ## 2. Kaza neden mevcut bir karta bağlanamıyor? [ÖLÇÜM]
-
-Gövde kartlarının bayraklarını okuyan ekranlar (satır sayısı parantez içinde):
 
 | Bayrak | A | B | C |
 | --- | --- | --- | --- |
@@ -22,151 +37,165 @@ Gövde kartlarının bayraklarını okuyan ekranlar (satır sayısı parantez i�
 | `p_tea` (P7) | A2 (3) | B2 (1), B11 (2) | — |
 | `p_answered` (P3) | A12 (2) | B6a (4) | C12 (2) |
 
-Bu kartlardan biri "kaza olur / olmaz"ı belirleseydi, bir tarafın varyantları kazalı ya da kazasız hayatlardan birinde **hiç** görünmezdi:
-- `k_texted` kazayı önleseydi, kazalı hayatlarda bayrak hep kapalı olurdu. B ve C'deki 12 varyant satırından açık tarafa ait olanlar (yaklaşık beş satır) ölü metin olurdu. Bunlar arasında:
+Bu bayraklardan biri kazayı belirleseydi, bir tarafın varyantları kazalı ya da kazasız hayatlarda hiç görünmezdi:
+- `k_texted` kazayı önleseydi, B ve C'de bayrağın açık tarafına ait yaklaşık beş satır ölü kalırdı:
   - Nuri'nin terlikle koşması (B1);
-  - Derya'nın ilanı otelin kapısında görmesi (B8);
+  - ilanın otelin kapısında görülmesi (B8);
   - "Ben Mert. Burada çalışıyordum." (B10).
-- `p_tea` kazayı önleseydi, B2'deki "Saat kaç diye sormuştu" ve B11'deki "Çayı getiren çocuk. Sen misin?" kaybolurdu.
+- `p_tea` kazayı önleseydi, "Saat kaç diye sormuştu" (B2) ve "Çayı getiren çocuk. Sen misin?" (B11) kaybolurdu.
 
-**Karar [ÖNERİ]:** Kaza, yalnızca kendi bayrağı olan **yeni** bir karttan doğmalı. Mevcut hiçbir satır bu yeni bayrağı okumaz; böylece hiçbir varyant kaybolmaz.
+**[ÖNERİ]:** Kaza, kendi bayrağı olan **yeni** bir karttan (Ç2) doğar. Mevcut hiçbir satır kaybolmaz.
 
 ## 3. Önerilen harita
 
 ```
-GÖVDE (P0–P9, K0, K1)                         izler: P3, P7
- │
- ├─ Ç1 · fikir nerede yazılacak? ────────────── (Faz 4; yazılana kadar gizli, K1 → K2)
- │    ├─ masaya götür ─→ D · MASA ─ dal: "Sürmeyin"i kim diyecek (Faz 4)
- │    └─ şimdi, evde ─→ K2
- │
+GÖVDE (P0–P9, K0, K1)
+ │  P3 annem ─── (açtıysa) ──┐                                 ince dallar: P3, P7
+ │                           └─ Ç0 · tahlil ── bu hafta git ─→ E · YOL ............ (aday, Faz 6)
+ │                                          └─ kal ─┐
+ ├─ Ç1 · fikir nerede? ─── masaya götür ─→ D · MASA ⇢ iç koridor (yavaş) ........ (Faz 4)
+ │                     └── şimdi, evde ─→ K2
  └─ Ç2 · 23:20, yarım satır
-      ├─ yarıda bırak ─→ K3 (iz) ─→ K4 ─→ A · FREN
-      │                                     ├─ A2 · anahtar / taksi
-      │                                     └─ A13 · ameliyata git / para gönder
-      └─ satırı bitir ─→ K3 (iz) ─→ K4 ─→ B1 (ortak çarpışma)
-                                            └─ Ç3 · altı hafta
-                                                 ├─ yazı ─→ B · EKRAN
-                                                 │            ├─ B16 · borcu paylaş
-                                                 │            └─ B17 · gerçek insanlar / boş kapı
-                                                 └─ sessizlik ─→ C · EV
-                                                              ├─ C11 · itiraf
-                                                              └─ C13 · annesiyle git
-SON PERŞEMBE ← A, B, C kollarının her birinde ≥ 1 yaprak
+      ├─ yarıda bırak ─→ K3 ─→ K4 ─→ A · FREN                 ⇢ oyun yarım (a_sent: tek kapı sesi)
+      │                              ├─ A2 · anahtar / taksi
+      │                              └─ A13 · ameliyat / para
+      └─ satırı bitir ─→ K3 ─→ K4 ─→ B1 (ortak çarpışma)
+                                     └─ Ç3 · altı hafta
+                                          ├─ yazı ─→ B · EKRAN  ⇢ iç koridor: YK → 200 TL → SM
+                                          │           ├─ B16 · borç       (200 TL yapılır)
+                                          │           └─ B17 · Lobi       (SM, Son Tren, otel kapısı)
+                                          └─ sessizlik ─→ C · EV ⇢ oyun yok ("üç satır": yalnızca adlar)
+                                                       ├─ C11 · itiraf
+                                                       └─ C13 · otogar
+SON PERŞEMBE ← A, B, C kollarının her birinde ≥ 1 tamamlanmış yaşanış
 ```
 
-### 3.1 Yeni kök çatalları: neden ve sonuç
+### 3.1 Kök çatalları: neden ve sonuç
 
-| | Ç1 | Ç2 | Ç3 |
-| --- | --- | --- | --- |
-| **Yer** | K1 sonu | K2 sonu, K3'ten önce | B1'den sonra, B2/C1'den önce |
-| **Kimin kararı** | Mert | Mert | Mert |
-| **Ne tür karar** | Hayalini nerede taşıyacak: evde, işten önce mi, işin içinde mi? | Yarım kalanı bitirmek mi, yine yarım bırakmak mı? | Kırık bir bacakla altı hafta: yazı mı, sessizlik mi? |
-| **Doğrudan sonuç** | Evde: zaman akar (K2), geç kalır. Masada: 22:55'te işte. | Bitirmek bir dakika sürer. | Laptop açılır ya da çanta kapıda kalır. |
-| **Gecikmeli sonuç** | Evde: kavşak. Masada: 23:40'ta lobide; Selim'in çıkışı ve döner kapı (D). | Bir dakika: çarpışma. Erken çıkış: kıl payı. | Yazı: Kaan'la gece çizimleri, Lobi, oyun içinde oyun. Sessizlik: boş ses, annesinin gelişi, ev. |
-| **Başkalarına etkisi** | Masada: boş vardiya hiç oluşmaz; Derya otelde çalışmaz. | Çarpışma: Selim'in ehliyeti, Derya'nın işi, Nuri'nin araması. Kıl payı: Selim'in anahtarı, Derya'nın tahsilatı. | Yazı: Gülten oğlunun canlı sesini duyar ve gelmez (B4). Sessizlik: boş sesi duyar ve gelir (C4). |
-| **Hiç öğrenilmeyen** | D'de kazanın hiç olmadığını kimse bilmez. | Saniyelerin nereden geldiğini kimse bilmez. | Annesi, laptopun açılıp açılmamasının kendi gelişini belirlediğini bilmez. |
-| **Kaynak dayanak** | P9, 03 saat düzeni | 01 (Mert bir şey bitirmek istiyor), A20, F3, B'nin sonu | B3, C1, F3, 03 (B4/C4'te "Mert'in oyunu açmış/açmamış olması") |
-| **Yeni metin** | 1 kart + D hayatı (Faz 4) | 1 kart (iki yanıt satırı) | 1 kart (iki yanıt satırı) |
-| **Mevcut metne etkisi** | Yok | Yok | B1 artık B ve C'de ortak (§5) |
-
-**Ç2'nin ahlak riski:** "Hayalini bitirmek kazaya yol açar" gibi okunabilir. Bunu önleyen üç şey var:
-1. Kazalı kolun bir yaprağı oyunun bittiği hayattır (B).
-2. Kıl payı kolun teması "hiçbir şey değişmedi"dir; ödül değildir.
-3. Kaynakta kaza üç bağımsız kararın kesişimidir (01). Ç2 yalnızca Mert'in payını oyuncuya verir; Selim'in gözleri ve Derya'nın adımı yerinde durur.
-
-### 3.2 Dal çatalları (mevcut kartlar, geri dönülebilir hale gelir)
-
-| Dal çatalı | Neden | Sonuç (ekranlar) | Final | Başka karta etkisi |
+| | Ç0 (aday) | Ç1 | Ç2 | Ç3 |
 | --- | --- | --- | --- | --- |
-| **A2** | Titreyen eller, arabanın kapısını arayan el (`p_tea` izine göre) | Taksi: A3a, durakta yan yana, A19-T. Anahtar onda: A3b, direk, kitap Mert'te, A16–A17, A19-N. | F1'in iki ayrı satır grubu | A17, A19-T, A19-N, A19-B'nin hangisinin görüneceği |
-| **A13** | Kaan'ın ameliyat haberi | Git: A13a, A14 (narkoz). Gönder: A13b; telefon yüzü yukarı, "04:10'da bile". | F1 (`a_truth`) | A14 yalnızca gidince |
-| **B16** | Kaan borcu Bora'dan öğrenmiş | Paylaş: B16a. Paylaşma: B16b, "Ama oyun ikimizin". | F2 (`b_shared`) | Lobi: 200 TL kapısı (5. belge) |
-| **B17** | Kaan: "Bu çok iyi. Nereden buldun?" | Çıkar: B17a, boş kapı. Kalsın: B17b, Deniz, Sadık, tilki. | F2 (`b_used` / `b_left_out`) | Lobi: Son Mektup kapısı (5. belge) |
-| **C11** | Örgü, ertesi akşam; laptopu gösterdiyse (`c_showed`) ikinci seçenek değişir | İtiraf: C11a, C11a2, babanın gecesi. Etme: C11b. | F3 (`c_confessed`) | C12 |
-| **C13** | Otogar, 23:30 | Git: C13a. "Ameliyattan sonra gelirim": C13b. | F3 (`c_went`) | C15'in Mert tarafı. C13b~2 açığı (bilinen) burada. |
+| **Yer** | Prolog sonu, K0'dan önce; yalnızca `p_answered` ise | K1 sonu | K2 sonu, K3'ten önce | B1'den sonra |
+| **Ne tür karar** | Annesinin tahlilini bilen bir oğul: bu hafta gitmek mi? | Hayalini nerede taşıyacak? | Yarım kalanı bitirmek mi? | Altı hafta: yazı mı, sessizlik mi? |
+| **Doğrudan sonuç** | H0 perşembesi Eskişehir'de | Evde: zaman akar, geç kalır. Masada: 22:55'te işte. | Bitirmek bir dakika sürer. | Laptop açılır ya da çanta kapıda kalır. |
+| **Gecikmeli sonuç** | Kavşakta Mert yok. Vardiyayı Nuri tutar. Ameliyattan önceki haftalar annesiyle. | Evde: kavşak. Masada: 23:40'ta lobide; Selim çıkar, Derya döner kapıdan girer. | Çarpışma ya da kıl payı | Yazı: oyun, Kaan, iç koridor. Sessizlik: boş ses, annesi, ev. |
+| **Oyuna etkisi** | Tasarlanacak (aşağıda) | Masada: oyun yavaş ama var | Bitirmek: oyun mümkün. Bırakmak: oyun yarım. | Yazı: kapılar yapılır. Sessizlik: yalnızca adlar. |
+| **Başkalarına** | Boş vardiya kazasız oluşur. Gülten oğlunu ameliyattan önce görür. | Boş vardiya hiç oluşmaz. Derya otelde çalışmaz. | Selim'in ehliyeti, Derya'nın işi, Nuri'nin araması; ya da Selim'in anahtarı, Derya'nın tahsilatı | Gülten gelmez (B4) ya da gelir (C4). |
+| **Dayanak** | P3a "tahlil" [KAYNAK]. Senin "en baştaki tek karar" ilken. | P9, vardiya saatleri [KAYNAK] | 01, A20, F3, B'nin sonu [KAYNAK] | B3, C1, F3 [KAYNAK] |
+| **Yeni metin** | 1 kart ve E hayatı | 1 kart ve D hayatı | 1 kart | 1 kart |
 
-### 3.3 İzler (geri dönülmez, kaydedilir)
+**Ç0 · E · YOL (aday). Kopya riski ve tek gerekçesi:**
+- **Risk:** E, C'ye (anne ve oğul, gerçek) ve D'ye (kavşakta Mert yok) çok yakın.
+- **Önerdiğim ayırıcı:** E, Mert'in hem oyunu yaptığı hem de babasının gecesiyle yüzleştiği tek hayat olabilir.
+  - Oyunu annesinin mutfak masasında yapar (C10: "kapı çizerdin").
+  - Bu yüzden Bekleme Salonu kapısının, yani Mert'in hiçbir hayatta bitiremediği kapının, yapılabileceği tek yer olur (5. belge §4.6).
+- **Onay şartı:** Bu ayırıcı onaylanmazsa E yazılmaz; P3 ince dal olarak kalır.
+- **Alternatif en erken karar:** P7 (çay). Selim'le bir hafta önce kurulan tanışıklık. Gerekçesi daha zayıf; önermiyorum.
+
+**Ç2'nin ahlak riski:** "Hayalini bitirmek kazaya yol açar" gibi okunabilir. Önlemler:
+- Kazalı kolda oyun biter (B).
+- Kazasız kolun teması "hiçbir şey değişmedi".
+- Kaza üç kararın kesişimi olarak kalır (01).
+- Kart metni nedenselliği söylemez.
+
+### 3.2 Dal çatalları (ağaçta orta kalınlık)
+
+| Dal çatalı | Neden | Sonuç | Final | Oyuna etkisi |
+| --- | --- | --- | --- | --- |
+| **A2** | Titreyen eller | Taksi: A3a, durak, A19-T. Anahtar onda: A3b, direk, A16–A17, A19-N. | F1 | — |
+| **A13** | Kaan'ın ameliyat haberi | Git: A13a, A14. Gönder: A13b. | F1 (`a_truth`) | — |
+| **B16** | Kaan borcu biliyor | Paylaş: B16a. Paylaşma: B16b. | F2 | **200 TL** yapılır (iki taraf da). |
+| **B17** | "Bu çok iyi. Nereden buldun?" | Çıkar: B17a. Kalsın: B17b. | F2 | `b_used`: Son Mektup, Son Tren, otel kapısı (Deniz). `b_left_out`: anahtar deliği; Son Mektup yalnızca `b_heard` ile. |
+| **C11** | Örgü | İtiraf: C11a. Etme: C11b. | F3 | — |
+| **C13** | Otogar | Git: C13a. Sonra: C13b. | F3 | — |
+
+### 3.3 İnce dallar (ağaçta ince çizgi; hepsi dönülebilir)
 P3, P7, K3, A9, A11, A14, A17, A19-T, A19-N, A19-B, A20, B6, B13, B14, B18, C3, C7, C10, C15, C16.
 
-- **Derya'nın kartları** (A9, A11, A19-*, B14, B18, C7, C15, C16) Mert'in ağacında iz olarak kalıyor.
-  - Gerekçe: Bu ağaç bir insanın, yani Mert'in yaşanmamış ihtimallerinin ağacı.
-  - Derya'nın kendi ağacı Faz 5 önerisidir (4. belge §9).
-- **A14, A20, B6, C10** hayat kararı niteliğinde, ama ya bir dal çatalının içinde ya da hayatın son ekranında.
-  - Bunları da çatal yapmak yaprak sayısını iki katına çıkarır, yeni içerik getirmez.
-  - Bu yüzden ilk ağaçta iz. İleride içerik yazılırsa yükseltilebilir (§7).
+Bunlardan oyunu etkileyenler:
 
-## 4. Yaprak sayısı ve kimlik
+| Kart | Etki |
+| --- | --- |
+| B6 | `b_heard`: Son Mektup'un ikinci anahtarı |
+| B13 | Yanlış Kapı yapılır (iki taraf da, başka malzemeyle). |
+| A20 | `a_sent`: A'da tek kapı sesi |
+| C10 | `c_showed`: C'de kapı çizimi |
 
-Bir hayatın **kimliği**, kök ve dal çatallarındaki seçimlerinin dizisidir. İzler kimliğe girmez.
+## 4. Yollar, hayatlar ve ağacın çizimi
 
-| Kol | Kimlik | Yaprak |
+- **Yaşanış:** Bir kez oynanmış tam bir karar dizisi. Arşivde kalır.
+- **Yol:** Farklı bir karar dizisi. Aynı yol iki kez yaşanırsa ağaçta tek yoldur.
+- **Hayat:** Kök çatallarının belirlediği kol: A, B, C (sonra D, E).
+
+| Ağaç düzeyi | Neler | Bugünkü sayı |
 | --- | --- | --- |
-| A | Ç2 = bırak · A2 · A13 | 4 |
-| B | Ç2 = bitir · Ç3 = yazı · B16 · B17 | 4 |
-| C | Ç2 = bitir · Ç3 = sessizlik · C11 · C13 | 4 |
-| D (Faz 4) | Ç1 = masada · D çatalı | ≥ 2 |
-| **Toplam** | | **12 (+D)** |
+| Kalın (hayat) | Kök çatalları | 3 kol (D ile 4, E ile 5) |
+| Orta (dal) | Dal çatalları | 12 dal ucu (her kolda 2 × 2) |
+| İnce | Diğer kararlar | 2.752 yolun kalanı [ÖLÇÜM] |
 
-**Uzunluk:**
-- Bir yaprak: tam bir hayat, ~8–9,5 dakika [KAYNAK].
-- Dal çatalından dönüş: hayatın kalanı.
-- Görülmüş ekranlar hızlı geçilirse, bir dal dönüşünün yeni içeriği 2–5 ekran ve bir final satırı olur [ÖLÇÜM].
-- **Uyarı:** Mevcut içerikle dal dönüşleri kısa ama ince. Bu, ağacın en zayıf yeri (7. belge R2).
+**Çizim kuralı:** Kavşak önce kalın ve orta düzeyi gösterir. İnce dallar yalnızca şu durumlarda görünür:
+- yaşanmışlarsa;
+- yaşanmış bir yola bitişik iseler (tomurcuk).
 
-## 5. Akıştaki yer değişiklikleri (metin değişmez, sıra ve işlev değişir) [ÖNERİ]
+Oyuncu bir dala yaklaştıkça o dalın ince dalları açılır.
 
-| Ekran | Bugün | Önerilen |
+**Oyun işareti:** B ve D yaşanışlarının ucunda küçük kapı simgeleri. O yaşanışta Mert'in oyununda hangi kapıların yapıldığını gösterir.
+- [ÖLÇÜM] Bugünkü içerikte B yollarının %25'inde (384'te 96) Son Mektup yapılmıyor: `b_left_out` ve `¬b_heard`.
+
+## 5. Akış değişiklikleri (metin değişmez) [ÖNERİ]
+
+| Yer | Bugün | Önerilen |
 | --- | --- | --- |
-| **K5** | Üç kapılı dallanma ekranı | Akıştan çıkar. Metni aynen **Kavşak**'ın, yani ağaç ekranının açılışı olur. "Kavşağın ortasında üç kapı var" satırı ağacın üç kolunu tanıtır. Seçim artık burada yapılmaz. |
-| **K4** | K5'e gider | Ç2'ye göre doğrudan A0'a ya da B1'e gider. "Soldan bir far. Çok yakın." ve sessizlikten hemen sonra hayat başlar. |
-| **B1** | Yalnızca B'de | Kazalı iki kolun ortak ekranı. [KAYNAK] 03 §4: "C · H0 Çarpışma; B ile aynı." C3c ve C6 zaten B1'in `k_texted` varyantlarına dayanıyor. |
-| **B0 / C0** | Kapı seçiminden sonra bölüm kartı | Ç3'ten sonra. "Kaza oldu." alt başlığı B1'den sonra gelir. Bu küçük bir fazlalık; ya kabul edilir ya da B0/C0 B1'den önce tek bir "Kaza oldu" kartında birleşir. Karar: K-10. |
-| **A0** | Kapı seçiminden sonra | K4'ten hemen sonra |
-| **K5'in kısa hâli** | Her kapıdan önce | Kaldırılır. Dönüşler Kavşak'tan yapılır. |
+| **K5** | Üç kapılı dallanma | Akıştan çıkar. Metni aynen Kavşak'ın, yani ağaç ekranının, açılışı olur. |
+| **K4** | K5'e gider | Ç2'ye göre A0'a ya da B1'e |
+| **B1** | Yalnızca B | B ve C'de ortak ([KAYNAK] 03: "C · H0 Çarpışma; B ile aynı") |
+| **B0 / C0** | Kapıdan sonra | Ç3'ten sonra (ya da tek bir "Kaza oldu" kartı: K-10) |
+| **B5, B11, B12** | — | Ekranın sonunda bir kapı sesi (ses anı). Metin yok. |
+| **B14a/b sonrası** | B15 | Oyun anı: Yanlış Kapı. Sonra B15. |
+| **B16a/b sonrası** | B17 | Oyun anı: 200 TL. Sonra B17. |
+| **B17a/b sonrası** | B18 | Oyun anı: Son Mektup, yapıldıysa. Sonra B18. |
 
-## 6. Dallar arası etki: izin verilenler ve yasaklar [ÖNERİ]
+## 6. Dallar arası etki [ÖNERİ]
 
 | Etki | İzin | Örnek |
 | --- | --- | --- |
-| Bir kolun metninin başka bir kolun olaylarını okuması | **Hayır** | B'deki bir satır, A'da Derya'nın "Baba" dediğini bilemez. |
-| Ağacın görünürlüğü | Evet | C10'da `c_showed` yaşandıysa Lobi'de bir kapının sesi duyulur (5. belge). |
-| Seçenek açma | Yalnızca çerçevede | Lobi kapıları, Ç1'in belirmesi (K-06) |
+| Bir hayatın metninin başka bir yaşanışı okuması | **Hayır** | B'nin hiçbir satırı A'yı bilmez. |
+| Bir yaşanışın iç koridorunun başka bir yaşanışın kararlarına bağlı olması | **Hayır** | Bir yaşanışta yapılan Son Mektup başka bir yaşanışa geçmez (Revizyon 1'deki ağaç geneli anahtarlar kaldırıldı). |
+| Ağaç ve arşiv | Evet | Her yaşanış ve kapı işareti kalır. |
+| Oyuncunun izleri (eşya, MEMORY) | Evet: iç koridorda da görünür | Oyuncunun yaşadığı 200 TL'nin mendilleri Mert'in iç koridorunda |
+| Anlaşılma aşamaları | Oyuncuya ait; geri alınmaz | 5. belge §6 |
 | Final triptiği | Evet [KAYNAK] | F1–F4 her kolun anısını okur. |
-| 0.4 hayatlarıyla | Yalnızca Lobi kapıları üzerinden | 5. belge |
 
-Gerekçe [KAYNAK]: 0.4'ün doğrulayıcı kuralı şöyle: "Yaşanmamış bir hayatın olayı oyuncunun geçmişine eklenmez." BV'de bu kural daha da sıkı olmalı. A, B ve C aynı dünyada değil; aynı gecenin birbirini dışlayan halleri.
+## 7. İleride büyüyebilecek yerler [ÖNERİ · içerik yazılırsa]
 
-## 7. Dalların ileride gerçek hayata büyüyebileceği yerler [ÖNERİ · Faz 5 · içerik yazılırsa]
+| Yer | Büyürse |
+| --- | --- |
+| B16 | B · Yalnız ve B · Ekip: oyun ortak mı, tek kişilik mi? |
+| C13 | C · Eskişehir ve C · Otel |
+| A13 | A · 04:10: ameliyat gecesi masada, telefon yüzü yukarı |
+| D | "Sürmeyin"i kim diyecek? |
+| E (aday) | Bekleme Salonu'nun yapılabildiği tek hayat |
 
-| Çatal | Bugün | Büyürse |
-| --- | --- | --- |
-| B16 | 1 ekran fark | "B · Yalnız" ile "B · Ekip": Kaan ve Bora masada. Oyun ortak mı, tek kişilik mi? Berlin kararı. |
-| C13 | 1 ekran fark | "C · Eskişehir": Mert annesinin şehrinde, ameliyat haftası. "C · Otel": Mert masaya döner. |
-| A13 | 3 ekran fark | "A · 04:10": Mert ameliyat gecesi masada, telefon yüzü yukarı. Babasının gecesinin tersinden tekrarı. |
-| A2 | 5 ekran fark | Zaten en ayrışık dal. Taksi yolunda Selim ile Derya'nın durakta yan yana oturduğu hafta genişleyebilir. |
-| D | — | D'nin "Sürmeyin" çatalı: Mert mi, Derya mı? |
-
-Her büyüme için ölçüt: Yeni dal, kardeşinden çatal sonrası ekranların **en az yarısında** farklı olmalı (6. belge §9, kopya ölçümü).
+Her büyüme için ölçüt: çatal sonrası ekranların ≥ %50'si kardeşinden farklı olmalı (6. belge §9).
 
 ## 8. Gizem ve keşif kancaları
 
-| Kanca | Nerede | Ne zaman görünür |
-| --- | --- | --- |
-| Tomurcuk | Ağaç | Yaşanmamış tarafın içinde bir çatal varsa (ör. B yaşanmadan Ç3) |
-| Lobi'de ses | B ve D içinde Lobi ekranı; ağaç | 5. belgedeki koşullar |
-| "Üç satır" | F3 [KAYNAK]: "Senin üç satırını da koydum." | [YORUM] Ç2'de bitirilen satır, C'de başvurudaki üç satırdan biridir. Hiçbir yerde söylenmez. Oyuncu Ç2'yi gördüğünde birleştirir. |
-| Anahtar deliği | F2 [KAYNAK] `b_left_out`: "Oyunda kapı hâlâ boş, ama artık bir anahtar deliği var." | B17'nin bir tarafı. Lobi'nin boş kapısı (5. belge). |
-| Hiç öğrenilmeyenler | 03 §5 [KAYNAK] | Karakterler hiç öğrenmez. Oyuncu iki dalı yaşayınca öğrenir. |
-| D'nin varlığı | Kavşak | Ç1 belirdiğinde (K-06) |
+| Kanca | Nerede |
+| --- | --- |
+| Tomurcuklar | Kavşak |
+| Mert'in odasında koridordan tanıdık bir ses | B5, B11, B12 |
+| "Üç satır" (F3) | C'de; ağaçta yalnızca üç kapı adı |
+| Anahtar deliği (F2) | `b_left_out`; iç koridordaki otel kapısı |
+| Deniz, Sadık, tilki | `b_used`; iç koridordaki otel kapısı |
+| Bekleme Salonu | Hiçbir hayatta açılmıyor; neden? |
+| Hiç öğrenilmeyenler (03 §5) | Oyuncu iki yolu yaşayınca birleştirir. |
 
 ## 9. Yazılması gereken yeni metinler (şimdi yazılmadı)
 
-| Metin | Ne kadar | Ne zaman |
-| --- | --- | --- |
-| Ç2 kartı (gövde, iki seçenek, gerekirse iki kısa sonuç satırı) | 1 kart | Faz 1. Önce öneri olarak sunulur, onaydan sonra işlenir. |
-| Ç3 kartı | 1 kart | Faz 1. Kısıt: B3'teki "Açar" ve C1'deki "Açmaz" cümlelerini önceden söylememeli; yalnızca kararın eşiği olmalı. |
-| Kavşak ve ağaç etiketleri | Çatal ve yaprak adları (ör. "Yarım satır", "Altı hafta") | Faz 2 |
-| Lobi çerçeveleri | 0.4 kapısı başına giriş ve çıkış (bir ya da iki satır) | Faz 3 |
-| D · MASA | Tam bir hayat: bible ek, timeline, nedensellik, sahneler (~25 ekran) | Faz 4. BV'nin 01–06 süreciyle. |
-| Ç1 kartı | 1 kart | Faz 4 |
+| Metin | Ne zaman |
+| --- | --- |
+| Ç2 ve Ç3 kartları | Faz 1 (önce öneri) |
+| Kavşak etiketleri | Faz 2 |
+| Oyun anı çerçeveleri (3 kapı; giriş ve dönüş birer kısa satır) | Faz 3 (önce öneri) |
+| İç koridordaki otel kapısının aralığı (Deniz ve Sadık hali; anahtar deliği hali) | Faz 3 |
+| D · MASA ve Ç1 | Faz 4 |
+| E · YOL ve Ç0 (ayırıcı onaylanırsa) | Faz 6 |

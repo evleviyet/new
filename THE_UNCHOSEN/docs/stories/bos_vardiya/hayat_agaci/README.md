@@ -1,4 +1,4 @@
-# Hayat Ağacı · Aşama 1: Analiz ve Tasarım
+# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 2)
 
 *Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, veri, hikâye metni, görsel ve ses değiştirilmedi.*
 
@@ -17,3 +17,15 @@
 - **[ÖLÇÜM]** oyun verisi üzerinde ölçüm;
 - **[YORUM]** kaynaktan çıkarım;
 - **[ÖNERİ]** onay bekleyen tasarım.
+
+## Revizyon 2: senin kararların
+- **V-1:** Tamamlanan hayatlar kilitlenmez. Baştan, herhangi bir karardan ya da "hatırla" ile geri dönülür. Hiçbir yaşanış kaybolmaz. 0.4 hayatları da yeniden oynanır (öneri K-15).
+- **V-2:** Mert'in geliştirdiği oyun, oyuncunun elindeki THE UNCHOSEN. Mert'in oyununu yaptığı hayatlarda, yaşadıklarından kapılar yapılır. Oyuncu Mert'in ekranından kendi koridoruna girer.
+- **V-3:** Bağ erken açıklanmaz. Beş aşamada anlaşılır: tohum, yankı, tanıma, geçiş, ayna. Sonunda soru kalır.
+- **V-4:** Tek ilke: "Ben şimdi kimin hikâyesini oynuyorum?"
+
+**Değişenler:**
+- Baştan yazıldı: belge 2, 3, 5, 6 ve 7.
+- Bölüm eklendi: belge 1 (§8) ve belge 4 (§10).
+- Revizyon 1'in K-03, K-04 ve K-13 önerileri kalktı.
+- Yeni kararlar: K-04b, K-14 … K-20.

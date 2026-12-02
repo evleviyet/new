@@ -2,6 +2,8 @@
 
 *Hayat Ağacı tasarımı · Aşama 1 · Yalnızca analiz. Kaynak metinlerde değişiklik yok.*
 
+*Revizyon 2: §7'ye not ve §8 eklendi. Analizin geri kalanı değişmedi.*
+
 ## İşaretler
 
 Bu klasördeki bütün belgelerde aynı işaretler kullanılır:
@@ -236,3 +238,20 @@ Bir kararın yeni bir *hayat* açabilmesi için dört koşul öneriyorum:
 - bir çatala geri dönebilmek.
 
 Ayrıntı: [TEKNIK_SISTEM_ONERISI.md](TEKNIK_SISTEM_ONERISI.md).
+
+**Revizyon 2 notu:** Senin kararınla (V-1) bu kilit Boş Vardiya'da ve 0.4 hayatlarında kalkıyor. Teknik karşılığı: [TEKNIK_SISTEM_ONERISI.md](TEKNIK_SISTEM_ONERISI.md) §3–5.
+
+## 8. Mert'in oyunu ile koridor arasında kaynakta zaten duran tohumlar [KAYNAK + YORUM]
+
+Senin kararın (V-2): Mert'in oyunu, oyuncunun elindeki THE UNCHOSEN. Kaynakta bu bağ söylenmiyor, ama iki tarafta da tohumları var:
+
+| BV [KAYNAK] | Koridor / 0.4 [KAYNAK] | [YORUM] |
+| --- | --- | --- |
+| P1: *Lobi_son_SON*, bir lobi, bir masa, kimsenin girmediği bir kapı | Kapılarla dolu bir koridor; aralanan, basılı tutularak girilen kapılar | Tek kapılı lobi, kapılı bir koridora dönüşebilir. |
+| K1: Kaan, "Bir oda, bir koridor, bir kedi." | Koridor | Kapının arkasına konacak şeylerden biri "bir koridor" |
+| P9: `kapi.acik = true` | Aralanan kapılar | — |
+| K4: ıslak asfalt, sarı ışık, korna yarıda kesilir | 200 TL: "Motor sesi. Bir klakson. Yağmur camlara vuruyor." Kırmızı ışık. | Kavşak |
+| B12: *Ayıcık ile Gece Treni*: "Gece treni her istasyonda bir dakika durur." | Son Tren: peron, açık kapılar. "Bin" ya da "Vazgeç". | Kitaptaki ayıcık her istasyonda inip inmemeye karar verir. |
+| B14b: kitabın son sayfasındaki mektup | Son Mektup | Geç kalmış bir babanın sözü |
+| Babanın gecesi: 02:00 arama, 04:10 | Bekleme Salonu (girilemez): "Bir kadın telefonunu elinde çevirip duruyor. Arayamıyor." | Mert'in bitiremediği kapı |
+| 01 §7: "uzak bir otogar anonsu" | Son Tren'in sesi: "Bir anons." | Bible'ın izin verdiği tek temas zaten bir anonstu. |
