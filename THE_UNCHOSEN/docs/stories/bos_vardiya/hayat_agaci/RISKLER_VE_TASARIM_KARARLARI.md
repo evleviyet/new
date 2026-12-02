@@ -1,6 +1,6 @@
 # 7 · Riskler, Tasarım Kararları ve Üretim Planı
 
-*Revizyon 15: Ö-3′ onaylandı (V-51); Ö-5″ önerisi (20. belge §4). Revizyon 14: Ö-1, Ö-2, Ö-4, Ö-6, Ö-7 onaylandı (V-50); Ö-3 ve Ö-5 için düzeltme önerileri (20. belge). Revizyon 13: K-51 … K-53 onaylandı (V-47 … V-49); Faz 1b metin önerileri (19. belge, K-54). Revizyon 12: ana doküman 0.2 (üst şartname), Faz 0 envanteri (17. belge), Faz 1a veri modeli (18. belge).*
+*Revizyon 16: Ö-5″ onaylanmadı (V-52); kaynak taraması ve Ö-5‴ (20. belge §5). Revizyon 15: Ö-3′ onaylandı (V-51); Ö-5″ önerisi (20. belge §4). Revizyon 14: Ö-1, Ö-2, Ö-4, Ö-6, Ö-7 onaylandı (V-50); Ö-3 ve Ö-5 için düzeltme önerileri (20. belge). Revizyon 13: K-51 … K-53 onaylandı (V-47 … V-49); Faz 1b metin önerileri (19. belge, K-54). Revizyon 12: ana doküman 0.2 (üst şartname), Faz 0 envanteri (17. belge), Faz 1a veri modeli (18. belge).*
 
 ## 0. Senin verdiğin kararlar (artık soru değil)
 
@@ -57,6 +57,7 @@
 | **V-49** | **K-53 onaylandı:** Ağaç tanımı Faz 2'nin başında ayrı bir veri dosyası olarak eklenir. Dosyanın içeriği ve uygulaması için ayrıca onay sunulur. | 18. belge §4 |
 | **V-50** | **K-54 kısmen onaylandı:** Ö-1 (CAT2 ve K1b), Ö-2 (K3a), Ö-4 (CAT3; (a) "Kapının arkasını düşün / Odayı dinle"), Ö-6 (Liste: B14c–e), Ö-7 (B18 ve F4) yazıldığı gibi onaylandı; bunlara yeni değişiklik önerilmez. Ö-3 (K4) ve Ö-5 (B9) için düzeltme istendi: telefonun konumu ve bordro–banka–şube ilişkisi; Liste önceden açık edilmez, annesi bilmez. | 19. belge; 20. belge |
 | **V-51** | **Ö-3′ onaylandı:** K3'ün sol etiketi "Telefon, kask, anahtar, kapı"; K4 değişmeden kalır (19. belge §4). **Ö-5′ onaylanmadı:** ekibin şubenin müşterilerini araması, Derya'nın otelin maaş listesini nasıl gördüğünü açıklamıyor. Yeni gerekçe yeni karakter ya da olay olmadan, Liste'yi önceden ele vermeden ve annesinin bilmediği kurgu korunarak bulunacak. | 20. belge §1, §4 |
+| **V-52** | **Ö-5″ onaylanmadı:** A10'daki işyeri kaydı maaş listesine erişimi göstermez. Yeni banka işleyişi ya da erişim yetkisi uydurulmaz. Kaynakta açıklama yoksa açıkça söylenir; çözüm yoksa B9 kaynaktaki hâliyle kalabilir. Öncelik: bordrolu çalışma, Banu'nun listeyi göstermesi, adın listede görünmesi, annesinin bilmemesi. | 20. belge §5 |
 
 ## 1. Onay bekleyen kararlar
 
@@ -109,7 +110,7 @@
 | **K-51** | Günlüğü eksik eski 0.4 yaşanışı *(yeni, 18. belge)* | **(a)** "Eski yaşanış"; Hatırla bilinen öneki ilk bilinmeyen karta kadar oynatır, sonra sonun ekranları (son her zaman aynı); Buradan yeniden yaşa önekten ve ilk bilinmeyen karttan açık; yeni metin yok. (b) Hatırla kapalı; yalnızca Baştan yaşa. (c) İki adaydan birini göstermek (önerilmez). | **Onaylandı (V-47).** Eksik geçmiş oyuncuya açıkça bildirilir; UI metni Faz 2'de öneri. 18. belge §6.3 |
 | **K-52** | Kavşak'ın kaldırılma adımı *(yeni)* | **(a)** Faz 1b'nin JSON uygulamasında, CAT2 ve CAT3 ile aynı değişiklikte (`06_SCENES.md` → `bv_build.py`, önce yedek). (b) Motor Kavşak'ı atlar; kaynakta ölü düğüm kalır. | **Onaylandı (V-48):** uygulama izni; öneri ile uygulama ayrı aşamalar. 18. belge §9 |
 | **K-53** | Ağaç tanımı veri dosyası *(yeni)* | **(a)** `data/trees/bos_vardiya.tree.json` Faz 2'nin başında, 18. belge §4'teki taslaktan, ayrı onayla; `tree_check.py` ile doğrulanır. (b) Tanım kodda. | **Onaylandı (V-49):** içerik ve uygulama ayrıca onaya sunulur. 18. belge §4 |
-| **K-54** | Faz 1b metin önerileri *(yeni, 19. belge)* | Ö-1 CAT2 ve K1b · Ö-2 K3a · Ö-3 K4 satırı ve dallanma · Ö-4 CAT3 (etiket seçenekleri) · Ö-5 B9 · Ö-6 Liste (B14c–e) · Ö-7 B18 ve F4. Her biri: (a) yazıldığı gibi, (b) değişiklikle. | **Ö-1, Ö-2, Ö-4, Ö-6, Ö-7 onaylandı (V-50).** Ö-3′ onaylandı (V-51). Ö-5′ onaylanmadı; Ö-5″ onay bekliyor (20. belge §4). Onay metinler içindir; `06_SCENES.md` ve JSON'a uygulamak ayrıca onay ister (V-46). 19. belge §13 |
+| **K-54** | Faz 1b metin önerileri *(yeni, 19. belge)* | Ö-1 CAT2 ve K1b · Ö-2 K3a · Ö-3 K4 satırı ve dallanma · Ö-4 CAT3 (etiket seçenekleri) · Ö-5 B9 · Ö-6 Liste (B14c–e) · Ö-7 B18 ve F4. Her biri: (a) yazıldığı gibi, (b) değişiklikle. | **Ö-1, Ö-2, Ö-4, Ö-6, Ö-7 onaylandı (V-50).** Ö-3′ onaylandı (V-51). Ö-5′ ve Ö-5″ onaylanmadı. Kaynakta listeye erişimi açıklayan bilgi yok; Ö-5‴ ((a) B9 kaynaktaki hâliyle, (b) yalnızca avans ve bordro) onay bekliyor (20. belge §5). Onay metinler içindir; `06_SCENES.md` ve JSON'a uygulamak ayrıca onay ister (V-46). 19. belge §13 |
 | **K-10** | Akış değişiklikleri | **(a)** 3. belge §5'teki tablo: K1'de Ç2, K3a'da iki koşullu satır, K4'te koşullu satır (`k_promised ≠ k_texted`), K5 Kavşak'ın açılışı, B1 ortak, B0/C0 Ç3'ten sonra, dört ses anı (Revizyon 4: A ve C'ye birer ses anı daha), üç oyun anı, iki kapalı oyun anı. (b) B0 ve C0 tek bir "Kaza oldu" kartında. | **Onaylandı (V-44)** |
 | **K-11** | Finalin anısı | **(a)** Kolda en son tamamlanan; oyuncu değiştirebilir. (b) İlk yaşanış. | **Onaylandı (V-44)** |
 | **K-12** | Hatırlanan ekran | **(a)** Evet; ayarlanabilir. (b) Hayır. | **Onaylandı (V-44)** |

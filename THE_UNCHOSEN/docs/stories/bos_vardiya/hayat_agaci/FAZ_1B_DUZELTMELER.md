@@ -1,6 +1,6 @@
 # 20 · Faz 1b Düzeltmeleri: Ö-3 (K4) ve Ö-5 (B9)
 
-*Revizyon 14–15 · Durum: Ö-3′ **onaylandı** (V-51). Ö-5′ onaylanmadı; yerine Ö-5″ önerildi (§4), onay bekliyor.*
+*Revizyon 14–16 · Durum: Ö-3′ **onaylandı** (V-51). Ö-5′ ve Ö-5″ onaylanmadı (V-52); §4'teki gerekçe geri çekildi. Güncel öneri: Ö-5‴ (§5), onay bekliyor.*
 
 Bu belge yalnızca öneridir.
 - `06_SCENES.md`, JSON, kod, oyun verisi, Story Bible, görsel ve ses değişmedi.
@@ -220,7 +220,7 @@ B9'da koşullu satır yok. Önceki ve sonraki ekranlarla uyum:
 
 ## 4. Ö-5″ · B9: Derya listeyi nasıl görüyor? (Revizyon 15)
 
-*Durum: **öneri, onay bekliyor.** Ö-3′ onaylandı (V-51). Ö-5′ onaylanmadı; Ö-5″ onun yerine önerilir.*
+*Durum: **onaylanmadı, geri çekildi** (V-52). Gerekçe kaynakta olmayan bir banka işleyişine dayanıyordu; bkz. §5. Kayıt için duruyor.*
 
 ### 4.1 Çözülen boşluk
 
@@ -299,3 +299,104 @@ B9'da koşullu satır yok. Önceki ve sonraki ekranlarla uyum:
 | **Ö-5″** | B9'un §4.2'deki metni | (a) Onay. (b) Değişiklikle. |
 
 Onay metin içindir. `06_SCENES.md` ve JSON'a uygulamak ayrıca onayını bekler (V-46, V-48).
+
+---
+
+## 5. B9: kaynak incelemesi ve öneri (Revizyon 16)
+
+*Durum: **öneri, onay bekliyor.** Ö-5″ onaylanmadı (V-52).*
+
+### 5.1 Ö-5″'teki hata
+
+Ö-5″, tahsilat ekibinin maaş listelerine baktığını varsaydı ve buna A10'u dayanak gösterdi. Bu yanlıştı:
+- A10'daki "*İşyeri: Lale Turizm.*" yalnızca ekibin borçlunun işyerini bildiğini gösterir.
+- Ekibin bir kurumun maaş listesine erişebildiğini göstermez.
+- "Maaş günü, maaş listesine bakarak arama" kaynakta olmayan bir banka işleyişiydi. Geri çekiyorum.
+
+### 5.2 Kaynak taraması [KAYNAK]
+
+Taranan belgeler: Story Bible, Timeline (03), Nedensellik Haritası (04), Karar Matrisi (05), `06_SCENES.md`, Süreklilik Denetimi (07), Anlatı Haritası (02). Aranan kelimeler: şube, bordro, maaş, liste, personel, Banu, amir, ikinci iş.
+
+| Kaynakta olan | Yer | Listeyi görmeyi açıklıyor mu? |
+| --- | --- | --- |
+| Otel Lale'nin maaşları Yıldız Bank otogar şubesinden yatar. | Bible (Derya; Otel Lale) | Listenin **şubeye** geldiğini destekler. Derya'nın ya da Banu'nun onu gördüğünü açıklamaz. |
+| Derya tahsilat hattında; ekibi otogar şubesinin müşterilerini arar. | A7, Bible | Hayır. Ekibin şubede oturduğu bile yazmıyor. |
+| Kayıtta borçlunun işyeri görünür ("İşyeri: Lale Turizm"). | A10, Timeline H2 | Hayır (§5.1). |
+| Derya'nın kendi personel kredisi tahsilat sistemine düşer. | A8–A9a | Yalnızca borç gecikince. B'de avans gecikmeyi kapatırsa düşmez. Listeyle ilgisi yok. |
+| Banu Hanım Derya'nın amiri. | A9a, Bible ("Amirine gerçeği söylemek") | Kim olduğunu söyler; listeyi nasıl gördüğünü söylemez. |
+| Bankada ikinci iş yasak; personelin gecikmiş borcu disiplin konusu. | Bible, B9 | Riski açıklar; nasıl ortaya çıkacağını açıklamaz. |
+| B18: "Bankada amiri ikinci kez uyardı: *Ekranın başında uyuyorsun.*" | B18 | Amirin yorgunluğu gördüğünü söyler; ikinci işi öğrendiğini söylemez. |
+
+**Sonuç:** Mevcut kaynaklarda Derya'nın ya da Banu'nun Otel Lale'nin maaş listesini görmesini doğal biçimde açıklayan **bir olay ya da bilgi yok.** Bu bağı B9'da kurmak, yeni bir banka işleyişi ya da erişim yetkisi uydurmayı gerektiriyor. Bunu önermiyorum.
+
+### 5.3 Boşluğun yeri (bilgi için; değişiklik önerilmiyor)
+
+- Boşluk B9'da değil, onaylı **B14c**'de (Ö-6). Oradaki adım: "Otel Lale'nin maaş listesi şubeye gelir." → "Banu Hanım listeyi onun masasına bırakır."
+- **Kaynakla desteklenen kısım:** listenin şubeye gelmesi (maaşlar o şubeden yatar).
+- **Açıklanmayan kısım:** şubeye gelen listenin bir tahsilat amirinin eline nasıl geçtiği.
+- B14c onaylı olduğu için ona dokunmuyorum. İsterseniz bu adım ileride ayrı bir konu olarak ele alınabilir.
+
+### 5.4 Öneri: B9 kaynaktaki hâliyle kalsın
+
+**(a) Önerim: B9 değişmez** [KAYNAK `06_SCENES.md`, 34 kelime]
+> **[B9] METİN · Görüşme** ✚
+> — Gündüz ne iş yapıyorsun?
+> — Bankada. Tahsilat.
+> — Gündüz çalışan gece duramaz.
+> — Üç ay durur. Borcum var.
+> Nuri Bey kimliğine uzun bakar.
+> — Kılıç.
+> — Yaygın soyadı.
+> — Öyle. Perşembe istemezsin herhalde.
+> — Perşembe olur.
+> Bankaya söylemeyecek. İkinci iş yasak.
+
+**Dört öncelikli unsurun nedenselliği (a) ile:**
+
+| Unsur | Nereden gelir | Durum |
+| --- | --- | --- |
+| 1. Derya'nın bordrolu çalışmaya başlaması | B9 "Perşembe olur."; B9b "Gündüz bankada, gece burada. Haftada dört gece." [KAYNAK]. Otel Lale'nin maaşları bir bankadan yatıyor (Bible). [YORUM] Maaşlı bir çalışan olarak otelin maaş listesine girer; ayrıca "bordro" demeye gerek yok. | Korunur, örtük |
+| 2. Banu'nun listeyi ona göstermesi | B14c (onaylı) | Korunur. Banu'nun listeye nasıl ulaştığı açıklanmaz (§5.3). |
+| 3. Derya'nın adının listede görünmesi | 1'in sonucu; Otel Lale'nin maaşları Derya'nın bankasının otogar şubesinden yatar (Bible); B14c "liste şubeye gelir" | Korunur |
+| 4. Annesinin gerçeği öğrenmemesi | B'de annesine kimse söylemez; B14d "Annesine de böyle diyor." (onaylı); B18a'da yalnızca `d_stayed` ise "Bir otelde çalışıyorum." ve "Hangi otel?" açık kalır [KAYNAK] | Korunur |
+
+**(a)'nın bedeli:**
+- Avans ve taksitlerin 90 gün dolmadan kapanması ekranda görünmez. Bu, B'de Derya'nın "annesini korumak için görünür olmayı göze alması" fikrinin ekrandaki tek iziydi (10. belge §3.1).
+- Onaylı metinlerin hiçbiri avansa dayanmaz. B14c–e, B18 ve F4 (a) ile çelişmez [ÖLÇÜM: metin karşılaştırması].
+
+**(b) Seçenek: Yalnızca avans ve bordro** (52 kelime)
+
+Daha önceki şartınız (avans isteği ve Nuri'nin kabulü korunsun) geçerliyse. Listeye erişimle ilgili hiçbir şey söylemez; banka ya da şube adı da geçmez.
+> **[B9] METİN · Görüşme** ✎
+> — Gündüz ne iş yapıyorsun?
+> — Bankada. Tahsilat.
+> — Gündüz çalışan gece duramaz.
+> — Üç ay durur. Borcum var.
+> Nuri Bey kimliğine uzun bakar.
+> — Kılıç.
+> — Yaygın soyadı.
+> — Öyle. Perşembe istemezsin herhalde.
+> — Perşembe olur.
+> **— Bir aylık avans verebilir misiniz?**
+> **— Veririm. Bordroya yazıyorum.**
+> **Taksitler doksan gün dolmadan kapanacak; eve ihtarname gelmeyecek, annesi öğrenmeyecek.**
+> Bankaya söylemeyecek. İkinci iş yasak.
+
+- Dört unsuru (a) gibi korur. Bordroyu ve annesinin bilmemesini açıkça söyler.
+- Yeni olgu: avans ve bordro, 10. belge §3.1'deki onaylı yön (K-26, V-20). Yeni banka işleyişi yok.
+- Liste'yi önceden ele vermez: bordro ile banka arasında hiçbir bağ kurulmaz.
+- §5.3'teki boşluk aynen kalır.
+
+**Ortak doğrulama** [ÖLÇÜM]:
+- B9 koşulsuz; B8'in iki hâliyle (`k_texted` / ¬) uyumlu.
+- Liste'nin dört bileşimiyle (`d_b_owned` × `d_stayed`) uyumlu; `d_b_named` B9'u etkilemez.
+- Yalnızca B kolunda; C3c değişmez.
+- 70 kelime sınırının altında: (a) 34, (b) 52.
+
+### 5.5 Onayına sunulan
+
+| # | Öneri | Seçenekler (önerim ilk sırada) |
+| --- | --- | --- |
+| **Ö-5‴** | B9 | (a) Kaynaktaki hâliyle kalır. (b) Yalnızca avans ve bordro satırları eklenir (§5.4). |
+
+Onay metin içindir. Kaynağa uygulamak ayrıca onayını bekler (V-46, V-48).
