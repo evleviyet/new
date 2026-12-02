@@ -11,6 +11,8 @@
 
 *Revizyon 3: **D · MASA beklemede** (senin kararın). Tablolardaki "D [ÖNERİ]" satırları silinmedi; yalnızca ileride gerekirse diye not olarak duruyor ve şu an hiçbir akışta yok. Kaan'ın bölümüne Ç2 · Söz eklendi.*
 
+*Revizyon 4: Derya'nın B ve C'si kendi olaylarıyla ayrışır (§2; 9. belge §3). Kaan'ın zincirdeki yeri Ç2 × K3'e göre güncellendi (§6; 9. belge §1).*
+
 ## 0. Genel kural [ÖNERİ]
 
 1. **Çekirdek sabit:** Hikâye başlamadan önce olan her şey (03 §0) her hayatta aynıdır.
@@ -66,8 +68,8 @@ Dal çatalları, kusurunun sınandığı yerler:
 | Hayat | Durum [KAYNAK] | Kendi kararları |
 | --- | --- | --- |
 | A | Bankada. Kendi dosyası (A9). Mert'i "Lale Turizm" diye arar (A11). Durak, kitap, 74. | `d_a_told`, `d_a_helped`, `d_a_named`, `d_a_asked`, `d_a_called` |
-| B | Boş vardiyaya girer: "Borcum var." "Kılıç." "Perşembe olur." Durakta "Baba." Kadro teklifi. | `d_b_named`, `d_stayed` |
-| C | Aynı işe girer. Gülten'le gece konuşması. "Baba. Gelen benim." Nuri'nin itirafı. | `d_c_opened`, `d_c_named`, `d_stayed` |
+| B | Boş vardiyaya girer: "Borcum var." "Kılıç." "Perşembe olur." Durakta "Baba." Kadro teklifi. **[ÖNERİ · K-26]** Bordro ve avansla girer; dördüncü hafta Otel Lale'nin maaş listesi Banu Hanım'ın önüne düşer. | `d_b_named`, `d_stayed`; öneri: `d_b_owned` |
+| C | Aynı işe girer. Gülten'le gece konuşması. "Baba. Gelen benim." Nuri'nin itirafı. **[ÖNERİ · K-26]** Elden, kayıtsız girer; ikinci hafta ihtarname eve gelir, Nevin açar. | `d_c_opened`, `d_c_named`, `d_stayed`; öneri: `d_c_home` |
 | D [ÖNERİ] | Boş vardiya yok, bu yüzden otelde çalışmaz. H0 gecesi kaldırımdan iner, karşıya geçer, döner kapıdan girer. Babasının yarım dakika önce çıktığı lobi. | D'nin dal çatalı: "Sürmeyin"i o mu söyler? |
 
 **Bağımsız hayatı [KAYNAK]:** Derya'nın yayı çeviri, borç ve babası. Mert'e bağlı değil. Mert yalnızca kapıyı açan rüzgâr:
@@ -76,6 +78,12 @@ Dal çatalları, kusurunun sınandığı yerler:
 - D'de bir lobi.
 
 Derya her hayatta kendi kararını kendi verir. Önerilen ağaçta bu kararlar iz olarak kalıyor (3. belge §3.3); hiçbiri silinmiyor.
+
+**Revizyon 4 · B ve C'nin ayrışması [ÖNERİ · K-26; ayrıntı 9. belge §3]:**
+- Bugün B ile C'de Derya'nın çizgisi aynı iskeleti izliyor; ayıran yalnızca Mert'in dünyasından gelen tetikleyici (Mert ya da Gülten).
+- Öneri: Bible'daki iki risk (bankada ikinci iş yasak; gecikmiş kredi ve "Hallettim") iki ayrı hayatta patlar. Hangisinin patlayacağını Derya'nın kendi bir kararı belirler: işi bordroyla mı (B: annesini korur, işini riske atar), elden mi (C: işini korur, annesini riske atar) kabul ettiği.
+- A'da borç ekranda, B'de ikinci iş listede, C'de yalan evde görünür olur.
+- Çekirdek ve duygu korunur: titiz, başkasını korumak için kendini görünmez kılan, yalandan nefret edip yalan söyleyen Derya. Selim'in perşembesi, kitap, 214 ve son sayfa dünyanın sabitleri olarak kalır.
 
 **Risk:** D'de Derya'nın lobiye girmesi, A19-N'deki "İçeri gir, sor" kararına benziyor. Ayrım:
 - A19-N dördüncü haftada, bilinçli bir sorudur.
@@ -146,9 +154,11 @@ Derya her hayatta kendi kararını kendi verir. Önerilen ağaçta bu kararlar i
 | B | Gece çizimleri. Gelir, kanepede uyur. Borcu paylaşmayı önerir (B16). |
 | C | İstanbul'dan gelir. "Abi yazdın mı?" Bora'yla başvurur: "Senin üç satırını da koydum." |
 
-**Ç2 · Söz'deki yeri [ÖNERİ]:** Kaan, zincirin tek insan halkasıdır.
-- Söz verildiyse o gece bekler ve 23:39'da yazar: "Abi yazdın mı?" [KAYNAK: mesaj C2'de].
-- Söz verilmediyse o gece yazmaz; "Üç yıldır koyacaksın." demiştir.
+**Ç2 ve K3'teki yeri [ÖNERİ · Revizyon 4]:** Kaan, zincirin tek insan halkasıdır. Mert'le arasında o gece cevapsız bir şey kaldıysa 23:39'da yazar.
+- Söz verildi, Mert telefona dokunmadan çıktı: Kaan sözü sorar: "Abi yazdın mı?" [KAYNAK: mesaj C2'de].
+- Söz verilmedi, Mert Nuri'ye yazarken Kaan'a defterin fotoğrafını gönderdi: Kaan fotoğrafa cevap verir.
+- Söz verildi, Mert Kaan'a da yazdı: Kaan hemen cevap verir; konuşma kapıda kapanır, yolda yazmaz.
+- Söz verilmedi, Mert telefona dokunmadı: "Üç yıldır koyacaksın." demiştir; o gece yazmaz.
 - [YORUM] Kaan'ın mesajı kazanın nedeni değildir; sözü ciddiye alan bir arkadaşın sorusudur. Hiçbir hayatta Kaan bunu bilmez, kimse ona söylemez.
 | D [ÖNERİ] | Mert masada yazar, Kaan uzaktan çizer. B'nin ortaklığının kazasız, yavaş hali. Berlin teklifi D'de de gelir. |
 
@@ -158,9 +168,9 @@ Derya her hayatta kendi kararını kendi verir. Önerilen ağaçta bu kararlar i
 
 | Kişi | Kural |
 | --- | --- |
-| **Nevin** | [KAYNAK] 04 §5: "Kendi ağzından hiç anlatılmaz." Hiçbir yeni dalda konuşmaz. |
+| **Nevin** | [KAYNAK] 04 §5: "Kendi ağzından hiç anlatılmaz." Hiçbir yeni dalda konuşmaz. Revizyon 4'te C'nin yeni olayında (zarf) yine sahneye çıkmaz; tepkisi C16'daki mevcut satırla aktarılır. |
 | **Hatice** | [KAYNAK] Sinop'ta, telefonda (C14, A19-B). Sinop'un sesi olarak kalır. |
-| **Banu Hanım** | [KAYNAK] A9: Derya'nın amiri. Yalnızca A'da. |
+| **Banu Hanım** | [KAYNAK] A9: Derya'nın amiri. Yalnızca A'da. **[ÖNERİ · K-26]** B'de de görünür (B14c): bu kez kuralı hatırlatan amir; A9a'daki iyilik B'de yoktur. |
 | **Nermin teyze** | [KAYNAK] B'de ameliyata gelen kişi. Yalnızca adı geçer. |
 
 ## 8. Karakter × hayat özeti
@@ -168,7 +178,7 @@ Derya her hayatta kendi kararını kendi verir. Önerilen ağaçta bu kararlar i
 | | A | B | C | D [ÖNERİ] |
 | --- | --- | --- | --- | --- |
 | Mert | gerçek, küçük | bitiş | ev | dikkat |
-| Derya | banka, durak | otel, kadro | otel, Gülten | lobi, ilk gece |
+| Derya | banka, durak | otel, kadro; liste (öneri) | otel, Gülten; zarf (öneri) | lobi, ilk gece |
 | Selim | taksi ya da direk | ehliyet, özür | araba, otobüs | kanıtsız vazgeçiş |
 | Gülten | narkoz | bilir, gelmez | gelir | bilmez |
 | Nuri | soru | ilan, arama | itiraf | hiçbir şey |

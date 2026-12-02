@@ -1,12 +1,13 @@
 # 2 · Hayat Ağacı Mimarisi
 
-*Revizyon 3. Senin kararların işlendi:*
+*Revizyon 4. Senin kararların işlendi:*
 - *Tamamlanan hayatlar yeniden oynanır (K-03 onaylandı).*
 - *Mert'in geliştirdiği oyun, oyuncunun elindeki THE UNCHOSEN'dır.*
 - *Oyun Mert'in hayatıyla başlar. 200 TL, Son Mektup ve Yanlış Kapı, Mert oyununu geliştirdikçe açılır. Koridorun görüntüsü ve atmosferi korunur.*
 - *Kaza doğal bir olay zincirinden doğar; satırı bitirmek kazanın nedeni değildir.*
 - *D · MASA ve E · YOL beklemede. Önce mevcut hikâye yeni ağaca yerleşir.*
 - *Lobi kapıları 0.4'ün gerçek, tam hayatlarıdır.*
+- *Revizyon 4: K-21, K-22, K-23, K-25 onaylandı. Kaza yalnızca söze bağlı değil: Ç2 ve K3 birlikte (9. belge §1). Derya'nın B ve C'si kendi olaylarıyla ayrışır (9. belge §3). A ve C'de kapalı oyun anı (9. belge §4). K-24 senin kararın (9. belge §2).*
 
 *Bu belgedeki her şey **[ÖNERİ]**'dir ve onay bekler. Kaynak bilgiler **[KAYNAK]**, kaynaktan çıkarımlar **[YORUM]** olarak işaretlendi. Önceki revizyonlardan farklar en sonda.*
 
@@ -20,7 +21,7 @@ Oyuncu karanlık bir koridorda, ardında biri olan tek bir kapıdan girer ve bir
 1. **Karar hayattan, olay bir zincirden doğar.**
    - Oyuncu hiçbir zaman "kaza olsun / olmasın" seçmez.
    - Kaza birbirinden bağımsız halkaların kesiştiği yerde olur: yağmur, geç kalış, sarı ışık, Selim'in gözleri ve çıkış saati, Derya'nın adımı, bir mesaj.
-   - Oyuncunun kararı bu halkalardan yalnızca birine dokunur, o da dolaylı (§3.1, 3. belge §3.1).
+   - Oyuncunun kararları bu halkalardan yalnızca birine dokunur, o da dolaylı: Kaan'ın 23:39'daki mesajı. O halkayı da tek bir karar değil, iki kararın ilişkisi belirler (§3.1; 9. belge §1).
 2. **Hiçbir hayat kilitlenmez, hiçbir hayat kaybolmaz** (K-03, onaylandı).
    - Her yaşanış arşivlenir.
    - Oyuncu herhangi bir hayatı baştan ya da herhangi bir kararından yeniden yaşayabilir.
@@ -59,13 +60,15 @@ Oyuncu karanlık bir koridorda, ardında biri olan tek bir kapıdan girer ve bir
 | --- | --- | --- | --- |
 | **Açılış koridoru** | Oyuncunun koridoru: Mert'in oyunundan oyuncunun yaşadığı kadarı | — | Başta tek ışıklı kapı |
 | **Gövde** | Bütün hayatların ortak başlangıcı | Kararlarına dönülebilir | Prolog P0–P9, K0–K3 [KAYNAK] |
-| **Kök çatalı** | Hayatı başka bir **hayata** çeviren karar. Ağaçta kalın dal. | Evet | Ç2 · Söz, Ç3 · Altı hafta |
+| **Kök çatalı** | Hayatı başka bir **hayata** çeviren karar. Ağaçta kalın dal. | Evet | Ç2 · Söz ve K3 (birlikte), Ç3 · Altı hafta |
+| **Kesişim** | Birden çok yolun girip daha az yolun çıktığı düğüm | — | K4 · Kavşak: dört yol girer (Ç2 × K3), iki yol çıkar (A, B1) |
 | **Dal çatalı** | Bir hayatın içinde sonunu değiştiren büyük karar. Orta kalınlıkta dal. | Evet | A2, A13, B16, B17, C11, C13 |
-| **İnce dal** | Dokuyu değiştiren karar: varyant satırlar, sonra bir satır. İnce çizgi. | Evet | P3, P7, K3 ve kalan kartlar |
+| **İnce dal** | Dokuyu değiştiren karar: varyant satırlar, sonra bir satır. İnce çizgi. | Evet | P3, P7 ve kalan kartlar |
 | **Yaşanış** | Bir kez oynanmış tam bir karar dizisi. Arşivde kalır. | Yeniden okunur ya da yeniden yaşanır | "A · taksi · ameliyata gitti", 2 Aralık |
 | **Kavşak** | Ağacın ekranı | — | K5'in donmuş anı [KAYNAK metin, yeni işlev] |
-| **Ses anı** | Mert'in hayatında bir kapının sesinin metinsiz duyulduğu an | — | B3, B5, B11, B12 |
+| **Ses anı** | Mert'in hayatında bir kapının sesinin metinsiz duyulduğu an | — | B3, B5, B11, B12; A'da ve C'de birer uğultu (9. belge §4.2) |
 | **Oyun anı** | Dış katmanda Mert'in oyununa girilebilen an | Evet | B14, B16 ve B17'den sonra (§5) |
+| **Kapalı oyun anı** | Mert'in yarım oyununda yaklaşılan ama açılmayan kapı | — | A20'den önce; C10a (`c_showed`) (9. belge §4) |
 | **İç koridor** | Mert'in o yaşanışta yaptığı oyun | Her girişte | Açılış koridorunun, Mert'in o haftaki hali |
 | **Son Perşembe** | A, B ve C'nin buluştuğu yer | Yeniden ziyaret | F0–F6 [KAYNAK] |
 
@@ -79,8 +82,10 @@ flowchart TB
   subgraph DIS["DIŞ KATMAN · Mert'in hayatı"]
     G["GÖVDE · Prolog<br/>P3 annem · P7 çay"]
     Q2{"Ç2 · Söz<br/>(K1, Kaan'a cevap)"}
-    KA["K2–K4 · yazı, geç kalış, kavşak<br/>telefon susar"]
-    KB["K2–K4 · yazı, geç kalış, kavşak<br/>telefon titrer"]
+    K3L{"K3 · Geç kaldın"}
+    K3R{"K3 · Geç kaldın"}
+    KA["K4 · kavşak<br/>telefon susar"]
+    KB["K4 · kavşak<br/>telefon titrer"]
     A["A · FREN<br/>kıl payı"]
     B1["B1 · ortak çarpışma"]
     Q3{"Ç3 · altı hafta"}
@@ -97,15 +102,22 @@ flowchart TB
     ST["Son Tren"]
   end
   K0 --> G --> Q2
-  Q2 -- "Koyacağım." --> KA --> A
-  Q2 -- "söz" --> KB --> B1 --> Q3
+  Q2 -- "Koyacağım." --> K3L
+  Q2 -- "söz" --> K3R
+  K3L -- "kask" --> KA
+  K3L -- "Nuri'ye yaz<br/>+ Kaan'a fotoğraf" --> KB
+  K3R -- "kask" --> KB
+  K3R -- "Nuri'ye yaz<br/>+ Kaan'a satır" --> KA
+  KA --> A
+  KB --> B1 --> Q3
   Q3 -- "laptop" --> B
   Q3 -- "çanta kapıda" --> C
   A -.-> F
   B -.-> F
   C -.-> F
   B ==>|oyun anları| IK
-  A -.->|yalnızca ses| IK
+  A -.->|ses; kapalı an| IK
+  C -.->|ses; kapalı an c_showed| IK
   IK --> YK
   IK --> T2
   IK --> SM
@@ -114,22 +126,24 @@ flowchart TB
   IK ==>|ilk yaşanınca yanar| K0
 ```
 
-- İlk oynanabilir ağaç Ç2 ve Ç3 ile kurulur.
+- İlk oynanabilir ağaç Ç2, K3 ve Ç3 ile kurulur. K4, dört yolun buluştuğu bir kesişimdir.
 - Koridordan girilir, koridora dönülür. Mert'in oyununda yaşanan her kapı, açılış koridorunda da yanar.
 
 ### 3.1 Kök çatalları ve nedenleri
 
 | Çatal | Yer | Taraflar (işlev; metin yazılmadı) | Nedensellik | Dayanak |
 | --- | --- | --- | --- | --- |
-| **Ç2 · Söz** | K1'in içinde, Kaan'ın "kapının arkasına bir şey koy" isteğinden sonra | **"Koyacağım."** (bugünkü satır; Kaan: "Üç yıldır koyacaksın.") / **Bu gece göndereceğine söz verir** (`k_promised`) | Söz Mert'i geciktirmez. Fikir, yazı ve geç kalış her hayatta aynıdır. Söz verildiyse Kaan 23:39'da "Abi yazdın mı?" yazar; telefon kavşakta, sarı ışıkta titrer; Mert yarım saniye bakar. Söz yoksa telefon susar; aynı fren bir karış önce tutar. | [KAYNAK] P2 "Telefon titrer."; K1; C2 "Abi yazdın mı?"; A1 "bir karış"; B3 kırık ekran; P8 Selim 23:40'ta çıkar. Zincir: 3. belge §3.1. |
+| **Ç2 · Söz** | K1'in içinde, Kaan'ın "kapının arkasına bir şey koy" isteğinden sonra | **"Koyacağım."** (bugünkü satır; Kaan: "Üç yıldır koyacaksın.") / **Bu gece göndereceğine söz verir** (`k_promised`) | Söz Mert'i geciktirmez. Fikir, yazı ve geç kalış her hayatta aynıdır. Söz, Kaan'la arasında o gece cevapsız bir şey bırakır. Kazayı tek başına belirlemez; K3 ile birlikte belirler. | [KAYNAK] P2 "Telefon titrer."; K1; C2 "Abi yazdın mı?"; A1 "bir karış"; B3 kırık ekran; P8 Selim 23:40'ta çıkar. |
+| **K3 · Geç kaldın** [KAYNAK kart; Revizyon 4'te kök düzeyine çıkar] | K3, 23:20 | **Kask, anahtar, kapı** / **Nuri Bey'e yaz** (`k_texted`) | Telefonu eline alan Mert Kaan'la arasındaki bekleyişi ya kapatır (söz verdiyse: "vardiyada gönderirim") ya da yenisini açar (söz vermediyse: defterin fotoğrafı). Kaza = `k_promised ≠ k_texted`: Kaan'ın mesajı 23:39'da gelir, telefon sarı ışıkta titrer. Aksi hâlde telefon yolda susar; aynı fren bir karış önce tutar. | [KAYNAK] K3, K3a, A4, B1, B8, C3c, C6 varyantları dört durumda da anlamlı. Zincirler: 9. belge §1.3–1.4. |
 | **Ç3 · Altı hafta** | B1'den sonra, B2/C1'den önce | **Yazı** / **sessizlik** | Yazı: oyun ve yalnızlık (B). Sessizlik: boş ses, annesinin gelişi, ev (C). | [KAYNAK] B3 "Açar", C1 "Açmaz", F3 "Laptop çantası kapının yanında." Ayrışma ölçüldü: 3. belge §3.4. |
 
-Neden mevcut kartlar kazanın nedeni olamıyor: 3. belge §2. Mevcut bütün satırlar korunur.
+Neden mevcut kartlar tek başına kazanın nedeni olamıyor: 3. belge §2. Mevcut bütün satırlar korunur. Revizyon 4'te K3 tek başına değil, Ç2 ile birlikte kök düzeyine çıkar; hiçbir seçeneği tek başına kazayı getirmez.
 
 **Revizyon 2'deki Ç2 ("Satırı bitir / Yarıda bırak") kaldırıldı.** Bitirilen satır kazayı doğrudan getiriyordu. Yeni Ç2'de karar zincirin hiçbir halkasını kendisi kurmaz.
 
 ### 3.2 Dal çatalları ve ince dallar
 - **Dal çatalları** (ağaçta öne çıkanlar): A2, A13, B16, B17, C11, C13. Seçim gerekçesi: 3. belge §3.2.
+- **Derya'nın yeni kartları** (K-26, öneri): B'de "Liste" (`d_b_owned`), C'de "Zarf" (`d_c_home`). İnce dal olarak çizilir (9. belge §3).
 - **İnce dallar:** Kalan bütün kartlar. Bunlar da dönülebilir. Ağaçta daha ince çizilir; böylece harita okunur kalır.
 
 ### 3.3 Beklemedekiler
@@ -173,18 +187,19 @@ Neden mevcut kartlar kazanın nedeni olamıyor: 3. belge §2. Mevcut bütün sat
 | Hayat | Oyun | İç koridorun hali |
 | --- | --- | --- |
 | **B · EKRAN** | Yapılır | Kapılar Mert'in yaşadıklarıyla sırayla yapılır: Yanlış Kapı → 200 TL → Son Mektup (5. belge §4.3). Oyun anlarında içine girilir. |
-| **A · FREN** | Yarım kalır | Girilemez. `a_sent` ise Kaan'a giden dosyada tek bir kapının sesi var. Ağaçta yalnızca bir ses işareti. |
-| **C · EV** | Yok | Girilemez. [KAYNAK] F3'teki "üç satır", ağaçta üç kapının yalnızca adı olarak görünür. |
+| **A · FREN** | Yarım kalır | Girilemez. A20'den önce **kapalı oyun anı**: tek kapı, yaklaşılır, açılmaz (9. belge §4). `a_sent` ise Kaan'a giden dosyada tek bir kapının sesi var. |
+| **C · EV** | Yok | Girilemez. `c_showed` ise C10a'da **kapalı oyun anı**: annesinin bastığı kapı, oyuncunun da açamadığı kapıdır [KAYNAK "Açılmıyor."]. [KAYNAK] F3'teki "üç satır", ağaçta üç kapının yalnızca adı olarak görünür. |
 
 ### 5.2 Oyun anı: Mert'in oyununa girmek
 - B'de bir kapı yapıldığında, o ekranın arkasına bir **oyun anı** düşer.
 - Oyun anı, koridorun kendi ritüeliyle açılır: kapının sesi → "Arala" → an → "İçeri gir" (basılı tut).
   - "Geri dön" derse oyun anı ağaçta bekler, hayat sürer.
-- **Kadraj Mert'in oyunuyla büyür** (K-24):
-  - İlk oyun anı: yalnızca bir kapı. Mert'in oyunu henüz tek bir kapıdır.
-  - Sonrakiler: koridorun kendisi; o yaşanışta yapılmış kapılar ışıklı.
+- **Kadraj Mert'in oyunuyla büyür** (K-24, senin kararın; seçenekler 9. belge §2):
+  - Girişte ilk oyun anı ve bütün kapalı anlar: yalnızca bir kapı.
+  - Önerim (c): İlk oyun anından **dönerken** oyuncu Mert'in iç koridorunda durur; yaşanmış kapı çiçekli, ötekiler karanlık. Sonra Mert'in odası.
+  - Sonraki oyun anları: koridorun kendisi; o yaşanışta yapılmış kapılar ışıklı, yeni yapılan kapı ilk kez yanıyor.
 - Oyuncu iç koridorda yalnızca **o yaşanışta yapılmış** kapılara girebilir. Kapının ardındaki hayat, 0.4'ün aynı hayatıdır.
-- O hayat bitince oyuncu Mert'in odasına, ayrıldığı ana döner. Dış hayat bıraktığı yerden sürer.
+- O hayat bitince oyuncu Mert'in odasına, ayrıldığı ana döner (K-24 c seçilirse koridordan geçerek). Dış hayat bıraktığı yerden sürer.
 - Adım adım: [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_KAPIYA_KADAR_DENEYIM.md). Akış: [OYUN_ICINDE_OYUN.md](OYUN_ICINDE_OYUN.md) §5.
 
 ### 5.3 Oyuncunun kendi koridoru
@@ -200,10 +215,10 @@ Neden mevcut kartlar kazanın nedeni olamıyor: 3. belge §2. Mevcut bütün sat
 
 | Aşama | Ne olur | Ne söylenmez |
 | --- | --- | --- |
-| **0 · Tohum** [KAYNAK + açılış] | Tek ışıklı koridor. Kapının sesi: "Telefon titrer." *Lobi_son_SON*: bir lobi, bir masa, kimsenin girmediği bir kapı (P1). P2'de aynı cümle: "Telefon titrer." `kapi.acik = true` (P9). Kaan: "bir koridor" (K1). Söz verildiyse kavşakta telefon yeniden titrer. | Hiçbir şey |
-| **1 · Yankı** | B3'te laptop açılınca odada koridorun uğultusu. B5'te Mert'in odasında bir televizyon: "teşekkür ederim". | Kaynağı |
-| **2 · Sezgi** | İlk oyun anı: Mert'in ekranında tek bir kapı. Odada duyulan televizyon o kapının ardında. Kapıya giriş, oyunun başındaki girişin aynısı. | Koridorun bütünü |
-| **3 · Tanıma** | İkinci oyun anı: kadraj genişler. Mert'in ekranındaki koridor, oyuncunun oyuna başladığı koridordur. Yanlış Kapı'nın önünde oyuncunun çiçekleri. | Koridorun kimin olduğu |
+| **0 · Tohum** [KAYNAK + açılış] | Tek ışıklı koridor. Kapının sesi: "Telefon titrer." *Lobi_son_SON*: bir lobi, bir masa, kimsenin girmediği bir kapı (P1). P2'de aynı cümle: "Telefon titrer." `kapi.acik = true` (P9). Kaan: "bir koridor" (K1). Kaza olan yaşanışlarda kavşakta telefon yeniden titrer. | Hiçbir şey |
+| **1 · Yankı** | B3'te laptop açılınca odada koridorun uğultusu. B5'te Mert'in odasında bir televizyon: "teşekkür ederim". A'da kıl payı gecesi lobideki laptopta (A4) ve C'de kapının yanındaki çantada (C2) aynı uğultu. | Kaynağı |
+| **2 · Sezgi** | A ve C'de kapalı oyun anı: Mert'in yarım oyununda bir kapı, açılmıyor. B'de ilk oyun anı: tek bir kapı; odada duyulan televizyon o kapının ardında. Kapıya yaklaşmak, oyunun başındaki yaklaşmanın aynısı. | Koridorun bütünü |
+| **3 · Tanıma** | K-24 (c) seçilirse ilk oyun anının dönüşü, (a) seçilirse ikinci oyun anı: kadraj genişler. Mert'in ekranındaki koridor, oyuncunun oyuna başladığı koridordur. Yanlış Kapı'nın önünde oyuncunun çiçekleri. | Koridorun kimin olduğu |
 | **4 · Ayna** | Mert'in iç koridorunda otel kapısı: Deniz, Sadık, tilki kitabı (`b_used`) ya da yalnızca bir anahtar deliği (`b_left_out`). Oyuncunun koridorunda aynı yerdeki kapı onu Mert'in kendisine götürmüştü. | Boş Vardiya kapısını oyuncunun koridoruna kimin koyduğu |
 | **5 · Soru** | Hayat biter; oyuncu kendi koridoruna döner. Açılışta karanlık olan kapılar yanıyor; önlerinde kendi eşyaları. "Ben şimdi kimin hikâyesini oynuyorum?" | Cevap |
 
@@ -226,7 +241,7 @@ Ayrıntı: 5. belge §6, 8. belge §4.
 | **Yaşandı** | Işıklı dal. Üstüne dokununca o yaşanışın izleri; "Hatırla" ve "Buradan yeniden yaşa". |
 | **Görüldü, yaşanmadı** | Sönük dal. Kartta görülen öbür seçeneğin etiketi. |
 | **Tomurcuk** | Yaşanmamış bir tarafın içindeki bir sonraki çatal. Etiketsiz; sis bir kat derinde. |
-| **Kapı işaretleri** | Her yaşanışın yanında, o hayatta Mert'in oyununda yapılan kapıları gösteren küçük simgeler: ses, yapılmış, yaşanmış |
+| **Kapı işaretleri** | Her yaşanışın yanında, o hayatta Mert'in oyununda yapılan kapıları gösteren küçük simgeler: ses, yazılmamış (kapalı an), yapılmış, yaşanmış |
 | **Bekleyen oyun anı** | "Geri dön" denen oyun anı, o yaşanışın dalında. Oradan girilir. |
 | **Anı** | Kolun ucunda; finalin okuyacağı yaşanış |
 
@@ -253,8 +268,8 @@ Ayrıntı: 5. belge §6, 8. belge §4.
 | Yaşanmış hayat | Yaprak kilitli | Kilit yok | **Onaylandı** (K-03) |
 | Oyun içinde oyun | Belirsiz yankı | Mert'in oyunu = THE UNCHOSEN | Aynı. Kapıların ardı 0.4'ün tam hayatları. |
 | Oyuncu nereden başlar? | — | Önce koridor; 0.4 kapıları baştan açık | **Önce Mert:** tek ışıklı koridor; kapılar Mert'in oyunuyla yanar. |
-| Kaza | K5'te kapı seçimi | Ç2: satırı bitirmek bir dakika sürer, kazaya getirir. | **Ç2 · Söz:** Zincirin beş halkası her hayatta aynı. Söz yalnızca bir mesajı mümkün kılar. |
-| B ile C | K5 | Ç3 | Ç3; ayrışma ölçüldü |
+| Kaza | K5'te kapı seçimi | Ç2: satırı bitirmek bir dakika sürer, kazaya getirir. | **Ç2 · Söz:** Zincirin beş halkası her hayatta aynı. Söz yalnızca bir mesajı mümkün kılar. **Rev 4:** Ç2 ve K3 birlikte; `k_promised ≠ k_texted`. |
+| B ile C | K5 | Ç3 | Ç3; ayrışma ölçüldü. **Rev 4:** Derya'nın B'si iş, C'si ev ekseninde ayrışır. |
 | D ve E | Aday kollar | Haritada; Faz 4 ve 6 | **Beklemede.** Haritada yok. |
-| İlk kapı | — | Mert'in ekranında koridor | Önce yalnızca bir kapı; koridor ikinci oyun anında |
+| İlk kapı | — | Mert'in ekranında koridor | Önce yalnızca bir kapı; koridor ikinci oyun anında. **Rev 4:** A ve C'de kapalı oyun anı; K-24 için üç seçenek. |
 | Ses anları | — | Oyuncunun koridordan bildiği sesler | Önce Mert'in odasında duyulur, sonra kapının ardında. Tek istisna: koridorun uğultusu. |

@@ -1,6 +1,6 @@
 # 5 · Oyun İçinde Oyun
 
-*Revizyon 3: oyuncu Mert'le başlar; kapılar Mert'in oyunuyla açılır; kapıların ardı 0.4'ün tam hayatlarıdır.*
+*Revizyon 4: oyuncu Mert'le başlar; kapılar Mert'in oyunuyla açılır; kapıların ardı 0.4'ün tam hayatlarıdır. Yeni: A ve C'de kapalı oyun anı; K-24 için üç seçenek (9. belge §2, §4).*
 
 **Senin kararın:** Mert'in geliştirdiği oyun, oyuncunun elindeki THE UNCHOSEN'dır. Bu belge bu kararın nasıl kurulacağını öneriyor.
 
@@ -78,7 +78,7 @@
 - Oyuncu koridoru boş haliyle tanır. Mert'in ekranında aynı koridoru gördüğünde, tanıdığı şey 0.4'ün içeriği değil, oyunun ilk dakikasıdır.
 - "Kapılar hiç açılmayabilir" yalnızca Mert'in hayatlarında değil, bütün oyunda geçerlidir.
 
-**Bedeli:** 0.4 içeriği ilk hayat B ise ~13 dakika, değilse 24–35 dakika sonra gelir (8. belge §3). Risk R17.
+**Bedeli:** 0.4 içeriği ilk hayat B ise ~13 dakika, değilse 24–35 dakika sonra gelir (8. belge §3). Risk R17. **Revizyon 4 önlemi:** A ve C'de kapalı oyun anı; oyuncu ilk hayatta ~7/8 olasılıkla, ~11–14. dakikada Mert'in oyununda bir kapıyla karşılaşır (9. belge §4).
 
 Başlangıçtan ilk kapıya kadar her adım: [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_KAPIYA_KADAR_DENEYIM.md).
 
@@ -95,7 +95,7 @@ Başlangıçtan ilk kapıya kadar her adım: [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_K
 | **Açık bir ekran** | Laptop açılır (B3, Ç3) | C: çanta kapıda |
 | **Biri daha** | Kaan geceleri çizer (B5). "Oyun ikimizin" (B16b). | Tek başına oyun durur (P1: üç yıl tek satır yok). |
 | **Gerçek malzeme** | Lobi, Derya, Selim, kitap, kavşak (B5, B10–B13, B17) | Kapıların arkası boş kalır. |
-| **Birine verilmiş söz** | Ç2'de Kaan'a verilen söz (`k_promised`). "Oyun ikimizin." (B16b). "Bir şey bitiyor." | A: Söz yok. Haftalar sonra "Olduğu kadarını gönder." |
+| **Birine gösterilen bir şey** | Ç2'de Kaan'a verilen söz ya da K3'te gönderilen defter fotoğrafı: kaza olan iki yolun ikisinde de Mert o gece Kaan'a bir şey açmıştır. "Oyun ikimizin." (B16b). "Bir şey bitiyor." | A: Kaan'la arasında o gece açık bir şey kalmaz. Haftalar sonra "Olduğu kadarını gönder." |
 
 | Hayat | Oyun gelişir mi? |
 | --- | --- |
@@ -108,7 +108,7 @@ Başlangıçtan ilk kapıya kadar her adım: [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_K
 
 | Karar | Etkisi |
 | --- | --- |
-| **Ç2, Ç3** (kök) | Oyunun var olup olmadığını belirler. Ç2: söz ya da "Koyacağım." (çarpışma ya da kıl payı). Ç3: yazı ya da sessizlik. |
+| **Ç2 ve K3, Ç3** (kök) | Oyunun var olup olmadığını belirler. Ç2 ve K3 birlikte: çarpışma ya da kıl payı (`k_promised ≠ k_texted`). Ç3: yazı ya da sessizlik. |
 | **B3, B5** (karar değil, an) | Laptop açılınca koridorun uğultusu. Kaan'ın sorusundan sonra ilk kapının sesi. |
 | **B6** · kulaklık (`b_heard`) | Mert annesini duyarsa, Son Mektup kapısı yapılabilir hale gelir. Duymazsa kod ilerler ama o kapının bir anahtarı eksik kalır. |
 | **B13** · "Durakta" / fotoğraf | Yanlış Kapı yapılır. İki taraf da yapar, ama başka malzemeyle: biri bir kapıyı açar (Mert bir kızı babasına yollar), öbürü bir fotoğraf alır. |
@@ -176,10 +176,10 @@ Hiçbiri birebir aynı kişi değil; hepsi bir yerden alınmış.
 
 | Hayat / yaşanış | Yanlış Kapı | 200 TL | Son Mektup | Son Tren | Otel kapısı (iç koridordaki Boş Vardiya) | Bekleme Salonu |
 | --- | --- | --- | --- | --- | --- | --- |
-| A, `¬a_sent` | yok | yok | yok | yok | yok | yok |
-| A, `a_sent` | ses | yok | yok | yok | yok | yok |
+| A, `¬a_sent` | kapalı an (yazılmamış kapı) | yok | yok | yok | yok | yok |
+| A, `a_sent` | kapalı an; ses | yok | yok | yok | yok | yok |
 | C, `¬c_showed` | yalnızca ad ("üç satır") | yalnızca ad | yalnızca ad | yok | yok | yok |
-| C, `c_showed` | ad, artı annesinin gördüğü kapı çizimi | ad | ad | yok | yok | yok |
+| C, `c_showed` | ad, artı kapalı an: annesinin bastığı, oyuncunun da açamadığı kapı | ad | ad | yok | yok | yok |
 | B, `b_used` | açık | açık | açık | var | Deniz ve Sadık (girilemez) | var, girilemez |
 | B, `b_left_out` ve `b_heard` | açık | açık | açık | yok | boş, anahtar deliği | var, girilemez |
 | B, `b_left_out` ve `¬b_heard` | açık | açık | **yok** | yok | boş, anahtar deliği | var, girilemez |
@@ -188,6 +188,7 @@ Hiçbiri birebir aynı kişi değil; hepsi bir yerden alınmış.
 - C'deki "üç satır" yorumu [YORUM] şudur: Kaan'ın başvuruya koyduğu üç satır, üç hikâyenin tek cümlelik halleri. Metin bunu söylemez; ağaç yalnızca üç adı gösterir.
 - Bekleme Salonu hiçbir hayatta açılmaz. Bu, bugünkü koridorda da girilemez olmasıyla örtüşür [KAYNAK]. [YORUM + açık soru] Ancak Mert'in hem oyunu yaptığı hem de babasının gecesiyle yüzleştiği bir hayatta açılabilir. Böyle bir hayat yok; aday E beklemede.
 - Yeni oyunda bu tablodaki "yok", açılış koridorunda karanlık bir çerçeve demektir.
+- **Kapalı an** [ÖNERİ · K-27]: Mert'in yarım oyunundaki tek kapı. Yapılmamış durumda çizilir; ritüelle yaklaşılır; aralanınca bugünkü "Kapı bundan fazla açılmıyor." Kapı hiçbir 0.4 hayatına açılmaz; dış koridora kapı eklemez (9. belge §4.2).
 
 ### 4.7 Dış hayatları yeniden oynamak iç kapıları nasıl etkiler?
 1. **Kapılar hayat başınadır.** Her yaşanışın iç koridoru yalnızca o yaşanışın kararlarından ve yaşadıklarından hesaplanır.
@@ -220,7 +221,9 @@ sequenceDiagram
 
 - **Kayıt:** Dış hayat oyun anında beklemeye alınır. İç hayat ayrı kaydedilir. Uygulama kapansa da ikisi de kaldığı yerden sürer (6. belge §5).
 - **Kadraj (K-24):**
-  - İlk oyun anı (Yanlış Kapı): kamera yalnızca kapının önünde. Koridor görünmez. Ritüel kapının sesiyle başlar. "Geri dön" oyun anını ağaçta bekletir. Yaşanan hayat bitince oyuncu doğrudan Mert'in odasına döner.
+  - İlk oyun anı (Yanlış Kapı): kamera yalnızca kapının önünde. Koridor görünmez. Ritüel kapının sesiyle başlar. "Geri dön" oyun anını ağaçta bekletir.
+  - Yaşanan hayat bitince, K-24'e göre: (a) doğrudan Mert'in odası; (c, önerim) bugünkü dönüşle Mert'in iç koridorunda, sonra eşik ve oda; (b) koridor zaten girişte görülmüştür. Karşılaştırma: 9. belge §2.
+  - Kapalı anlar (A, C) her zaman yalnızca kapının önünde.
   - Sonraki oyun anları: kamera koridorun ortasında. Oyuncu yürür, kapılara bakar, aralar; mekanik açılış koridoruyla aynı. Fark, yalnızca o yaşanışta yapılmış kapıların ışıklı olması.
 - **Çıkış:** Koridorun eşiği; oyunun açılışında menünün durduğu yer. Oyuncu istediği zaman çıkar. Birden fazla kapıya girebilir. [YORUM] Oyuncunun oyuna başladığı yer, Mert'in ekranının önüdür. Bu söylenmez.
 - **Ağaçtan giriş:** "Sonra" denen ya da kaçırılan oyun anları, yaşanış bittikten sonra Kavşak'ta o yaşanışın dalında durur. Oradan da girilir.
@@ -229,10 +232,10 @@ sequenceDiagram
 
 | Aşama | Tetikleyici | Oyuncunun algıladığı | Kural |
 | --- | --- | --- | --- |
-| **0 · Tohum** | Açılış ve prolog | Tek ışıklı koridor; kapının sesi "Telefon titrer."; *Lobi*'nin kimsenin girmediği kapısı; P2'de aynı cümle; `kapi.acik`; "bir koridor"; söz verildiyse kavşakta yine "Telefon titrer." | Hiçbir şey vurgulanmaz. |
-| **1 · Yankı** | B3, B5 | Mert'in odasında koridorun uğultusu; sonra bir televizyon | Ses var, alt yazı yok. |
-| **2 · Sezgi** | İlk oyun anı (B14 sonrası) | Mert'in ekranında tek bir kapı. Odada duyulan ses o kapının ardında. Giriş, oyunun başındaki girişin aynısı. | Kadraj yalnızca kapı |
-| **3 · Tanıma** | İkinci oyun anı (B16 sonrası) | Kadraj açılır: oyunun başladığı koridor. Yanlış Kapı'nın önünde oyuncunun kendi çiçekleri. | "Koridor" kelimesi BV metninde geçmez. |
+| **0 · Tohum** | Açılış ve prolog | Tek ışıklı koridor; kapının sesi "Telefon titrer."; *Lobi*'nin kimsenin girmediği kapısı; P2'de aynı cümle; `kapi.acik`; "bir koridor"; kaza olan yollarda kavşakta yine "Telefon titrer." | Hiçbir şey vurgulanmaz. |
+| **1 · Yankı** | B3, B5; A4; C2 | Mert'in odasında (A'da lobide, C'de çantada) koridorun uğultusu; B'de sonra bir televizyon | Ses var, alt yazı yok. |
+| **2 · Sezgi** | İlk oyun anı (B14 sonrası) ya da kapalı an (A20 öncesi; C10a) | Mert'in ekranında tek bir kapı. B'de odada duyulan ses o kapının ardında; A ve C'de kapı sessiz ve açılmıyor. Yaklaşma, oyunun başındaki yaklaşmanın aynısı. | Kadraj yalnızca kapı |
+| **3 · Tanıma** | K-24 (c): ilk oyun anının dönüşü; (a): ikinci oyun anı (B16 sonrası) | Kadraj açılır: oyunun başladığı koridor. Yanlış Kapı'nın önünde oyuncunun kendi çiçekleri. | "Koridor" kelimesi BV metninde geçmez. |
 | **4 · Ayna** | B17 sonrası; otel kapısı: `b_used` ya da `b_left_out` | Mert'in oyununda otel hikâyesi adları değişmiş ya da boş. Oyuncunun koridorunda aynı kapı Mert'in kendisine açılıyor. | Kimin koyduğu söylenmez. |
 | **5 · Soru** | Hayat biter; oyuncu açılış koridoruna döner. | Açılışta karanlık olan kapılar yanıyor; önlerinde kendi eşyaları. | Cevap yok. |
 

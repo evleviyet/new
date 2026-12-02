@@ -6,6 +6,8 @@
 
 *Revizyon 3: §3'teki doğal karar noktaları tablosuna durum sütunu notu eklendi: K2 sonu ("yarım satır") kaldırıldı, K1 sonu (D) beklemede, yerine K1'in içinde Ç2 · Söz önerildi.*
 
+*Revizyon 4: K1'deki söz kazayı tek başına belirlemez; K3 ile birlikte belirler (aşağıdaki tablo; 9. belge §1).*
+
 ## İşaretler
 
 Bu klasördeki bütün belgelerde aynı işaretler kullanılır:
@@ -175,7 +177,8 @@ Bir kararın yeni bir *hayat* açabilmesi için dört koşul öneriyorum:
 | --- | --- | --- |
 | **K1 sonu: fikri nerede yazacak?** (D · MASA; **beklemede**) | [KAYNAK] Mert gece masada yazıyor (P9: `kapi.acik = true`, 03:00). K1'de evde, vardiyadan önce. Vardiya 23:00'te başlıyor (03). | **Evet [ÖNERİ]:** Evde hemen yazmak geç kalmaya götürür. Masada yazmak kavşağa hiç uğramamaya götürür. Kullanıcının "Eve git / Otelde kal" örneğinin bu hikâyedeki doğal karşılığı. |
 | ~~**K2 sonu (23:20): yarım satır**~~ | [KAYNAK] "İlk defa bir şey akıyor." | **Revizyon 3'te kaldırıldı** (senin kararın): bitirilen satır kazanın doğrudan nedeni olmamalı. |
-| **K1 içinde: Kaan'a söz** (Revizyon 3) | [KAYNAK] P2: Mert Kaan'a "Cevap yazmaz." K1: "Koyacağım." / "Üç yıldır koyacaksın." C2: "Abi yazdın mı?" A1: "bir karış". | **Evet [ÖNERİ]:** Söz verirse Kaan o gece yazar; mesaj kavşakta, sarı ışıkta gelir. Söz kazanın nedeni değil, beş bağımsız halkanın yanındaki altıncıyı mümkün kılar (3. belge §3.1). |
+| **K1 içinde: Kaan'a söz** (Revizyon 3) | [KAYNAK] P2: Mert Kaan'a "Cevap yazmaz." K1: "Koyacağım." / "Üç yıldır koyacaksın." C2: "Abi yazdın mı?" A1: "bir karış". | **Evet [ÖNERİ]:** Söz, Kaan'la arasında o gece cevapsız bir şey bırakır. Kazayı K3 ile birlikte belirler (Revizyon 4). Söz kazanın nedeni değil, beş bağımsız halkanın yanındaki altıncıyı mümkün kılan iki karardan biri (3. belge §3.1; 9. belge §1). |
+| **K3: telefonu almak** (Revizyon 4'te kök düzeyine çıkar) | [KAYNAK] K3 "Telefon şarjda."; K3a; A4, B1, B8, C3c, C6 `k_texted` varyantları. | **Evet [ÖNERİ]:** Telefonu eline alan Mert, Kaan'la arasındaki bekleyişi ya kapatır ya da yenisini açar. Kaza = `k_promised ≠ k_texted`. Bütün `k_texted` varyantları dört durumda da anlamlı kalır. |
 | **Kazadan sonra: altı hafta neyle geçecek?** | [KAYNAK] B3 "laptopa... Açar." C1 "Mert çantayı kapının yanına koyar. Açmaz." | **Evet [ÖNERİ]:** B ile C'nin farkı zaten bir hayat kararı. Kaynak bunu metinde anlatıyor ama oyuncuya seçtirmiyor. |
 | P3, P7, K3 | Bütün hayatlarda okunuyor | **Hayır.** İz olarak kalmalı (§2.4, gözlem 3). |
 | A2, A13, B16, B17, C11, C13 | Finalde okunuyor; hayatın yönünü değiştiriyor | **Hayatın içinde dal açabilir [ÖNERİ].** Bugün 2–5 ekranda birleşiyor. Ayrıntı 3. belgede. |

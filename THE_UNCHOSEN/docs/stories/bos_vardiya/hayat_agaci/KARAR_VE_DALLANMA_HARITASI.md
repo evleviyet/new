@@ -1,6 +1,6 @@
 # 3 · Karar ve Dallanma Haritası
 
-*Revizyon 3. Ç2 yeniden tasarlandı (Söz). Ç3 ölçüldü (§3.4). D ve E beklemede.*
+*Revizyon 4. Kaza Ç2 · Söz ile K3'ün birlikte belirlediği bir zincirden doğar (§3.1; 9. belge §1). Ç3 ölçüldü (§3.4); Derya'nın B ve C'si kendi olaylarıyla ayrışır (§3.5). D ve E beklemede.*
 
 *Her karar için neden ve sonuç:*
 - *hangi kararın hayat, hangisinin dal, hangisinin ince dal olduğu;*
@@ -51,19 +51,24 @@ Bu bayraklardan biri kazayı belirleseydi, bir tarafın varyantları kazalı ya 
 ```
 AÇILIŞ KORİDORU (tek ışıklı kapı)
  │
-GÖVDE (P0–P9, K0)                                              ince dallar: P3, P7, K3
- └─ Ç2 · Söz (K1, Kaan'a cevap)
-      ├─ "Koyacağım." ─→ K1 sonu ─→ K2 ─→ K3 ─→ K4 (telefon susar) ─→ A · FREN   ⇢ oyun yarım (a_sent: tek kapı sesi)
-      │                                                                ├─ A2 · anahtar / taksi
-      │                                                                └─ A13 · ameliyat / para
-      └─ söz (k_promised) ─→ K1 sonu ─→ K2 ─→ K3 ─→ K4 (telefon titrer) ─→ B1 (ortak çarpışma)
-                                                                          └─ Ç3 · altı hafta
+GÖVDE (P0–P9, K0)                                              ince dallar: P3, P7
+ └─ Ç2 · Söz (K1, Kaan'a cevap) ── K1 sonu ── K2 ── K3 · Geç kaldın (kök düzeyi, Ç2 ile birlikte)
+      │
+      │   kaza = k_promised ≠ k_texted
+      ├─ "Koyacağım." + kask                ─→ K4 (telefon susar)  ─→ A · FREN   ⇢ kapalı oyun anı (A20 öncesi)
+      ├─ söz + Nuri'ye ve Kaan'a yaz        ─→ K4 (telefon susar)  ─→ A · FREN       ├─ A2 · anahtar / taksi
+      │                                                                              └─ A13 · ameliyat / para
+      ├─ "Koyacağım." + Nuri'ye yaz, foto   ─→ K4 (telefon titrer) ─→ B1 (ortak çarpışma)
+      └─ söz + kask                         ─→ K4 (telefon titrer) ─→ B1
+                                                                       └─ Ç3 · altı hafta
                                      ├─ yazı ─→ B · EKRAN   ⇢ iç koridor: YK → 200 TL → SM
                                      │           ├─ B16 · borç       (200 TL yapılır)
-                                     │           └─ B17 · Lobi       (SM, Son Tren, otel kapısı)
-                                     └─ sessizlik ─→ C · EV ⇢ oyun yok ("üç satır": yalnızca adlar)
+                                     │           ├─ B17 · Lobi       (SM, Son Tren, otel kapısı)
+                                     │           └─ Derya: B14c · Liste (öneri, K-26)
+                                     └─ sessizlik ─→ C · EV ⇢ kapalı oyun anı (C10a, c_showed); "üç satır"
                                                   ├─ C11 · itiraf
-                                                  └─ C13 · otogar
+                                                  ├─ C13 · otogar
+                                                  └─ Derya: C11d · Zarf (öneri, K-26)
 SON PERŞEMBE ← A, B, C kollarının her birinde ≥ 1 tamamlanmış yaşanış
 
 BEKLEMEDE (haritada ve akışta yok): Ç1 · D · MASA, Ç0 · E · YOL (§7)
@@ -71,51 +76,54 @@ BEKLEMEDE (haritada ve akışta yok): Ç1 · D · MASA, Ç0 · E · YOL (§7)
 
 ### 3.1 Kök çatalları: neden ve sonuç
 
-| | Ç2 · Söz | Ç3 · Altı hafta |
+| | Ç2 · Söz (K3 ile birlikte) | Ç3 · Altı hafta |
 | --- | --- | --- |
 | **Yer** | K1'in içinde: Kaan "Kapının arkasına bir şey koy artık" der; Mert'in cevabı karttır. | B1'den sonra, B2/C1'den önce |
 | **Ne tür karar** | Üç yıldır cevap yazmayan Mert ilk kez birine söz verecek mi? [KAYNAK] P2: "Cevap yazmaz." | Altı hafta: yazı mı, sessizlik mi? |
 | **Taraflar** (işlev; metin yazılmadı) | ◀ **"Koyacağım."** Bugünkü satır; Kaan: "Üç yıldır koyacaksın." Bayrak yok. ▶ **Bu gece göndereceğine söz verir.** `k_promised` | Laptop açılır ya da çanta kapıda kalır. |
 | **Doğrudan sonuç** | Yok. Fikir, yazı ve geç kalış iki tarafta da aynıdır. | B3 "Açar." / C1 "Açmaz." |
-| **Gecikmeli sonuç** | Söz verildiyse Kaan 23:39'da yazar. Telefon sarı ışıkta titrer. Yarım saniye. Çarpışma. Söz yoksa telefon susar; kıl payı. | Yazı: oyun, Kaan, iç koridor. Sessizlik: boş ses, annesi, ev. |
-| **Oyuna etkisi** | Söz: oyun mümkün. "Koyacağım.": oyun yarım (A). | Yazı: kapılar yapılır. Sessizlik: yalnızca adlar. |
+| **Gecikmeli sonuç** | Tek başına yok. K3 ile birlikte: söz ile K3 "uyuşmazsa" Kaan 23:39'da yazar, telefon sarı ışıkta titrer, yarım saniye, çarpışma. "Uyuşursa" telefon yolda susar; kıl payı (9. belge §1). | Yazı: oyun, Kaan, iç koridor. Sessizlik: boş ses, annesi, ev. |
+| **Oyuna etkisi** | Kaza: oyun mümkün (B) ya da yok (C). Kıl payı: oyun yarım (A). | Yazı: kapılar yapılır. Sessizlik: yalnızca adlar. |
 | **Başkalarına** | Selim'in ehliyeti, Derya'nın işi, Nuri'nin araması; ya da Selim'in anahtarı, Derya'nın tahsilatı | Gülten gelmez (B4) ya da gelir (C4). |
 | **Dayanak** | P2, K1, K4, C2, A1, B3, P8 [KAYNAK] | B3, C1, F3 [KAYNAK] |
-| **Yeni metin** | 1 kart (bir etiket, Kaan'ın bir satırı). K4'e kaynakta zaten duran "Telefon titrer." cümlesi, `k_promised` koşuluyla. | 1 kart |
+| **Yeni metin** | 1 kart (bir etiket, Kaan'ın bir satırı). K3a'ya iki koşullu işlev satırı. K4'e kaynakta zaten duran "Telefon titrer." cümlesi, `k_promised ≠ k_texted` koşuluyla. | 1 kart |
 
-**Ç2'nin olay zinciri [ÖNERİ · K-01]:**
+**Kazanın olay zinciri [ÖNERİ · K-01, Revizyon 4]:** Dört durumun ayrıntılı zincirleri, sonraki ekranlarla tutarlılık tablosu ve elenen kurallar: 9. belge §1.
 
-| # | Halka | Kaynak | Ç2'ye bağlı mı? |
+| # | Halka | Kaynak | Kararlara bağlı mı? |
 | --- | --- | --- | --- |
 | 1 | Yağmur, ıslak asfalt | P4, K4 | Hayır |
 | 2 | Fikir gelir, yazı akar, saat kaçar | K1, K2 | Hayır: her hayatta |
 | 3 | Geç kalır; "Geçerim," gaz verir. | K3, K4 | Hayır: her hayatta |
 | 4 | Selim her perşembe 23:40'ta otelden çıkar. Gözleri görmüyor. | P6–P8; A2; B2 "Görmedim." | Hayır |
 | 5 | Derya karşıya geçmek üzere | P8b "Gelecek perşembe karşıya geçecek."; K5 | Hayır |
-| 6 | Kaan yazar: "Abi yazdın mı?" Telefon cepte titrer. Mert yarım saniye bakar. | C2 (mesaj kaynakta var); P2 ve BV kapısı "Telefon titrer." | **Mesaj yalnızca söz verildiyse gelir.** Saati Kaan'ın ve rastlantının. |
+| 6 | Kaan yazar. Telefon cepte titrer. Mert yarım saniye bakar. | C2 (mesaj kaynakta var); P2 ve BV kapısı "Telefon titrer." | **Ç2 ve K3 birlikte.** Söz verip telefona dokunmadan çıkarsa Kaan sözü sorar. Söz vermeden Nuri'ye yazarken Kaan'a defterin fotoğrafını gönderirse Kaan cevap verir. Söz verip Kaan'a da yazarsa cevap kapıda gelir; yolda telefon susar. Hiçbir şey beklenmiyorsa telefon susar. |
 
 - **Kaynakla tutarlılık [KAYNAK]:**
   - A1: Tampon "dizinden bir karış ötede durur". Kaza ile kıl payı arasındaki fark zaten yarım saniyedir.
-  - C2: Kırık ekranda "Abi yazdın mı? / Abi? / Tamam, önce iyileş." Söz verilmiş bir gecenin mesajları.
+  - C2: Kırık ekranda "Abi yazdın mı? / Abi? / Tamam, önce iyileş." Söz verilmiş bir gecede sözün sorusu; söz verilmemiş bir gecede fotoğrafa gelen soru ("Sahneyi yazdın mı?").
   - B3, C1: Telefonun ekranı kazada kırılmış.
-  - A19–A20: Söz verilmeyen hayatta Kaan o gece yazmaz. Mert dosyayı haftalar sonra gönderir ("Olduğu kadarını gönder"). [YORUM] Verilmemiş sözün geç tutulması.
-- **Ölü satır yok:** `k_promised` yeni bir bayrak. P3, P7 ve K3'ün bütün varyantları üç hayatta da görünmeye devam eder (§2).
+  - A20: A'da Mert dosyayı haftalar sonra gönderebilir ("Olduğu kadarını gönder"). [YORUM] Söz verilmişse ertelenmiş bir sözün tutulması; verilmemişse ilk gönderme.
+- **Ölü satır yok:** `k_promised` yeni bir bayrak. P3, P7 ve K3'ün bütün varyantları üç hayatta da görünmeye devam eder (§2). Kural `k_texted`'in iki değerini de iki sonuca dağıttığı için §2'deki "K3'e bağlarsak beş satır ölür" sorunu doğmaz.
 
 **Ç2'nin okunma riski ve önlemleri (R4):**
-- **Risk:** "Söz vermek kazaya yol açar" ya da "telefona bakmak" dersi gibi okunması.
+- **Risk:** "Söz vermek kazaya yol açar", "Nuri'ye haber vermek kazaya yol açar" ya da "telefona bakmak" dersi gibi okunması.
 - **Önlemler:**
   - Kart zaman, yol ya da telefon söylemez.
   - K4'te yalnızca kaynakta zaten var olan bir cümle eklenir. Hiçbir ekran mesajla kazayı bağlamaz.
   - Söz verilen kollar ceza değildir: B'de bir şey biter; C'de bir oda gerçeği paylaşır.
   - Söz verilmeyen kol ödül değildir. Teması: "Hiçbir şey olmadı. Borç, yalan ve gece aynen sürüyor."
-  - Oyuncu bağı ancak iki yolu yaşayınca ya da C2'yi okuyunca kendisi kurar.
+  - Hiçbir seçenek tek başına "doğru" değildir: söz de, Nuri'ye yazmak da iki sonuca da çıkar.
+  - Oyuncu bağı ancak birkaç yolu yaşayınca ya da C2'yi okuyunca kendisi kurar.
 
 **Değerlendirilip seçilmeyenler:**
 
 | Seçenek | Neden değil |
 | --- | --- |
 | Revizyon 2: "Satırı bitir / Yarıda bırak" | Bitirilen satır kazayı doğrudan getiriyor. Senin kararınla kalktı. |
-| K3'e bağlamak (`k_texted`) | Yaklaşık beş satır ölür (§2). |
+| Yalnızca söz (Revizyon 3) | Kaza tek karara bağlı kalıyor; "söz = kaza" öğrenilir. Senin itirazın (V-11). |
+| Yalnızca K3 (`k_texted`) | Yaklaşık beş satır ölür (§2); sorumlu davranış cezalandırılmış gibi okunur. |
+| "Veya" / "ve" kuralları | Olasılıklar 3/4 ya da 1/4'e kayar; ④ ya da ③ zinciri inandırıcılığını yitirir (9. belge §1.7). |
 | "Telefonu sessize al / açık bırak" | Güvenlik dersi gibi okunur; hayattan doğan bir karar değil. |
 | Kazayı rastlantıya bırakmak (karar yok) | Ağaçta dönülecek bir karar kalmaz; yeniden oynama belirlenimci olmaz. |
 
@@ -131,7 +139,9 @@ BEKLEMEDE (haritada ve akışta yok): Ç1 · D · MASA, Ç0 · E · YOL (§7)
 | **C13** | Otogar | Git: C13a. Sonra: C13b. | F3 | — |
 
 ### 3.3 İnce dallar (ağaçta ince çizgi; hepsi dönülebilir)
-P3, P7, K3, A9, A11, A14, A17, A19-T, A19-N, A19-B, A20, B6, B13, B14, B18, C3, C7, C10, C15, C16.
+P3, P7, A9, A11, A14, A17, A19-T, A19-N, A19-B, A20, B6, B13, B14, B18, C3, C7, C10, C15, C16. Öneri (K-26): B14c "Liste", C11d "Zarf".
+
+K3, Revizyon 4'te ince dal olmaktan çıkar: Ç2 ile birlikte kök düzeyindedir (§3.1).
 
 Bunlardan oyunu etkileyenler:
 
@@ -186,7 +196,25 @@ Bunlardan oyunu etkileyenler:
   - C16'da Nuri'nin itirafı: "O gece annene 'Gelmeyecek' diyen bendim."
 - Bu yüzden hatırlanan ekran bu kartı hızlandırmaz; oyuncu aynı kararı iki hayatta yeniden verir.
 - [YORUM] Bu, "karakterlerin bağımsız hayatları" ilkesinin doğal sonucu: Derya'nın hayatı Mert'in kazasından bağımsız ilerliyor. Ama yeniden oynamada en çok tekrar hissi verecek yer burası.
-- **Önerim:** Şimdi dokunmamak (metin değişmez). Risk R16 olarak izlemek. Derya'nın ağacı (Faz 4, isteğe bağlı) açılırsa ilk ele alınacak yer.
+- ~~**Önerim:** Şimdi dokunmamak (metin değişmez). Risk R16 olarak izlemek.~~ Revizyon 4'te senin isteğinle değişti: §3.5.
+
+### 3.5 Derya'nın B ve C'si: kendi olaylarıyla ayrışma [ÖNERİ · K-26]
+Ayrıntı: 9. belge §3. Özet:
+
+| | A | B · EKRAN | C · EV |
+| --- | --- | --- | --- |
+| Gizli olan | Borç | İkinci iş | Borç ve "Hallettim" |
+| Derya'nın kendi kararı (oyuncunun değil) | — (otel yok) | Bordro ve avans: borç kapansın, eve zarf gelmesin | Elden, kayıtsız: bankaya görünmesin |
+| Ne görünür olur, nerede? | Kendi dosyası, ekranında (A8) | Adı, Otel Lale'nin maaş listesinde (yeni, dördüncü hafta) | İhtarname, evde; Nevin açar (yeni, ikinci hafta) |
+| Kim başlatır? | Derya (A9) | Banu Hanım | Nevin |
+| Yeni kart | — | **Liste** · `d_b_owned` | **Zarf** · `d_c_home` |
+| Annesi ne zaman ne öğrenir? | `d_a_told`: dördüncü hafta, Derya söyler | `d_stayed`: beşinci hafta, yalnızca otel ("Hangi otel?") | İkinci hafta, zarfla; `d_c_home` ise her şeyi |
+| Babasına sesleniş | — | Gizli: annesi bilmiyor | `d_c_home` ise açık: annesi nerede olduğunu biliyor |
+| Beşinci hafta kartı | — | Bankanın son tarihi altında (B18 "ikinci kez uyardı") | Nuri'nin itirafı eve gidecek mi (C16)? |
+
+- Mevcut satır silinmez. C16'daki "Annesine her şeyi anlatmıştı…" satırının yalnızca koşulu değişir (`d_c_opened` → `d_c_home`).
+- Selim'in perşembesi, kitap, 214 ve son sayfa dünyanın sabitleri olarak kalır.
+- Nevin sahneye çıkmaz. Ölüm, hastane gecesi ya da geçmiş değişikliği yok.
 
 ## 4. Yollar, hayatlar ve ağacın çizimi
 
@@ -196,7 +224,7 @@ Bunlardan oyunu etkileyenler:
 
 | Ağaç düzeyi | Neler | Bugünkü sayı |
 | --- | --- | --- |
-| Kalın (hayat) | Kök çatalları (Ç2, Ç3) | 3 kol |
+| Kalın (hayat) | Kök çatalları (Ç2 ve K3 birlikte, Ç3) | 3 kol |
 | Orta (dal) | Dal çatalları | 12 dal ucu (her kolda 2 × 2) |
 | İnce | Diğer kararlar | 2.752 yolun kalanı [ÖLÇÜM] |
 
@@ -211,13 +239,14 @@ Oyuncu bir dala yaklaştıkça o dalın ince dalları açılır.
 
 ## 5. Akış değişiklikleri [ÖNERİ]
 
-Mevcut satırlar değişmez. Tek istisna: K4'e, kaynakta zaten duran bir cümle koşullu olarak eklenir.
+Mevcut satırlar değişmez. İstisnalar: K4'e kaynakta zaten duran bir cümle koşullu olarak eklenir; C16'daki bir satırın koşulu değişir (K-26).
 
 | Yer | Bugün | Önerilen |
 | --- | --- | --- |
 | **Açılış** | Koridorda beş kapı yanar. | Yalnızca Boş Vardiya kapısı yanar (8. belge, Adım 1). |
 | **K1** | Tek metin ekranı | Kaan'ın isteğinden sonra Ç2 · Söz kartı. Sonra K1'in kalanı ("Kapatınca..."), iki tarafta da aynı. |
-| **K4** | K5'e gider | `k_promised` ise "Gaz verir." ile "Soldan bir far." arasına "Telefon titrer." Sonra: söz yoksa A0, söz varsa B1. |
+| **K3a** | `k_texted` metni | İki koşullu işlev satırı: ⟨`k_promised`⟩ Kaan'a da yazar, cevap kapıda gelir. ⟨¬`k_promised`⟩ defterin fotoğrafını Kaan'a gönderir. |
+| **K4** | K5'e gider | `k_promised ≠ k_texted` ise "Gaz verir." ile "Soldan bir far." arasına "Telefon titrer." Sonra: titreşim yoksa A0, varsa B1. |
 | **K5** | Üç kapılı dallanma | Akıştan çıkar. Metni aynen Kavşak'ın, yani ağaç ekranının, açılışı olur. |
 | **B1** | Yalnızca B | B ve C'de ortak ([KAYNAK] 03: "C · H0 Çarpışma; B ile aynı") |
 | **B0 / C0** | Kapıdan sonra | Ç3'ten sonra (ya da tek bir "Kaza oldu" kartı: K-10) |
@@ -226,6 +255,11 @@ Mevcut satırlar değişmez. Tek istisna: K4'e, kaynakta zaten duran bir cümle 
 | **B14a/b sonrası** | B15 | Oyun anı: Yanlış Kapı (yalnızca kapı kadrajı). Sonra B15. |
 | **B16a/b sonrası** | B17 | Oyun anı: 200 TL (koridor kadrajı). Sonra B17. |
 | **B17a/b sonrası** | B18 | Oyun anı: Son Mektup, yapıldıysa. Sonra B18. |
+| **B9, C3c** | — | Birer işlev satırı: B'de bordro ve avans, C'de elden ve kayıtsız (K-26). |
+| **B14b ile B15 arası** | — | B14c · DERYA · Dördüncü hafta: "Liste" kartı ve iki sonucu (K-26). |
+| **C11 ile C12 arası** | — | C11d · DERYA · İkinci hafta, sabah: "Zarf" kartı ve iki sonucu (K-26). C15 ve C16'ya birer koşullu işlev satırı. |
+| **A4; C2** | — | Ses anı: koridorun uğultusu (A'da lobide, masanın altındaki laptopta; C'de kapının yanındaki çantada). Metin yok (K-27). |
+| **A20 öncesi; C10a içinde** | — | Kapalı oyun anı: tek kapı, ritüel, "Kapı bundan fazla açılmıyor." (K-27) |
 
 ## 6. Dallar arası etki [ÖNERİ]
 
@@ -245,7 +279,7 @@ Mevcut satırlar değişmez. Tek istisna: K4'e, kaynakta zaten duran bir cümle 
 | B16 | B · Yalnız ve B · Ekip: oyun ortak mı, tek kişilik mi? |
 | C13 | C · Eskişehir ve C · Otel |
 | A13 | A · 04:10: ameliyat gecesi masada, telefon yüzü yukarı |
-| B18 / C16 | Derya'nın ağacı: iki hayatta aynı iskeleti izleyen çizgisi (§3.4) |
+| B18 / C16 | Derya'nın ağacı. Revizyon 4'te B ve C kendi olaylarıyla ayrıştı (§3.5); ağaç açılırsa B9/C3c'deki ödeme biçimi bir karta dönüşebilir. |
 
 Her büyüme için ölçüt: çatal sonrası ekranların ≥ %50'si kardeşinden farklı olmalı (6. belge §9).
 
@@ -263,12 +297,13 @@ Her büyüme için ölçüt: çatal sonrası ekranların ≥ %50'si kardeşinden
 | Kanca | Nerede |
 | --- | --- |
 | Tomurcuklar | Kavşak |
-| Mert'in odasında bir ses; sonra aynı ses bir kapının ardında | B3 (koridorun uğultusu), B5, B11, B12 |
+| Mert'in odasında bir ses; sonra aynı ses bir kapının ardında | B3 (koridorun uğultusu), B5, B11, B12; A ve C'de uğultu |
+| Açılmayan kapı | A20 öncesi; C10a'da annesinin "Açılmıyor."u ile oyuncunun eli aynı kapıda |
 | "Üç satır" (F3) | C'de; ağaçta yalnızca üç kapı adı |
 | Anahtar deliği (F2) | `b_left_out`; iç koridordaki otel kapısı |
 | Deniz, Sadık, tilki | `b_used`; iç koridordaki otel kapısı |
 | Bekleme Salonu | Hiçbir hayatta açılmıyor; neden? |
-| Kavşaktaki titreşim | Söz verilen kollarda K4; kimden geldiği C2'de kırık ekranda okunur. Hiçbir ekran bağlamaz. |
+| Kavşaktaki titreşim | Kaza olan kollarda K4; kimden geldiği C2'de kırık ekranda okunur. Söz verip Kaan'a da yazan kolda aynı titreşim kapıda gelir. Hiçbir ekran bağlamaz. |
 | Hiç öğrenilmeyenler (03 §5) | Oyuncu iki yolu yaşayınca birleştirir. |
 
 ## 9. Yazılması gereken yeni metinler (şimdi yazılmadı)
@@ -276,7 +311,10 @@ Her büyüme için ölçüt: çatal sonrası ekranların ≥ %50'si kardeşinden
 | Metin | Ne zaman |
 | --- | --- |
 | Ç2 · Söz kartı (bir etiket, Kaan'ın bir satırı) ve Ç3 kartı | Faz 1 (önce öneri) |
+| K3a'ya iki koşullu işlev satırı | Faz 1 |
 | K4'e "Telefon titrer." (kaynakta zaten var; yeni cümle değil) | Faz 1 |
+| Derya: B9 ve C3c'ye birer satır; "Liste" ve "Zarf" kartları ve sonuçları; C15 ve C16'ya birer koşullu satır (K-26) | Faz 1 |
+| Kapalı oyun anları ve A/C ses anları: yeni metin yok, yalnızca yerleşim (K-27) | Faz 3 |
 | Kavşak etiketleri | Faz 2 |
 | Oyun anı çerçeveleri (3 kapı; Mert'in odasında birer kısa satır) | Faz 3 (önce öneri) |
 | İç koridordaki otel kapısının aralığı (Deniz ve Sadık hali; anahtar deliği hali) | Faz 3 |

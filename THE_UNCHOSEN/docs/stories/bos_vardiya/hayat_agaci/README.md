@@ -1,6 +1,6 @@
-# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 3)
+# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 4)
 
-*Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, veri, hikâye metni, görsel ve ses değiştirilmedi.*
+*Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, oyun verisi, sahne metni, görsel ve ses değiştirilmedi.*
 
 | # | Belge | İçerik |
 | --- | --- | --- |
@@ -10,14 +10,38 @@
 | 4 | [KARAKTERLERIN_ALTERNATIF_HAYATLARI.md](KARAKTERLERIN_ALTERNATIF_HAYATLARI.md) | Karakter başına çekirdek, kollar ve bağımsız hayat |
 | 5 | [OYUN_ICINDE_OYUN.md](OYUN_ICINDE_OYUN.md) | Lobi ile 200 TL, Son Mektup ve Yanlış Kapı: Mert'le başlangıç, açılma koşulları, oyun anı, anlaşılma merdiveni |
 | 6 | [TEKNIK_SISTEM_ONERISI.md](TEKNIK_SISTEM_ONERISI.md) | Veri modeli, karar günlüğü, kayıt v2, açılış koridorunun kapı durumları, ağaç ekranı, doğrulama |
-| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-9), onay bekleyen kararlar, riskler, üretim planı |
-| 8 | [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_KAPIYA_KADAR_DENEYIM.md) | **Yeni.** Oyunun açılışından ilk oyun-içi kapının açılmasına kadar adım adım deneyim; oyuncunun ne zaman neyi keşfettiği; koridor atmosferinin korunması |
+| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-13), onay bekleyen kararlar, riskler, üretim planı |
+| 8 | [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_KAPIYA_KADAR_DENEYIM.md) | Oyunun açılışından ilk oyun-içi kapının açılmasına kadar adım adım deneyim; oyuncunun ne zaman neyi keşfettiği; koridor atmosferinin korunması |
+| 9 | [REVIZYON_4_INCELEMELER.md](REVIZYON_4_INCELEMELER.md) | **Yeni.** Kazanın iki kararlı zinciri (dört durum); K-24 için tek kapı, koridor ve melez karşılaştırması; Derya'nın B ve C'sinin kendi olaylarıyla ayrışması; ilk kapı süresi ve kapalı oyun anı |
 
 **İşaretler:**
 - **[KAYNAK]** mevcut metin ve onaylı belgeler;
 - **[ÖLÇÜM]** oyun verisi üzerinde ölçüm;
 - **[YORUM]** kaynaktan çıkarım;
-- **[ÖNERİ]** onay bekleyen tasarım.
+- **[ÖNERİ]** onay bekleyen tasarım;
+- **[TAHMİN]** ölçülmemiş süre ya da olasılık.
+
+## Revizyon 4: senin kararların ve cevaplarım
+- **V-10 · K-21, K-22, K-23 ve K-25 onaylandı.**
+- **V-11 · K-01 şartlı olumlu.** Kontrol: Söz verilen ve verilmeyen iki durumda da kazanın ve kazasız hayatın akışı (9. belge §1).
+  - Kaza artık iki kararın birlikte belirlediği tek bir halkadan doğar: Kaan'ın 23:39 mesajı. Mert'le arasında o gece cevapsız bir şey kaldıysa gelir.
+  - Ç2 · Söz ve K3 (telefonu alıp Nuri'ye yazmak; kaynakta var) birlikte: kaza = `k_promised ≠ k_texted`.
+  - Söz verip sessiz çıkmak → kaza. Söz vermeden Kaan'a defterin fotoğrafını göndermek → kaza. Söz verip Kaan'a da yazmak → kıl payı. Hiçbir şey beklenmiyorsa → kıl payı.
+  - Mevcut bütün `k_texted` varyantları dört durumda da anlamlı. K3a'ya iki koşullu işlev satırı; K4'te yine yalnızca kaynaktaki "Telefon titrer."
+- **K-24 · Karar senin.** Üç seçeneği atmosfer ve keşif açısından karşılaştırdım (9. belge §2). Önerim (c): kapıdan gir, koridora dön.
+- **V-12 · Derya'nın B ve C'si kendi olaylarıyla ayrışır** (K-26, 9. belge §3).
+  - B'de bordroyla çalışır; dördüncü hafta adı Otel Lale'nin maaş listesinde görünür. Yeni kart: "Liste".
+  - C'de elden çalışır; ikinci hafta ihtarname eve gelir, Nevin açar. Yeni kart: "Zarf".
+  - A'da borç ekranda, B'de ikinci iş listede, C'de yalan evde görünür olur.
+- **V-13 · İlk kapı süresi** (K-27, 9. belge §4).
+  - Oyuncu B'ye yöneltilmez.
+  - A ve C'de kapalı oyun anı: Mert'in yarım oyunundaki kapı, ritüelle yaklaşılır, açılmaz. Bugünkü "Kapı bundan fazla açılmıyor." durumu kullanılır.
+  - Mert'in oyununda bir kapıyla karşılaşma ilk hayatta ~1/4'ten ~7/8'e çıkar, ~11–14. dakikada.
+
+**Değişenler (Revizyon 4):**
+- Yeni belge: 9.
+- Bölüm bölüm güncellendi: belge 2 (başlık, ilke 1, düğüm türleri, harita, §3.1–3.2, §5.1–5.2, §6, §8, farklar), 3 (§3, §3.1, §3.3, yeni §3.5, §4, §5, §7–9), 5 (başlık, bedeli, §4.6, §5, §6), 6 (§3.1–3.2, §4, §8–9), 7 (V-10 … V-13, §1.1, R4, R8, R14, R16, R17, yeni R19–R20, plan, §4, §5) ve 8 (başlık, §0–1, Adım 5–7, 13, sonrası, §3, §4, §6).
+- Not eklendi: belge 1 (§3) ve 4 (başlık, Derya, Kaan, sahne dışındakiler, özet).
 
 ## Revizyon 3: senin kararların
 - **V-5 · K-03 onaylandı.** Tamamlanan hayatlar yeniden oynanır. Her yaşanışın karar geçmişi ve sonucu saklanır.
