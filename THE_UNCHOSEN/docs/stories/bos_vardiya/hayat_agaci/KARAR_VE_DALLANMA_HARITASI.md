@@ -289,7 +289,7 @@ Mevcut satırlar değişmez. İstisnalar: K4'e kaynakta zaten duran bir cümle k
 | A13 | A · 04:10: ameliyat gecesi masada, telefon yüzü yukarı |
 | B18 / C16 | Derya'nın ağacı. Revizyon 4'te B ve C kendi olaylarıyla ayrıştı (§3.5); ağaç açılırsa B9/C3c'deki ödeme biçimi bir karta dönüşebilir. |
 
-Her büyüme için ölçüt: çatal sonrası ekranların ≥ %50'si kardeşinden farklı olmalı (6. belge §9).
+~~Her büyüme için ölçüt: çatal sonrası ekranların ≥ %50'si kardeşinden farklı olmalı (6. belge §9).~~ *Revizyon 9: Eşik kaldırıldı (V-28). Ölçüt altı testin gerekçeli değerlendirmesi ve hüküm kuralı (14. belge §1). B·Yalnız geri çekildi (V-29). B13 doğrulandı: farklı rol, büyütülmez (öneri K-38).*
 
 *Revizyon 8 (13. belge §2–3, öneri K-32 ve K-33): B16 satırı kaynakla çelişiyor. B16b'de Kaan "Ama oyun ikimizin." diyor; oyun iki dalda da ortak. Bu yüzden "B·Yalnız/B·Ekip" büyümesinin geri çekilmesi önerildi; B16 farklı son (kimlik) olarak kalır. C13, C'nin A2 düzeyine çıkabilecek tek mevcut kararı. Faz 4 adayları (V-27): B13, C7, A9. Önerilen ölçüt altı test ve büyüme sözleşmesi (13. belge §2.1, §7.1). Bu bölümün tablosu onaydan sonra güncellenir.*
 

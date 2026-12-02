@@ -251,7 +251,7 @@ Kayda tek bir alan eklenir:
    - `inner` koşulları yalnızca yaşanış içi;
    - her iç kapı durumu (yapılmış, yapılmamış, `present`) en az bir yolda gerçekleşiyor [ÖLÇÜM: bugün Son Mektup'un yapılmadığı yol oranı %25];
    - her oyun anı düğümü var ve geri dönüş hedefi geçerli;
-   - **kopya ölçümü:** kök çatalı kardeşleri arasında ortak ekran ≤ %20; yeni yazılan dallarda ≥ %50 farklı.
+   - **kopya ölçümü:** kök çatalı kardeşleri arasında ortak ekran ≤ %20; ~~yeni yazılan dallarda ≥ %50 farklı~~ (Revizyon 9: büyüme eşiği kaldırıldı, V-28; oran yalnızca raporlanır, hüküm 14. belge §1.2).
 5. **Testler:**
    - ağaç turu: rastgele yaşanışlar, rastgele "buradan yeniden yaşa" ve "hatırla", her adımda kaydet ve yükle;
    - günlükten yeniden oynatma tutarlılığı;

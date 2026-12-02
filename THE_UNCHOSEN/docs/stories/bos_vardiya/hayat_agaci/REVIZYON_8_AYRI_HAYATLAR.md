@@ -1,6 +1,6 @@
 # 13 · Revizyon 8: Ayrı Hayatlar: A·TAKSİ ile A·ARABA, B ve C'de Ayrışma, Büyüme Adayları
 
-*Revizyon 8. Onay bekliyor.*
+*Revizyon 8. Revizyon 9'da karara bağlandı: K-32 eşiksiz onaylandı (V-28), K-33 (V-29), K-34 (V-30), K-35 tasarım olarak (V-31). Bu belgedeki ≥ %50 eşikleri geçersiz; yerine 14. belge §1.2. §3.3'teki B·TANIK / B·ARACI doğrulamada kaldı (14. belge §3).*
 
 **Senin kararların (Revizyon 7'ye):**
 
@@ -186,7 +186,7 @@ A2'den çıkarılan testler. Bir karar ne kadar çoğunu geçerse ayrı bir haya
   - C'de Mert alçılı, annesiyle birlikte gidiyor ve iki hafta onunla aynı evde yaşamış;
   - "asıl gece" C11'de söylenmiş ya da söylenmemiş;
   - A13'te ise annesini üç yıldır görmemiş ve iki gece kalıyor.
-  - Büyürse ölçüt: çatal sonrası ekranların ≥ %50'si A14'ten de farklı olmalı.
+  - ~~Büyürse ölçüt: çatal sonrası ekranların ≥ %50'si A14'ten de farklı olmalı.~~ *Revizyon 9: Eşik kaldırıldı (V-28); kopya denetimi gerekçeyle (14. belge §1.2).*
 - **C'nin kimliği:** C'de oyun yazılmaz (Bible §4 Mert: "Oyunu yazmaz"). C·ESKİŞEHİR'de laptop evde kalır (C13a). İki dalda da bu korunur.
 
 ---
@@ -257,6 +257,7 @@ Her aday için: bugün ne yapıyor, A2 testlerinden hangisinde eksik, hangi olay
 **Değerlendirme [YORUM]:** Hedefin üç ekseninde de (yıllar, ilişki, kimlik) en güçlü karar bu, ama bir hayatın değil Derya'nın kimliğini taşıyor. Ayrı hayat olabilmesi için A'nın yarı yarıya Derya'nın gözünden anlatılması gerekir. Bu, A'nın kimliğini ("Fren": hiçbir şey kırılmaz, küçük kapılar açılır) zorlayabilir (R29).
 
 ### 3.3 B13 · Mert Derya'ya söyler (`b_told`)
+*Revizyon 9: Doğrulandı (14. belge §3). B13 ayrı hayat değil, farklı rol. Aşağıdaki tanık/aracı ayrımının sonraki haftalarda kaynakta tohumu yok; öneri geri çekildi (K-38).*
 **Bugün [KAYNAK]:**
 - **Sol:** Mert lobinin fotoğrafını çeker: boş koltuk, döner kapı, kitaba bakan kız. Otobüs geçer; kız başını kaldırmaz. "Fotoğrafı Kaan'a göndermez. Telefonunda kalır." [B13b] Derya gece üçte son sayfayı okur, numarayı yazar [B14b~2–3].
 - **Sağ:** "Durakta. Daha gitmedi." Derya kitabı ve zarfı alıp çıkar. B14: "Baba." (dekontlar, "Otele dönerler", Mert 214'ün anahtarını verir) ya da yanında durur ("Hayırlı nöbetler kızım").

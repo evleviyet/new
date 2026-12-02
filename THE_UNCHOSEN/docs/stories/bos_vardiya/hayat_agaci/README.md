@@ -1,4 +1,4 @@
-# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 8)
+# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 9)
 
 *Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, oyun verisi, sahne metni, görsel ve ses değiştirilmedi.*
 
@@ -10,13 +10,14 @@
 | 4 | [KARAKTERLERIN_ALTERNATIF_HAYATLARI.md](KARAKTERLERIN_ALTERNATIF_HAYATLARI.md) | Karakter başına çekirdek, kollar ve bağımsız hayat |
 | 5 | [OYUN_ICINDE_OYUN.md](OYUN_ICINDE_OYUN.md) | Lobi ile 200 TL, Son Mektup ve Yanlış Kapı: Mert'le başlangıç, açılma koşulları, oyun anı, anlaşılma merdiveni |
 | 6 | [TEKNIK_SISTEM_ONERISI.md](TEKNIK_SISTEM_ONERISI.md) | Veri modeli, karar günlüğü, kayıt v2, açılış koridorunun kapı durumları, ağaç ekranı, doğrulama |
-| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-27), onay bekleyen kararlar, riskler, üretim planı |
+| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-31), onay bekleyen kararlar, riskler, üretim planı |
 | 8 | [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_KAPIYA_KADAR_DENEYIM.md) | Oyunun açılışından ilk oyun-içi kapının açılmasına kadar adım adım deneyim; oyuncunun ne zaman neyi keşfettiği; koridor atmosferinin korunması |
 | 9 | [REVIZYON_4_INCELEMELER.md](REVIZYON_4_INCELEMELER.md) | Kazanın iki kararlı zinciri (dört durum); K-24 için tek kapı, koridor ve melez karşılaştırması; Derya'nın B ve C'sinin kendi olaylarıyla ayrışması; ilk kapı süresi ve kapalı oyun anı |
 | 10 | [REVIZYON_5_NETLESTIRMELER.md](REVIZYON_5_NETLESTIRMELER.md) | Kaan'ın mesajının dört akışı ekran ekran; K-24 (c)'nin onaylanan deneyimi; Derya'nın B ve C'sinin nedensel haritası (kararlar, ilişkiler, sonraki hayat); kapalı anın hata gibi değil bilinçli bir an gibi hissettirilmesi; temel hedefe göre denetim |
 | 11 | [REVIZYON_6_KARSILASTIRMA_VE_OLCUM.md](REVIZYON_6_KARSILASTIRMA_VE_OLCUM.md) | B ile C'nin birbirinde mümkün olmayan sonuçları ve karakter değişimleri; Derya'nın kararlarının ölçülen etkisi; yol ölçümü (yol, görünür, olay, yön); Nevin ve 22:00; kapalı anın koda göre uygulanabilirliği ve bulmaca karşılıkları |
 | 12 | [REVIZYON_7_HAYAT_YONLERI.md](REVIZYON_7_HAYAT_YONLERI.md) | Ayrı hayat ile aynı hayatın farklı sonunun ölçütü; K-28'in onaylanan biçimi; 9 yön kararının ölçümü ve sınıflaması (yıllar, ilişki, kimlik); 38 yönün kataloğu; ağaçta dallar ve sonlar |
-| 13 | [REVIZYON_8_AYRI_HAYATLAR.md](REVIZYON_8_AYRI_HAYATLAR.md) | **Yeni.** A·TAKSİ ile A·ARABA iki ayrı hayat olarak (olay örgüsü, ilişkiler, ihtimaller); B ve C'de A2 kadar güçlü ayrışma arayışı (altı test); C7, A9, B13'ün ayrı hayata dönüşmesi için ne değişmeli; reddedilen yapay dallar; her hayatın kimliği; tekrar oynama ilkesi; yeni mimari ve riskler |
+| 13 | [REVIZYON_8_AYRI_HAYATLAR.md](REVIZYON_8_AYRI_HAYATLAR.md) | A·TAKSİ ile A·ARABA iki ayrı hayat olarak (olay örgüsü, ilişkiler, ihtimaller); B ve C'de A2 kadar güçlü ayrışma arayışı (altı test); C7, A9, B13'ün ayrı hayata dönüşmesi için ne değişmeli; reddedilen yapay dallar; her hayatın kimliği; tekrar oynama ilkesi; yeni mimari ve riskler |
+| 14 | [REVIZYON_9_ORTAK_BOLUM_VE_B13.md](REVIZYON_9_ORTAK_BOLUM_VE_B13.md) | **Yeni.** Eşiksiz büyüme sözleşmesi ve hüküm kuralı; A·TAKSİ ile A·ARABA'nın ortak bölümünün ölçümü ve tekrar seçeneklerinin karşılaştırması; B13'ün altı testle doğrulanması (sonuç: farklı rol); sıradaki aday |
 
 **İşaretler:**
 - **[KAYNAK]** mevcut metin ve onaylı belgeler;
@@ -24,6 +25,25 @@
 - **[YORUM]** kaynaktan çıkarım;
 - **[ÖNERİ]** onay bekleyen tasarım;
 - **[TAHMİN]** ölçülmemiş süre ya da olasılık.
+
+## Revizyon 9: senin kararların ve cevaplarım
+- **V-28 · K-32** eşiksiz onaylandı. **V-29 · K-33**, **V-30 · K-34** (her aday önce doğrulanır) ve **V-31 · K-35** (yalnızca tasarım) onaylandı.
+- **Eşiksiz sözleşme** (14. belge §1): Altı test kalan haftalar üzerinden, gerekçeyle değerlendirilir; ekran oranı yalnızca bilgi. Hüküm kuralı önerisi (K-36), yeni alt tür "farklı rol". A2 kuralı geçiyor.
+- **Ortak bölüm** (14. belge §2) [ÖLÇÜM]:
+  - A7–A14, ort. 14,7 ekran ve A'nın kelimelerinin %42'si. Metni iki hayatta birebir aynı.
+  - İkinci A hayatında ekranların %57–70'i daha önce görülmüş; tekrarın ~3/4'ü ortak bölümden.
+  - Sonuç aynı değil: A11'in çağrısı yalnızca A·ARABA'da yankılanıyor (A16~2, A17a).
+  - Öneri (K-37): hatırlanan ekran + ortak bölüm işareti + ağaçta karar noktaları. Önceki seçimin izi yalnızca oyun testine göre. Atlama, yeni satır ve ses farkı reddedildi.
+- **B13** (14. belge §3): Ayrı hayat değil, **farklı rol.**
+  - O gece Mert tanık ya da aracı; ertesi günden itibaren haftaları ekranı ekranına aynı.
+  - `b_told` B14'ten sonra okunmuyor; fotoğraf ve anahtar bir daha anılmıyor.
+  - Öneri (K-38): Büyütülmesin; B·TANIK / B·ARACI geri çekilsin.
+- **Sıradaki doğrulama** (K-39): önce C13, C13b sorusuyla birlikte.
+
+**Değişenler (Revizyon 9):**
+- Yeni belge: 14.
+- Güncellendi: belge 7 (V-28 … V-31; K-32 … K-35 onaylı; K-36 … K-39; R24, R28 güncellendi; R30 … R32; plan).
+- Eşik notları: belge 3 §7, 6 §9, 13. Belge 13 §3.3'e doğrulama notu.
 
 ## Revizyon 8: senin kararların ve cevaplarım
 - **V-24 · K-29**, **V-25 · K-30**, **V-26 · K-31** onaylandı. **V-27:** C7, A9, B13 Faz 4 adayları; içerik yazılmadı.

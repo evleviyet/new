@@ -1,6 +1,6 @@
 # 7 · Riskler, Tasarım Kararları ve Üretim Planı
 
-*Revizyon 8.*
+*Revizyon 9.*
 
 ## 0. Senin verdiğin kararlar (artık soru değil)
 
@@ -33,6 +33,10 @@
 | **V-25** | **K-30 onaylandı:** A'nın dalı A2'de ikiye ayrılır: A·TAKSİ ve A·ARABA. | 12. belge §4.3; 13. belge §1 |
 | **V-26** | **K-31 onaylandı:** Sonlar yıllar, ilişkiler ve kimlik eksenleriyle işaretlenir. | 12. belge §4.3 |
 | **V-27** | **C7, A9 ve B13 Faz 4 büyüme adayları listesinde;** içerik yazılmaz. İlke: Tekrar oynayan oyuncu yalnızca farklı bir son görmemeli; bazen tek bir kararın ardından bambaşka insanlarla, sorunlarla ve olaylarla karşılaşmalı. | 13. belge §3, §6 |
+| **V-28** | **K-32 onaylandı, eşik kaldırıldı:** Altı testli büyüme sözleşmesi geçerli; ≥ %50 fark eşiği yok (A2 ~%48 fark üretiyor). Altı boyut gerekçeli değerlendirilir; ayrı hayat kararı ekran sayısına dayanmaz. | 14. belge §1 |
+| **V-29** | **K-33 onaylandı:** B·Yalnız geri çekildi; C13, C kolunun en güçlü büyüme adayı. | 13. belge §2.3–2.4 |
+| **V-30** | **K-34 onaylandı:** Tek seferde tek büyüme; sıra B13 → C7 ya da C13 → A9. Her aday büyütülmeden önce doğrulanır (önce B13: ayrı hayat mı, farklı rol mü?). İlke: Önce karakterin hayatı gerçekten değişmeli, sonra ağaçta yeni bir hayat oluşmalı. | 14. belge §3 |
+| **V-31** | **K-35 onaylandı (tasarım):** Hayat kayıtları ve ortak bölüm işareti Faz 2 planında. Kod, JSON, oyun verisi ve kayıt sistemi şimdilik değişmez. | 13. belge §7; 14. belge §2 |
 
 ## 1. Onay bekleyen kararlar
 
@@ -63,10 +67,14 @@
 | **K-29** | Ayrı hayat ile farklı sonun ölçütü *(yeni)* | **(a)** Ayrı hayat: kalan haftalar başka yaşanır. Farklı son: aynı haftalar, başka gelecek (alt türler: farklı başlangıç, farklı ara olay). | **Onaylandı (V-24).** 12. belge §1.1. |
 | **K-30** | A2'nin ağaçta çizimi *(yeni)* | **(a)** A'nın dalı A2'de ikiye ayrılır: A·TAKSİ ve A·ARABA. (b) A tek dal kalır. | **Onaylandı (V-25).** 12. belge §2, §4.3; 13. belge §1. |
 | **K-31** | Sonların işaretlenmesi *(yeni)* | **(a)** Her son yıllar, ilişki, kimlik eksenleriyle işaretlenir; gecikmeli sonuçlar görüldükleri haftaya bağlanır. (b) Sonlar işaretsiz. | **Onaylandı (V-26).** 12. belge §4.3. |
-| **K-32** | Ayrı hayata büyümenin ölçütü *(yeni)* | **(a)** A2'den çıkarılan altı test (T1 yer/rutin, T2 insanlar, T3 sorun, T4 sonraki kararlar, T5 zaman, T6 kaynak tohumu) ve M4 büyüme sözleşmesi. (b) Yalnızca 3. belge §7'deki ≥ %50 ölçütü. | Onay bekliyor. 13. belge §2.1, §7.1. |
-| **K-33** | 3. belge §7'deki büyüme listesinin düzeltilmesi *(yeni)* | **(a)** B16 "B·Yalnız/B·Ekip" geri çekilir (B16b: "Ama oyun ikimizin."); B16 farklı son (kimlik) olarak kalır. C13 (C·ESKİŞEHİR / C·OTEL) en güçlü C adayı olarak işaretlenir. (b) Liste olduğu gibi kalır. | Onay bekliyor. 13. belge §2.3–2.4. |
-| **K-34** | Faz 4 büyüme sırası *(yeni)* | **(a)** Tek seferde tek büyüme: 1) B13 (B·TANIK / B·ARACI), 2) C7 ya da C13'ten yalnızca biri, 3) A9 Derya'nın ağacıyla. Her biri ayrı onay. (b) Önce C13. (c) Sıra senin. | Onay bekliyor. 13. belge §3.4. |
-| **K-35** | Hayat ağaç varlığı ve ortak bölüm *(yeni)* | **(a)** M1–M6 Faz 2'ye: hayat mevcut bayraklardan türetilir, ortak bölüm (A7–A14) işaretlenir, JSON değişmez. (b) Faz 2'de yalnızca M1 ve M3. | Onay bekliyor. 13. belge §7.1. |
+| **K-32** | Ayrı hayata büyümenin ölçütü *(yeni)* | **(a)** A2'den çıkarılan altı test (T1 yer/rutin, T2 insanlar, T3 sorun, T4 sonraki kararlar, T5 zaman, T6 kaynak tohumu) ve M4 büyüme sözleşmesi. (b) Yalnızca 3. belge §7'deki ≥ %50 ölçütü. | **Onaylandı, eşiksiz (V-28).** 14. belge §1. |
+| **K-33** | 3. belge §7'deki büyüme listesinin düzeltilmesi *(yeni)* | **(a)** B16 "B·Yalnız/B·Ekip" geri çekilir (B16b: "Ama oyun ikimizin."); B16 farklı son (kimlik) olarak kalır. C13 (C·ESKİŞEHİR / C·OTEL) en güçlü C adayı olarak işaretlenir. (b) Liste olduğu gibi kalır. | **Onaylandı (V-29).** |
+| **K-34** | Faz 4 büyüme sırası *(yeni)* | **(a)** Tek seferde tek büyüme: 1) B13 (B·TANIK / B·ARACI), 2) C7 ya da C13'ten yalnızca biri, 3) A9 Derya'nın ağacıyla. Her biri ayrı onay. (b) Önce C13. (c) Sıra senin. | **Onaylandı (V-30).** B13 doğrulandı: farklı rol (K-38). |
+| **K-35** | Hayat ağaç varlığı ve ortak bölüm *(yeni)* | **(a)** M1–M6 Faz 2'ye: hayat mevcut bayraklardan türetilir, ortak bölüm (A7–A14) işaretlenir, JSON değişmez. (b) Faz 2'de yalnızca M1 ve M3. | **Onaylandı, tasarım (V-31).** Kod yok. |
+| **K-36** | Altı testin hüküm kuralı *(yeni)* | **(a)** T5 ✔; devam için T6 ✔; T1 ya da T3'ten biri haftalar boyunca ✔; T2 ya da T4'ten biri ✔. Sağlanmazsa aynı hayatın alt türü; yeni alt tür "farklı rol". (b) Kural yok; yalnızca gerekçeli tablo. | Onay bekliyor. 14. belge §1.2. |
+| **K-37** | Ortak bölümün tekrar deneyimi *(yeni)* | **(a)** Hatırlanan ekran + ortak bölüm işareti + ağaçta ortak bölümün karar noktaları; önceki seçimin izi yalnızca oyun testi gerekirse; atlama, yeni satır ve ses farkı reddedildi. (b) Yalnızca hatırlanan ekran. (c) İz baştan. | Onay bekliyor. K-12'ye dayanır. 14. belge §2. |
+| **K-38** | B13'ün durumu *(yeni)* | **(a)** Büyütülmez: farklı rol (Mert) ve Derya için B14'ün kapısı; B·TANIK / B·ARACI geri çekilir. (b) Beklemede. | Onay bekliyor. 14. belge §3. |
+| **K-39** | Sıradaki doğrulama *(yeni)* | **(a)** Önce C13, C13b sorusuyla birlikte. (b) Önce C7. | Onay bekliyor. 14. belge §4. |
 | **K-10** | Akış değişiklikleri | **(a)** 3. belge §5'teki tablo: K1'de Ç2, K3a'da iki koşullu satır, K4'te koşullu satır (`k_promised ≠ k_texted`), K5 Kavşak'ın açılışı, B1 ortak, B0/C0 Ç3'ten sonra, dört ses anı (Revizyon 4: A ve C'ye birer ses anı daha), üç oyun anı, iki kapalı oyun anı. (b) B0 ve C0 tek bir "Kaza oldu" kartında. | Onay bekliyor |
 | **K-11** | Finalin anısı | **(a)** Kolda en son tamamlanan; oyuncu değiştirebilir. (b) İlk yaşanış. | Onay bekliyor |
 | **K-12** | Hatırlanan ekran | **(a)** Evet; ayarlanabilir. (b) Hayır. | Onay bekliyor |
@@ -104,12 +112,15 @@
 | **R21** | **Kaan'ın mesajının yapay bir koşul gibi hissettirmesi** | 10. belge §1.3: Kavşaktaki her titreşimin kaynağı bir ila üç ekran önce görülür (Ç2'de Kaan'ın bekleyişi, K3a'da okunmamış fotoğraf). Titreşim kazanın işareti değildir (P2, P3, ④'te kapıdaki titreşim). K4 göndereni söylemez; hiçbir ekran ve ağaçta hiçbir işaret nedeni söylemez. |
 | **R22** | **Yol sayısının hedefe dönüşmesi** | Ölçüm: bugün 2.752 yolun 392'si farklı olay ya da sonuç, 38'i hayatın yönünü değiştiriyor. Ağaç sayı göstermez; yönü kalın çizer (K-09). Yeni kararlar K-28 kuralını geçmeli. 11. belge §4. |
 | **R23** | **Kapalı anın bulmaca gibi algılanması** ("açmanın bir yolu var") | Kapalı modda ardından ses ve gölge yok (bugün beş saniye sonra ayak sesi geliyor), kilit öğesi yok, her deneme aynı, "henüz" denmez, uzak kapının çağırması kapalı. Anlam mevcut satırlarda: "Arkasını yazmadım." 11. belge §6.3. |
-| **R24** | **Kopya:** C·ESKİŞEHİR'in A13'ün Eskişehir dalına ve E·YOL'a benzemesi | Büyüme sözleşmesi (M4): A14'e karşı da ≥ %50 fark. Ayırıcılar kaynakta: alçı, birlikte yolculuk, C11. 13. belge §2.4. |
+| **R24** | **Kopya:** C·ESKİŞEHİR'in A13'ün Eskişehir dalına ve E·YOL'a benzemesi | Eşik yok (V-28). Kopya denetimi olaylar, ilişkiler ve sorunlarla, yazılı gerekçeyle (14. belge §1.2). Ayırıcılar kaynakta: alçı, birlikte yolculuk, C11. |
 | **R25** | **C13b açığına dokunmak:** C·OTEL'in tanıklığı okunamayan C13b~2 satırına dayanıyor | C13 büyümesi, C13b kararıyla birlikte senin onayına gelir. O zamana kadar açık kalır (R13). |
 | **R26** | **Bible'a yeni karakter satırı** (Nermin teyze, Banu Hanım) | Yalnızca kaynakta adı geçen kişiler; Faz 4'te ayrı onay. Nevin hariç. |
 | **R27** | **Kaynak sabitlerinin aşınması** (B/C'de Selim'in kalması, Derya'nın oyunu öğrenmesi, C'de oyunun yazılması) | 13. belge §4'teki reddedilenler listesi ve `tree_check.py` sabit denetimi (M6). |
-| **R28** | **Ortak bölüm yorgunluğu:** A·TAKSİ ile A·ARABA arasında A7–A14 aynı | Ağaçta ortak bölüm işareti (M2), hatırlanan ekran (K-12), "buradan". Ortak bölüme ayırıcı içerik eklenmez. |
+| **R28** | **Ortak bölüm yorgunluğu:** A·TAKSİ ile A·ARABA arasında A7–A14 aynı. İkinci A hayatında ekranların %57–70'i daha önce görülmüş; tekrarın ~3/4'ü ortak bölümden [ÖLÇÜM]. | Hatırlanan ekran, ortak bölüm işareti, ağaçta karar noktaları (K-37). Önceki seçimin izi yalnızca oyun testine göre. Sahne silinmez, kısaltılmaz, atlanmaz. 14. belge §2. |
 | **R29** | **Hayat sayısının hedefe dönüşmesi;** büyümenin kolun kimliğini bozması (ör. A9'un A'yı Derya'nın hikâyesine çevirmesi) | Tek seferde tek büyüme (K-34); kimlik cümlesi kuralı (13. belge §5); A9 Derya'nın ağacı içinde; ağaç hayat sayısı göstermez (K-09). |
+| **R30** | **Hatırlanan ekranın "atlanabilir içerik" duygusu vermesi;** değişen bir ekranın hızlı akışta kaçırılması | Yalnızca birebir aynı ekranlar hızlanır; değişen ekran normal hızda; kartlar hızlanmaz; ayardan kapatılır. |
+| **R31** | **Önceki seçimin izinin kararı otomatikleştirmesi** | Varsayılan kapalı; yalnızca oyun testi gerekirse; hatıra gibi, öneri gibi değil. |
+| **R32** | **Adayların "aday" olduğu için büyütülmesi** | Her aday büyümeden önce hüküm kuralıyla doğrulanır. B13 doğrulamada kaldı. |
 | **R18** | **Tek ışıklı açılışın "içerik az" izlenimi** | Karanlık çerçeveler görünür kalır: koridor boş değil, henüz yapılmamış. İlk kapının ritüeli bugünkü kadar uzun ve dolu. |
 
 R3 (D ve E'nin kopya riski) D ve E beklemede olduğu için kaldırıldı.
@@ -119,11 +130,11 @@ Her fazın sonunda: test raporu, kısa rapor ve **senin onayın**. Bir faz onayl
 
 | Faz | Kapsam | Çıktı |
 | --- | --- | --- |
-| **0 · Analiz** (bu set, Revizyon 8) | Analiz, mimari, kararlar, ilk kapıya kadar deneyim, Revizyon 4 incelemeleri, Revizyon 5 netleştirmeleri, Revizyon 6 karşılaştırması ve ölçümü, Revizyon 7 hayat yönleri, Revizyon 8 ayrı hayatlar | 13 belge |
+| **0 · Analiz** (bu set, Revizyon 9) | Analiz, mimari, kararlar, ilk kapıya kadar deneyim, Revizyon 4 incelemeleri, Revizyon 5 netleştirmeleri, Revizyon 6 karşılaştırması ve ölçümü, Revizyon 7 hayat yönleri, Revizyon 8 ayrı hayatlar, Revizyon 9 ortak bölüm ve B13 doğrulaması | 14 belge |
 | **1 · Metin önerileri** | Ç2 · Söz kartı; K3a'nın iki koşullu satırı; K4'teki koşullu satır; Ç3 kartı; Derya'nın "Liste" kartı ve işlev satırları (K-26; Rev 6: Zarf önerisi geri çekildi); Ç2'nin sağ tarafında Kaan'ın cevabı; B9'da işi kabul satırı; B18'e ve F4'e Liste'nin koşullu satırları (11. belge §2.3); Bible §7'nin ve Bible'daki Derya bölümünün yeni ifadesi; Bible'ın Derya karar tablosuna Liste. Geri çekilenler: C11d Zarf, C15 ve C16'daki koşul değişikliği, 04 Z6 değişikliği, Nevin için Bible sorusu (11. belge §5). Her yeni karar K-28 ölçütünü (V-23) geçmeli. | Öneri belgesi; 06'ya ve Bible'a **onaydan sonra** |
-| **2 · Ağaç ve yeniden oynama** (0.6) | `tree_manager`, arşiv, karar günlüğü, hayat kayıtları (A·TAKSİ, A·ARABA, B, C; mevcut bayraklardan, K-35) ve ortak bölüm işareti, baştan, buradan ve hatırla; Kavşak ekranı; 0.4'te kilidin kalkması (K-15); kayıt v2 ve geçiş; hatırlanan ekran; `tree_check.py`; testler | 3 kol, her karar dönülebilir. Koridor bu sürümde bugünkü gibi bütün kapılarıyla açılır. |
+| **2 · Ağaç ve yeniden oynama** (0.6) | `tree_manager`, arşiv, karar günlüğü, hayat kayıtları (A·TAKSİ, A·ARABA, B, C; mevcut bayraklardan, K-35) ve ortak bölüm işareti (V-31), ortak bölümün karar noktaları (K-37), baştan, buradan ve hatırla; Kavşak ekranı; 0.4'te kilidin kalkması (K-15); kayıt v2 ve geçiş; hatırlanan ekran; `tree_check.py`; testler | 3 kol, her karar dönülebilir. Koridor bu sürümde bugünkü gibi bütün kapılarıyla açılır. |
 | **3 · İç katman ve Mert'le başlangıç** (0.7) | `game` düğümü, oturum yığını, koridorun iç modu ve (c) kadrajı (K-24, V-14), ses anları, oyun anı çerçeveleri, kapalı oyun anları (K-27; "kapalı an modu": 11. belge §6.2), otel kapısı aralığı; tek ışıklı açılış ve `corridor.revealed` (metinler önce öneri) | Yeni oyun Mert'le başlar; Mert'in oyununa giriş; anlaşılma merdiveni |
-| **4 · Büyüme** (isteğe bağlı) | Ayrı hayata büyüyebilecek adaylar (V-27; içerik yazılmadı): B13 (B·TANIK / B·ARACI), C7 (C·İLK SABAH / C·BAVUL), A9 (Derya'nın ağacının A ayağı); önerilen ek aday C13 (C·ESKİŞEHİR / C·OTEL, K-33). Ayrıca A · 04:10 ve Derya'nın ağacı. B · Ekip geri çekilmesi önerildi (K-33). Tek seferde tek büyüme (K-34); her biri büyüme sözleşmesini (K-32) geçmeli. 13. belge §2–3. | Seçilenler |
+| **4 · Büyüme** (isteğe bağlı) | Sıra (V-30): B13 → C7 ya da C13 → A9; tek seferde tek büyüme; her aday önce doğrulanır (K-36). **B13 doğrulandı: farklı rol, büyütülmez (öneri K-38).** Sıradaki doğrulama: C13, C13b sorusuyla (öneri K-39); sonra A9 Derya'nın ağacıyla. B·Yalnız geri çekildi (V-29). Ayrıca A · 04:10 ve Derya'nın ağacı. İçerik yazılmadı. 13. belge §2–3; 14. belge §3–4. | Seçilenler |
 | **Beklemede** | D · MASA ve Ç1; E · YOL ve Ç0 | Yalnızca gerçekten gerektiğinde ve senin kararınla |
 
 - **Tek ışıklı açılış neden Faz 3'te:** Faz 2'de iç katman yok. O sürümde kapılar Mert'in oyunuyla açılsaydı, yeni oyuncu hiçbir 0.4 hayatına ulaşamazdı.
