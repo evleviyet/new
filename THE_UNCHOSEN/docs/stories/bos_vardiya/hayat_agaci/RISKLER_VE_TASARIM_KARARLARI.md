@@ -1,6 +1,6 @@
 # 7 · Riskler, Tasarım Kararları ve Üretim Planı
 
-*Revizyon 10.*
+*Revizyon 11: ana doküman uyum raporu (16. belge).*
 
 ## 0. Senin verdiğin kararlar (artık soru değil)
 
@@ -84,6 +84,13 @@
 | **K-41** | C13b açığı ve F3 gerilimi *(yeni)* | **(a)** İkisi de açık kalır, kayıtlı. Kapanmaları gerekirse C13b için saat sırası, F3 için ayrı metin önerisi Faz 1'de ayrı onayla. (b) Faz 1'de ikisi için öneri hazırlansın. | Onay bekliyor. 15. belge §2, §5.3. |
 | **K-42** | Sıradaki adım *(yeni)* | **(a)** Büyüme doğrulamaları durur; Faz 4 listesi "doğrulandı: büyütülmez" notlarıyla kalır; A9 ve C7 bekler; ağaç dört hayatla Faz 2'ye girer. (b) A9 doğrulansın. (c) C7 doğrulansın. | Onay bekliyor. 15. belge §6. |
 | **K-43** | Hatırlanan ekranın kuralları *(yeni)* | **(a)** Dokunmak yalnızca o ekranı tamamlar; toplu atlama yok; kartlar her zaman boş gelir; görünüm "hatırlanan". (b) 6. belge §7 olduğu gibi. | Onay bekliyor. 15. belge §7. |
+| **K-44** | Ana dokümanın düzeltilmesi *(yeni, 16. belge)* | **(a)** 16. belge §2–3'teki düzeltmelerle 0.2 sürümü hazırlanır (Son Tren, kapı koşulları, A·TAKSİ/A·ARABA cümleleri, Liste, Ayna, "sürüm 1 kayıtları", metin fazı); onayla üst şartname olur. (b) Düzeltmeleri kullanıcı yapar, Claude denetler. | Onay bekliyor |
+| **K-45** | Faz sırası *(yeni)* | **(a)** 0 envanter → 1a veri modeli → **1b metin önerileri** → 2 arşiv → 3 ağaç → 4 iç katman → 5 final. (b) Ana dokümanın sırası; metinler Faz 4'ten önce (ikinci göç gerekir). | Onay bekliyor. 16. belge §8 |
+| **K-46** | Yaşanışın sınırı *(yeni)* | **(a)** Bir yaşanış = gövde + kök kararlar + tek kol; Kavşak akıştan çıkar; kolun sonu yaşanışın sonu; F0 anılardan açılır. (b) Bugünkü gibi tek oynanışta üç kol. | Onay bekliyor. 16. belge Ç-1 |
+| **K-47** | "Buradan yeniden yaşa"nın kuralı *(yeni)* | **(a)** Çatala kadar günlükten sessizce kurulur; oyuncu çatal kartından önceki ilk metin ekranından başlar; çataldan sonra kartlar boş. (b) Çatala kadar hatırlanan ekran, kartlar otomatik. | Onay bekliyor. 16. belge Ç-7 |
+| **K-48** | İki A hayatı ve final *(yeni)* | **(a)** A kolunun tek anısı; A·TAKSİ ya da A·ARABA'dan seçilir; varsayılan en son. (b) İkinci A paneli (yeni metin ve görsel). | Onay bekliyor. 16. belge Ç-5 |
+| **K-49** | 0.4 hikâyelerinin birbirini okuması *(yeni)* | **(a)** Mert'in yaşanışı içinde: aynı yaşanışta oynanmış 0.4 hikâyeleri; açılış koridorundan: profildeki en son kayıt; BV bayrakları 0.4'e kopyalanmaz. (b) Her yerde profil düzeyi. | Onay bekliyor. 16. belge Ç-6 |
+| **K-50** | "Yeniden başla" ve kayıt güvenliği *(yeni)* | **(a)** Arşiv silinmez; "Baştan yaşa" ağaçta; her şeyi silmek ayarlarda, iki onayla ve yedekle; atomik yazım ve yedek sürüm 2 ile. (b) Bugünkü gibi her şeyi siler, onayla. | Onay bekliyor. 16. belge Ç-8 |
 | **K-10** | Akış değişiklikleri | **(a)** 3. belge §5'teki tablo: K1'de Ç2, K3a'da iki koşullu satır, K4'te koşullu satır (`k_promised ≠ k_texted`), K5 Kavşak'ın açılışı, B1 ortak, B0/C0 Ç3'ten sonra, dört ses anı (Revizyon 4: A ve C'ye birer ses anı daha), üç oyun anı, iki kapalı oyun anı. (b) B0 ve C0 tek bir "Kaza oldu" kartında. | Onay bekliyor |
 | **K-11** | Finalin anısı | **(a)** Kolda en son tamamlanan; oyuncu değiştirebilir. (b) İlk yaşanış. | Onay bekliyor |
 | **K-12** | Hatırlanan ekran | **(a)** Evet; ayarlanabilir. (b) Hayır. | Onay bekliyor |
@@ -133,6 +140,14 @@
 | **R33** | **F3 gerilimi:** `¬c_went`'te "Mert'in penceresi; yarın Eskişehir." ile "Annesi çay koyar. Açık." yan yana | Dokunulmadı; kaynak tutarsızlığı adayı (K-41). 15. belge §5.3. |
 | **R34** | **Mekân yanılgısı:** Ağaçta "Eskişehir" ve "pencere" görüntülerinin iki dal gibi algılanması | C13 karar noktası olarak çizilir (M3); sonlar K-31 eksenleriyle işaretlenir; dal açılmaz (V-36). |
 | **R35** | **Büyüme beklentisinin boşa çıkması** (doğrulanan adaylar birer birer düşüyor) | İlkenin çalışması: Ağaç gerçekten değişen hayatları gösterir (V-22). Sıradaki adım K-42. |
+| **R36** | **BV'nin ritmi değişir:** üç kol artık tek oturuşta değil; her yaşanışta gövde (29–32 ekran) tekrar eder | Gövdede hatırlanan ekran; K3 ve CAT3'ten "buradan yeniden yaşa"; Faz 5 oyun testi. 16. belge Ç-1 |
+| **R37** | Göçte Kavşak sırası kaybolur | Kayıtta zaten yok; `seq` sabit sıra |
+| **R38** | 0.4 günlüklerinin bir kısmı bayraklardan kurulamaz (4 kartta iki taraf aynı) | Günlüksüz yaşanış; hatırla ve baştan yaşa çalışır; silme yok |
+| **R39** | **Bugünkü kayıt bozulursa bütün geçmiş sessizce gider** (atomik olmayan yazım; bozuk JSON boş okunur; yedek yok). 0.5.0'da da var. | Sürüm 2'de atomik yazım, `save.bak`, `save.v1.json`; istenirse önce ayrı küçük düzeltme |
+| **R40** | İç içe oturumda `from_dict()` genel `lived` işaretleri ekliyor | K-49'a göre kapsam; `test_session.gd` |
+| **R41** | Metin değişince (Faz 1b, A20'nin bölünmesi) günlükler geçersizleşir | `content` özeti, yeniden oynatma denetimi, "eski yol"; 1b'yi Faz 2'den önce yapmak (K-45) |
+| **R42** | Ana doküman ile 16 belgenin birbirinden kopması | Ana doküman 0.2 üst şartname; 7. belge karar defteri; çelişkide V kayıtları geçerli (K-44) |
+| **R43** | Android cihaz testi buluttan yapılamaz | APK bulutta; cihaz testi kullanıcıda |
 | **R18** | **Tek ışıklı açılışın "içerik az" izlenimi** | Karanlık çerçeveler görünür kalır: koridor boş değil, henüz yapılmamış. İlk kapının ritüeli bugünkü kadar uzun ve dolu. |
 
 R3 (D ve E'nin kopya riski) D ve E beklemede olduğu için kaldırıldı.
@@ -142,12 +157,14 @@ Her fazın sonunda: test raporu, kısa rapor ve **senin onayın**. Bir faz onayl
 
 | Faz | Kapsam | Çıktı |
 | --- | --- | --- |
-| **0 · Analiz** (bu set, Revizyon 10) | Analiz, mimari, kararlar, ilk kapıya kadar deneyim, Revizyon 4 incelemeleri, Revizyon 5 netleştirmeleri, Revizyon 6 karşılaştırması ve ölçümü, Revizyon 7 hayat yönleri, Revizyon 8 ayrı hayatlar, Revizyon 9 ortak bölüm ve B13 doğrulaması, Revizyon 10 C13 doğrulaması | 15 belge |
+| **0 · Analiz** (bu set, Revizyon 11) | Analiz, mimari, kararlar, ilk kapıya kadar deneyim, Revizyon 4 incelemeleri, Revizyon 5 netleştirmeleri, Revizyon 6 karşılaştırması ve ölçümü, Revizyon 7 hayat yönleri, Revizyon 8 ayrı hayatlar, Revizyon 9 ortak bölüm ve B13 doğrulaması, Revizyon 10 C13 doğrulaması, ana doküman uyum raporu | 16 belge |
 | **1 · Metin önerileri** | Ç2 · Söz kartı; K3a'nın iki koşullu satırı; K4'teki koşullu satır; Ç3 kartı; Derya'nın "Liste" kartı ve işlev satırları (K-26; Rev 6: Zarf önerisi geri çekildi); Ç2'nin sağ tarafında Kaan'ın cevabı; B9'da işi kabul satırı; B18'e ve F4'e Liste'nin koşullu satırları (11. belge §2.3); Bible §7'nin ve Bible'daki Derya bölümünün yeni ifadesi; Bible'ın Derya karar tablosuna Liste. Geri çekilenler: C11d Zarf, C15 ve C16'daki koşul değişikliği, 04 Z6 değişikliği, Nevin için Bible sorusu (11. belge §5). Her yeni karar K-28 ölçütünü (V-23) geçmeli. | Öneri belgesi; 06'ya ve Bible'a **onaydan sonra** |
 | **2 · Ağaç ve yeniden oynama** (0.6) | `tree_manager`, arşiv, karar günlüğü, hayat kayıtları (A·TAKSİ, A·ARABA, B, C; mevcut bayraklardan, K-35) ve ortak bölüm işareti (V-31), ortak bölümün karar noktaları (K-37), baştan, buradan ve hatırla; Kavşak ekranı; 0.4'te kilidin kalkması (K-15); kayıt v2 ve geçiş; hatırlanan ekran; `tree_check.py`; testler | 3 kol, her karar dönülebilir. Koridor bu sürümde bugünkü gibi bütün kapılarıyla açılır. |
 | **3 · İç katman ve Mert'le başlangıç** (0.7) | `game` düğümü, oturum yığını, koridorun iç modu ve (c) kadrajı (K-24, V-14), ses anları, oyun anı çerçeveleri, kapalı oyun anları (K-27; "kapalı an modu": 11. belge §6.2), otel kapısı aralığı; tek ışıklı açılış ve `corridor.revealed` (metinler önce öneri) | Yeni oyun Mert'le başlar; Mert'in oyununa giriş; anlaşılma merdiveni |
 | **4 · Büyüme** (isteğe bağlı) | Sıra (V-30): B13 → C7 ya da C13 → A9; tek seferde tek büyüme; her aday önce doğrulanır (V-32). **B13: farklı rol, büyütülmez (V-34). C13: farklı ara olay ve farklı son; büyütülmemesi önerildi (K-40).** C7 bekliyor (V-35); A9 bekliyor. Sıradaki adım K-42. B·Yalnız (V-29) ve önerilen C·Eskişehir/C·Otel geri çekildi. Ayrıca A · 04:10 ve Derya'nın ağacı. İçerik yazılmadı. 13. belge §2–3; 14. belge §3; 15. belge. | Seçilenler |
 | **Beklemede** | D · MASA ve Ç1; E · YOL ve Ç0 | Yalnızca gerçekten gerektiğinde ve senin kararınla |
+
+- **Ana dokümanla eşleme (16. belge §8, K-45):** Ana dokümanın Faz 0'ı (kod envanteri) ve Faz 1'i (veri modeli) burada 0 ve 1a; bu tablonun "1 · Metin önerileri" 1b olur; ana Faz 2 ve 3 bu tablonun Faz 2'sini, ana Faz 4 bu tablonun Faz 3'ünü karşılar; ana Faz 5 (Son Perşembe ve bütünleşik test) yeni.
 
 - **Tek ışıklı açılış neden Faz 3'te:** Faz 2'de iç katman yok. O sürümde kapılar Mert'in oyunuyla açılsaydı, yeni oyuncu hiçbir 0.4 hayatına ulaşamazdı.
 - **Görsel ve müzik:** Bu aşamada hiçbiri.

@@ -1,4 +1,4 @@
-# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 10)
+# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 11)
 
 *Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, oyun verisi, sahne metni, görsel ve ses değiştirilmedi.*
 
@@ -18,7 +18,9 @@
 | 12 | [REVIZYON_7_HAYAT_YONLERI.md](REVIZYON_7_HAYAT_YONLERI.md) | Ayrı hayat ile aynı hayatın farklı sonunun ölçütü; K-28'in onaylanan biçimi; 9 yön kararının ölçümü ve sınıflaması (yıllar, ilişki, kimlik); 38 yönün kataloğu; ağaçta dallar ve sonlar |
 | 13 | [REVIZYON_8_AYRI_HAYATLAR.md](REVIZYON_8_AYRI_HAYATLAR.md) | A·TAKSİ ile A·ARABA iki ayrı hayat olarak (olay örgüsü, ilişkiler, ihtimaller); B ve C'de A2 kadar güçlü ayrışma arayışı (altı test); C7, A9, B13'ün ayrı hayata dönüşmesi için ne değişmeli; reddedilen yapay dallar; her hayatın kimliği; tekrar oynama ilkesi; yeni mimari ve riskler |
 | 14 | [REVIZYON_9_ORTAK_BOLUM_VE_B13.md](REVIZYON_9_ORTAK_BOLUM_VE_B13.md) | Eşiksiz büyüme sözleşmesi ve hüküm kuralı; A·TAKSİ ile A·ARABA'nın ortak bölümünün ölçümü ve tekrar seçeneklerinin karşılaştırması; B13'ün altı testle doğrulanması (sonuç: farklı rol); sıradaki aday |
-| 15 | [REVIZYON_10_C13_DOGRULAMASI.md](REVIZYON_10_C13_DOGRULAMASI.md) | **Yeni.** C13'ün altı testle doğrulanması (sonuç: farklı ara olay ve farklı son); Eskişehir ile otelde kalmanın değiştirdikleri; C13b açığının nedenselliğe etkisi; A13/A14 ile kopya karşılaştırması; kişi kişi kalıcı sonuçlar; F3 gerilimi; hatırlanan ekranın kuralları |
+| 15 | [REVIZYON_10_C13_DOGRULAMASI.md](REVIZYON_10_C13_DOGRULAMASI.md) | C13'ün altı testle doğrulanması (sonuç: farklı ara olay ve farklı son); Eskişehir ile otelde kalmanın değiştirdikleri; C13b açığının nedenselliğe etkisi; A13/A14 ile kopya karşılaştırması; kişi kişi kalıcı sonuçlar; F3 gerilimi; hatırlanan ekranın kuralları |
+| 16 | [ANA_DOKUMAN_UYUM_RAPORU.md](ANA_DOKUMAN_UYUM_RAPORU.md) | **Yeni.** Ana dokümanın (Sürüm 0.1) kod ve kaynaklarla karşılaştırılması: bölüm bölüm doğrulama, çelişkiler, örtük kararlar, kesin veri modeli (kayıt sürüm 2), sürüm 1'den göç, motor etkisi, faz sırası, test planı, riskler, K-44 … K-50 |
+| — | [ANA_DOKUMAN_0.1_KULLANICI.txt](ANA_DOKUMAN_0.1_KULLANICI.txt) | Ana dokümanın yapıştırıldığı gibi kopyası (Sürüm 0.1) |
 
 **İşaretler:**
 - **[KAYNAK]** mevcut metin ve onaylı belgeler;
@@ -26,6 +28,32 @@
 - **[YORUM]** kaynaktan çıkarım;
 - **[ÖNERİ]** onay bekleyen tasarım;
 - **[TAHMİN]** ölçülmemiş süre ya da olasılık.
+
+## Revizyon 11: ana doküman uyum raporu
+- Ana doküman (Sürüm 0.1) §21.3'e göre kod ve kaynaklarla karşılaştırıldı (16. belge). Kod, JSON, oyun verisi, sahne metni, görsel ve ses değişmedi.
+- **Uyumlu:** ilkeler, altı test, dört hayat, hatırlanan ekran, kapalı an modu, veri kapsamı, oturum yığını, koruma politikası.
+- **Dokuz çelişki:**
+  - yaşanışın sınırı (bugün bir BV oynanışı Kavşak'la üç kolu kapsıyor);
+  - kök metinlerin ve metin fazının eksikliği;
+  - Son Tren'in anlamı;
+  - "mevcut" denen kapı koşulları;
+  - iki A hayatı ve final;
+  - 0.4 hikâyelerinin birbirini okuması;
+  - "buradan yeniden yaşa" ile "seçimler taşınmaz";
+  - kayıt güvenliği ve "Yeniden başla";
+  - verilmiş sayılan 13 karar.
+- **Ölçümler [ÖLÇÜM]:**
+  - Kollar birbirinin bayrağını okumuyor.
+  - Final yalnızca kol önekli 17 bayrak okuyor, bu yüzden anılardan çakışmasız kurulur.
+  - Sürüm 1'deki tamamlanmış BV'nin günlüğü bayraklardan %100 kurulur (2.752 / 2.752).
+  - 0.4'te 4 kartın iki tarafı ayırt edilemiyor.
+  - Gövde 29–32 ekran.
+  - Doğrulayıcıların hepsi geçti.
+- **Öneriler:** K-44 (ana doküman 0.2), K-45 (faz sırası, metinler arşivden önce), K-46 (bir yaşanış = tek kol), K-47 (buradan yeniden yaşa), K-48 (A'nın tek anısı), K-49 (0.4 okumaları yaşanış kapsamlı), K-50 (Yeniden başla ve kayıt güvenliği).
+
+**Değişenler (Revizyon 11):**
+- Yeni belge: 16 ve ana dokümanın kopyası.
+- Güncellendi: belge 7 (K-44 … K-50, R36 … R43, plan eşlemesi).
 
 ## Revizyon 10: senin kararların ve cevaplarım
 - **V-32 … V-35:** K-36, K-37 (ek ilke: hatırlanan ekran kısayol olmaz, kararlar yeniden verilir, tercihler taşınmaz), K-38 ve K-39 onaylandı. **V-36:** Ad ya da mekân farkı ayrı hayat değildir.
