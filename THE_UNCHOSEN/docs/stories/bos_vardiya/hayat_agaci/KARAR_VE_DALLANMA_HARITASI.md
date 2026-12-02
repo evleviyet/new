@@ -202,6 +202,8 @@ Bunlardan oyunu etkileyenler:
 
 ### 3.5 Derya'nın B ve C'si: kendi olaylarıyla ayrışma [ÖNERİ · K-26]
 
+*Revizyon 6: Zarf önerisi geri çekildi; yalnızca Liste (11. belge §2). C16, `d_c_opened` ile kalır. B ile C'nin birbirinde mümkün olmayan sonuçları 11. belge §1'de; kararların ölçülen kalınlığı 11. belge §4'te.*
+
 *Revizyon 5: Bu bölüm iki olayı gösteriyor. Olayların Derya'nın kararlarını, ilişkilerini ve altıncı haftadaki hayatını nasıl ayırdığı, nedensel harita olarak 10. belge §3'te: B iş dünyası, C aile.*
 Ayrıntı: 9. belge §3. Özet:
 

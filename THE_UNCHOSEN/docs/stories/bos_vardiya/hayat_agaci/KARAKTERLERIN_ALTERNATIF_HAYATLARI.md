@@ -90,7 +90,12 @@ Derya her hayatta kendi kararını kendi verir. Önerilen ağaçta bu kararlar i
 **Revizyon 5 · nedensel harita [ÖNERİ · 10. belge §3]:**
 - **B · EKRAN, iş dünyası:** Banu (kural), Nuri (işveren: "Sen titizsin."), Mert (masa, "Durakta."), babası (Mert'in itişiyle, annesinden gizli; pazar telefonları). Nevin sona kadar kapalı. Kararlar: "Baba.", Liste, kadro. Soru: kim olarak çalışacak?
 - **C · EV, aile:** Nevin (zarf; `d_c_home` ise her şeyi bilir), Gülten ("Sen de, kızım."), Nuri (tanık: itirafın nereye gideceği), babası (kendi sesiyle, "Gelen benim."). Kararlar: açılmak, Zarf, "Gelen benim.", kadro. Soru: kime karşı dürüst olacak?
-- Nevin hiçbir yeni dalda konuşmaz; tepki C16'daki mevcut satırla. Bible, Nevin'in Selim'in 22:00'de geldiğini bilip bilmediğini söylemiyor; Faz 1'de sorulacak.
+- Nevin hiçbir yeni dalda konuşmaz; tepki C16'daki mevcut satırla.
+
+**Revizyon 6 [11. belge §1–3, §5]:**
+- Zarf önerisi geri çekildi; C'de "annesine anlatır" halkası kaynakta `d_c_opened` ile zaten var. Yalnızca Liste önerilir.
+- Nevin ve 22:00: Zaman Çizelgesi o geceyi bilenler arasında Nevin'i sayıyor. "Nevin ilk kez öğrenir" yorumu geri çekildi; Bible sorusu yok. Yeni gerçek üretilmez.
+- Karakter başına B ile C'nin karşılaştırması: 11. belge §1.3.
 
 **Risk:** D'de Derya'nın lobiye girmesi, A19-N'deki "İçeri gir, sor" kararına benziyor. Ayrım:
 - A19-N dördüncü haftada, bilinçli bir sorudur.

@@ -56,6 +56,7 @@
   ```
   Kapı yapılmamış durumda çizilir (K-22): ışık, ses ve gölge yok. "Arala" bugünkü girilemez kapı davranışını kullanır: "Kapı bundan fazla açılmıyor." [KAYNAK `corridor.gd`]. "İçeri gir" yoktur. Yeni metin yok. Ağaçta "yazılmamış kapı" işareti bırakır; `corridor.revealed`'e hiçbir şey eklemez.
   **Revizyon 5 (10. belge §4):** A'da kapalı an A20'nin metni ile kararı arasına girer. Bunun için A20 iki düğüme bölünür: `A20` metin düğümü (metin aynen) → kapalı an → `A20c` kart (seçenekler aynen). Metin değişmez; yalnızca veri yapısı (Faz 3). Aralık süresince dış sahnenin ortam sesi kısılır; "Vazgeç" bugünkü `_turn_away`'i çağırır ("Bu ihtimal olduğu yerde kalıyor."). Kapı kendiliğinden kapanmaz.
+  **Revizyon 6 (11. belge §6.2):** "Kapalı an modu" için dokuz sapma: hikâyeden girip aynı yere dönmek; aralık sahnesi yok; beklemede gölge ve ayak sesi yok; boşta gölge ve uzak sesler yok; "Vazgeç"te kamera kapıda kalır (`IDLE_POS`'a gitmez); geri tuşu hikâyeye döndürür; dış koridor kaydına yazılmaz; dış sahnenin ortam sesi sürer ve kısılır, öbür kapılar yapılmamış; A20'nin bölünmesi.
 - **Kimlik notu:** Belgelerdeki Ç0–Ç3 veride `CAT0`–`CAT3` olur. `C1`, `C2` ve `C3` zaten C'nin ekran kimlikleri.
 
 ### 3.2 Ağaç tanımı: `data/trees/bos_vardiya.tree.json`

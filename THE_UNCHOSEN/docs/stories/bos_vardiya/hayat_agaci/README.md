@@ -1,4 +1,4 @@
-# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 5)
+# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 6)
 
 *Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, oyun verisi, sahne metni, görsel ve ses değiştirilmedi.*
 
@@ -10,10 +10,11 @@
 | 4 | [KARAKTERLERIN_ALTERNATIF_HAYATLARI.md](KARAKTERLERIN_ALTERNATIF_HAYATLARI.md) | Karakter başına çekirdek, kollar ve bağımsız hayat |
 | 5 | [OYUN_ICINDE_OYUN.md](OYUN_ICINDE_OYUN.md) | Lobi ile 200 TL, Son Mektup ve Yanlış Kapı: Mert'le başlangıç, açılma koşulları, oyun anı, anlaşılma merdiveni |
 | 6 | [TEKNIK_SISTEM_ONERISI.md](TEKNIK_SISTEM_ONERISI.md) | Veri modeli, karar günlüğü, kayıt v2, açılış koridorunun kapı durumları, ağaç ekranı, doğrulama |
-| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-15), onay bekleyen kararlar, riskler, üretim planı |
+| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-19), onay bekleyen kararlar, riskler, üretim planı |
 | 8 | [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_KAPIYA_KADAR_DENEYIM.md) | Oyunun açılışından ilk oyun-içi kapının açılmasına kadar adım adım deneyim; oyuncunun ne zaman neyi keşfettiği; koridor atmosferinin korunması |
 | 9 | [REVIZYON_4_INCELEMELER.md](REVIZYON_4_INCELEMELER.md) | Kazanın iki kararlı zinciri (dört durum); K-24 için tek kapı, koridor ve melez karşılaştırması; Derya'nın B ve C'sinin kendi olaylarıyla ayrışması; ilk kapı süresi ve kapalı oyun anı |
-| 10 | [REVIZYON_5_NETLESTIRMELER.md](REVIZYON_5_NETLESTIRMELER.md) | **Yeni.** Kaan'ın mesajının dört akışı ekran ekran; K-24 (c)'nin onaylanan deneyimi; Derya'nın B ve C'sinin nedensel haritası (kararlar, ilişkiler, sonraki hayat); kapalı anın hata gibi değil bilinçli bir an gibi hissettirilmesi; temel hedefe göre denetim |
+| 10 | [REVIZYON_5_NETLESTIRMELER.md](REVIZYON_5_NETLESTIRMELER.md) | Kaan'ın mesajının dört akışı ekran ekran; K-24 (c)'nin onaylanan deneyimi; Derya'nın B ve C'sinin nedensel haritası (kararlar, ilişkiler, sonraki hayat); kapalı anın hata gibi değil bilinçli bir an gibi hissettirilmesi; temel hedefe göre denetim |
+| 11 | [REVIZYON_6_KARSILASTIRMA_VE_OLCUM.md](REVIZYON_6_KARSILASTIRMA_VE_OLCUM.md) | **Yeni.** B ile C'nin birbirinde mümkün olmayan sonuçları ve karakter değişimleri; Derya'nın kararlarının ölçülen etkisi; yol ölçümü (yol, görünür, olay, yön); Nevin ve 22:00; kapalı anın koda göre uygulanabilirliği ve bulmaca karşılıkları |
 
 **İşaretler:**
 - **[KAYNAK]** mevcut metin ve onaylı belgeler;
@@ -21,6 +22,29 @@
 - **[YORUM]** kaynaktan çıkarım;
 - **[ÖNERİ]** onay bekleyen tasarım;
 - **[TAHMİN]** ölçülmemiş süre ya da olasılık.
+
+## Revizyon 6: senin kararların ve cevaplarım
+- **V-16 · K-01 onaylandı; K-24 (c) onaylandı.**
+- **V-17 · K-26 kısmen onaylandı.** B ile C'nin karşılaştırması (11. belge §1–3):
+  - Birbirini dışlayan olaylar: B'de 11, C'de 10 [KAYNAK]. B'de Derya bir çalışan olarak, C'de bir kız olarak sınanıyor.
+  - Derya'nın kararlarının etkisi [ÖLÇÜM]: B'de en zayıf ("Baba." kararının sonraki izi tek satır), C'de en güçlü (C7 dört ekranı ve Mert'in ailesini değiştiriyor).
+  - **Önerim değişti:** Yalnızca Liste, sonucu B18'de ve F4'te. Zarf geri çekilir: C'nin "annesine anlatır" halkası kaynakta zaten var.
+- **Yol ölçümü** (11. belge §4) [ÖLÇÜM]: Bugünkü 2.752 yoldan 2.016'sı ekranda ayırt edilebiliyor, 392'si farklı olay ya da sonuç üretiyor, 38'i hayatın yönünü değiştiriyor.
+  - Revizyon 5 (4.160): 616 olay, 38 yön.
+  - Önerim (3.136): 488 olay, 38 yön.
+  - Ağaç sayı göstermez, yönü gösterir (K-09). Yeni kararlara kural (K-28).
+- **V-19 · Nevin ve 22:00** (11. belge §5): Kaynak "Nevin bilmiyor" yorumunu desteklemiyor; Zaman Çizelgesi o geceyi bilenler arasında Nevin'i sayıyor. Revizyon 5'teki yorum ve Bible sorusu geri çekildi.
+- **V-18 · Kapalı an** (11. belge §6): Bugünkü koridor koduyla uygulanabilir, yeni metin, görsel ya da ses yok. Dokuz davranış sapması gerekir. İkisi kritik:
+  - Bugün kapıda beş saniye beklenince ardından ayak sesi geliyor; bu bir bulmaca sinyali olurdu.
+  - "Vazgeç"ten sonra kamera koridorun tamamını açıyor.
+
+  Bulmaca sinyallerinin karşılıkları ve oyun testi eklendi.
+
+**Değişenler (Revizyon 6):**
+- Yeni belge: 11.
+- Bölüm bölüm güncellendi: belge 7 (V-16 … V-19, K-09, K-26, K-27, yeni K-28, yeni R22 ve R23, plan).
+- Düzeltme notu eklendi: belge 10.
+- Not eklendi: belge 2, 3, 4, 6 ve 8.
 
 ## Revizyon 5: senin kararların ve cevaplarım
 - **V-14 · K-24 (c) onaylandı.** İlk oyun-içi kapıdan girilir; hayat bitince oyuncu Mert'in koridoruna döner, sonra eşik ve Mert'in odası (B15). Koridorun ne olduğu söylenmez (10. belge §2).

@@ -1,6 +1,9 @@
 # 10 · Revizyon 5: Kararların Netleştirilmesi
 
-*Revizyon 5. Onay bekliyor.*
+*Revizyon 5. Revizyon 6'da (11. belge) şu kısımlar düzeltildi:*
+- *§3.5'teki "Nevin, Selim'in bir saat sonra geldiğini ilk kez öğrenebilir" yorumu ve "Annesi o bir saati ne yapacak?" sorusu geri çekildi. Kaynak bunu desteklemiyor: Zaman Çizelgesi o geceyi bilenler arasında Nevin'i sayıyor (11. belge §5).*
+- *§3'teki Zarf (C11d, `d_c_home`) önerisi geri çekildi. C'nin "annesine anlatır" halkası kaynakta `d_c_opened` ile zaten var. Önerim yalnızca Liste (11. belge §2). Yol sayıları 11. belge §4'te yeniden ölçüldü.*
+- *§4'ün kapalı an tasarımı kodla karşılaştırıldı; gereken sapmalar ve bulmaca karşılıkları 11. belge §6'da.*
 
 Bu belge senin Revizyon 4 notlarına cevap veriyor:
 - **K-01 (koşullu onay):** Dört durumun her birinde Kaan'ın mesajının gerekçesi, sahne akışıyla (§1).

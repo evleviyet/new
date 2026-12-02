@@ -279,6 +279,10 @@ Bugünkü ritüel, hiçbir değişiklik olmadan **[KAYNAK: `_peek`, `_enter`, `d
 - **Yeni metin, görsel ya da ses yok.** Hepsi bugünkü koridorun durumları.
 - **Oyuncu B'ye yöneltilmez.** Kapalı kapı yalnızca bir eksikliği gösterir: Mert bu kapıyı yazmadı.
 - **Revizyon 5 · hata gibi okunmaması [10. belge §4]:** (1) Anlatı kıskacı: kapalı an, kapının açılmadığını söyleyen iki mevcut satırın arasına girer. (2) Açılıştaki karanlık kapıların öğrenilmiş dili. (3) Kapı her zaman cevap verir: kol, dil, aralık; aralıkta ışık ve ses yok, dış ortam sesi kısılır; hata sesi yok; tek düğme "Vazgeç". (4) "Vazgeç" ile mevcut "Bu ihtimal olduğu yerde kalıyor." ve ağaçta "yazılmamış kapı" işareti.
+- **Revizyon 6 · bulmaca gibi algılanmaması ve uygulanabilirlik [11. belge §6]:**
+  - Kapının ardından hiçbir ses ya da gölge gelmez. Bugünkü koridorda beş saniye bekleyince gelen ayak sesi kapalı modda kapatılır.
+  - Kilit öğesi yok; her deneme aynı; oyun "henüz" demez.
+  - "Vazgeç"ten sonra kamera kapının önünde kalır; koridor görünmez.
 
 | İlk hayat | Olasılık | Mert'in oyununda ilk kapı | İlk açık kapı |
 | --- | --- | --- | --- |
