@@ -1,4 +1,4 @@
-# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 12)
+# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 13)
 
 *Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, oyun verisi, sahne metni, görsel ve ses değiştirilmedi.*
 
@@ -12,7 +12,7 @@
 | 4 | [KARAKTERLERIN_ALTERNATIF_HAYATLARI.md](KARAKTERLERIN_ALTERNATIF_HAYATLARI.md) | Karakter başına çekirdek, kollar ve bağımsız hayat |
 | 5 | [OYUN_ICINDE_OYUN.md](OYUN_ICINDE_OYUN.md) | Lobi ile 200 TL, Son Mektup ve Yanlış Kapı: Mert'le başlangıç, açılma koşulları, oyun anı, anlaşılma merdiveni |
 | 6 | [TEKNIK_SISTEM_ONERISI.md](TEKNIK_SISTEM_ONERISI.md) | Veri modeli, karar günlüğü, kayıt v2, açılış koridorunun kapı durumları, ağaç ekranı, doğrulama |
-| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-36), onay bekleyen kararlar, riskler, üretim planı |
+| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-49), onay bekleyen kararlar, riskler, üretim planı |
 | 8 | [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_KAPIYA_KADAR_DENEYIM.md) | Oyunun açılışından ilk oyun-içi kapının açılmasına kadar adım adım deneyim; oyuncunun ne zaman neyi keşfettiği; koridor atmosferinin korunması |
 | 9 | [REVIZYON_4_INCELEMELER.md](REVIZYON_4_INCELEMELER.md) | Kazanın iki kararlı zinciri (dört durum); K-24 için tek kapı, koridor ve melez karşılaştırması; Derya'nın B ve C'sinin kendi olaylarıyla ayrışması; ilk kapı süresi ve kapalı oyun anı |
 | 10 | [REVIZYON_5_NETLESTIRMELER.md](REVIZYON_5_NETLESTIRMELER.md) | Kaan'ın mesajının dört akışı ekran ekran; K-24 (c)'nin onaylanan deneyimi; Derya'nın B ve C'sinin nedensel haritası (kararlar, ilişkiler, sonraki hayat); kapalı anın hata gibi değil bilinçli bir an gibi hissettirilmesi; temel hedefe göre denetim |
@@ -22,8 +22,9 @@
 | 14 | [REVIZYON_9_ORTAK_BOLUM_VE_B13.md](REVIZYON_9_ORTAK_BOLUM_VE_B13.md) | Eşiksiz büyüme sözleşmesi ve hüküm kuralı; A·TAKSİ ile A·ARABA'nın ortak bölümünün ölçümü ve tekrar seçeneklerinin karşılaştırması; B13'ün altı testle doğrulanması (sonuç: farklı rol); sıradaki aday |
 | 15 | [REVIZYON_10_C13_DOGRULAMASI.md](REVIZYON_10_C13_DOGRULAMASI.md) | C13'ün altı testle doğrulanması (sonuç: farklı ara olay ve farklı son); Eskişehir ile otelde kalmanın değiştirdikleri; C13b açığının nedenselliğe etkisi; A13/A14 ile kopya karşılaştırması; kişi kişi kalıcı sonuçlar; F3 gerilimi; hatırlanan ekranın kuralları |
 | 16 | [ANA_DOKUMAN_UYUM_RAPORU.md](ANA_DOKUMAN_UYUM_RAPORU.md) | Ana dokümanın (Sürüm 0.1) kod ve kaynaklarla karşılaştırılması: bölüm bölüm doğrulama, çelişkiler, örtük kararlar, kesin veri modeli (kayıt sürüm 2), sürüm 1'den göç, motor etkisi, faz sırası, test planı, riskler, K-44 … K-50 |
-| 17 | [FAZ_0_ENVANTER.md](FAZ_0_ENVANTER.md) | **Yeni.** Faz 0: Godot 4.7 testleri ve turlar (hepsi geçti), kod envanteri, veri akışı, sürüm 1 kayıt örnekleri, kayıt güvenliği, çelişen noktalar |
-| 18 | [FAZ_1A_VERI_MODELI.md](FAZ_1A_VERI_MODELI.md) | **Yeni.** Faz 1a: kayıt sürüm 2 şeması, yaşanışın yaşam döngüsü, ağaç tanımı taslağı, ortak bölümün ölçümü, konum kuralı, göç ve sonuçları, 0.4 günlük ölçümü, doğrulama kuralları, örnek kayıtlar, K-51 … K-53 |
+| 17 | [FAZ_0_ENVANTER.md](FAZ_0_ENVANTER.md) | Faz 0: Godot 4.7 testleri ve turlar (hepsi geçti), kod envanteri, veri akışı, sürüm 1 kayıt örnekleri, kayıt güvenliği, çelişen noktalar |
+| 18 | [FAZ_1A_VERI_MODELI.md](FAZ_1A_VERI_MODELI.md) | Faz 1a: kayıt sürüm 2 şeması, yaşanışın yaşam döngüsü, ağaç tanımı taslağı, ortak bölümün ölçümü, konum kuralı, göç ve sonuçları, 0.4 günlük ölçümü, doğrulama kuralları, örnek kayıtlar, K-51 … K-53 |
+| 19 | [FAZ_1B_METIN_ONERILERI.md](FAZ_1B_METIN_ONERILERI.md) | **Yeni.** Faz 1b: kök dallanma (Ç2 · Söz, K1b, K3a, K4, Ç3) ve Liste (B9, B14c–e, B18, F4) metin önerileri; her metin için nedensellik, A/B/C etkisi, oyuncunun bildiği ve bilmediği, karakter tutarlılığı; dört kaza akışının benzetimi; kelime sayımı; uygulama planı; K-54 |
 | — | [ANA_DOKUMAN_0.2.md](ANA_DOKUMAN_0.2.md) | **Yeni. Üst şartname.** Ana dokümanın düzeltilmiş ve onaylı kararlarla güncellenmiş sürümü |
 | — | [ANA_DOKUMAN_0.1_KULLANICI.txt](ANA_DOKUMAN_0.1_KULLANICI.txt) | Ana dokümanın yapıştırıldığı gibi kopyası (Sürüm 0.1) |
 
@@ -33,6 +34,23 @@
 - **[YORUM]** kaynaktan çıkarım;
 - **[ÖNERİ]** onay bekleyen tasarım;
 - **[TAHMİN]** ölçülmemiş süre ya da olasılık.
+
+## Revizyon 13: K-51 … K-53 ve Faz 1b önerileri
+- **Kararlar:**
+  - **V-47 (K-51):** Eski 0.4 yaşanışı "eski yaşanış"; kesin bilinen kısım ve kayıtlı son ekranlar hatırlanır; bilinmeyen karar tahmin edilmez; oyuncuya geçmişin eksik olduğu açıkça bildirilir (UI metni Faz 2'de öneri).
+  - **V-48 (K-52):** Kavşak, Faz 1b metinleri uygulanırken Ç2 ve Ç3 ile aynı kapsamda kalkar; öneri ve uygulama ayrı aşamalar.
+  - **V-49 (K-53):** Ağaç tanımı Faz 2'nin başında ayrı veri dosyası; içerik ve uygulama ayrıca onaya sunulur.
+- **Faz 1b** (19. belge), yalnızca öneri:
+  - Kök dallanma: Ç2 · Söz kartı ve Kaan'ın cevabı, K3a'nın koşullu satırları, K4'teki "Telefon titrer." satırı, Ç3 kartı.
+  - Liste: B9'da bordro ve avans, B14c Liste kartı ve iki sonucu, B18 ve F4 satırları.
+  - Söz, iki durumda da kazanın doğrudan nedeni değil: söz verilen ve verilmeyen gecelerin her biri hem kazaya hem kıl payına çıkıyor; "Geçerim. Gaz verir." titreşimden önce geliyor.
+  - [ÖLÇÜM] Dört akış benzetimde beklenen sonuca çıkıyor; bütün ekranlar 70 kelimenin altında; yeni bayraklar (`k_promised`, `d_b_owned`) ölü değil.
+- **Onay bekleyen:** K-54 (Ö-1 … Ö-7).
+
+**Değişenler (Revizyon 13):**
+- Yeni belge: 19.
+- Güncellendi: belge 7 (V-47 … V-49, K-51 … K-54, plan), 0.2 §19.5, 18. belge (K-51 … K-53 durumları), README.
+- `06_SCENES.md`, JSON, kod, görsel ve ses değişmedi.
 
 ## Revizyon 12: senin kararların, ana doküman 0.2, Faz 0 ve Faz 1a
 - **Kararlar:**

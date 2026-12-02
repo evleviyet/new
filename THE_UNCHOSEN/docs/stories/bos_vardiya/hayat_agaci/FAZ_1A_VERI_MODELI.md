@@ -337,7 +337,7 @@ Kalanlarda aday sayısı çoğunlukla 2, bazen 4. Sıra belirsizliği bağlamı 
 - sonu ve bayrakları kesin bilinir; eşya, MEMORY ve sayım korunur;
 - günlüğün yalnızca ilk bilinmeyen karta kadarki kısmı bilinir.
 
-Bunun oyuncuya nasıl gösterileceği K-51'e bağlı.
+Bunun oyuncuya nasıl gösterileceği K-51'de onaylandı (V-47): "eski yaşanış"; bilinen kısım ve son ekranlar hatırlanır; bilinmeyen karar tahmin edilmez; oyuncuya geçmişin eksik olduğu açıkça bildirilir (UI metni Faz 2'de öneri).
 
 ---
 
@@ -434,9 +434,9 @@ Bunun oyuncuya nasıl gösterileceği K-51'e bağlı.
 
 | # | Karar | Seçenekler (önerim ilk sırada) |
 | --- | --- | --- |
-| **K-51** | Günlüğü eksik eski 0.4 yaşanışı (`legacy`) | **(a)** Ağaçta "eski yaşanış" olarak görünür.<br>• Hatırla, bilinen öneki ilk bilinmeyen karta kadar oynatır, sonra sonun ekranlarını gösterir. Son her zaman aynı [ÖLÇÜM].<br>• Buradan yeniden yaşa, önekteki kararlardan **ve ilk bilinmeyen karttan** açıktır; çünkü o karta kadar yol kesin.<br>• Yeni metin gerekmez.<br>**(b)** Hatırla kapalı; yalnızca "Baştan yaşa".<br>**(c)** Hatırla, iki adaydan birini gösterir. Önermem: oyuncunun yaşamadığı bir geçmişi gösterebilir. |
-| **K-52** | Kavşak'ın kaldırılma adımı | **(a)** Faz 1b'nin JSON uygulamasında (ayrı onayla), CAT2 ve CAT3 ile **aynı değişiklikte**. Kolun sonu (`→ K5~hub`) yaşanışın sonuna, F0 bağımsız girişe döner. `06_SCENES.md` → `bv_build.py`, önce yedek. Tek bir içerik değişikliği, tek bir göç kuralı.<br>**(b)** JSON'a dokunmadan motor Kavşak'ı atlar. Kaynakta ölü bir düğüm bırakır. |
-| **K-53** | Ağaç tanımının veri dosyası olması | **(a)** `data/trees/bos_vardiya.tree.json`, Faz 2'nin başında §4'teki taslaktan, ayrı onayla. `tree_check.py` ile doğrulanır. Hikâye metnine dokunmaz.<br>**(b)** Tanım kodun içinde; veri dosyası yok. |
+| **K-51** *(onaylandı, V-47; ek şart: eksik geçmiş açıkça bildirilir)* | Günlüğü eksik eski 0.4 yaşanışı (`legacy`) | **(a)** Ağaçta "eski yaşanış" olarak görünür.<br>• Hatırla, bilinen öneki ilk bilinmeyen karta kadar oynatır, sonra sonun ekranlarını gösterir. Son her zaman aynı [ÖLÇÜM].<br>• Buradan yeniden yaşa, önekteki kararlardan **ve ilk bilinmeyen karttan** açıktır; çünkü o karta kadar yol kesin.<br>• Yeni metin gerekmez.<br>**(b)** Hatırla kapalı; yalnızca "Baştan yaşa".<br>**(c)** Hatırla, iki adaydan birini gösterir. Önermem: oyuncunun yaşamadığı bir geçmişi gösterebilir. |
+| **K-52** *(onaylandı, V-48)* | Kavşak'ın kaldırılma adımı | **(a)** Faz 1b'nin JSON uygulamasında (ayrı onayla), CAT2 ve CAT3 ile **aynı değişiklikte**. Kolun sonu (`→ K5~hub`) yaşanışın sonuna, F0 bağımsız girişe döner. `06_SCENES.md` → `bv_build.py`, önce yedek. Tek bir içerik değişikliği, tek bir göç kuralı.<br>**(b)** JSON'a dokunmadan motor Kavşak'ı atlar. Kaynakta ölü bir düğüm bırakır. |
+| **K-53** *(onaylandı, V-49)* | Ağaç tanımının veri dosyası olması | **(a)** `data/trees/bos_vardiya.tree.json`, Faz 2'nin başında §4'teki taslaktan, ayrı onayla. `tree_check.py` ile doğrulanır. Hikâye metnine dokunmaz.<br>**(b)** Tanım kodun içinde; veri dosyası yok. |
 
 **Hâlâ açık:** K-04, K-14, K-18, K-20. Faz 1b ve Faz 4'ten önce gerekiyorlar; Faz 2'yi engellemiyorlar.
 

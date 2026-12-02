@@ -1006,9 +1006,9 @@ Mevcut koridorun görsel dili, ışık davranışı, sesleri, yaklaşma ritüeli
 | K-14 | Mert'in oyununa ağaçtan ve açılış koridorundan da girilir mi? |
 | K-18 | İç koridordaki otel kapısı |
 | K-20 | Oyuncunun eşyaları iç koridorda |
-| K-51 | Eksik günlüklü eski yaşanışın hatırlanması (18. belge) |
-| K-52 | Kavşak'ın kaldırılma adımı (18. belge) |
-| K-53 | Ağaç tanımının veri dosyası olarak eklenmesi (18. belge) |
+| K-54 | Faz 1b metin önerileri (19. belge) |
+
+**Bu sürümden sonra onaylananlar (Revizyon 13):** K-51 (V-47), K-52 (V-48), K-53 (V-49). Ayrıntı: 7. belge. K-51'e göre oyuncuya karar geçmişinin eksik olduğu açıkça bildirilir.
 
 ---
 
