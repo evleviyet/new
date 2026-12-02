@@ -1,6 +1,6 @@
 # 20 · Faz 1b Düzeltmeleri: Ö-3 (K4) ve Ö-5 (B9)
 
-*Revizyon 14 · Durum: **öneri, onay bekliyor.***
+*Revizyon 14–15 · Durum: Ö-3′ **onaylandı** (V-51). Ö-5′ onaylanmadı; yerine Ö-5″ önerildi (§4), onay bekliyor.*
 
 Bu belge yalnızca öneridir.
 - `06_SCENES.md`, JSON, kod, oyun verisi, Story Bible, görsel ve ses değişmedi.
@@ -215,3 +215,87 @@ B9'da koşullu satır yok. Önceki ve sonraki ekranlarla uyum:
 
 - İki öneri birbirinden bağımsız. Ayrı ayrı onaylanabilir.
 - Onay metinler içindir. `06_SCENES.md` ve JSON'a uygulamak, K-52'ye göre Kavşak'ın kaldırılmasıyla birlikte, ayrıca onayını bekler (V-46, V-48).
+
+---
+
+## 4. Ö-5″ · B9: Derya listeyi nasıl görüyor? (Revizyon 15)
+
+*Durum: **öneri, onay bekliyor.** Ö-3′ onaylandı (V-51). Ö-5′ onaylanmadı; Ö-5″ onun yerine önerilir.*
+
+### 4.1 Çözülen boşluk
+
+Ö-5′, ekibin otogar şubesinin müşterilerini aradığını söylüyordu. Ama bu, otelin **maaş listesinin** neden Derya'nın ekibine geldiğini açıklamıyordu. Onaylı B14c'de liste şubeye gelir ve Banu Hanım onu Derya'nın masasına bırakır (Ö-6).
+
+**Gerekçe: tahsilat ekibi maaş listeleriyle çalışır** [YORUM, kaynağa dayalı]:
+- Ekip, otogar şubesinin müşterilerini arar: esnaf, şoförler, otel çalışanları [KAYNAK A7, Bible].
+- Otel Lale'nin maaşları bu şubeden yatar [KAYNAK Bible: Derya ve Otel Lale].
+- Ekibin kayıtları borçlunun işyerini zaten gösteriyor: "*AYDIN, MERT. … İşyeri: Lale Turizm.*" [KAYNAK A10]. Yani ekip, şubeden maaş ödeyen kurumların bilgisiyle çalışıyor.
+- Tahsilatçı, maaşı yatan borçluyu maaş günü arar: ödeme gücünün olduğu gün. Bunun için şubeye gelen maaş listelerine bakar. Bu bir iş rutini; yeni bir olay ya da kişi değil.
+- Banu Hanım ekibin amiri [KAYNAK A9a]. Listeyi ekibe dağıtan o. B14c'deki hareketi ("listeyi onun masasına bırakır") bu rutinin sıradan bir parçası olur.
+
+### 4.2 Tam metin
+
+**[B9] METİN · Görüşme** ✎
+> — Gündüz ne iş yapıyorsun?
+> — Bankada. Tahsilat.
+> — Gündüz çalışan gece duramaz.
+> — Üç ay durur. Borcum var.
+> Nuri Bey kimliğine uzun bakar.
+> — Kılıç.
+> — Yaygın soyadı.
+> — Öyle. Perşembe istemezsin herhalde.
+> — Perşembe olur.
+> **— Bir aylık avans verebilir misiniz?**
+> **— Veririm. Bordroya yazıyorum; maaşlar Yıldız Bank otogar şubesinden.**
+> **Derya'nın ekibi o şubenin borçlularını maaş listelerine bakarak, maaş günü arar.**
+> **— Olur.**
+> **Taksitler doksan gün dolmadan kapanacak; eve ihtarname gelmeyecek, annesi öğrenmeyecek.**
+> Bankaya söylemeyecek. İkinci iş yasak.
+
+**Ö-5′'e göre tek fark:** "Derya'nın ekibi o şubenin müşterilerini arıyor; otel çalışanlarını da." satırının yerine "Derya'nın ekibi o şubenin borçlularını maaş listelerine bakarak, maaş günü arar." gelir. Avans isteği, Nuri'nin kabulü, "— Olur." ve annesiyle ilgili satır aynen kalır.
+
+**Kelime sayısı** [ÖLÇÜM]: 69. Sınır 70. B9'da koşullu satır yok; her akışta aynı.
+
+### 4.3 Nedensellik
+
+| Halka | Ekran | Ne olur |
+| --- | --- | --- |
+| 1 | B8 [KAYNAK] | Üç taksiti gecikmiş kredi; kapıdaki ilan (`k_texted`) ya da tezgâhtaki ilan (¬`k_texted`). |
+| 2 | B9: avans | Derya avans ister; Nuri verir ve onu bordroya yazar. |
+| 3 | B9: banka | Bordrolu maaş, Yıldız Bank otogar şubesinden yatar (Nuri). |
+| 4 | B9: rutin | Derya'nın ekibi o şubenin borçlularını, maaş listelerine bakarak, maaş günü arar (anlatıcı). |
+| 5 | B9: karar | Derya kabul eder: "— Olur." |
+| 6 | B9: sonuç | Avans taksitleri 90 gün dolmadan kapatır. Eve ihtarname gelmez; annesi öğrenmez. A'daki "kendi dosyası" (A8–A9) B'de hiç açılmaz [YORUM]. |
+| 7 | B14c (onaylı Ö-6) | Dördüncü hafta, ay sonu maaşı: Otel Lale'nin maaş listesi şubeye, oradan ekibe gelir. Banu Hanım listeyi dağıtırken satırı görür ve Derya'nın masasına bırakır. |
+
+**Neden Derya "Olur." der?** [YORUM] Rutin borçlular içindir. Avans taksitleri kapatınca Derya borçlu olmaktan çıkar; kendi adını aranacaklar arasında beklemez. Ama maaş listesinde borçlular değil, bütün çalışanlar yazar. Ekran bunu söylemez. Derya'nın bu ayrımı görmezden gelmesi, onun "Hallettim" diyen tarafıyla tutarlı.
+
+### 4.4 Liste'yi önceden ele vermiyor
+
+- B9 genel bir iş rutinini anlatır. Otel Lale'nin listesinden, Derya'nın adından ya da Banu'dan söz etmez.
+- Rutin borçlularla ilgilidir. Avansla borcu kapanan Derya'yı ilgilendirmiyormuş gibi okunur. Bu yüzden ilk okumada bir tehlike işareti değildir.
+- [YORUM] Oyuncu B14c'de listeyi gördüğünde bağı B9'dan kurabilir. Liste bir rastlantı gibi değil, Derya'nın her gün içinde çalıştığı bir rutinin sonucu gibi okunur.
+
+### 4.5 Annesi hâlâ bilmiyor
+
+- "Eve ihtarname gelmeyecek, annesi öğrenmeyecek." Annesi ne gecikmeyi ne gece işini öğrenir.
+- Onaylı B14d (Ö-6): "Annesine de böyle diyor." B18a [KAYNAK]: annesi gece işini yalnızca `d_stayed` ise ve yalnızca "Bir otelde çalışıyorum" olarak öğrenir; "Hangi otel?" açık kalır.
+- Yeni bir Nevin sözü ya da eylemi yok (V-19).
+
+### 4.6 Tutarlılık
+
+- **Yeni karakter yok, yeni olay yok.** Banka, şube, ekip, amir ve işyeri kaydı kaynakta var (A7, A9a, A10, Bible). Yeni olan yalnızca tahsilat işinin bir ayrıntısı: maaş günü araması ve maaş listesi [YORUM].
+- **Derya** [KAYNAK Bible]: Tahsilatta çalıştığı için rutini bilir. "Olur." kısa ve kararlı; aynı ekrandaki "Perşembe olur." ile aynı ses.
+- **Nuri** [KAYNAK B9, A4, C16]: Az konuşur; avansı sorgusuz verir; maaşın nereden yattığını bir işverenin sıradan bilgisi olarak söyler.
+- **A ile çelişmez:** A10'daki işyeri kaydı ve A8'deki kendi dosyası aynı tahsilat sisteminin parçaları.
+- **Onaylı metinler değişmez:** B14c "Otel Lale'nin maaş listesi şubeye gelir." ve "Banu Hanım listeyi onun masasına bırakır." B9'daki rutinle örtüşür; düzeltme gerekmez.
+
+**Bayrak bileşimleri** [ÖLÇÜM]: B9 koşulsuz. Önceki B8'in iki hâli (`k_texted` / ¬) ve sonraki Liste bileşimlerinin dördü (`d_b_owned` × `d_stayed`) §2.7'deki gibi tutarlı; `d_b_named` B9'u etkilemez. B9 yalnızca B kolunda; C3c değişmez.
+
+### 4.7 Onayına sunulan
+
+| # | Öneri | Seçenekler |
+| --- | --- | --- |
+| **Ö-5″** | B9'un §4.2'deki metni | (a) Onay. (b) Değişiklikle. |
+
+Onay metin içindir. `06_SCENES.md` ve JSON'a uygulamak ayrıca onayını bekler (V-46, V-48).

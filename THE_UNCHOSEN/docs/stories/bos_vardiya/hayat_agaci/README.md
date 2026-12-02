@@ -1,4 +1,4 @@
-# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 14)
+# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 15)
 
 *Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, oyun verisi, sahne metni, görsel ve ses değiştirilmedi.*
 
@@ -12,7 +12,7 @@
 | 4 | [KARAKTERLERIN_ALTERNATIF_HAYATLARI.md](KARAKTERLERIN_ALTERNATIF_HAYATLARI.md) | Karakter başına çekirdek, kollar ve bağımsız hayat |
 | 5 | [OYUN_ICINDE_OYUN.md](OYUN_ICINDE_OYUN.md) | Lobi ile 200 TL, Son Mektup ve Yanlış Kapı: Mert'le başlangıç, açılma koşulları, oyun anı, anlaşılma merdiveni |
 | 6 | [TEKNIK_SISTEM_ONERISI.md](TEKNIK_SISTEM_ONERISI.md) | Veri modeli, karar günlüğü, kayıt v2, açılış koridorunun kapı durumları, ağaç ekranı, doğrulama |
-| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-50), onay bekleyen kararlar, riskler, üretim planı |
+| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-51), onay bekleyen kararlar, riskler, üretim planı |
 | 8 | [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_KAPIYA_KADAR_DENEYIM.md) | Oyunun açılışından ilk oyun-içi kapının açılmasına kadar adım adım deneyim; oyuncunun ne zaman neyi keşfettiği; koridor atmosferinin korunması |
 | 9 | [REVIZYON_4_INCELEMELER.md](REVIZYON_4_INCELEMELER.md) | Kazanın iki kararlı zinciri (dört durum); K-24 için tek kapı, koridor ve melez karşılaştırması; Derya'nın B ve C'sinin kendi olaylarıyla ayrışması; ilk kapı süresi ve kapalı oyun anı |
 | 10 | [REVIZYON_5_NETLESTIRMELER.md](REVIZYON_5_NETLESTIRMELER.md) | Kaan'ın mesajının dört akışı ekran ekran; K-24 (c)'nin onaylanan deneyimi; Derya'nın B ve C'sinin nedensel haritası (kararlar, ilişkiler, sonraki hayat); kapalı anın hata gibi değil bilinçli bir an gibi hissettirilmesi; temel hedefe göre denetim |
@@ -35,6 +35,13 @@
 - **[YORUM]** kaynaktan çıkarım;
 - **[ÖNERİ]** onay bekleyen tasarım;
 - **[TAHMİN]** ölçülmemiş süre ya da olasılık.
+
+## Revizyon 15: Ö-3′ onaylandı, Ö-5″ önerisi
+- **V-51:** Ö-3′ onaylandı. K3'ün sol etiketi "Telefon, kask, anahtar, kapı"; K4 değişmez. Ö-5′ onaylanmadı.
+- **Ö-5″ (20. belge §4):** Derya'nın listeyi görmesinin gerekçesi tahsilat işinin kendisi: ekip, şubenin borçlularını maaş listelerine bakarak maaş günü arar. Dayanak: A7 (ekibin portföyü), A9a (Banu amir), A10 (kayıtta "İşyeri: Lale Turizm"), Bible (Otel Lale maaşları o şubeden). Yeni karakter ya da olay yok; Liste önceden ele verilmez; annesi bilmez. B9: 69 kelime.
+- **Onay bekleyen:** Ö-5″.
+
+**Değişenler (Revizyon 15):** 20. belgeye §4; belge 7 (V-51, K-54), 0.2 §19.5, README. Kaynak metin, JSON, kod, Story Bible, görsel ve ses değişmedi.
 
 ## Revizyon 14: Faz 1b onayları ve Ö-3, Ö-5 düzeltmeleri
 - **V-50:** Ö-1, Ö-2, Ö-4 ((a) etiketleri), Ö-6 ve Ö-7 onaylandı. Bunlara yeni değişiklik önerilmez.

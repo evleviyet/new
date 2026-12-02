@@ -1006,7 +1006,7 @@ Mevcut koridorun görsel dili, ışık davranışı, sesleri, yaklaşma ritüeli
 | K-14 | Mert'in oyununa ağaçtan ve açılış koridorundan da girilir mi? |
 | K-18 | İç koridordaki otel kapısı |
 | K-20 | Oyuncunun eşyaları iç koridorda |
-| K-54 | Faz 1b metin önerileri (19. belge). Ö-1, Ö-2, Ö-4, Ö-6, Ö-7 onaylandı (V-50); Ö-3 ve Ö-5 düzeltmeleri 20. belgede. |
+| K-54 | Faz 1b metin önerileri (19. belge). Ö-1, Ö-2, Ö-4, Ö-6, Ö-7 onaylandı (V-50); Ö-3′ onaylandı (V-51); Ö-5″ 20. belge §4'te onay bekliyor. |
 
 **Bu sürümden sonra onaylananlar (Revizyon 13):** K-51 (V-47), K-52 (V-48), K-53 (V-49). Ayrıntı: 7. belge. K-51'e göre oyuncuya karar geçmişinin eksik olduğu açıkça bildirilir.
 
