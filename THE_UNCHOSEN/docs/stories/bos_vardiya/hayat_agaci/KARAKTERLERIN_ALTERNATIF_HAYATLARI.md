@@ -9,6 +9,8 @@
 
 *Revizyon 2: Son bölüm (§10) eklendi. Mert'in hayatındaki kişiler, onun oyunundaki (THE UNCHOSEN) hikâyelere nasıl malzeme olur?*
 
+*Revizyon 3: **D · MASA beklemede** (senin kararın). Tablolardaki "D [ÖNERİ]" satırları silinmedi; yalnızca ileride gerekirse diye not olarak duruyor ve şu an hiçbir akışta yok. Kaan'ın bölümüne Ç2 · Söz eklendi.*
+
 ## 0. Genel kural [ÖNERİ]
 
 1. **Çekirdek sabit:** Hikâye başlamadan önce olan her şey (03 §0) her hayatta aynıdır.
@@ -41,10 +43,11 @@
 | C | Yatak, boş ses. Annesi gelir. 04:05'te mutfak. İtiraf eder ya da etmez. Otogar. | Oyun yok. Gerçek paylaşılır ya da saklanır. |
 | D [ÖNERİ] | Hayalini işin içine taşır. Kaza yok, şok yok. Masada kendisi; döner kapıdan giren başkası. | Oyun yavaşça büyür. Değişimi dikkat getirir. |
 
-**Ağaçtaki yay [YORUM]:** Ç1, Ç2 ve Ç3, Mert'in üç kusur ya da arzusuna denk geliyor:
-- **Ç1:** hayali nerede taşıdığı;
-- **Ç2:** bitirme isteği;
+**Ağaçtaki yay [YORUM]:** Ç2 ve Ç3, Mert'in iki kusur ya da arzusuna denk geliyor:
+- **Ç2 · Söz:** üç yıldır cevap yazmayan birinin (P2) ilk kez söz vermesi;
 - **Ç3:** yalnızlık mı, ev mi.
+
+(Revizyon 2'deki Ç1, "hayali nerede taşıdığı", D ile birlikte beklemede.)
 
 Dal çatalları, kusurunun sınandığı yerler:
 - borcu paylaşmak (B16);
@@ -142,9 +145,14 @@ Derya her hayatta kendi kararını kendi verir. Önerilen ağaçta bu kararlar i
 | A | Ameliyat haberini getirir. Berlin. Dosya gönderilmezse Bora'yla başvurur. |
 | B | Gece çizimleri. Gelir, kanepede uyur. Borcu paylaşmayı önerir (B16). |
 | C | İstanbul'dan gelir. "Abi yazdın mı?" Bora'yla başvurur: "Senin üç satırını da koydum." |
+
+**Ç2 · Söz'deki yeri [ÖNERİ]:** Kaan, zincirin tek insan halkasıdır.
+- Söz verildiyse o gece bekler ve 23:39'da yazar: "Abi yazdın mı?" [KAYNAK: mesaj C2'de].
+- Söz verilmediyse o gece yazmaz; "Üç yıldır koyacaksın." demiştir.
+- [YORUM] Kaan'ın mesajı kazanın nedeni değildir; sözü ciddiye alan bir arkadaşın sorusudur. Hiçbir hayatta Kaan bunu bilmez, kimse ona söylemez.
 | D [ÖNERİ] | Mert masada yazar, Kaan uzaktan çizer. B'nin ortaklığının kazasız, yavaş hali. Berlin teklifi D'de de gelir. |
 
-**Bora** her hayatta sahne dışı kalıyor. Önerim: öyle kalsın. Faz 5'te büyürse "B · Ekip" dalında görünebilir (3. belge §7).
+**Bora** her hayatta sahne dışı kalıyor. Önerim: öyle kalsın. Faz 4'te büyürse "B · Ekip" dalında görünebilir (3. belge §7).
 
 ## 7. Sahne dışındakiler
 
@@ -171,7 +179,7 @@ Her sütun farklı. D, A'ya en yakın sütun: kaza yok, Derya bankada. Fark üç
 - Derya ilk gece lobiye giriyor;
 - Gülten hiçbir şey bilmiyor.
 
-## 9. Başka karakterlerin ağaçları [ÖNERİ · Faz 5 · isteğe bağlı]
+## 9. Başka karakterlerin ağaçları [ÖNERİ · Faz 4 · isteğe bağlı]
 Bu ağaç Mert'in. Ama kaynakta Derya'nın kararları da hayatını değiştiriyor: A19-*, B14, B18, C15, C16.
 
 İleride, aynı içerik üstünde **Derya'nın ağacı** kurulabilir:

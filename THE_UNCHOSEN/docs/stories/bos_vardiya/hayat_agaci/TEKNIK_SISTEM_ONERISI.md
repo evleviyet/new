@@ -1,6 +1,6 @@
 # 6 · Teknik Sistem Önerisi
 
-*Revizyon 2: yeniden oynanabilir hayatlar, iç katman (Mert'in oyunu = THE UNCHOSEN).*
+*Revizyon 3: yeniden oynanabilir hayatlar; iç katman (Mert'in oyunu = THE UNCHOSEN); oyuncu Mert'le başlar ve açılış koridoru Mert'in oyunuyla büyür; Ç2 · Söz.*
 
 *Bu belge kod değildir. Bu aşamada hiçbir Godot dosyası, veri dosyası ya da araç değiştirilmedi. Örnek JSON'lar biçim önerisidir.*
 
@@ -12,7 +12,7 @@
 | `StoryManager` | Bir hikâyeyi baştan sona yürütür. Bayraklar tek sözlükte. `<hayat>:<bayrak>` ve `@dünya_gerçeği` okuması var. | Bir karardan başlayamaz. İç içe iki hikâyeyi tutamaz. |
 | `SaveManager` | Tek yuva: `user://save.json`, sürüm 1, `{game, story}`. Her karardan sonra kayıt. | Arşiv yok; iç içe oturum yok. |
 | BV verisi | 215 düğüm. K5 bir `hub`. A, B ve C bayrakları öneklerle ayrılmış; `d_b_stayed` / `d_c_stayed` yeniden adlandırması. | Hub kök çatalının yerini tutamaz. |
-| Koridor | 0.4 kapıları; MEMORY; `_finale()` Son Tren | "Mert'in yaptığı kadarı" modu yok. |
+| Koridor | 0.4 kapıları; MEMORY; `_finale()` Son Tren. Açılışta bütün kapılar sırayla yanar (`_start_menu`, `_walk_in`). `_after` metinleri herhangi bir hayat yaşanınca değişir. | "Mert'in yaptığı kadarı" modu yok. Kapının varlığı kayda bağlı değil. |
 
 ## 2. Gereksinimler
 1. Her yaşanışı kalıcı arşivlemek. Hiçbir şeyi silmemek.
@@ -25,6 +25,7 @@
 8. Final triptiği için kol başına bir "anı".
 9. 0.4 metinlerinin ve çıktılarının bayt bayt aynı kalması; eski kayıtların taşınması.
 10. 2.752 yol (bugün) ve sonrası için okunur bir ağaç.
+11. Açılış koridorunda bir kapının ışığını, oyuncunun o kapıyı Mert'in oyununda yaşamış olmasına bağlamak; görüntüyü değiştirmeden.
 
 ---
 
@@ -32,16 +33,16 @@
 
 ### 3.1 İçerik değişmez, üstüne tanım gelir
 - **İçerik grafiği** (`bos_vardiya.json`) olduğu gibi kalır. Değişen düğümler:
-  - Ç2 ve Ç3 kartları (sonra Ç1, Ç0);
-  - K4'ün `next`'i; B1'in ortaklaşması; K5'in akıştan çıkması;
+  - Ç2 · Söz kartı (K1'in içinde) ve Ç3 kartı;
+  - K4'e `k_promised` koşullu satır ("Telefon titrer.", kaynakta var); K4'ün `next`'i bayrağa göre A0 ya da B1; B1'in ortaklaşması; K5'in akıştan çıkması;
   - üç oyun anı düğümü;
-  - B5, B11 ve B12'ye ses notu.
+  - B3, B5, B11 ve B12'ye ses notu.
 - Kartlara bir alan eklenir: `"fork": "CAT2"`. Kartın düzeyi ağaç tanımından gelir. Eski kod bu alanı görmezden gelir.
 - **Yeni düğüm türü `game`** (oyun anı):
   ```json
   {"type": "game", "door": "200_tl", "text": "...", "next": "B17"}
   ```
-  "Gir" iç koridoru açar; "Sonra" `next`'e geçer.
+  Oyun anı koridorun ritüeliyle açılır (ses → "Arala" → "İçeri gir"). "Geri dön" `next`'e geçer; oyun anı ağaçta bekler. `text` Mert'in odasındaki tek çerçeve satırıdır.
 - **Kimlik notu:** Belgelerdeki Ç0–Ç3 veride `CAT0`–`CAT3` olur. `C1`, `C2` ve `C3` zaten C'nin ekran kimlikleri.
 
 ### 3.2 Ağaç tanımı: `data/trees/bos_vardiya.tree.json`
@@ -50,7 +51,7 @@
   "id": "bos_vardiya",
   "story": "res://data/stories/bos_vardiya.json",
   "forks": {
-    "CAT2": {"tier": "root", "label": "Yarım satır"},
+    "CAT2": {"tier": "root", "label": "Söz"},
     "CAT3": {"tier": "root", "label": "Altı hafta"},
     "A2": {"tier": "branch"}, "A13": {"tier": "branch"},
     "B16": {"tier": "branch"}, "B17": {"tier": "branch"},
@@ -58,16 +59,17 @@
   },
   "default_tier": "twig",
   "branches": {
-    "A": {"title": "FREN",  "via": {"CAT2": "right"}},
-    "B": {"title": "EKRAN", "via": {"CAT2": "left", "CAT3": "left"}},
-    "C": {"title": "EV",    "via": {"CAT2": "left", "CAT3": "right"}}
+    "A": {"title": "FREN",  "via": {"CAT2": "left"}},
+    "B": {"title": "EKRAN", "via": {"CAT2": "right", "CAT3": "left"}},
+    "C": {"title": "EV",    "via": {"CAT2": "right", "CAT3": "right"}}
   },
   "finale": {"node": "F0", "requires": ["A", "B", "C"], "memory": "latest"},
   "inner": {
     "exists_in": ["B"],
     "doors": {
-      "yanlis_kapi":    {"ses": {"reached": "B5"},  "built": {"reached": "B13"}},
-      "200_tl":         {"ses": {"reached": "B11"}, "built": {"reached": "B16"}},
+      "corridor_tone":  {"ses": {"reached": "B3"}},
+      "yanlis_kapi":    {"ses": {"reached": "B5"},  "built": {"reached": "B13"}, "frame": "door"},
+      "200_tl":         {"ses": {"reached": "B11"}, "built": {"reached": "B16"}, "frame": "corridor"},
       "son_mektup":     {"ses": {"reached": "B12"}, "built": {"any": [{"flag": "b_used"}, {"flag": "b_heard"}]}},
       "son_tren":       {"present": {"flag": "b_used"}},
       "bekleme_salonu": {"present": true},
@@ -81,7 +83,8 @@
   }
 }
 ```
-- `left` / `right` değerleri yer tutucudur.
+- `left` / `right`: Ç2'de bayrak yazan taraf sağdır (`k_promised`), BV kartlarının kuralı gibi. Ç3'ün tarafları Faz 1'de kesinleşir.
+- `frame`: oyun anının kadrajı. `door` yalnızca kapının önü (`view_approach`), `corridor` koridorun ortası (K-24). Varsayılan `corridor`; yalnızca bir yaşanıştaki ilk oyun anı `door`.
 - **Kural:** `inner` içindeki bütün koşullar **yalnızca o yaşanışın** bayraklarını ve ziyaret ettiği düğümleri okur. Ağaç geneli sorgu yoktur. Doğrulayıcı bunu denetler.
 
 ### 3.3 Arşiv: yol ağacı
@@ -91,7 +94,7 @@ Her hikâye için (bos_vardiya, 200_tl, son_mektup, yanlis_kapi) ayrı bir **yol
 "archive": {
   "bos_vardiya": {
     "runs": [
-      {"id": 7, "log": [["P3","right"],["P7","left"],["CAT2","left"],["K3","left"],["CAT3","left"],["B6","right"]],
+      {"id": 7, "log": [["P3","right"],["P7","left"],["CAT2","right"],["K3","left"],["CAT3","left"],["B6","right"]],
        "end": "B18a", "branch": "B", "seq": 3,
        "cache": {"flags": {"b_heard": true}, "inner": {"yanlis_kapi": "built", "200_tl": "built", "son_mektup": "built"}}}
     ],
@@ -118,7 +121,7 @@ Her hikâye için (bos_vardiya, 200_tl, son_mektup, yanlis_kapi) ayrı bir **yol
   {"story": "200_tl", "run_draft": {"log": []}, "node": "..."}
 ]
 ```
-- **"Gir":** Dış oturum beklemeye alınır. İç koridor, o taslak yaşanışın `inner` durumuyla açılır.
+- **Oyun anı açılınca:** Dış oturum beklemeye alınır. İç koridor, o taslak yaşanışın `inner` durumuyla açılır.
 - **Bir 0.4 kapısına girilince:** O hikâyenin oturumu yığına eklenir.
 - **0.4 hayatı bitince:**
   1. Arşive yazılır.
@@ -141,7 +144,7 @@ Her hikâye için (bos_vardiya, 200_tl, son_mektup, yanlis_kapi) ayrı bir **yol
 | Yaşanış içi ziyaret | `reached`: "bu yaşanışta şu düğüm görüldü". İç kapıların ses ve yapılma koşulları için. |
 | Anı kapsamı | Final, her kolun anı yaşanışının bayraklarıyla değerlendirilir. `B:d_stayed` gösterimi doğrudan çalışır. Yeniden adlandırma geriye uyum için kalabilir. |
 | 0.4 anısı | `life_flags[hayat]` = o hayatın anı yaşanışının bayrakları. Zincir A–E koşulları değişmeden bunu okur. `<hayat>:lived` = en az bir kez tamamlandı. |
-| Ön ek | `d_` = Derya (kaynak). D hayatı `m_` (masa), E hayatı `e_` kullanır. |
+| Ön ek | `d_` = Derya (kaynak). `k_promised` K'nin öneki (`k_texted` gibi). D ve E beklemede; ayrılmış önekleri `m_`, `e_`. |
 
 **0.4 nedenselliği ve yeniden oynama:**
 - 0.4'ün kuralı korunur: "Yaşanmamış bir hayatın olayı oyuncunun geçmişine eklenmez." Bir hayat en az bir kez yaşanmadıkça onu okuyan bütün koşullar yanlıştır.
@@ -157,7 +160,8 @@ Her hikâye için (bos_vardiya, 200_tl, son_mektup, yanlis_kapi) ayrı bir **yol
 | Yeni: `tree_manager.gd` (autoload) | Ağaç tanımı, arşiv, anılar, yaşanış başına iç durum hesabı, oturum yığını |
 | `game_manager.gd` | **Kilit kalkar:** tamamlanmış kapıya yeniden girilebilir. `completed` ve eşya ilk yaşanışta kazanılır, geri alınmaz. `life_flags` anıdan gelir. 0.4'ün yaşanma sırası ilk tamamlanmalara göre tutulur. |
 | `save_manager.gd` | Sürüm 2: arşiv, oturum yığını, anılar. Sürüm 1'den geçiş (§8). |
-| `corridor.gd` | **İç mod:** kapıların varlığı ve ışığı verilen iç durumdan; çıkış Mert'in ekranına. Oyuncunun koridoru bugünkü gibi. MEMORY ve `_finale` aynen; iç modda Son Tren yalnızca `present` ise. |
+| `corridor.gd` | **Açılış modu:** Işık sırası ve yürüyüş yalnızca açılmış kapıları yakar (§5.1). Açılmamış kapı: ışık 0, ses ve gölge yok, yaklaşılır, yalnızca "Geri dön". **İç mod:** Kapıların varlığı ve ışığı verilen iç durumdan. Kadraj `door` ya da `corridor`. Çıkış eşikten Mert'in ekranına. MEMORY aynen. `_finale` iç modda yalnızca Son Tren `present` ise, açılış modunda yalnızca Son Tren açılmışsa. |
+| `door.gd` | `_after` metinleri yalnızca 0.4 hayatları yaşandıysa (`any_story_completed` BV'yi saymaz). Yeni bir "açılmamış" durumu: bugünkü `light_level = 0`, artı gölgesiz ve sessiz. |
 | Yeni: `tree_scene` (Kavşak) | Ağaç ekranı (§6) |
 | `story_scene.gd` | Hatırlanan ekran hızlı geçişi. Ses anı. `game` düğümünün iki düğmesi. |
 | `bv_build.py` / `bv_check.py` | Yeni düğümler, `fork` alanları, akış değişiklikleri. Sadakat denetimi yaşanış başına. |
@@ -166,6 +170,24 @@ Her hikâye için (bos_vardiya, 200_tl, son_mektup, yanlis_kapi) ayrı bir **yol
 - 0.4 metinleri, JSON'ları, `world.json`, `doors.json`, `validate_story.py` ve `narrative_check.py` çıktıları.
 - **Değişen tek 0.4 beklentisi:** `test_logic.gd` içindeki "yaşanmış kapıya yeniden girilemez" kontrolü, "yeniden girilir; eşya ve sayım korunur" olur. K-15 onaylanırsa.
 
+### 5.1 Açılış koridoru: hangi kapı yanar? [ÖNERİ · K-21, K-23, K-25]
+Kayda tek bir alan eklenir:
+```json
+"corridor": {"revealed": ["bos_vardiya"]}
+```
+| Olay | `revealed`'e eklenen |
+| --- | --- |
+| Yeni oyun | Yalnızca `bos_vardiya` |
+| Bir 0.4 hayatı, bir iç koridordan girilip **tamamlanınca** | O kapı |
+| Bekleme Salonu bir iç koridorda **görülünce** | `bekleme_salonu` |
+| Son Tren bir iç koridorda **görülünce** | `son_tren` (açılması ayrıca bugünkü koşula bağlı) |
+| 0.5'ten geçiş | Bütün kapılar (koridor olduğu gibi kalır) |
+
+- `revealed` yalnızca büyür. Hiçbir yaşanış onu küçültmez.
+- Hayat başına iç durum (`inner`) bundan bağımsızdır; yalnızca o yaşanıştan hesaplanır (§3.2).
+- Görüntü: açılmamış kapı bugünkü çizimin `light_level = 0` halidir. Yeni çizim yok.
+- **Yayın sırası:** `revealed` yalnızca iç katmanla birlikte (Faz 3) devreye girer. Faz 2 sürümünde koridor bugünkü gibi bütün kapılarıyla açılır. Yoksa yeni oyuncu hiçbir 0.4 kapısına ulaşamaz.
+
 ## 6. Ağaç ekranı (Kavşak)
 - **Biçim:** Dikey, mobil öncelikli (720×1280). Gövde altta, kollar yukarıda; kaydırılabilir. Açılışta K5'in metni aynen.
 - **Kalınlık:** Kök çatalları kalın, dal çatalları orta, ince dallar ince. İnce dallar yalnızca yaşanmış ya da yaşanmış bir yola bitişik ise görünür.
@@ -173,7 +195,7 @@ Her hikâye için (bos_vardiya, 200_tl, son_mektup, yanlis_kapi) ayrı bir **yol
   - **Yaşanmış:** "Hatırla", "Buradan yeniden yaşa", "Anı yap" (kolun ucunda).
   - **Görülmüş ama yaşanmamış taraf:** "Buradan yaşa", basılı tutarak (0.4'teki giriş mantığı).
   - **Tomurcuk:** Yalnızca bir işaret.
-- **Kapı simgeleri:** B ve D yaşanışlarının ucunda: ses, yapılmış, yaşanmış. Bekleyen oyun anları da burada; oradan girilebilir.
+- **Kapı simgeleri:** B yaşanışlarının ucunda: ses, yapılmış, yaşanmış. Bekleyen oyun anları da burada; oradan girilebilir.
 - **Kök:** "Baştan yaşa".
 - **Gösterilmeyenler:** Yüzde, sayaç, "tamamlandı" çubuğu (R9).
 - **Dokunma hedefi:** En az 96 × 150 px (`MIN_TARGET`).
@@ -188,7 +210,8 @@ Her hikâye için (bos_vardiya, 200_tl, son_mektup, yanlis_kapi) ayrı bir **yol
 - **BV:** `a_done`, `b_done` ve `c_done`'ın her biri bir yaşanış olur.
   - [KAYNAK] Her BV kartının tam bir tarafı bayrak yazar. Bu yüzden günlük, kartlarda bayraklara göre taraf seçilerek yeniden oynatılıp kurulur.
   - Gövde kararları (P3, P7, K3) üç yaşanışa da aynen verilir.
-  - Ç2 ve Ç3, kolun kendisinden çıkarılır.
+  - Ç2 ve Ç3, kolun kendisinden çıkarılır: A → Ç2 sol; B ve C → Ç2 sağ (`k_promised` günlüğe eklenir).
+- **Koridor:** 0.5 kaydında `corridor.revealed` bütün kapılardır (K-25).
 - **0.4:** Tamamlanmış her hayat için `life_flags`'ten tek yaşanış kurulur.
   - Bayraklardan günlük çıkarılamıyorsa yaşanış "günlüksüz" kaydedilir: hatırla ve buradan yeniden yaşa yok, baştan yaşa var.
   - Hiçbiri kaybolmaz.
@@ -198,7 +221,7 @@ Her hikâye için (bos_vardiya, 200_tl, son_mektup, yanlis_kapi) ayrı bir **yol
 ## 9. Ölçek ve doğrulama
 1. **Saklanan yalnızca yaşananlar.** 2.752 olası yolun hepsi değil, oyuncunun yaşadıkları arşivlenir. Kayıt küçük kalır.
 2. **Çizim düzeylere göre** (§6). Okunurluk yol sayısından bağımsız.
-3. **İçerik modülleri:** Her kolun kaynak belgesi ayrı (ör. D için `07_D_SCENES.md`). Bayrak önekleri ayrı.
+3. **İçerik modülleri:** Her kolun kaynak belgesi ayrı (ileride yeni bir kol yazılırsa kendi belgesiyle). Bayrak önekleri ayrı.
 4. **`tree_check.py` (yeni araç önerisi):**
    - her kol ulaşılabilir; her yeni bayrak okunuyor;
    - hayat metninde başka bir yaşanışın okunması yok;
@@ -212,6 +235,8 @@ Her hikâye için (bos_vardiya, 200_tl, son_mektup, yanlis_kapi) ayrı bir **yol
    - oyun anında kapanıp açılma (yığın);
    - 0.4'ü iç koridordan ve oyuncunun koridorundan yaşayıp aynı arşive yazıldığını doğrulama;
    - sürüm geçişi;
+   - yeni oyun: açılışta yalnızca Boş Vardiya yanar; bir B yaşanışında Yanlış Kapı oyun anı `door` kadrajıyla gelir; Yanlış Kapı tamamlanınca açılış koridorunda yanar; A ve C yaşanışları `revealed`'i değiştirmez;
+   - `_after` metinleri yalnızca bir BV hayatı yaşanmışken değişmez;
    - 0.4 çıktılarının bayt bayt aynılığı.
 
 ## 10. Teknik riskler
