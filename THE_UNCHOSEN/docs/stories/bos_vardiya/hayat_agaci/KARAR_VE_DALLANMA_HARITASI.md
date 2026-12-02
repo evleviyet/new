@@ -2,6 +2,8 @@
 
 *Revizyon 4. Kaza Ç2 · Söz ile K3'ün birlikte belirlediği bir zincirden doğar (§3.1; 9. belge §1). Ç3 ölçüldü (§3.4); Derya'nın B ve C'si kendi olaylarıyla ayrışır (§3.5). D ve E beklemede.*
 
+*Revizyon 5: Dört akışın sahne gerekçesi 10. belge §1'de. Derya'nın B ve C'sinin nedensel haritası (kararlar, ilişkiler, sonraki hayat) 10. belge §3'te. A'daki kapalı an A20'nin metni ile kararı arasında.*
+
 *Her karar için neden ve sonuç:*
 - *hangi kararın hayat, hangisinin dal, hangisinin ince dal olduğu;*
 - *Mert'in oyununun hangi kararlarla büyüdüğü.*
@@ -55,7 +57,7 @@ GÖVDE (P0–P9, K0)                                              ince dallar: P
  └─ Ç2 · Söz (K1, Kaan'a cevap) ── K1 sonu ── K2 ── K3 · Geç kaldın (kök düzeyi, Ç2 ile birlikte)
       │
       │   kaza = k_promised ≠ k_texted
-      ├─ "Koyacağım." + kask                ─→ K4 (telefon susar)  ─→ A · FREN   ⇢ kapalı oyun anı (A20 öncesi)
+      ├─ "Koyacağım." + kask                ─→ K4 (telefon susar)  ─→ A · FREN   ⇢ kapalı oyun anı (A20 içinde)
       ├─ söz + Nuri'ye ve Kaan'a yaz        ─→ K4 (telefon susar)  ─→ A · FREN       ├─ A2 · anahtar / taksi
       │                                                                              └─ A13 · ameliyat / para
       ├─ "Koyacağım." + Nuri'ye yaz, foto   ─→ K4 (telefon titrer) ─→ B1 (ortak çarpışma)
@@ -199,6 +201,8 @@ Bunlardan oyunu etkileyenler:
 - ~~**Önerim:** Şimdi dokunmamak (metin değişmez). Risk R16 olarak izlemek.~~ Revizyon 4'te senin isteğinle değişti: §3.5.
 
 ### 3.5 Derya'nın B ve C'si: kendi olaylarıyla ayrışma [ÖNERİ · K-26]
+
+*Revizyon 5: Bu bölüm iki olayı gösteriyor. Olayların Derya'nın kararlarını, ilişkilerini ve altıncı haftadaki hayatını nasıl ayırdığı, nedensel harita olarak 10. belge §3'te: B iş dünyası, C aile.*
 Ayrıntı: 9. belge §3. Özet:
 
 | | A | B · EKRAN | C · EV |
@@ -259,7 +263,7 @@ Mevcut satırlar değişmez. İstisnalar: K4'e kaynakta zaten duran bir cümle k
 | **B14b ile B15 arası** | — | B14c · DERYA · Dördüncü hafta: "Liste" kartı ve iki sonucu (K-26). |
 | **C11 ile C12 arası** | — | C11d · DERYA · İkinci hafta, sabah: "Zarf" kartı ve iki sonucu (K-26). C15 ve C16'ya birer koşullu işlev satırı. |
 | **A4; C2** | — | Ses anı: koridorun uğultusu (A'da lobide, masanın altındaki laptopta; C'de kapının yanındaki çantada). Metin yok (K-27). |
-| **A20 öncesi; C10a içinde** | — | Kapalı oyun anı: tek kapı, ritüel, "Kapı bundan fazla açılmıyor." (K-27) |
+| **A20'nin metni ile kararı arasında; C10a içinde** | — | Kapalı oyun anı: tek kapı, ritüel, "Kapı bundan fazla açılmıyor." (K-27) |
 
 ## 6. Dallar arası etki [ÖNERİ]
 
@@ -298,7 +302,7 @@ Her büyüme için ölçüt: çatal sonrası ekranların ≥ %50'si kardeşinden
 | --- | --- |
 | Tomurcuklar | Kavşak |
 | Mert'in odasında bir ses; sonra aynı ses bir kapının ardında | B3 (koridorun uğultusu), B5, B11, B12; A ve C'de uğultu |
-| Açılmayan kapı | A20 öncesi; C10a'da annesinin "Açılmıyor."u ile oyuncunun eli aynı kapıda |
+| Açılmayan kapı | A20'nin kararından önce; C10a'da annesinin "Açılmıyor."u ile oyuncunun eli aynı kapıda |
 | "Üç satır" (F3) | C'de; ağaçta yalnızca üç kapı adı |
 | Anahtar deliği (F2) | `b_left_out`; iç koridordaki otel kapısı |
 | Deniz, Sadık, tilki | `b_used`; iç koridordaki otel kapısı |

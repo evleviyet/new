@@ -2,6 +2,8 @@
 
 *Revizyon 4: oyuncu Mert'le başlar; kapılar Mert'in oyunuyla açılır; kapıların ardı 0.4'ün tam hayatlarıdır. Yeni: A ve C'de kapalı oyun anı; K-24 için üç seçenek (9. belge §2, §4).*
 
+*Revizyon 5: K-24 (c) onaylandı (V-14). Kapalı anın hata gibi okunmaması ve A'daki yeri (A20'nin metni ile kararı arasında): 10. belge §2, §4.*
+
 **Senin kararın:** Mert'in geliştirdiği oyun, oyuncunun elindeki THE UNCHOSEN'dır. Bu belge bu kararın nasıl kurulacağını öneriyor.
 
 **Bu belgede:**
@@ -220,9 +222,9 @@ sequenceDiagram
 ```
 
 - **Kayıt:** Dış hayat oyun anında beklemeye alınır. İç hayat ayrı kaydedilir. Uygulama kapansa da ikisi de kaldığı yerden sürer (6. belge §5).
-- **Kadraj (K-24):**
+- **Kadraj (K-24 (c), onaylandı V-14):**
   - İlk oyun anı (Yanlış Kapı): kamera yalnızca kapının önünde. Koridor görünmez. Ritüel kapının sesiyle başlar. "Geri dön" oyun anını ağaçta bekletir.
-  - Yaşanan hayat bitince, K-24'e göre: (a) doğrudan Mert'in odası; (c, önerim) bugünkü dönüşle Mert'in iç koridorunda, sonra eşik ve oda; (b) koridor zaten girişte görülmüştür. Karşılaştırma: 9. belge §2.
+  - Yaşanan hayat bitince bugünkü dönüşle Mert'in iç koridorunda, sonra eşik ve oda (B15). Koridorun ne olduğu söylenmez. Seçeneklerin karşılaştırması: 9. belge §2; onaylanan deneyim: 10. belge §2.
   - Kapalı anlar (A, C) her zaman yalnızca kapının önünde.
   - Sonraki oyun anları: kamera koridorun ortasında. Oyuncu yürür, kapılara bakar, aralar; mekanik açılış koridoruyla aynı. Fark, yalnızca o yaşanışta yapılmış kapıların ışıklı olması.
 - **Çıkış:** Koridorun eşiği; oyunun açılışında menünün durduğu yer. Oyuncu istediği zaman çıkar. Birden fazla kapıya girebilir. [YORUM] Oyuncunun oyuna başladığı yer, Mert'in ekranının önüdür. Bu söylenmez.
@@ -234,8 +236,8 @@ sequenceDiagram
 | --- | --- | --- | --- |
 | **0 · Tohum** | Açılış ve prolog | Tek ışıklı koridor; kapının sesi "Telefon titrer."; *Lobi*'nin kimsenin girmediği kapısı; P2'de aynı cümle; `kapi.acik`; "bir koridor"; kaza olan yollarda kavşakta yine "Telefon titrer." | Hiçbir şey vurgulanmaz. |
 | **1 · Yankı** | B3, B5; A4; C2 | Mert'in odasında (A'da lobide, C'de çantada) koridorun uğultusu; B'de sonra bir televizyon | Ses var, alt yazı yok. |
-| **2 · Sezgi** | İlk oyun anı (B14 sonrası) ya da kapalı an (A20 öncesi; C10a) | Mert'in ekranında tek bir kapı. B'de odada duyulan ses o kapının ardında; A ve C'de kapı sessiz ve açılmıyor. Yaklaşma, oyunun başındaki yaklaşmanın aynısı. | Kadraj yalnızca kapı |
-| **3 · Tanıma** | K-24 (c): ilk oyun anının dönüşü; (a): ikinci oyun anı (B16 sonrası) | Kadraj açılır: oyunun başladığı koridor. Yanlış Kapı'nın önünde oyuncunun kendi çiçekleri. | "Koridor" kelimesi BV metninde geçmez. |
+| **2 · Sezgi** | İlk oyun anı (B14 sonrası) ya da kapalı an (A20'nin kararından önce; C10a) | Mert'in ekranında tek bir kapı. B'de odada duyulan ses o kapının ardında; A ve C'de kapı sessiz ve açılmıyor. Yaklaşma, oyunun başındaki yaklaşmanın aynısı. | Kadraj yalnızca kapı |
+| **3 · Tanıma** | İlk oyun anının dönüşü (K-24 c, V-14) | Kadraj açılır: oyunun başladığı koridor. Yanlış Kapı'nın önünde oyuncunun kendi çiçekleri. | "Koridor" kelimesi BV metninde geçmez. |
 | **4 · Ayna** | B17 sonrası; otel kapısı: `b_used` ya da `b_left_out` | Mert'in oyununda otel hikâyesi adları değişmiş ya da boş. Oyuncunun koridorunda aynı kapı Mert'in kendisine açılıyor. | Kimin koyduğu söylenmez. |
 | **5 · Soru** | Hayat biter; oyuncu açılış koridoruna döner. | Açılışta karanlık olan kapılar yanıyor; önlerinde kendi eşyaları. | Cevap yok. |
 

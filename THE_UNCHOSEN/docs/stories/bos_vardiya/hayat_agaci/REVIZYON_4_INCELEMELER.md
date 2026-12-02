@@ -1,6 +1,6 @@
 # 9 · Revizyon 4 İncelemeleri: Kazanın İki Kararı, Oyun Anı Kadrajı, Derya'nın Ayrışması, İlk Kapı Süresi
 
-*Revizyon 4. Onay bekliyor.*
+*Revizyon 4. Revizyon 5'te netleştirildi: 10. belge. K-24 (c) onaylandı. A'daki kapalı anın yeri "A20'den önce" değil, A20'nin metni ile kararı arasında (10. belge §4.2).*
 
 Bu belge senin Revizyon 3 notlarına verdiğim dört cevabı tek yerde topluyor:
 1. **K-01 kontrolü:** Söz verilen ve verilmeyen iki durumda kazanın ve kazasız hayatın nedensel akışı (§1).

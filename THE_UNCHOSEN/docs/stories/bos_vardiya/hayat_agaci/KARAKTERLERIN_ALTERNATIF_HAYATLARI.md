@@ -13,6 +13,8 @@
 
 *Revizyon 4: Derya'nın B ve C'si kendi olaylarıyla ayrışır (§2; 9. belge §3). Kaan'ın zincirdeki yeri Ç2 × K3'e göre güncellendi (§6; 9. belge §1).*
 
+*Revizyon 5: Derya'nın B ve C'sinin kararları, ilişkileri ve altıncı haftadaki hayatı (10. belge §3). Kaan'ın o geceki iki hâli: bekleyen ve işindeki (10. belge §1.1).*
+
 ## 0. Genel kural [ÖNERİ]
 
 1. **Çekirdek sabit:** Hikâye başlamadan önce olan her şey (03 §0) her hayatta aynıdır.
@@ -84,6 +86,11 @@ Derya her hayatta kendi kararını kendi verir. Önerilen ağaçta bu kararlar i
 - Öneri: Bible'daki iki risk (bankada ikinci iş yasak; gecikmiş kredi ve "Hallettim") iki ayrı hayatta patlar. Hangisinin patlayacağını Derya'nın kendi bir kararı belirler: işi bordroyla mı (B: annesini korur, işini riske atar), elden mi (C: işini korur, annesini riske atar) kabul ettiği.
 - A'da borç ekranda, B'de ikinci iş listede, C'de yalan evde görünür olur.
 - Çekirdek ve duygu korunur: titiz, başkasını korumak için kendini görünmez kılan, yalandan nefret edip yalan söyleyen Derya. Selim'in perşembesi, kitap, 214 ve son sayfa dünyanın sabitleri olarak kalır.
+
+**Revizyon 5 · nedensel harita [ÖNERİ · 10. belge §3]:**
+- **B · EKRAN, iş dünyası:** Banu (kural), Nuri (işveren: "Sen titizsin."), Mert (masa, "Durakta."), babası (Mert'in itişiyle, annesinden gizli; pazar telefonları). Nevin sona kadar kapalı. Kararlar: "Baba.", Liste, kadro. Soru: kim olarak çalışacak?
+- **C · EV, aile:** Nevin (zarf; `d_c_home` ise her şeyi bilir), Gülten ("Sen de, kızım."), Nuri (tanık: itirafın nereye gideceği), babası (kendi sesiyle, "Gelen benim."). Kararlar: açılmak, Zarf, "Gelen benim.", kadro. Soru: kime karşı dürüst olacak?
+- Nevin hiçbir yeni dalda konuşmaz; tepki C16'daki mevcut satırla. Bible, Nevin'in Selim'in 22:00'de geldiğini bilip bilmediğini söylemiyor; Faz 1'de sorulacak.
 
 **Risk:** D'de Derya'nın lobiye girmesi, A19-N'deki "İçeri gir, sor" kararına benziyor. Ayrım:
 - A19-N dördüncü haftada, bilinçli bir sorudur.

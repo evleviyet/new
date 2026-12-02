@@ -1,4 +1,4 @@
-# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 4)
+# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 5)
 
 *Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, oyun verisi, sahne metni, görsel ve ses değiştirilmedi.*
 
@@ -10,9 +10,10 @@
 | 4 | [KARAKTERLERIN_ALTERNATIF_HAYATLARI.md](KARAKTERLERIN_ALTERNATIF_HAYATLARI.md) | Karakter başına çekirdek, kollar ve bağımsız hayat |
 | 5 | [OYUN_ICINDE_OYUN.md](OYUN_ICINDE_OYUN.md) | Lobi ile 200 TL, Son Mektup ve Yanlış Kapı: Mert'le başlangıç, açılma koşulları, oyun anı, anlaşılma merdiveni |
 | 6 | [TEKNIK_SISTEM_ONERISI.md](TEKNIK_SISTEM_ONERISI.md) | Veri modeli, karar günlüğü, kayıt v2, açılış koridorunun kapı durumları, ağaç ekranı, doğrulama |
-| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-13), onay bekleyen kararlar, riskler, üretim planı |
+| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-15), onay bekleyen kararlar, riskler, üretim planı |
 | 8 | [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_KAPIYA_KADAR_DENEYIM.md) | Oyunun açılışından ilk oyun-içi kapının açılmasına kadar adım adım deneyim; oyuncunun ne zaman neyi keşfettiği; koridor atmosferinin korunması |
-| 9 | [REVIZYON_4_INCELEMELER.md](REVIZYON_4_INCELEMELER.md) | **Yeni.** Kazanın iki kararlı zinciri (dört durum); K-24 için tek kapı, koridor ve melez karşılaştırması; Derya'nın B ve C'sinin kendi olaylarıyla ayrışması; ilk kapı süresi ve kapalı oyun anı |
+| 9 | [REVIZYON_4_INCELEMELER.md](REVIZYON_4_INCELEMELER.md) | Kazanın iki kararlı zinciri (dört durum); K-24 için tek kapı, koridor ve melez karşılaştırması; Derya'nın B ve C'sinin kendi olaylarıyla ayrışması; ilk kapı süresi ve kapalı oyun anı |
+| 10 | [REVIZYON_5_NETLESTIRMELER.md](REVIZYON_5_NETLESTIRMELER.md) | **Yeni.** Kaan'ın mesajının dört akışı ekran ekran; K-24 (c)'nin onaylanan deneyimi; Derya'nın B ve C'sinin nedensel haritası (kararlar, ilişkiler, sonraki hayat); kapalı anın hata gibi değil bilinçli bir an gibi hissettirilmesi; temel hedefe göre denetim |
 
 **İşaretler:**
 - **[KAYNAK]** mevcut metin ve onaylı belgeler;
@@ -20,6 +21,32 @@
 - **[YORUM]** kaynaktan çıkarım;
 - **[ÖNERİ]** onay bekleyen tasarım;
 - **[TAHMİN]** ölçülmemiş süre ya da olasılık.
+
+## Revizyon 5: senin kararların ve cevaplarım
+- **V-14 · K-24 (c) onaylandı.** İlk oyun-içi kapıdan girilir; hayat bitince oyuncu Mert'in koridoruna döner, sonra eşik ve Mert'in odası (B15). Koridorun ne olduğu söylenmez (10. belge §2).
+- **V-15 · K-01, K-26 ve K-27 koşullu onaylandı.** Koşullara cevaplar:
+  - **K-01 (10. belge §1):** Kaan'ın o gece bir bayrağı değil, bir hâli var: söz verildiyse bekler, verilmediyse stüdyoda işine döner [KAYNAK K1].
+    - Dört durumun her birinde mesajın gerekçesi titreşimden bir ila üç ekran önce görünür: Ç2'de Kaan'ın bekleyişi ya da K3a'da okunmamış fotoğraf.
+    - Söz verip Kaan'a da yazan Mert'in telefonu kapıda titrer; yolda sessizlik.
+    - Titreşim kaza işareti değildir (P2, P3 ve kapıdaki titreşim). K4 göndereni söylemez; hiçbir ekran nedeni söylemez.
+    - Her tekil tercih hem kazaya hem kıl payına çıkar. Kazanın doğrudan eylemi her hayatta aynı: "*Geçerim.*"
+  - **K-26 (10. belge §3):** Fark borcun ortaya çıkışından ibaret değil.
+    - B iş dünyası: Banu, işveren Nuri, Mert, annesinden gizli bir baba. Kararlar: "Baba.", Liste, kadro.
+    - C aile: Nevin, Gülten, tanık Nuri, kendi sesiyle bir baba. Kararlar: açılmak, Zarf, "Gelen benim.", kadro.
+    - Altıncı haftada iki ayrı hayat: kapanmış bir borç ve evde bir sır; ya da evde birlikte taşınan bir borç.
+    - Story Bible ile çelişki yok. Faz 1'de iki ekleme ve bir soru: Liste ve Zarf, Bible'ın Derya karar tablosuna; 04 Z6 halkası `d_c_home`'a; Nevin, Selim'in 22:00'de geldiğini biliyor mu?
+  - **K-27 (10. belge §4):** Yeni metin olmadan dört katman:
+    - Anlatı kıskacı: kapalı an, kapının açılmadığını söyleyen iki mevcut satırın arasına girer.
+    - Açılıştaki karanlık kapıların öğrenilmiş dili.
+    - Kapının fiziksel cevabı: kol, dil, aralık; aralıkta ışık ve ses yok; hata sesi yok.
+    - Kapanış ve kayıt: "Bu ihtimal olduğu yerde kalıyor." ve ağaçta işaret.
+    - **Düzeltme:** A'daki kapalı an A20'nin metni ile kararı arasında.
+- **Temel hedefe göre denetim** (10. belge §5): Her kararın yaşam ağacına katkısı ve dürüst sınırları.
+
+**Değişenler (Revizyon 5):**
+- Yeni belge: 10.
+- Bölüm bölüm güncellendi: belge 7 (V-14, V-15, §1.1, R19, yeni R21, plan) ve 8 (başlık, Adım 6–7, 13, sonrası, §3, merdiven, §6).
+- Not ya da düzeltme eklendi: belge 2, 3, 4, 5, 6 ve 9.
 
 ## Revizyon 4: senin kararların ve cevaplarım
 - **V-10 · K-21, K-22, K-23 ve K-25 onaylandı.**

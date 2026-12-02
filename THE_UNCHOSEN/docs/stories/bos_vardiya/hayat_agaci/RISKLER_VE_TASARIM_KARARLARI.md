@@ -1,6 +1,6 @@
 # 7 · Riskler, Tasarım Kararları ve Üretim Planı
 
-*Revizyon 4.*
+*Revizyon 5.*
 
 ## 0. Senin verdiğin kararlar (artık soru değil)
 
@@ -19,20 +19,21 @@
 | **V-11** | **K-01 şartlı olumlu:** Ç2 · Söz kalır; ama kaza yalnızca söze bağlı olmamalı. Söz verilen ve verilmeyen iki durumda da kazanın ve kazasız hayatın nedensel akışı ayrı ayrı gösterilmeli. | 9. belge §1 |
 | **V-12** | **Derya'nın B ve C'si ayrışmalı:** yalnızca Mert'in kararlarıyla değil, Derya'nın kendi hayatındaki farklı olaylarla. Karakterlerin özü ve hikâyenin duygusu korunmalı. | 9. belge §3 |
 | **V-13** | **İlk oyun-içi kapıya ulaşma süresi bir risk; oyuncu B'ye zorlanmaz.** | 9. belge §4 |
+| **V-14** | **K-24 (c) onaylandı:** İlk oyun-içi kapıdan girilir; hayat tamamlandığında oyuncu Mert'in koridoruna döner. Koridorun anlamı oyuncunun deneyimiyle açılır. | 10. belge §2; 2. belge §5; 5. belge §4; 6. belge §4; 8. belge Adım 13 |
+| **V-15** | **K-01, K-26 ve K-27 koşullu onaylandı.** Koşullar: Kaan'ın mesajı sahne akışıyla gerekçelenir, bayrak kontrolü gibi hissettirmez, kaza hiçbir tekil tercihin cezası olmaz; Derya'nın B ve C'si kararları, ilişkileri ve sonuçlarıyla ayrışır, önce nedensel harita; kapalı an yeni metin olmadan hata gibi değil, bilinçli bir an gibi hissettirir. | 10. belge §1, §3, §4 |
 
 ## 1. Onay bekleyen kararlar
 
 Önerdiğim seçenek her kararda ilk sırada.
 
-### 1.1 Bu revizyonda yeni ya da yeniden tasarlanan (Revizyon 4)
+### 1.1 Revizyon 4'te yeni, Revizyon 5'te netleştirilen
 
 | # | Karar | Seçenekler | Neden |
 | --- | --- | --- | --- |
-| **K-01** | Kaza nasıl doğar? *(şartlı olumlu, V-11)* | **(a) Ç2 · Söz ve K3 birlikte:** Kaan'ın 23:39 mesajı, Mert'in o gece Kaan'la arasında cevapsız bir şey bıraktıysa gelir. Kaza = `k_promised ≠ k_texted`. Söz verip sessiz çıkan ya da söz vermeden fotoğraf gönderen Mert'in telefonu kavşakta titrer; söz verip Kaan'a da yazan ya da hiçbir şey beklenmeyen Mert'inki susar. (b) Yalnızca söz (Revizyon 3). (c) "veya" / "ve" kuralları. | (a) Söz tek başına kazayı getirmez, sözsüzlük tek başına korumaz. Bütün `k_texted` varyantları dört hücrede de anlamlı. K4'te yine yalnızca kaynaktaki "Telefon titrer." K3a'ya iki koşullu işlev satırı. (b) "Söz = kaza" öğrenilir. (c) Olasılıklar bozulur ya da zincirlerden biri inandırıcılığını yitirir. 9. belge §1. |
+| **K-01** | Kaza nasıl doğar? *(koşullu onay, V-15; netleştirildi)* | **(a) Ç2 · Söz ve K3 birlikte:** Kaan'ın 23:39 mesajı, Mert'in o gece Kaan'la arasında cevapsız bir şey bıraktıysa gelir. Kaza = `k_promised ≠ k_texted`. Söz verip sessiz çıkan ya da söz vermeden fotoğraf gönderen Mert'in telefonu kavşakta titrer; söz verip Kaan'a da yazan ya da hiçbir şey beklenmeyen Mert'inki susar. (b) Yalnızca söz (Revizyon 3). (c) "veya" / "ve" kuralları. | (a) Söz tek başına kazayı getirmez, sözsüzlük tek başına korumaz. Bütün `k_texted` varyantları dört hücrede de anlamlı. K4'te yine yalnızca kaynaktaki "Telefon titrer." K3a'ya iki koşullu işlev satırı. (b) "Söz = kaza" öğrenilir. (c) Olasılıklar bozulur ya da zincirlerden biri inandırıcılığını yitirir. 9. belge §1. **Rev 5:** Kaan'ın o geceki iki hâli (bekleyen, işindeki); dört akış ekran ekran; titreşim kaza işareti değil; her tekil tercih hem kazaya hem kıl payına çıkar. 10. belge §1. |
 | **K-02** | B ile C'yi kim ayırır? | **(a)** Ç3 kartı; B1 ortak. (b) Kavşakta seçim. | Ölçüldü: B ile C'nin ortak cümlesi 16 (%7). Mert'in çizgisi örtüşmüyor. Derya'nın çizgisi örtüşüyordu: K-26 ile ayrışır. 3. belge §3.4. |
-| **K-24** | Oyun anının kadrajı *(karar senin)* | **(c) Kapıdan gir, koridora dön:** giriş tek kapı; Yanlış Kapı bitince bugünkü dönüşle oyuncu Mert'in koridorunda durur, sonra Mert'in odası. (a) Yalnızca kapı; koridor ikinci anda. (b) Koridorun tamamı. | (c) Gizem girişte korunur, tanıma içerikten sonra gelir; kapalı anlarla (K-27) uyumlu; yeni görsel yok. (a) Ritüel kısalır, tanıma ~8 dk gecikir. (b) Sezgi ile Tanıma tek ana sıkışır; "menüye mi döndüm?" riski. Ayrıntılı karşılaştırma: 9. belge §2. |
-| **K-26** | Derya'nın B ve C'si nasıl ayrışır? | **(a) Düzey 2:** B'de bordro ve avans → dördüncü hafta Otel Lale'nin maaş listesi → yeni kart "Liste" (`d_b_owned`). C'de elden çalışma → ihtarname eve gelir, Nevin açar → yeni kart "Zarf" (`d_c_home`). (b) Düzey 1: kartsız, yalnızca birer işlev satırı ve bir ekran. (c) Düzey 3: Düzey 2 ve F4'te koşullu satırlar. | (a) Derya'nın iki hayatı iki ayrı korkuyla ayrılır: B'de işini, C'de annesini kaybetme korkusu. A'da borç ekranda, B'de ikinci iş listede, C'de yalan evde görünür. Mevcut satır silinmez; C16'daki bir satırın yalnızca koşulu değişir. 9. belge §3. |
-| **K-27** | İlk kapıya ulaşma süresi | **(a) Kapalı oyun anı:** A20'den önce ve C10a'da Mert'in yarım oyunundaki kapı, ritüelle yaklaşılır, açılmaz ("Kapı bundan fazla açılmıyor."). A ve C'ye birer ses anı. (b) Gövdede (P9) kapalı an. (c) Değişiklik yok. | (a) İlk hayatta Mert'in oyununda bir kapıyla karşılaşma ~1/4'ten ~7/8'e çıkar, ~11–14. dakikada. B'ye yöneltme yok. Yeni metin yok. (b) Ertelendi: prologa ipucu ekler. 9. belge §4. |
+| **K-26** | Derya'nın B ve C'si nasıl ayrışır? *(koşullu onay: Düzey 2, V-15)* | **(a) Düzey 2:** B'de bordro ve avans → dördüncü hafta Otel Lale'nin maaş listesi → yeni kart "Liste" (`d_b_owned`). C'de elden çalışma → ihtarname eve gelir, Nevin açar → yeni kart "Zarf" (`d_c_home`). (b) Düzey 1: kartsız, yalnızca birer işlev satırı ve bir ekran. (c) Düzey 3: Düzey 2 ve F4'te koşullu satırlar. | (a) Derya'nın iki hayatı iki ayrı korkuyla ayrılır: B'de işini, C'de annesini kaybetme korkusu. A'da borç ekranda, B'de ikinci iş listede, C'de yalan evde görünür. Mevcut satır silinmez; C16'daki bir satırın yalnızca koşulu değişir. 9. belge §3. **Rev 5 nedensel haritası:** B iş dünyası (Banu, Nuri işveren, Mert, babası gizli), C aile (Nevin, Gülten, Nuri tanık, babası kendi sesiyle); kararlar, ilişkiler ve altıncı haftadaki hayat; Bible ve 04 Z6 uyumu. 10. belge §3. |
+| **K-27** | İlk kapıya ulaşma süresi *(koşullu onay, V-15)* | **(a) Kapalı oyun anı:** A20'nin metninden sonra, kararından önce (Rev 5 düzeltmesi) ve C10a'da Mert'in yarım oyunundaki kapı, ritüelle yaklaşılır, açılmaz ("Kapı bundan fazla açılmıyor."). A ve C'ye birer ses anı. (b) Gövdede (P9) kapalı an. (c) Değişiklik yok. | (a) İlk hayatta Mert'in oyununda bir kapıyla karşılaşma ~1/4'ten ~7/8'e çıkar, ~11–14. dakikada. B'ye yöneltme yok. Yeni metin yok. (b) Ertelendi: prologa ipucu ekler. 9. belge §4. **Rev 5:** Hata gibi okunmaması için dört katman: anlatı kıskacı, öğrenilmiş görsel dil, kapının fiziksel cevabı, kapanış ve kayıt. 10. belge §4. |
 
 ### 1.2 Revizyon 2'den sürenler
 
@@ -78,8 +79,9 @@
 | **R15** | Kapı koşullarının ahlak puanı gibi okunması | Birden çok anahtar. `b_left_out` kendi kapısını (anahtar deliği) açar. |
 | **R16** | **Derya'nın B ve C'si aynı iskeleti izliyor** (iş, sır, "Gelen.", 214, son sayfa, beşinci hafta kartı; B18 ile C16 aynı kararı taşıyor) | K-26: B'de iş, C'de ev ekseni; birer yeni olay ve kart. B18 ve C16 aynı kalır ama ağırlıkları ayrışır: B'de bankanın son tarihi, C'de annesinin bilip bilmemesi (9. belge §3.7). Selim'in perşembesi dünyanın sabiti olarak kalır. |
 | **R17** | **0.4 içeriğine geç ulaşmak.** İlk hayat B değilse ilk açık oyun-içi kapı 24–35 dakikaya kayar. Rastgele seçen oyuncu için ilk hayatın B olma olasılığı yaklaşık 1/4. Asıl tehlike: A ya da C'yi bitiren oyuncu Mert'in oyununu hiç görmez, neyi arayacağını bilmez. | K-27: A ve C'de kapalı oyun anı ve ses anları; Mert'in oyununda bir kapıyla karşılaşma ilk hayatta ~7/8, ~11–14. dakikada. Oyuncu B'ye yöneltilmez (V-6, V-13). Hatırlanan ekran ikinci yaşanışı kısaltır. Faz 3'te oyun testinde ölçülür; yetmezse P9 seçeneği yeniden açılır. |
-| **R19** | **Kapalı anın hayal kırıklığı gibi okunması** ("kapı bozuk") | Kaynakta zaten anlamı var: C10a'da annesinin "Açılmıyor.", A20'de "hâlâ o üç satır". Bekleme Salonu aynı durumu bugün taşıyor. Ses yok, metin yok; yalnızca bugünkü cümle. |
+| **R19** | **Kapalı anın etkileşim hatası gibi okunması** ("kapı bozuk") | 10. belge §4: kapalı an, kapının açılmadığını söyleyen iki mevcut satırın arasına girer (C10a; A20'nin metni ve kararı). Kapı açılıştaki karanlık kapıların dilini taşır. Kapı her zaman cevap verir (kol, dil, aralık); aralıkta ışık ve ses yoktur, dış ortam sesi kısılır. Hata sesi, sarsıntı ya da kendiliğinden kapanma yok. Tek düğme "Vazgeç"; mevcut "Bu ihtimal olduğu yerde kalıyor."; ağaçta işaret. Yeni metin yok. Faz 3'te oyun testi ölçütü: hiçbir oyuncu "hata" demez. |
 | **R20** | **Derya'nın yeni olaylarının hikâyeyi ağırlaştırması** | Düzey 2 ile sınırlı: B ve C'ye birer kart. Nevin sahneye çıkmaz; ölüm, hastane gecesi ya da geçmiş değişikliği yok. Duygu kaynaktaki tepkiler üzerinden: C16 "çay koymuştu". |
+| **R21** | **Kaan'ın mesajının yapay bir koşul gibi hissettirmesi** | 10. belge §1.3: Kavşaktaki her titreşimin kaynağı bir ila üç ekran önce görülür (Ç2'de Kaan'ın bekleyişi, K3a'da okunmamış fotoğraf). Titreşim kazanın işareti değildir (P2, P3, ④'te kapıdaki titreşim). K4 göndereni söylemez; hiçbir ekran ve ağaçta hiçbir işaret nedeni söylemez. |
 | **R18** | **Tek ışıklı açılışın "içerik az" izlenimi** | Karanlık çerçeveler görünür kalır: koridor boş değil, henüz yapılmamış. İlk kapının ritüeli bugünkü kadar uzun ve dolu. |
 
 R3 (D ve E'nin kopya riski) D ve E beklemede olduğu için kaldırıldı.
@@ -89,10 +91,10 @@ Her fazın sonunda: test raporu, kısa rapor ve **senin onayın**. Bir faz onayl
 
 | Faz | Kapsam | Çıktı |
 | --- | --- | --- |
-| **0 · Analiz** (bu set, Revizyon 4) | Analiz, mimari, kararlar, ilk kapıya kadar deneyim, Revizyon 4 incelemeleri | 9 belge |
-| **1 · Metin önerileri** | Ç2 · Söz kartı; K3a'nın iki koşullu satırı; K4'teki koşullu satır; Ç3 kartı; Derya'nın "Liste" ve "Zarf" kartları ve işlev satırları (K-26); Bible §7'nin ve Bible'daki Derya bölümünün yeni ifadesi | Öneri belgesi; 06'ya ve Bible'a **onaydan sonra** |
+| **0 · Analiz** (bu set, Revizyon 5) | Analiz, mimari, kararlar, ilk kapıya kadar deneyim, Revizyon 4 incelemeleri, Revizyon 5 netleştirmeleri | 10 belge |
+| **1 · Metin önerileri** | Ç2 · Söz kartı; K3a'nın iki koşullu satırı; K4'teki koşullu satır; Ç3 kartı; Derya'nın "Liste" ve "Zarf" kartları ve işlev satırları (K-26); Rev 5: Ç2'nin sağ tarafında Kaan'ın cevabı, B9 ve C3c'de işi kabul satırları, B18, C15 ve C16'ya koşullu satırlar (10. belge §1.5, §3.9); Bible §7'nin ve Bible'daki Derya bölümünün yeni ifadesi; Bible'ın Derya karar tablosuna Liste ve Zarf; 04 Z6 halkasının `d_c_home`'a taşınması; Bible'a soru: Nevin, Selim'in 22:00'de geldiğini biliyor mu? | Öneri belgesi; 06'ya ve Bible'a **onaydan sonra** |
 | **2 · Ağaç ve yeniden oynama** (0.6) | `tree_manager`, arşiv, karar günlüğü, baştan, buradan ve hatırla; Kavşak ekranı; 0.4'te kilidin kalkması (K-15); kayıt v2 ve geçiş; hatırlanan ekran; `tree_check.py`; testler | 3 kol, her karar dönülebilir. Koridor bu sürümde bugünkü gibi bütün kapılarıyla açılır. |
-| **3 · İç katman ve Mert'le başlangıç** (0.7) | `game` düğümü, oturum yığını, koridorun iç modu ve kadrajları (K-24), ses anları, oyun anı çerçeveleri, kapalı oyun anları (K-27), otel kapısı aralığı; tek ışıklı açılış ve `corridor.revealed` (metinler önce öneri) | Yeni oyun Mert'le başlar; Mert'in oyununa giriş; anlaşılma merdiveni |
+| **3 · İç katman ve Mert'le başlangıç** (0.7) | `game` düğümü, oturum yığını, koridorun iç modu ve (c) kadrajı (K-24, V-14), ses anları, oyun anı çerçeveleri, kapalı oyun anları (K-27), otel kapısı aralığı; tek ışıklı açılış ve `corridor.revealed` (metinler önce öneri) | Yeni oyun Mert'le başlar; Mert'in oyununa giriş; anlaşılma merdiveni |
 | **4 · Büyüme** (isteğe bağlı) | B · Ekip, C · Eskişehir, A · 04:10, Derya'nın ağacı | Seçilenler |
 | **Beklemede** | D · MASA ve Ç1; E · YOL ve Ç0 | Yalnızca gerçekten gerektiğinde ve senin kararınla |
 

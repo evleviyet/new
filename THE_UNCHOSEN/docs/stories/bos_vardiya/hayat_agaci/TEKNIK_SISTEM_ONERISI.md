@@ -1,6 +1,6 @@
 # 6 · Teknik Sistem Önerisi
 
-*Revizyon 3: yeniden oynanabilir hayatlar; iç katman (Mert'in oyunu = THE UNCHOSEN); oyuncu Mert'le başlar ve açılış koridoru Mert'in oyunuyla büyür; Ç2 · Söz. Revizyon 4: kaza Ç2 ile K3'ün birlikte belirlediği koşul; kapalı oyun anı; Derya'nın iki yeni kartı.*
+*Revizyon 3: yeniden oynanabilir hayatlar; iç katman (Mert'in oyunu = THE UNCHOSEN); oyuncu Mert'le başlar ve açılış koridoru Mert'in oyunuyla büyür; Ç2 · Söz. Revizyon 4: kaza Ç2 ile K3'ün birlikte belirlediği koşul; kapalı oyun anı; Derya'nın iki yeni kartı. Revizyon 5: K-24 (c) onaylandı; A'daki kapalı an A20'nin metni ile kararı arasında (A20'nin bölünmesi Faz 3'te; 10. belge §4).*
 
 *Bu belge kod değildir. Bu aşamada hiçbir Godot dosyası, veri dosyası ya da araç değiştirilmedi. Örnek JSON'lar biçim önerisidir.*
 
@@ -41,7 +41,7 @@
              {"all": [{"not": {"flag": "k_promised"}}, {"flag": "k_texted"}]}]}
     ```
   - B1'in ortaklaşması; K5'in akıştan çıkması;
-  - üç oyun anı düğümü; iki kapalı oyun anı düğümü (A20 öncesi; C10a içinde, `c_showed`);
+  - üç oyun anı düğümü; iki kapalı oyun anı düğümü (A20'nin metni ile kararı arasında; C10a içinde, `c_showed`);
   - B3, B5, B11 ve B12'ye; A4'e ve C2'ye ses notu;
   - Derya (K-26): B9 ve C3c'ye birer satır; B14c "Liste" kartı (`d_b_owned`) ve iki sonucu; C11d "Zarf" kartı (`d_c_home`) ve iki sonucu; C15 ve C16'ya birer koşullu satır; C16'daki mevcut satırın koşulu `d_c_opened` → `d_c_home`.
 - Kartlara bir alan eklenir: `"fork": "CAT2"`. Kartın düzeyi ağaç tanımından gelir. Eski kod bu alanı görmezden gelir.
@@ -52,9 +52,10 @@
   Oyun anı koridorun ritüeliyle açılır (ses → "Arala" → "İçeri gir"). "Geri dön" `next`'e geçer; oyun anı ağaçta bekler. `text` Mert'in odasındaki tek çerçeve satırıdır.
 - **Kapalı oyun anı** aynı tür, `"closed": true` ile (K-27):
   ```json
-  {"type": "game", "door": null, "closed": true, "next": "A20"}
+  {"type": "game", "door": null, "closed": true, "next": "A20c"}
   ```
   Kapı yapılmamış durumda çizilir (K-22): ışık, ses ve gölge yok. "Arala" bugünkü girilemez kapı davranışını kullanır: "Kapı bundan fazla açılmıyor." [KAYNAK `corridor.gd`]. "İçeri gir" yoktur. Yeni metin yok. Ağaçta "yazılmamış kapı" işareti bırakır; `corridor.revealed`'e hiçbir şey eklemez.
+  **Revizyon 5 (10. belge §4):** A'da kapalı an A20'nin metni ile kararı arasına girer. Bunun için A20 iki düğüme bölünür: `A20` metin düğümü (metin aynen) → kapalı an → `A20c` kart (seçenekler aynen). Metin değişmez; yalnızca veri yapısı (Faz 3). Aralık süresince dış sahnenin ortam sesi kısılır; "Vazgeç" bugünkü `_turn_away`'i çağırır ("Bu ihtimal olduğu yerde kalıyor."). Kapı kendiliğinden kapanmaz.
 - **Kimlik notu:** Belgelerdeki Ç0–Ç3 veride `CAT0`–`CAT3` olur. `C1`, `C2` ve `C3` zaten C'nin ekran kimlikleri.
 
 ### 3.2 Ağaç tanımı: `data/trees/bos_vardiya.tree.json`
@@ -104,7 +105,7 @@
 - `left` / `right`: Ç2'de bayrak yazan taraf sağdır (`k_promised`), BV kartlarının kuralı gibi; K3'te de sağ taraf `k_texted`'dir [KAYNAK]. Ç3'ün tarafları Faz 1'de kesinleşir.
 - `via_any`: bir kola giden yolların listesi. Revizyon 4'te her kola iki yol gider (Ç2 × K3). Kavşak bu listeden K4'ü kesişim olarak çizer.
 - `frame`: oyun anının kadrajı. `door` yalnızca kapının önü (`view_approach`), `corridor` koridorun ortası (K-24). Varsayılan `corridor`; bir yaşanıştaki ilk oyun anı ve bütün kapalı anlar `door`.
-- `return`: (K-24 c seçilirse) ilk oyun anından dönüşte `corridor`: bugünkü `_start_return` iç koridorda oynatılır, sonra Mert'in odası. Diğer seçeneklerde `room`.
+- `return`: (K-24 c, onaylandı) ilk oyun anından dönüşte `corridor`: bugünkü `_start_return` iç koridorda oynatılır, sonra Mert'in odası. Sonraki oyun anlarında da `corridor`.
 - **Kural:** `inner` içindeki bütün koşullar **yalnızca o yaşanışın** bayraklarını ve ziyaret ettiği düğümleri okur. Ağaç geneli sorgu yoktur. Doğrulayıcı bunu denetler.
 
 ### 3.3 Arşiv: yol ağacı
@@ -258,7 +259,7 @@ Kayda tek bir alan eklenir:
    - sürüm geçişi;
    - kaza kuralı: Ç2 × K3'ün dört bileşimi; ikisi A0'a, ikisi B1'e; K3a ve K4'ün koşullu satırları doğru bileşimde;
    - Derya: B ve C'de yeni kartların iki tarafı; C16 satırının yalnızca `d_c_home` ile görünmesi; B ve C yol sayısının ikiye katlanması ölçülür;
-   - kapalı anlar: A20 öncesi her A yaşanışında, C10a'da yalnızca `c_showed` ile; `revealed` değişmez; "İçeri gir" yok;
+   - kapalı anlar: A20'nin metni ile kararı arasında her A yaşanışında, C10a'da yalnızca `c_showed` ile; `revealed` değişmez; "İçeri gir" yok;
    - yeni oyun: açılışta yalnızca Boş Vardiya yanar; bir B yaşanışında Yanlış Kapı oyun anı `door` kadrajıyla gelir; Yanlış Kapı tamamlanınca açılış koridorunda yanar; A ve C yaşanışları `revealed`'i değiştirmez;
    - `_after` metinleri yalnızca bir BV hayatı yaşanmışken değişmez;
    - 0.4 çıktılarının bayt bayt aynılığı.
