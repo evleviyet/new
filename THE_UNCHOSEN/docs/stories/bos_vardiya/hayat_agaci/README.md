@@ -1,6 +1,8 @@
-# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 11)
+# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 12)
 
 *Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, oyun verisi, sahne metni, görsel ve ses değiştirilmedi.*
+
+**Üst şartname: [ANA_DOKUMAN_0.2.md](ANA_DOKUMAN_0.2.md)** (V-37). 7. belge karar defteridir; çelişkide V kayıtları geçerlidir.
 
 | # | Belge | İçerik |
 | --- | --- | --- |
@@ -19,7 +21,10 @@
 | 13 | [REVIZYON_8_AYRI_HAYATLAR.md](REVIZYON_8_AYRI_HAYATLAR.md) | A·TAKSİ ile A·ARABA iki ayrı hayat olarak (olay örgüsü, ilişkiler, ihtimaller); B ve C'de A2 kadar güçlü ayrışma arayışı (altı test); C7, A9, B13'ün ayrı hayata dönüşmesi için ne değişmeli; reddedilen yapay dallar; her hayatın kimliği; tekrar oynama ilkesi; yeni mimari ve riskler |
 | 14 | [REVIZYON_9_ORTAK_BOLUM_VE_B13.md](REVIZYON_9_ORTAK_BOLUM_VE_B13.md) | Eşiksiz büyüme sözleşmesi ve hüküm kuralı; A·TAKSİ ile A·ARABA'nın ortak bölümünün ölçümü ve tekrar seçeneklerinin karşılaştırması; B13'ün altı testle doğrulanması (sonuç: farklı rol); sıradaki aday |
 | 15 | [REVIZYON_10_C13_DOGRULAMASI.md](REVIZYON_10_C13_DOGRULAMASI.md) | C13'ün altı testle doğrulanması (sonuç: farklı ara olay ve farklı son); Eskişehir ile otelde kalmanın değiştirdikleri; C13b açığının nedenselliğe etkisi; A13/A14 ile kopya karşılaştırması; kişi kişi kalıcı sonuçlar; F3 gerilimi; hatırlanan ekranın kuralları |
-| 16 | [ANA_DOKUMAN_UYUM_RAPORU.md](ANA_DOKUMAN_UYUM_RAPORU.md) | **Yeni.** Ana dokümanın (Sürüm 0.1) kod ve kaynaklarla karşılaştırılması: bölüm bölüm doğrulama, çelişkiler, örtük kararlar, kesin veri modeli (kayıt sürüm 2), sürüm 1'den göç, motor etkisi, faz sırası, test planı, riskler, K-44 … K-50 |
+| 16 | [ANA_DOKUMAN_UYUM_RAPORU.md](ANA_DOKUMAN_UYUM_RAPORU.md) | Ana dokümanın (Sürüm 0.1) kod ve kaynaklarla karşılaştırılması: bölüm bölüm doğrulama, çelişkiler, örtük kararlar, kesin veri modeli (kayıt sürüm 2), sürüm 1'den göç, motor etkisi, faz sırası, test planı, riskler, K-44 … K-50 |
+| 17 | [FAZ_0_ENVANTER.md](FAZ_0_ENVANTER.md) | **Yeni.** Faz 0: Godot 4.7 testleri ve turlar (hepsi geçti), kod envanteri, veri akışı, sürüm 1 kayıt örnekleri, kayıt güvenliği, çelişen noktalar |
+| 18 | [FAZ_1A_VERI_MODELI.md](FAZ_1A_VERI_MODELI.md) | **Yeni.** Faz 1a: kayıt sürüm 2 şeması, yaşanışın yaşam döngüsü, ağaç tanımı taslağı, ortak bölümün ölçümü, konum kuralı, göç ve sonuçları, 0.4 günlük ölçümü, doğrulama kuralları, örnek kayıtlar, K-51 … K-53 |
+| — | [ANA_DOKUMAN_0.2.md](ANA_DOKUMAN_0.2.md) | **Yeni. Üst şartname.** Ana dokümanın düzeltilmiş ve onaylı kararlarla güncellenmiş sürümü |
 | — | [ANA_DOKUMAN_0.1_KULLANICI.txt](ANA_DOKUMAN_0.1_KULLANICI.txt) | Ana dokümanın yapıştırıldığı gibi kopyası (Sürüm 0.1) |
 
 **İşaretler:**
@@ -28,6 +33,36 @@
 - **[YORUM]** kaynaktan çıkarım;
 - **[ÖNERİ]** onay bekleyen tasarım;
 - **[TAHMİN]** ölçülmemiş süre ya da olasılık.
+
+## Revizyon 12: senin kararların, ana doküman 0.2, Faz 0 ve Faz 1a
+- **Kararlar:**
+  - **V-37 … V-43:** K-44 … K-50 onaylandı.
+  - **V-44:** K-02, K-05, K-10, K-11, K-12, K-15, K-16, K-17 (B17 ile), K-19 ve K-40 … K-43 açıkça onaylandı.
+  - **V-45:** Godot yalnızca test için.
+  - **V-46:** Onaylar uygulamaya toplu izin değil.
+- **Ana doküman 0.2** üst şartname oldu. 16. belgedeki düzeltmeler ve bütün onaylı kararlar işlendi; değişiklik tablosu belgenin başında.
+- **Faz 0** (17. belge) [ÖLÇÜM]:
+  - Godot 4.7'de `test_logic` 50.054/0, `test_engine_ext` 32/0, `test_bos_vardiya` 3.495/0.
+  - Yerleşim denetimi 0 taşma; turlar 57 görüntü.
+  - Python doğrulayıcıları temiz.
+  - Yedi sürüm 1 kayıt örneği motorun kendisiyle üretildi (geçici klasörde).
+  - Yeni bulgular: tamamlanmış hikâyenin geçmişi kayda girmiyor; `pending_epilogue` yazılmıyor; dokunmanın "yalnızca bu ekranı tamamla" davranışı zaten var.
+- **Faz 1a** (18. belge):
+  - Kesin şema ve doğrulama kuralları: D-1 … D-10, T-1 … T-9.
+  - Göç prototipi yedi örneğin yedisinde doğrulandı ve idempotent.
+  - "Buradan yeniden yaşa" ile aynı kolda iki bağımsız yaşanış gösterildi; eski kayıt bayt bayt aynı kaldı.
+- **Bulgular [ÖLÇÜM]:**
+  - Eski 0.4 yaşanışlarının günlüğü çoğunlukla tam kurulamıyor: %4, %23, %0. Belirsizlik tek kartta, son aynı.
+  - Ortak bölüm düğümle değil, çözülmüş metinle tanımlanmalı.
+  - Günlük, süren ekranı göstermiyor.
+- **Öneriler:**
+  - K-51: eski yaşanışın hatırlanması;
+  - K-52: Kavşak, Faz 1b'nin JSON uygulamasında kalkar;
+  - K-53: ağaç tanımı veri dosyası.
+
+**Değişenler (Revizyon 12):**
+- Yeni belgeler: 0.2, 17, 18.
+- Güncellendi: belge 7 (V-37 … V-46, K-51 … K-53, R44 … R46, plan).
 
 ## Revizyon 11: ana doküman uyum raporu
 - Ana doküman (Sürüm 0.1) §21.3'e göre kod ve kaynaklarla karşılaştırıldı (16. belge). Kod, JSON, oyun verisi, sahne metni, görsel ve ses değişmedi.
