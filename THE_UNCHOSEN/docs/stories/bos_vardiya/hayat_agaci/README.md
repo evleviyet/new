@@ -1,4 +1,4 @@
-# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 9)
+# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 10)
 
 *Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, oyun verisi, sahne metni, görsel ve ses değiştirilmedi.*
 
@@ -10,14 +10,15 @@
 | 4 | [KARAKTERLERIN_ALTERNATIF_HAYATLARI.md](KARAKTERLERIN_ALTERNATIF_HAYATLARI.md) | Karakter başına çekirdek, kollar ve bağımsız hayat |
 | 5 | [OYUN_ICINDE_OYUN.md](OYUN_ICINDE_OYUN.md) | Lobi ile 200 TL, Son Mektup ve Yanlış Kapı: Mert'le başlangıç, açılma koşulları, oyun anı, anlaşılma merdiveni |
 | 6 | [TEKNIK_SISTEM_ONERISI.md](TEKNIK_SISTEM_ONERISI.md) | Veri modeli, karar günlüğü, kayıt v2, açılış koridorunun kapı durumları, ağaç ekranı, doğrulama |
-| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-31), onay bekleyen kararlar, riskler, üretim planı |
+| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-36), onay bekleyen kararlar, riskler, üretim planı |
 | 8 | [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_KAPIYA_KADAR_DENEYIM.md) | Oyunun açılışından ilk oyun-içi kapının açılmasına kadar adım adım deneyim; oyuncunun ne zaman neyi keşfettiği; koridor atmosferinin korunması |
 | 9 | [REVIZYON_4_INCELEMELER.md](REVIZYON_4_INCELEMELER.md) | Kazanın iki kararlı zinciri (dört durum); K-24 için tek kapı, koridor ve melez karşılaştırması; Derya'nın B ve C'sinin kendi olaylarıyla ayrışması; ilk kapı süresi ve kapalı oyun anı |
 | 10 | [REVIZYON_5_NETLESTIRMELER.md](REVIZYON_5_NETLESTIRMELER.md) | Kaan'ın mesajının dört akışı ekran ekran; K-24 (c)'nin onaylanan deneyimi; Derya'nın B ve C'sinin nedensel haritası (kararlar, ilişkiler, sonraki hayat); kapalı anın hata gibi değil bilinçli bir an gibi hissettirilmesi; temel hedefe göre denetim |
 | 11 | [REVIZYON_6_KARSILASTIRMA_VE_OLCUM.md](REVIZYON_6_KARSILASTIRMA_VE_OLCUM.md) | B ile C'nin birbirinde mümkün olmayan sonuçları ve karakter değişimleri; Derya'nın kararlarının ölçülen etkisi; yol ölçümü (yol, görünür, olay, yön); Nevin ve 22:00; kapalı anın koda göre uygulanabilirliği ve bulmaca karşılıkları |
 | 12 | [REVIZYON_7_HAYAT_YONLERI.md](REVIZYON_7_HAYAT_YONLERI.md) | Ayrı hayat ile aynı hayatın farklı sonunun ölçütü; K-28'in onaylanan biçimi; 9 yön kararının ölçümü ve sınıflaması (yıllar, ilişki, kimlik); 38 yönün kataloğu; ağaçta dallar ve sonlar |
 | 13 | [REVIZYON_8_AYRI_HAYATLAR.md](REVIZYON_8_AYRI_HAYATLAR.md) | A·TAKSİ ile A·ARABA iki ayrı hayat olarak (olay örgüsü, ilişkiler, ihtimaller); B ve C'de A2 kadar güçlü ayrışma arayışı (altı test); C7, A9, B13'ün ayrı hayata dönüşmesi için ne değişmeli; reddedilen yapay dallar; her hayatın kimliği; tekrar oynama ilkesi; yeni mimari ve riskler |
-| 14 | [REVIZYON_9_ORTAK_BOLUM_VE_B13.md](REVIZYON_9_ORTAK_BOLUM_VE_B13.md) | **Yeni.** Eşiksiz büyüme sözleşmesi ve hüküm kuralı; A·TAKSİ ile A·ARABA'nın ortak bölümünün ölçümü ve tekrar seçeneklerinin karşılaştırması; B13'ün altı testle doğrulanması (sonuç: farklı rol); sıradaki aday |
+| 14 | [REVIZYON_9_ORTAK_BOLUM_VE_B13.md](REVIZYON_9_ORTAK_BOLUM_VE_B13.md) | Eşiksiz büyüme sözleşmesi ve hüküm kuralı; A·TAKSİ ile A·ARABA'nın ortak bölümünün ölçümü ve tekrar seçeneklerinin karşılaştırması; B13'ün altı testle doğrulanması (sonuç: farklı rol); sıradaki aday |
+| 15 | [REVIZYON_10_C13_DOGRULAMASI.md](REVIZYON_10_C13_DOGRULAMASI.md) | **Yeni.** C13'ün altı testle doğrulanması (sonuç: farklı ara olay ve farklı son); Eskişehir ile otelde kalmanın değiştirdikleri; C13b açığının nedenselliğe etkisi; A13/A14 ile kopya karşılaştırması; kişi kişi kalıcı sonuçlar; F3 gerilimi; hatırlanan ekranın kuralları |
 
 **İşaretler:**
 - **[KAYNAK]** mevcut metin ve onaylı belgeler;
@@ -25,6 +26,26 @@
 - **[YORUM]** kaynaktan çıkarım;
 - **[ÖNERİ]** onay bekleyen tasarım;
 - **[TAHMİN]** ölçülmemiş süre ya da olasılık.
+
+## Revizyon 10: senin kararların ve cevaplarım
+- **V-32 … V-35:** K-36, K-37 (ek ilke: hatırlanan ekran kısayol olmaz, kararlar yeniden verilir, tercihler taşınmaz), K-38 ve K-39 onaylandı. **V-36:** Ad ya da mekân farkı ayrı hayat değildir.
+- **C13 doğrulaması** (15. belge):
+  - **Ayrı hayat değil:** farklı ara olay (ameliyatta yanında olmak) ve farklı son (Eskişehir'in mutfağı ya da kendi penceresi).
+  - `c_went` yalnızca F3'te bir satırda okunuyor [ÖLÇÜM]. Mert'in C13'ten sonra C'de ekranı yok; kalan C, Selim ve Derya'ya ait ve C13'ü okumuyor.
+  - Hüküm kuralının dört koşulundan yalnızca zaman testi kısmen geçiyor.
+- **C13b:** Açık, C·OTEL'in Derya'ya değen tek satırını okunamaz yapıyor (hikâye saati ile oynanış sırası ters). Kapansa da Mert yalnızca camdan bakar; hüküm değişmez. Öneri: açık kalsın; kapanacaksa saat sırası.
+- **A13 ile karşılaştırma:** Bugünkü boyutunda Eskişehir dalının kendi kimliği var (aynı otobüs, mutfak). Büyütülürse doğal içerik A14'ün hastane ve narkoz sahnesi olur; babanın gecesi de C11'de zaten konuşulmuş. Kopya kaçınılmaz.
+- **Kalıcı sonuçlar:**
+  - Derya, Selim, Nuri, Kaan ve Bora için yok.
+  - Gülten ve Mert için var: oğlu yanında mıydı; Mert babasının gecesindeki yokluğu tekrarlıyor mu, kırıyor mu?
+  - C11 ile birlikte C'nin dört sonu; dört hayat değil.
+- **Yeni gerilim (R33):** `¬c_went`'te F3 Mert'i kendi penceresinde gösteriyor, ama "Annesi çay koyar." Dokunulmadı.
+- **Öneriler:** K-40 (C13 büyütülmez), K-41 (C13b ve F3 açık kalır), K-42 (doğrulamalar durur; ağaç dört hayatla Faz 2'ye), K-43 (hatırlanan ekranın kuralları).
+
+**Değişenler (Revizyon 10):**
+- Yeni belge: 15.
+- Güncellendi: belge 7 (V-32 … V-36; K-36 … K-39 onaylı; K-40 … K-43; R24, R25, R30 güncellendi; R33 … R35; plan).
+- Notlar: belge 3 §7, 6 §7, 13 ve 14.
 
 ## Revizyon 9: senin kararların ve cevaplarım
 - **V-28 · K-32** eşiksiz onaylandı. **V-29 · K-33**, **V-30 · K-34** (her aday önce doğrulanır) ve **V-31 · K-35** (yalnızca tasarım) onaylandı.

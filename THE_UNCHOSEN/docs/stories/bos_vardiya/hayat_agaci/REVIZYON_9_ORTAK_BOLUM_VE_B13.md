@@ -1,6 +1,6 @@
 # 14 · Revizyon 9: Eşiksiz Büyüme Sözleşmesi, Ortak Bölümün Tekrarı, B13'ün Doğrulanması
 
-*Revizyon 9. Onay bekliyor.*
+*Revizyon 9. Revizyon 10'da karara bağlandı: K-36, K-37 (ek ilkeyle), K-38, K-39 onaylandı (V-32 … V-35). Devamı: 15. belge.*
 
 **Senin kararların (Revizyon 8'e):**
 

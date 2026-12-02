@@ -157,6 +157,7 @@ A2'den çıkarılan testler. Bir karar ne kadar çoğunu geçerse ayrı bir haya
 - **B14 ve C15 (Derya'nın "Baba" kararları):** Yıllar ekseninde güçlü sonlar (pazar telefonları, 214, "Sinop'tan bir misafir"). Selim'in gidişi değişmediği için ayrı hayat olamazlar. Değiştirmek kaynakla çelişir (§4).
 
 ### 2.4 C13: C'deki en güçlü aday [KAYNAK · ÖNERİ]
+*Revizyon 10: Doğrulandı (15. belge). C13 ayrı hayat değil: farklı ara olay ve farklı son. Aşağıdaki büyüme önerisinin geri çekilmesi önerildi (K-40).*
 **Bugün:**
 - C13 (H3 perşembe, 23:59): Mert alçılı bacağıyla annesini perona getirmiş.
   - **Sol:** Bilet alır (`c_went`). Otobüste bacağını koridora uzatır; camda bir an OTEL ALE görünür; Eskişehir'e girerken annesi başını omzuna koyar. "Laptop evde kaldı, kapının yanında." [C13a]

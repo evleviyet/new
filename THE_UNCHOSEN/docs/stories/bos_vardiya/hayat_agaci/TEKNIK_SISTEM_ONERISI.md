@@ -223,6 +223,7 @@ Kayda tek bir alan eklenir:
 - **Dokunma hedefi:** En az 96 × 150 px (`MIN_TARGET`).
 
 ## 7. Tekrarı azaltmak: hatırlanan ekran
+*Revizyon 10 (V-33, öneri K-43): Hatırlanan ekran bir kısayol değildir. Dokunmak yalnızca o ekranın akışını tamamlar; toplu atlama yok; kartlar her zaman boş gelir ve önceki seçim taşınmaz. Aşağıdaki "dokunmak atlatır" bu anlamda okunur. 15. belge §7.*
 - Daha önce görülmüş ve çözülmüş metni birebir aynı olan ekran sönük ve hızlı akar; dokunmak atlatır.
 - Metni farklıysa normal hızda akar.
 - Ayardan kapatılabilir.
