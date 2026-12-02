@@ -1,6 +1,6 @@
 # 12 · Revizyon 7: 38 Hayat Yönü: Ayrı Hayat mı, Aynı Hayatın Farklı Sonu mu?
 
-*Revizyon 7. Onay bekliyor.*
+*Revizyon 7. Revizyon 8'de karara bağlandı: K-29, K-30, K-31 onaylandı (V-24 … V-26); C7, A9, B13 Faz 4 adayları (V-27). Devamı: 13. belge.*
 
 **Senin kararların (Revizyon 6'ya):**
 

@@ -1,4 +1,4 @@
-# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 7)
+# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 8)
 
 *Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, oyun verisi, sahne metni, görsel ve ses değiştirilmedi.*
 
@@ -10,12 +10,13 @@
 | 4 | [KARAKTERLERIN_ALTERNATIF_HAYATLARI.md](KARAKTERLERIN_ALTERNATIF_HAYATLARI.md) | Karakter başına çekirdek, kollar ve bağımsız hayat |
 | 5 | [OYUN_ICINDE_OYUN.md](OYUN_ICINDE_OYUN.md) | Lobi ile 200 TL, Son Mektup ve Yanlış Kapı: Mert'le başlangıç, açılma koşulları, oyun anı, anlaşılma merdiveni |
 | 6 | [TEKNIK_SISTEM_ONERISI.md](TEKNIK_SISTEM_ONERISI.md) | Veri modeli, karar günlüğü, kayıt v2, açılış koridorunun kapı durumları, ağaç ekranı, doğrulama |
-| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-23), onay bekleyen kararlar, riskler, üretim planı |
+| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-27), onay bekleyen kararlar, riskler, üretim planı |
 | 8 | [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_KAPIYA_KADAR_DENEYIM.md) | Oyunun açılışından ilk oyun-içi kapının açılmasına kadar adım adım deneyim; oyuncunun ne zaman neyi keşfettiği; koridor atmosferinin korunması |
 | 9 | [REVIZYON_4_INCELEMELER.md](REVIZYON_4_INCELEMELER.md) | Kazanın iki kararlı zinciri (dört durum); K-24 için tek kapı, koridor ve melez karşılaştırması; Derya'nın B ve C'sinin kendi olaylarıyla ayrışması; ilk kapı süresi ve kapalı oyun anı |
 | 10 | [REVIZYON_5_NETLESTIRMELER.md](REVIZYON_5_NETLESTIRMELER.md) | Kaan'ın mesajının dört akışı ekran ekran; K-24 (c)'nin onaylanan deneyimi; Derya'nın B ve C'sinin nedensel haritası (kararlar, ilişkiler, sonraki hayat); kapalı anın hata gibi değil bilinçli bir an gibi hissettirilmesi; temel hedefe göre denetim |
 | 11 | [REVIZYON_6_KARSILASTIRMA_VE_OLCUM.md](REVIZYON_6_KARSILASTIRMA_VE_OLCUM.md) | B ile C'nin birbirinde mümkün olmayan sonuçları ve karakter değişimleri; Derya'nın kararlarının ölçülen etkisi; yol ölçümü (yol, görünür, olay, yön); Nevin ve 22:00; kapalı anın koda göre uygulanabilirliği ve bulmaca karşılıkları |
-| 12 | [REVIZYON_7_HAYAT_YONLERI.md](REVIZYON_7_HAYAT_YONLERI.md) | **Yeni.** Ayrı hayat ile aynı hayatın farklı sonunun ölçütü; K-28'in onaylanan biçimi; 9 yön kararının ölçümü ve sınıflaması (yıllar, ilişki, kimlik); 38 yönün kataloğu; ağaçta dallar ve sonlar |
+| 12 | [REVIZYON_7_HAYAT_YONLERI.md](REVIZYON_7_HAYAT_YONLERI.md) | Ayrı hayat ile aynı hayatın farklı sonunun ölçütü; K-28'in onaylanan biçimi; 9 yön kararının ölçümü ve sınıflaması (yıllar, ilişki, kimlik); 38 yönün kataloğu; ağaçta dallar ve sonlar |
+| 13 | [REVIZYON_8_AYRI_HAYATLAR.md](REVIZYON_8_AYRI_HAYATLAR.md) | **Yeni.** A·TAKSİ ile A·ARABA iki ayrı hayat olarak (olay örgüsü, ilişkiler, ihtimaller); B ve C'de A2 kadar güçlü ayrışma arayışı (altı test); C7, A9, B13'ün ayrı hayata dönüşmesi için ne değişmeli; reddedilen yapay dallar; her hayatın kimliği; tekrar oynama ilkesi; yeni mimari ve riskler |
 
 **İşaretler:**
 - **[KAYNAK]** mevcut metin ve onaylı belgeler;
@@ -23,6 +24,28 @@
 - **[YORUM]** kaynaktan çıkarım;
 - **[ÖNERİ]** onay bekleyen tasarım;
 - **[TAHMİN]** ölçülmemiş süre ya da olasılık.
+
+## Revizyon 8: senin kararların ve cevaplarım
+- **V-24 · K-29**, **V-25 · K-30**, **V-26 · K-31** onaylandı. **V-27:** C7, A9, B13 Faz 4 adayları; içerik yazılmadı.
+- **A·TAKSİ ve A·ARABA** (13. belge §1):
+  - A·TAKSİ: "Yan yana, görmeden." Selim kalır, yolcu olur; dört perşembe Derya'nın yanında durur, onu göremez. Mert tanıktır.
+  - A·ARABA: "Emanet." Direk, saklanan yara, Sinop. Kitap Selim'den Mert'e, Derya'ya geçer ya da çekmecede kalır. Hatice yalnızca burada.
+  - Ortak bölüm (A7–A14) iki hayatta aynı; ayrışma perşembelerde.
+- **B ve C'de A2 düzeyi** (13. belge §2): Bugün hiçbir B ya da C kararı bir karakterin kalan haftalardaki yerini değiştirmiyor. Kaza Selim'in gidişini zaten belirlemiş; Mert alçılı.
+  - C'de tek aday C13 (C·ESKİŞEHİR / C·OTEL).
+  - B'de en yakın aday B13.
+  - B16'nın "B·Yalnız" büyümesi kaynakla çelişiyor (B16b: "Ama oyun ikimizin.").
+- **C7, A9, B13** (13. belge §3): Her biri için değişmesi gereken olay, ilişki ve karar, kaynak tohumu ve icat edilmeyecekler.
+  - B13: tanık mı, aracı mı?
+  - C7: ilk sabah mı, bavul mu?
+  - A9: Derya'nın ağacının A ayağı.
+- **Reddedilen yapay dallar** 13. belge §4'te. Yeni kişi yok; "bambaşka insanlar" yeni eşleşmeler ve yalnızca adı geçenlerin sahneye çıkması (Hatice, Nermin teyze, Banu Hanım).
+- **Öneriler:** K-32 (büyüme ölçütü), K-33 (büyüme listesinin düzeltilmesi), K-34 (tek seferde tek büyüme), K-35 (hayat ağaç varlığı ve ortak bölüm; JSON değişmez). Yeni riskler R24–R29.
+
+**Değişenler (Revizyon 8):**
+- Yeni belge: 13.
+- Güncellendi: belge 7 (V-24 … V-27; K-29 … K-31 onaylı; K-32 … K-35; R24 … R29; plan).
+- Karar notu eklendi: belge 2, 3 ve 12.
 
 ## Revizyon 7: senin kararların ve cevaplarım
 - **V-20 · K-26:** Yalnızca Liste; Zarf geri çekildi.

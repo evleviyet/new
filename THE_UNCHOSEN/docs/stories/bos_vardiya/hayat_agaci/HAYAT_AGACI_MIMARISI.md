@@ -11,6 +11,7 @@
 - *Revizyon 5: K-24 (c) onaylandı (V-14). K-01, K-26, K-27 koşullu onaylandı ve netleştirildi: Kaan'ın mesajı sahne akışıyla, Derya'nın B ve C'sinin nedensel haritası, kapalı anın bilinçli bir an gibi hissettirilmesi (10. belge). A'daki kapalı an A20'nin metni ile kararı arasında.*
 - *Revizyon 6: K-01 onaylandı. Yol ölçümü: 2.752 yolun 392'si farklı olay ya da sonuç, 38'i hayatın yönünü değiştiriyor. Ağaç yönü kalın çizer, sayı göstermez (11. belge §4). Derya için yalnızca Liste önerisi; Zarf geri çekildi (11. belge §2).*
 - *Revizyon 7: K-26 (yalnızca Liste), K-27 (kapalı an modu), K-09 ve K-28 onaylandı. 38 hayat yönü 4 ayrı hayatın sonlarıdır: A·TAKSİ, A·ARABA, B, C. Kollar içinde ayrı hayat yaratan tek karar A2. Ağaçta dallar hayat, uçlar son; sonlar yıllar, ilişki, kimlik ile işaretlenir (öneri, 12. belge).*
+- *Revizyon 8: K-29, K-30, K-31 onaylandı (V-24 … V-26). A'nın dalı A2'de A·TAKSİ ve A·ARABA olarak ikiye ayrılır; A7–A14 iki hayatın ortak bölümü olarak işaretlenir (öneri M2, 13. belge §7).*
 
 *Bu belgedeki her şey **[ÖNERİ]**'dir ve onay bekler. Kaynak bilgiler **[KAYNAK]**, kaynaktan çıkarımlar **[YORUM]** olarak işaretlendi. Önceki revizyonlardan farklar en sonda.*
 
