@@ -1,0 +1,179 @@
+# 4 · Karakterlerin Alternatif Hayatları
+
+*Her karakter için:*
+- *bütün hayatlarda aynı kalan çekirdek;*
+- *mevcut üç hayattaki hali **[KAYNAK]**;*
+- *önerilen dallarda ve D'de olabilecekler **[ÖNERİ]**.*
+
+*Kimse sebepsiz yere öldürülmez ya da ortadan kaldırılmaz. Yeni hayatlarda kimsenin geçmişi değişmez.*
+
+## 0. Genel kural [ÖNERİ]
+
+1. **Çekirdek sabit:** Hikâye başlamadan önce olan her şey (03 §0) her hayatta aynıdır.
+2. **Herkesin kendi saati var.** Aşağıdaki olaylar Mert'e bağlı değildir ve her hayatta olur:
+   - Gülten'in ameliyatı (H4 pazartesi);
+   - Derya'nın çeviri teslimi (H6 cuma);
+   - Selim'in perşembeleri;
+   - Kaan'ın Berlin teklifi;
+   - fonun kapanışı (H6 cuma).
+
+   Mert'in kararları bunlara yalnızca **kimin yanında olacağını ve kimin ne bileceğini** ekler. [KAYNAK] Bu ilke kaynakta zaten var: üç hayatta da ameliyat aynı gün, Derya'nın teslimi aynı gün.
+3. **Kimse ağacı bilmez.** Hiçbir karakter başka bir hayatı hatırlamaz; déjà vu da yok. Bilen yalnızca oyuncu.
+4. **İlişkiler romantikleşmez.** [KAYNAK] 04 §5: "Mert ile Derya arasında romantik bir bağ yok." Bu, her yeni dalda da geçerli.
+
+---
+
+## 1. Mert (29)
+
+**Çekirdek [KAYNAK]:**
+- Kuyruk Oyun'un batışı. Bora'nın iki maaşı ve kira kartla ödendi; 22.400 TL borç.
+- Annesine "yeni şirket" yalanı.
+- Babasının ölümü: 04:10, telefon yüzüstü, "İstanbul'daydım".
+- Her gece 04:10'dan sonra çevrilen telefon.
+- İstediği: bir şeyi bitirmek. Kusuru: her şeyi tek başına taşımak.
+
+| Hayat | Durum [KAYNAK] | Değişen |
+| --- | --- | --- |
+| A | Kıl payı. Borcu Derya'nın tahsilat araması sayesinde yapılandırılır (A9–A11). Ameliyat (A13), narkozda gerçek (A14). | Telefon yüzü yukarı. Dosya gönderilir ya da gönderilmez. |
+| B | Yatak, oyun, yalnızlık, "merdivenden düştüm". Selim'le yüzleşir (B10–B11). Masadaki kitabı görünce Derya'ya "Durakta. Daha gitmedi." der ya da susar (B13). Borç Kaan'la paylaşılır ya da paylaşılmaz. | Bir şey biter (%87). |
+| C | Yatak, boş ses. Annesi gelir. 04:05'te mutfak. İtiraf eder ya da etmez. Otogar. | Oyun yok. Gerçek paylaşılır ya da saklanır. |
+| D [ÖNERİ] | Hayalini işin içine taşır. Kaza yok, şok yok. Masada kendisi; döner kapıdan giren başkası. | Oyun yavaşça büyür. Değişimi dikkat getirir. |
+
+**Ağaçtaki yay [YORUM]:** Ç1, Ç2 ve Ç3, Mert'in üç kusur ya da arzusuna denk geliyor:
+- **Ç1:** hayali nerede taşıdığı;
+- **Ç2:** bitirme isteği;
+- **Ç3:** yalnızlık mı, ev mi.
+
+Dal çatalları, kusurunun sınandığı yerler:
+- borcu paylaşmak (B16);
+- yalanı bırakmak (C11, A14).
+
+## 2. Derya (27)
+
+**Çekirdek [KAYNAK]:**
+- Altıncı yaş günü ve "Gelmeyecek".
+- 9 yaşında okul kapısında "Gitsin".
+- 162 dekontu H-1 salı bulur.
+- Bankada tahsilatta çalışır; kendi bankasından 35.000 TL kredisi var.
+- Mavi Kapı deneme çevirisinin teslimi H6 cuma.
+- Bir yıldır bazı perşembeler durakta.
+
+| Hayat | Durum [KAYNAK] | Kendi kararları |
+| --- | --- | --- |
+| A | Bankada. Kendi dosyası (A9). Mert'i "Lale Turizm" diye arar (A11). Durak, kitap, 74. | `d_a_told`, `d_a_helped`, `d_a_named`, `d_a_asked`, `d_a_called` |
+| B | Boş vardiyaya girer: "Borcum var." "Kılıç." "Perşembe olur." Durakta "Baba." Kadro teklifi. | `d_b_named`, `d_stayed` |
+| C | Aynı işe girer. Gülten'le gece konuşması. "Baba. Gelen benim." Nuri'nin itirafı. | `d_c_opened`, `d_c_named`, `d_stayed` |
+| D [ÖNERİ] | Boş vardiya yok, bu yüzden otelde çalışmaz. H0 gecesi kaldırımdan iner, karşıya geçer, döner kapıdan girer. Babasının yarım dakika önce çıktığı lobi. | D'nin dal çatalı: "Sürmeyin"i o mu söyler? |
+
+**Bağımsız hayatı [KAYNAK]:** Derya'nın yayı çeviri, borç ve babası. Mert'e bağlı değil. Mert yalnızca kapıyı açan rüzgâr:
+- A'da bir telefon;
+- B ve C'de bir boş masa;
+- D'de bir lobi.
+
+Derya her hayatta kendi kararını kendi verir. Önerilen ağaçta bu kararlar iz olarak kalıyor (3. belge §3.3); hiçbiri silinmiyor.
+
+**Risk:** D'de Derya'nın lobiye girmesi, A19-N'deki "İçeri gir, sor" kararına benziyor. Ayrım:
+- A19-N dördüncü haftada, bilinçli bir sorudur.
+- D'de ilk gecedir ve henüz bir soru bile değildir.
+- Yine de D yazılırken iki sahne yan yana denetlenmeli (7. belge R3).
+
+## 3. Selim (61)
+
+**Çekirdek [KAYNAK]:**
+- 23 yıl önce 214. İki yıl orada yaşadı.
+- 21 yıl önce kitap: *Ayıcık ile Gece Treni*.
+- 15 yıldır ayık. 4 yıldır glokom; 6 aydır gece araç kullanma yasağı.
+- Perşembeleri 20:00–23:40 lobide.
+- Sinop'ta kız kardeşi Hatice yıllardır onu çağırıyor.
+- 01: Gitme kararı, tehlikeli olduğunun **kanıtına** bağlı (kaza ya da direk).
+
+| Hayat | Durum [KAYNAK] |
+| --- | --- |
+| A | Taksi (`a_taxi`): araba satılır; otobüs; durakta Derya'yla yan yana. Taksi yok: direk, el yarası; kitap Mert'te; Sinop. |
+| B | Ehliyeti bırakır. "Görmedim ama çarptım." Özür. Kitap. Son sayfadaki mektup. Sinop. |
+| C | Arabayı pazarlıksız satar (C2b). Hatice'ye "Bu son." Durak: "Baba. Gelen benim." 214: D 27. |
+| D [ÖNERİ] | Kanıt yok. Kimse yaralanmaz, direk de yok. Perşembeler sürer. Sorun: tehlike, kimse zarar görmeden nasıl durur? Önerim: Birinin onu sevdiği için, kanıt olmadan "Sürmeyin" demesi. Bu, 01'deki gitme kararının kanıtsız bir versiyonu. Bible'a bir ek gerektirir (K-07). |
+
+**Koruma:** Selim hiçbir dalda içkiye dönmez ve hiçbir dalda birine çarpıp öldürmez. D'de "kaza başka birine olur" çözümü **kullanılmaz**; bu, kazasız hayatı gizli bir felakete çevirirdi.
+
+## 4. Gülten (60)
+
+**Çekirdek [KAYNAK]:**
+- Emekli öğretmen. Lumpektomi.
+- 3 yıl önce 02:00'de aradı.
+- Üç yıldır 04:10'u bekliyor; Mert bunu yalnızca C'de öğrenir.
+- Mert'in yalanlarını Nuri'nin aramasıyla öğrenir; bu yalnızca kazalı hayatlarda olur.
+
+| Hayat | Durum [KAYNAK] |
+| --- | --- |
+| A | Ameliyat haberi Kaan'dan gelir (A12). Narkoz. "Üç saat." |
+| B | Nuri'den her şeyi bilir. Oğlunun sesi canlı olduğu için gelmez (B4). Ameliyata Nermin teyze gelir. |
+| C | Ses boş olduğu için gelir. Otel, Derya, peçete ("Kendi söylesin"), simit, mutfak 04:05, örgü. |
+| D [ÖNERİ] | Nuri'nin araması olmaz (aramanın nedeni kazaydı). Gülten hiçbir şey bilmez. Ameliyat haberi P3'e (`p_answered`, "tahlil") ve Kaan'a bağlı. D'nin ameliyat gecesi Mert masadadır. [YORUM] 04:10'un en çıplak tekrarı burada mümkün. |
+
+**Bağımsız hayatı:** Ameliyatı, 04:10 ritüeli ve öğretmenliği. Oğlunun kararları yalnızca kapısını kimin çalacağını değiştirir.
+
+## 5. Nuri Bey (66)
+
+**Çekirdek [KAYNAK]:**
+- Otel Lale'nin Nuri Bey'i: odayı ucuza bırakan, işe alan, kadro veren o (01, B8, B18).
+- 21 yıl önce, 21:00'de Derya'ya "Gelmeyecek" diyen o. Bunu yalnızca C'de itiraf eder.
+- "214'ü kimseye verme."
+
+| Hayat | Durum [KAYNAK] |
+| --- | --- |
+| A | "Selim iyi mi?" Mert'e Selim'in adını söyleyen o. |
+| B | İlan; geceleri masayı tutar; Gülten'i arar; Derya'yı işe alır; kadro teklifi. |
+| C | Aynısı, artı itiraf (C16). |
+| D [ÖNERİ] | Boş vardiya yok, ilan yok, arama yok. Nuri hiçbir şeyi düzeltmek zorunda kalmaz. Bu yüzden itirafın da bir nedeni yoktur. [YORUM] D, Nuri'nin sırrının hiç açılmadığı hayat. |
+
+## 6. Kaan (30), Bora (28)
+
+**Çekirdek [KAYNAK]:**
+- Kuyruk Oyun'un üç ortağından ikisi.
+- Kaan fonu getirir. "Son başvurum."
+- Kaan'ın Berlin teklifi var.
+- Bora, Mert'in kendi maaşlarını kartla ödediğini bilir.
+
+| Hayat | Kaan [KAYNAK] |
+| --- | --- |
+| A | Ameliyat haberini getirir. Berlin. Dosya gönderilmezse Bora'yla başvurur. |
+| B | Gece çizimleri. Gelir, kanepede uyur. Borcu paylaşmayı önerir (B16). |
+| C | İstanbul'dan gelir. "Abi yazdın mı?" Bora'yla başvurur: "Senin üç satırını da koydum." |
+| D [ÖNERİ] | Mert masada yazar, Kaan uzaktan çizer. B'nin ortaklığının kazasız, yavaş hali. Berlin teklifi D'de de gelir. |
+
+**Bora** her hayatta sahne dışı kalıyor. Önerim: öyle kalsın. Faz 5'te büyürse "B · Ekip" dalında görünebilir (3. belge §7).
+
+## 7. Sahne dışındakiler
+
+| Kişi | Kural |
+| --- | --- |
+| **Nevin** | [KAYNAK] 04 §5: "Kendi ağzından hiç anlatılmaz." Hiçbir yeni dalda konuşmaz. |
+| **Hatice** | [KAYNAK] Sinop'ta, telefonda (C14, A19-B). Sinop'un sesi olarak kalır. |
+| **Banu Hanım** | [KAYNAK] A9: Derya'nın amiri. Yalnızca A'da. |
+| **Nermin teyze** | [KAYNAK] B'de ameliyata gelen kişi. Yalnızca adı geçer. |
+
+## 8. Karakter × hayat özeti
+
+| | A | B | C | D [ÖNERİ] |
+| --- | --- | --- | --- | --- |
+| Mert | gerçek, küçük | bitiş | ev | dikkat |
+| Derya | banka, durak | otel, kadro | otel, Gülten | lobi, ilk gece |
+| Selim | taksi ya da direk | ehliyet, özür | araba, otobüs | kanıtsız vazgeçiş |
+| Gülten | narkoz | bilir, gelmez | gelir | bilmez |
+| Nuri | soru | ilan, arama | itiraf | hiçbir şey |
+| Kaan | haber, Berlin | çizim, borç | başvuru | uzaktan çizim |
+
+Her sütun farklı. D, A'ya en yakın sütun: kaza yok, Derya bankada. Fark üç satırda:
+- Selim'in vazgeçişi kanıtsız;
+- Derya ilk gece lobiye giriyor;
+- Gülten hiçbir şey bilmiyor.
+
+## 9. Başka karakterlerin ağaçları [ÖNERİ · Faz 5 · isteğe bağlı]
+Bu ağaç Mert'in. Ama kaynakta Derya'nın kararları da hayatını değiştiriyor: A19-*, B14, B18, C15, C16.
+
+İleride, aynı içerik üstünde **Derya'nın ağacı** kurulabilir:
+- Onun kartları çatal olur, Mert'inkiler iz.
+- Aynı JSON kullanılır; ağaç tanımı değişir (6. belge §3).
+
+Bu yeni metin gerektirmez; yeni bir **bakış** gerektirir. Ancak birinci ağaç oturduktan sonra değerlendirilmeli.
