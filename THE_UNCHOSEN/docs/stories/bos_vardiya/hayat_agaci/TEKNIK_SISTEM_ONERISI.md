@@ -43,7 +43,7 @@
   - B1'in ortaklaşması; K5'in akıştan çıkması;
   - üç oyun anı düğümü; iki kapalı oyun anı düğümü (A20'nin metni ile kararı arasında; C10a içinde, `c_showed`);
   - B3, B5, B11 ve B12'ye; A4'e ve C2'ye ses notu;
-  - Derya (K-26): B9 ve C3c'ye birer satır; B14c "Liste" kartı (`d_b_owned`) ve iki sonucu; C11d "Zarf" kartı (`d_c_home`) ve iki sonucu; C15 ve C16'ya birer koşullu satır; C16'daki mevcut satırın koşulu `d_c_opened` → `d_c_home`.
+  - Derya (K-26): B9 ve C3c'ye birer satır; B14c "Liste" kartı (`d_b_owned`) ve iki sonucu; (Rev 7: C11d "Zarf", `d_c_home`, C15 ve C16 satırları geri çekildi, V-20); B18'e ve F4'e Liste'nin koşullu satırları; C16'daki mevcut satırın koşulu `d_c_opened` → `d_c_home`.
 - Kartlara bir alan eklenir: `"fork": "CAT2"`. Kartın düzeyi ağaç tanımından gelir. Eski kod bu alanı görmezden gelir.
 - **Yeni düğüm türü `game`** (oyun anı):
   ```json
@@ -56,7 +56,7 @@
   ```
   Kapı yapılmamış durumda çizilir (K-22): ışık, ses ve gölge yok. "Arala" bugünkü girilemez kapı davranışını kullanır: "Kapı bundan fazla açılmıyor." [KAYNAK `corridor.gd`]. "İçeri gir" yoktur. Yeni metin yok. Ağaçta "yazılmamış kapı" işareti bırakır; `corridor.revealed`'e hiçbir şey eklemez.
   **Revizyon 5 (10. belge §4):** A'da kapalı an A20'nin metni ile kararı arasına girer. Bunun için A20 iki düğüme bölünür: `A20` metin düğümü (metin aynen) → kapalı an → `A20c` kart (seçenekler aynen). Metin değişmez; yalnızca veri yapısı (Faz 3). Aralık süresince dış sahnenin ortam sesi kısılır; "Vazgeç" bugünkü `_turn_away`'i çağırır ("Bu ihtimal olduğu yerde kalıyor."). Kapı kendiliğinden kapanmaz.
-  **Revizyon 6 (11. belge §6.2):** "Kapalı an modu" için dokuz sapma: hikâyeden girip aynı yere dönmek; aralık sahnesi yok; beklemede gölge ve ayak sesi yok; boşta gölge ve uzak sesler yok; "Vazgeç"te kamera kapıda kalır (`IDLE_POS`'a gitmez); geri tuşu hikâyeye döndürür; dış koridor kaydına yazılmaz; dış sahnenin ortam sesi sürer ve kısılır, öbür kapılar yapılmamış; A20'nin bölünmesi.
+  **Revizyon 6 (11. belge §6.2; Revizyon 7'de onaylandı, V-21):** "Kapalı an modu" için dokuz sapma: hikâyeden girip aynı yere dönmek; aralık sahnesi yok; beklemede gölge ve ayak sesi yok; boşta gölge ve uzak sesler yok; "Vazgeç"te kamera kapıda kalır (`IDLE_POS`'a gitmez); geri tuşu hikâyeye döndürür; dış koridor kaydına yazılmaz; dış sahnenin ortam sesi sürer ve kısılır, öbür kapılar yapılmamış; A20'nin bölünmesi.
 - **Kimlik notu:** Belgelerdeki Ç0–Ç3 veride `CAT0`–`CAT3` olur. `C1`, `C2` ve `C3` zaten C'nin ekran kimlikleri.
 
 ### 3.2 Ağaç tanımı: `data/trees/bos_vardiya.tree.json`
@@ -166,7 +166,7 @@ Her hikâye için (bos_vardiya, 200_tl, son_mektup, yanlis_kapi) ayrı bir **yol
 | Yaşanış içi ziyaret | `reached`: "bu yaşanışta şu düğüm görüldü". İç kapıların ses ve yapılma koşulları için. |
 | Anı kapsamı | Final, her kolun anı yaşanışının bayraklarıyla değerlendirilir. `B:d_stayed` gösterimi doğrudan çalışır. Yeniden adlandırma geriye uyum için kalabilir. |
 | 0.4 anısı | `life_flags[hayat]` = o hayatın anı yaşanışının bayrakları. Zincir A–E koşulları değişmeden bunu okur. `<hayat>:lived` = en az bir kez tamamlandı. |
-| Ön ek | `d_` = Derya (kaynak); yeni `d_b_owned`, `d_c_home` (K-26). `k_promised` K'nin öneki (`k_texted` gibi). D ve E beklemede; ayrılmış önekleri `m_`, `e_`. |
+| Ön ek | `d_` = Derya (kaynak); yeni `d_b_owned` (K-26; `d_c_home` geri çekildi). `k_promised` K'nin öneki (`k_texted` gibi). D ve E beklemede; ayrılmış önekleri `m_`, `e_`. |
 
 **0.4 nedenselliği ve yeniden oynama:**
 - 0.4'ün kuralı korunur: "Yaşanmamış bir hayatın olayı oyuncunun geçmişine eklenmez." Bir hayat en az bir kez yaşanmadıkça onu okuyan bütün koşullar yanlıştır.
@@ -233,7 +233,7 @@ Kayda tek bir alan eklenir:
   - [KAYNAK] Her BV kartının tam bir tarafı bayrak yazar. Bu yüzden günlük, kartlarda bayraklara göre taraf seçilerek yeniden oynatılıp kurulur.
   - Gövde kararları (P3, P7, K3) üç yaşanışa da aynen verilir.
   - Ç2 ve Ç3, kolun kendisinden ve kayıttaki `k_texted`'den çıkarılır. K3 kaydı olduğu gibi kalır; Ç2 kuralla tamamlanır: A'da `k_promised = k_texted`, B ve C'de `k_promised = ¬k_texted`. Böylece her eski yaşanış yeni kuralla aynı kola düşer.
-  - Derya'nın yeni kartları (`d_b_owned`, `d_c_home`) eski yaşanışlarda sol taraf (bayrak yok) sayılır; hiçbir eski metin değişmez.
+  - Derya'nın yeni kartı (`d_b_owned`) eski yaşanışlarda sol taraf (bayrak yok) sayılır; hiçbir eski metin değişmez.
 - **Koridor:** 0.5 kaydında `corridor.revealed` bütün kapılardır (K-25).
 - **0.4:** Tamamlanmış her hayat için `life_flags`'ten tek yaşanış kurulur.
   - Bayraklardan günlük çıkarılamıyorsa yaşanış "günlüksüz" kaydedilir: hatırla ve buradan yeniden yaşa yok, baştan yaşa var.
@@ -259,7 +259,7 @@ Kayda tek bir alan eklenir:
    - 0.4'ü iç koridordan ve oyuncunun koridorundan yaşayıp aynı arşive yazıldığını doğrulama;
    - sürüm geçişi;
    - kaza kuralı: Ç2 × K3'ün dört bileşimi; ikisi A0'a, ikisi B1'e; K3a ve K4'ün koşullu satırları doğru bileşimde;
-   - Derya: B ve C'de yeni kartların iki tarafı; C16 satırının yalnızca `d_c_home` ile görünmesi; B ve C yol sayısının ikiye katlanması ölçülür;
+   - Derya: B'de Liste'nin iki tarafı; B18 ve F4'te sonucunun okunması; B yol sayısının ikiye katlanması ölçülür; her yeni karar K-28 ölçütüne göre denetlenir (sonucu olmayan bayrak hata sayılır);
    - kapalı anlar: A20'nin metni ile kararı arasında her A yaşanışında, C10a'da yalnızca `c_showed` ile; `revealed` değişmez; "İçeri gir" yok;
    - yeni oyun: açılışta yalnızca Boş Vardiya yanar; bir B yaşanışında Yanlış Kapı oyun anı `door` kadrajıyla gelir; Yanlış Kapı tamamlanınca açılış koridorunda yanar; A ve C yaşanışları `revealed`'i değiştirmez;
    - `_after` metinleri yalnızca bir BV hayatı yaşanmışken değişmez;

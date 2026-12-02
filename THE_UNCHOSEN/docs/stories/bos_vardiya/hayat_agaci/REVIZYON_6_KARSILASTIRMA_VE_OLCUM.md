@@ -1,6 +1,6 @@
 # 11 · Revizyon 6: B ile C'nin Karşılaştırması, Yol Ölçümü, Nevin ve Kapalı An
 
-*Revizyon 6. Onay bekliyor. Faz 1'den önceki inceleme.*
+*Revizyon 6. Kararlar (Revizyon 7): K-26 yalnızca Liste (V-20); K-27 kapalı an modu (V-21); K-09 (V-22); K-28 ilkesi onaylandı, "iki ekran" zorunluluğu kalktı, gecikmeli sonuç kabul (V-23). 38 yönün sınıflaması: 12. belge.*
 
 **Senin kararların (Revizyon 5'e):**
 - K-01: onay.

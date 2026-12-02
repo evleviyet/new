@@ -1,4 +1,4 @@
-# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 6)
+# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 7)
 
 *Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, oyun verisi, sahne metni, görsel ve ses değiştirilmedi.*
 
@@ -10,11 +10,12 @@
 | 4 | [KARAKTERLERIN_ALTERNATIF_HAYATLARI.md](KARAKTERLERIN_ALTERNATIF_HAYATLARI.md) | Karakter başına çekirdek, kollar ve bağımsız hayat |
 | 5 | [OYUN_ICINDE_OYUN.md](OYUN_ICINDE_OYUN.md) | Lobi ile 200 TL, Son Mektup ve Yanlış Kapı: Mert'le başlangıç, açılma koşulları, oyun anı, anlaşılma merdiveni |
 | 6 | [TEKNIK_SISTEM_ONERISI.md](TEKNIK_SISTEM_ONERISI.md) | Veri modeli, karar günlüğü, kayıt v2, açılış koridorunun kapı durumları, ağaç ekranı, doğrulama |
-| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-19), onay bekleyen kararlar, riskler, üretim planı |
+| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-23), onay bekleyen kararlar, riskler, üretim planı |
 | 8 | [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_KAPIYA_KADAR_DENEYIM.md) | Oyunun açılışından ilk oyun-içi kapının açılmasına kadar adım adım deneyim; oyuncunun ne zaman neyi keşfettiği; koridor atmosferinin korunması |
 | 9 | [REVIZYON_4_INCELEMELER.md](REVIZYON_4_INCELEMELER.md) | Kazanın iki kararlı zinciri (dört durum); K-24 için tek kapı, koridor ve melez karşılaştırması; Derya'nın B ve C'sinin kendi olaylarıyla ayrışması; ilk kapı süresi ve kapalı oyun anı |
 | 10 | [REVIZYON_5_NETLESTIRMELER.md](REVIZYON_5_NETLESTIRMELER.md) | Kaan'ın mesajının dört akışı ekran ekran; K-24 (c)'nin onaylanan deneyimi; Derya'nın B ve C'sinin nedensel haritası (kararlar, ilişkiler, sonraki hayat); kapalı anın hata gibi değil bilinçli bir an gibi hissettirilmesi; temel hedefe göre denetim |
-| 11 | [REVIZYON_6_KARSILASTIRMA_VE_OLCUM.md](REVIZYON_6_KARSILASTIRMA_VE_OLCUM.md) | **Yeni.** B ile C'nin birbirinde mümkün olmayan sonuçları ve karakter değişimleri; Derya'nın kararlarının ölçülen etkisi; yol ölçümü (yol, görünür, olay, yön); Nevin ve 22:00; kapalı anın koda göre uygulanabilirliği ve bulmaca karşılıkları |
+| 11 | [REVIZYON_6_KARSILASTIRMA_VE_OLCUM.md](REVIZYON_6_KARSILASTIRMA_VE_OLCUM.md) | B ile C'nin birbirinde mümkün olmayan sonuçları ve karakter değişimleri; Derya'nın kararlarının ölçülen etkisi; yol ölçümü (yol, görünür, olay, yön); Nevin ve 22:00; kapalı anın koda göre uygulanabilirliği ve bulmaca karşılıkları |
+| 12 | [REVIZYON_7_HAYAT_YONLERI.md](REVIZYON_7_HAYAT_YONLERI.md) | **Yeni.** Ayrı hayat ile aynı hayatın farklı sonunun ölçütü; K-28'in onaylanan biçimi; 9 yön kararının ölçümü ve sınıflaması (yıllar, ilişki, kimlik); 38 yönün kataloğu; ağaçta dallar ve sonlar |
 
 **İşaretler:**
 - **[KAYNAK]** mevcut metin ve onaylı belgeler;
@@ -22,6 +23,23 @@
 - **[YORUM]** kaynaktan çıkarım;
 - **[ÖNERİ]** onay bekleyen tasarım;
 - **[TAHMİN]** ölçülmemiş süre ya da olasılık.
+
+## Revizyon 7: senin kararların ve cevaplarım
+- **V-20 · K-26:** Yalnızca Liste; Zarf geri çekildi.
+- **V-21 · K-27:** Kapalı an modu onaylandı.
+- **V-22 · K-09:** Ağaç yol sayısını değil, hayatın yönünü ve anlamlı sonuçları gösterir.
+- **V-23 · K-28:** Yeni ölçüt: belirlenmiş sonuç; olayda, ilişkide ya da finalde; metin varyasyonu dallanma değil; gecikmeli sonuç kabul.
+- **38 hayat yönü** (12. belge):
+  - **38 yön, 4 ayrı hayatın sonlarıdır:** A·TAKSİ (8), A·ARABA (24), B (4), C (2).
+  - **Kollar içinde ayrı hayat yaratan tek karar A2 (taksi):** kalan A'nın %48'i değişir [ÖLÇÜM]. Selim'in, Derya'nın ve kısmen Mert'in haftaları başka yaşanır.
+  - **Öbür yön kararları aynı hayatın farklı sonları:** A9, A11, A17, A19-N, B13. A13 farklı bir ara olay, B'de K3 farklı bir başlangıç, C7 farklı ilişkiler.
+  - **Hedefe en yakın "farklı son": A9.** Derya'nın bir kararı borcunu, annesiyle ilişkisini ve çevirmen olup olmayacağını haftalar sonra değiştirir.
+  - **Öneriler:** K-29 (ölçüt), K-30 (A2'de A'nın dalı ikiye ayrılır), K-31 (sonlar yıllar, ilişki, kimlik ile işaretlenir). Büyüme adayları (Faz 4, içerik yazılmaz): C7, A9, B13.
+
+**Değişenler (Revizyon 7):**
+- Yeni belge: 12.
+- Bölüm bölüm güncellendi: belge 7 (V-20 … V-23; K-01, K-09, K-26, K-27, K-28 onaylı; yeni K-29 … K-31; plan).
+- Karar notu eklendi: belge 2, 3, 4, 5, 6, 10 ve 11. Belge 3'teki Zarf akışı geçersiz işaretlendi.
 
 ## Revizyon 6: senin kararların ve cevaplarım
 - **V-16 · K-01 onaylandı; K-24 (c) onaylandı.**

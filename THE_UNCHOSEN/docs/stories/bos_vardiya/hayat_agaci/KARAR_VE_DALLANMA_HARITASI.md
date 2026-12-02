@@ -70,7 +70,7 @@ GÖVDE (P0–P9, K0)                                              ince dallar: P
                                      └─ sessizlik ─→ C · EV ⇢ kapalı oyun anı (C10a, c_showed); "üç satır"
                                                   ├─ C11 · itiraf
                                                   ├─ C13 · otogar
-                                                  └─ Derya: C11d · Zarf (öneri, K-26)
+                                                  └─ (Zarf geri çekildi, V-20)
 SON PERŞEMBE ← A, B, C kollarının her birinde ≥ 1 tamamlanmış yaşanış
 
 BEKLEMEDE (haritada ve akışta yok): Ç1 · D · MASA, Ç0 · E · YOL (§7)
@@ -141,7 +141,7 @@ BEKLEMEDE (haritada ve akışta yok): Ç1 · D · MASA, Ç0 · E · YOL (§7)
 | **C13** | Otogar | Git: C13a. Sonra: C13b. | F3 | — |
 
 ### 3.3 İnce dallar (ağaçta ince çizgi; hepsi dönülebilir)
-P3, P7, A9, A11, A14, A17, A19-T, A19-N, A19-B, A20, B6, B13, B14, B18, C3, C7, C10, C15, C16. Öneri (K-26): B14c "Liste", C11d "Zarf".
+P3, P7, A9, A11, A14, A17, A19-T, A19-N, A19-B, A20, B6, B13, B14, B18, C3, C7, C10, C15, C16. K-26 (onaylandı, V-20): B14c "Liste". C11d "Zarf" geri çekildi.
 
 K3, Revizyon 4'te ince dal olmaktan çıkar: Ç2 ile birlikte kök düzeyindedir (§3.1).
 
@@ -201,6 +201,8 @@ Bunlardan oyunu etkileyenler:
 - ~~**Önerim:** Şimdi dokunmamak (metin değişmez). Risk R16 olarak izlemek.~~ Revizyon 4'te senin isteğinle değişti: §3.5.
 
 ### 3.5 Derya'nın B ve C'si: kendi olaylarıyla ayrışma [ÖNERİ · K-26]
+
+*Revizyon 7: Karar verildi (V-20): yalnızca Liste. Aşağıdaki tablonun C sütunundaki Zarf satırları geçersiz; C16, `d_c_opened` ile kalır.*
 
 *Revizyon 6: Zarf önerisi geri çekildi; yalnızca Liste (11. belge §2). C16, `d_c_opened` ile kalır. B ile C'nin birbirinde mümkün olmayan sonuçları 11. belge §1'de; kararların ölçülen kalınlığı 11. belge §4'te.*
 
@@ -263,7 +265,7 @@ Mevcut satırlar değişmez. İstisnalar: K4'e kaynakta zaten duran bir cümle k
 | **B17a/b sonrası** | B18 | Oyun anı: Son Mektup, yapıldıysa. Sonra B18. |
 | **B9, C3c** | — | Birer işlev satırı: B'de bordro ve avans, C'de elden ve kayıtsız (K-26). |
 | **B14b ile B15 arası** | — | B14c · DERYA · Dördüncü hafta: "Liste" kartı ve iki sonucu (K-26). |
-| **C11 ile C12 arası** | — | C11d · DERYA · İkinci hafta, sabah: "Zarf" kartı ve iki sonucu (K-26). C15 ve C16'ya birer koşullu işlev satırı. |
+| ~~C11 ile C12 arası~~ | — | ~~C11d · Zarf~~: geri çekildi (V-20). C15 ve C16 değişmez. |
 | **A4; C2** | — | Ses anı: koridorun uğultusu (A'da lobide, masanın altındaki laptopta; C'de kapının yanındaki çantada). Metin yok (K-27). |
 | **A20'nin metni ile kararı arasında; C10a içinde** | — | Kapalı oyun anı: tek kapı, ritüel, "Kapı bundan fazla açılmıyor." (K-27) |
 
@@ -319,7 +321,7 @@ Her büyüme için ölçüt: çatal sonrası ekranların ≥ %50'si kardeşinden
 | Ç2 · Söz kartı (bir etiket, Kaan'ın bir satırı) ve Ç3 kartı | Faz 1 (önce öneri) |
 | K3a'ya iki koşullu işlev satırı | Faz 1 |
 | K4'e "Telefon titrer." (kaynakta zaten var; yeni cümle değil) | Faz 1 |
-| Derya: B9 ve C3c'ye birer satır; "Liste" ve "Zarf" kartları ve sonuçları; C15 ve C16'ya birer koşullu satır (K-26) | Faz 1 |
+| Derya: B9'a bir satır; "Liste" kartı ve sonuçları; B18'e ve F4'e Liste'nin koşullu satırları (K-26, V-20) | Faz 1 |
 | Kapalı oyun anları ve A/C ses anları: yeni metin yok, yalnızca yerleşim (K-27) | Faz 3 |
 | Kavşak etiketleri | Faz 2 |
 | Oyun anı çerçeveleri (3 kapı; Mert'in odasında birer kısa satır) | Faz 3 (önce öneri) |

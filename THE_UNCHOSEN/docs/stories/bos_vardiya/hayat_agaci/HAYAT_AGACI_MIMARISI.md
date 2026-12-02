@@ -10,6 +10,7 @@
 - *Revizyon 4: K-21, K-22, K-23, K-25 onaylandı. Kaza yalnızca söze bağlı değil: Ç2 ve K3 birlikte (9. belge §1). Derya'nın B ve C'si kendi olaylarıyla ayrışır (9. belge §3). A ve C'de kapalı oyun anı (9. belge §4). K-24 senin kararın (9. belge §2).*
 - *Revizyon 5: K-24 (c) onaylandı (V-14). K-01, K-26, K-27 koşullu onaylandı ve netleştirildi: Kaan'ın mesajı sahne akışıyla, Derya'nın B ve C'sinin nedensel haritası, kapalı anın bilinçli bir an gibi hissettirilmesi (10. belge). A'daki kapalı an A20'nin metni ile kararı arasında.*
 - *Revizyon 6: K-01 onaylandı. Yol ölçümü: 2.752 yolun 392'si farklı olay ya da sonuç, 38'i hayatın yönünü değiştiriyor. Ağaç yönü kalın çizer, sayı göstermez (11. belge §4). Derya için yalnızca Liste önerisi; Zarf geri çekildi (11. belge §2).*
+- *Revizyon 7: K-26 (yalnızca Liste), K-27 (kapalı an modu), K-09 ve K-28 onaylandı. 38 hayat yönü 4 ayrı hayatın sonlarıdır: A·TAKSİ, A·ARABA, B, C. Kollar içinde ayrı hayat yaratan tek karar A2. Ağaçta dallar hayat, uçlar son; sonlar yıllar, ilişki, kimlik ile işaretlenir (öneri, 12. belge).*
 
 *Bu belgedeki her şey **[ÖNERİ]**'dir ve onay bekler. Kaynak bilgiler **[KAYNAK]**, kaynaktan çıkarımlar **[YORUM]** olarak işaretlendi. Önceki revizyonlardan farklar en sonda.*
 
@@ -145,7 +146,7 @@ Neden mevcut kartlar tek başına kazanın nedeni olamıyor: 3. belge §2. Mevcu
 
 ### 3.2 Dal çatalları ve ince dallar
 - **Dal çatalları** (ağaçta öne çıkanlar): A2, A13, B16, B17, C11, C13. Seçim gerekçesi: 3. belge §3.2.
-- **Derya'nın yeni kartları** (K-26, öneri): B'de "Liste" (`d_b_owned`), C'de "Zarf" (`d_c_home`). İnce dal olarak çizilir (9. belge §3).
+- **Derya'nın yeni kartı** (K-26, onaylandı V-20): B'de "Liste" (`d_b_owned`); sonucu B18'de ve F4'te okunur. C'deki "Zarf" geri çekildi.
 - **İnce dallar:** Kalan bütün kartlar. Bunlar da dönülebilir. Ağaçta daha ince çizilir; böylece harita okunur kalır.
 
 ### 3.3 Beklemedekiler

@@ -93,7 +93,8 @@ Derya her hayatta kendi kararını kendi verir. Önerilen ağaçta bu kararlar i
 - Nevin hiçbir yeni dalda konuşmaz; tepki C16'daki mevcut satırla.
 
 **Revizyon 6 [11. belge §1–3, §5]:**
-- Zarf önerisi geri çekildi; C'de "annesine anlatır" halkası kaynakta `d_c_opened` ile zaten var. Yalnızca Liste önerilir.
+- Zarf geri çekildi (V-20); C'de "annesine anlatır" halkası kaynakta `d_c_opened` ile zaten var. Yalnızca Liste.
+- Revizyon 7: Derya'nın A9 kararı yıllarını, annesiyle ilişkisini ve kimliğini (çevirmen olmak) değiştiren en güçlü "farklı son"; C7 üç ilişkiyi değiştiren karar. Selim için A2 ayrı bir hayat: şoförden yolcuya (12. belge §2).
 - Nevin ve 22:00: Zaman Çizelgesi o geceyi bilenler arasında Nevin'i sayıyor. "Nevin ilk kez öğrenir" yorumu geri çekildi; Bible sorusu yok. Yeni gerçek üretilmez.
 - Karakter başına B ile C'nin karşılaştırması: 11. belge §1.3.
 

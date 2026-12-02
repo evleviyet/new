@@ -4,6 +4,8 @@
 
 *Revizyon 5: K-24 (c) onaylandı (V-14). Kapalı anın hata gibi okunmaması ve A'daki yeri (A20'nin metni ile kararı arasında): 10. belge §2, §4.*
 
+*Revizyon 7: Kapalı an modu onaylandı (V-21): dokuz davranış sapması tek mod altında; ardından ses ve gölge yok, kamera kapıda kalır, bulmaca sinyali yok (11. belge §6). Ağaçta kapalı an, A ve C'nin dalında bir olay işaretidir (12. belge §4.3).*
+
 **Senin kararın:** Mert'in geliştirdiği oyun, oyuncunun elindeki THE UNCHOSEN'dır. Bu belge bu kararın nasıl kurulacağını öneriyor.
 
 **Bu belgede:**
