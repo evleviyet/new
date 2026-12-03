@@ -1,6 +1,6 @@
 # 20 · Faz 1b Düzeltmeleri: Ö-3 (K4) ve Ö-5 (B9)
 
-*Revizyon 14–16 · Durum: Ö-3′ **onaylandı** (V-51). Ö-5′ ve Ö-5″ onaylanmadı (V-52); §4'teki gerekçe geri çekildi. Güncel öneri: Ö-5‴ (§5), onay bekliyor.*
+*Revizyon 14–16 · Durum: Ö-3′ **onaylandı** (V-51). Ö-5′ ve Ö-5″ onaylanmadı (V-52); §4'teki gerekçe geri çekildi. Ö-5‴ (b) **onaylandı** (V-53). Nihai durum: [21. belge](FAZ_1B_NIHAI_DURUM.md).*
 
 Bu belge yalnızca öneridir.
 - `06_SCENES.md`, JSON, kod, oyun verisi, Story Bible, görsel ve ses değişmedi.
@@ -304,7 +304,7 @@ Onay metin içindir. `06_SCENES.md` ve JSON'a uygulamak ayrıca onayını bekler
 
 ## 5. B9: kaynak incelemesi ve öneri (Revizyon 16)
 
-*Durum: **öneri, onay bekliyor.** Ö-5″ onaylanmadı (V-52).*
+*Durum: (b) **onaylandı** (V-53). Ö-5″ onaylanmadı (V-52). §5.3'teki boşluk açık sorun K-55 olarak kaydedildi (21. belge §2).*
 
 ### 5.1 Ö-5″'teki hata
 

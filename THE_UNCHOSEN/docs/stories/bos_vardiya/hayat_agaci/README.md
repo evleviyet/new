@@ -1,4 +1,4 @@
-# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 16)
+# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 17)
 
 *Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, oyun verisi, sahne metni, görsel ve ses değiştirilmedi.*
 
@@ -12,7 +12,7 @@
 | 4 | [KARAKTERLERIN_ALTERNATIF_HAYATLARI.md](KARAKTERLERIN_ALTERNATIF_HAYATLARI.md) | Karakter başına çekirdek, kollar ve bağımsız hayat |
 | 5 | [OYUN_ICINDE_OYUN.md](OYUN_ICINDE_OYUN.md) | Lobi ile 200 TL, Son Mektup ve Yanlış Kapı: Mert'le başlangıç, açılma koşulları, oyun anı, anlaşılma merdiveni |
 | 6 | [TEKNIK_SISTEM_ONERISI.md](TEKNIK_SISTEM_ONERISI.md) | Veri modeli, karar günlüğü, kayıt v2, açılış koridorunun kapı durumları, ağaç ekranı, doğrulama |
-| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-52), onay bekleyen kararlar, riskler, üretim planı |
+| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-53), onay bekleyen kararlar, riskler, üretim planı |
 | 8 | [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_KAPIYA_KADAR_DENEYIM.md) | Oyunun açılışından ilk oyun-içi kapının açılmasına kadar adım adım deneyim; oyuncunun ne zaman neyi keşfettiği; koridor atmosferinin korunması |
 | 9 | [REVIZYON_4_INCELEMELER.md](REVIZYON_4_INCELEMELER.md) | Kazanın iki kararlı zinciri (dört durum); K-24 için tek kapı, koridor ve melez karşılaştırması; Derya'nın B ve C'sinin kendi olaylarıyla ayrışması; ilk kapı süresi ve kapalı oyun anı |
 | 10 | [REVIZYON_5_NETLESTIRMELER.md](REVIZYON_5_NETLESTIRMELER.md) | Kaan'ın mesajının dört akışı ekran ekran; K-24 (c)'nin onaylanan deneyimi; Derya'nın B ve C'sinin nedensel haritası (kararlar, ilişkiler, sonraki hayat); kapalı anın hata gibi değil bilinçli bir an gibi hissettirilmesi; temel hedefe göre denetim |
@@ -25,7 +25,8 @@
 | 17 | [FAZ_0_ENVANTER.md](FAZ_0_ENVANTER.md) | Faz 0: Godot 4.7 testleri ve turlar (hepsi geçti), kod envanteri, veri akışı, sürüm 1 kayıt örnekleri, kayıt güvenliği, çelişen noktalar |
 | 18 | [FAZ_1A_VERI_MODELI.md](FAZ_1A_VERI_MODELI.md) | Faz 1a: kayıt sürüm 2 şeması, yaşanışın yaşam döngüsü, ağaç tanımı taslağı, ortak bölümün ölçümü, konum kuralı, göç ve sonuçları, 0.4 günlük ölçümü, doğrulama kuralları, örnek kayıtlar, K-51 … K-53 |
 | 19 | [FAZ_1B_METIN_ONERILERI.md](FAZ_1B_METIN_ONERILERI.md) | Faz 1b: kök dallanma (Ç2 · Söz, K1b, K3a, K4, Ç3) ve Liste (B9, B14c–e, B18, F4) metin önerileri; her metin için nedensellik, A/B/C etkisi, oyuncunun bildiği ve bilmediği, karakter tutarlılığı; dört kaza akışının benzetimi; kelime sayımı; uygulama planı; K-54 |
-| 20 | [FAZ_1B_DUZELTMELER.md](FAZ_1B_DUZELTMELER.md) | **Yeni.** Ö-3 ve Ö-5 düzeltmeleri: K3'ün sol etiketiyle telefonun konumu (K4 aynı kalır); B9'da bordro, Yıldız Bank otogar şubesi ve Derya'nın ekibi arasındaki ilişki; eski/yeni tam metinler, gerekçeler, dört akış ve Liste bileşimleri |
+| 20 | [FAZ_1B_DUZELTMELER.md](FAZ_1B_DUZELTMELER.md) | Ö-3 ve Ö-5 düzeltmeleri: K3'ün sol etiketiyle telefonun konumu (K4 aynı kalır); B9'da bordro, Yıldız Bank otogar şubesi ve Derya'nın ekibi arasındaki ilişki; eski/yeni tam metinler, gerekçeler, dört akış ve Liste bileşimleri |
+| 21 | [FAZ_1B_NIHAI_DURUM.md](FAZ_1B_NIHAI_DURUM.md) | **Yeni.** Faz 1b'nin nihai onay tablosu (bütün metinler onaylı, uygulanmadı); onaylanmayan sürümler; açık sorun K-55: B14c'deki geçiş ve çözüm yönleri |
 | — | [ANA_DOKUMAN_0.2.md](ANA_DOKUMAN_0.2.md) | **Yeni. Üst şartname.** Ana dokümanın düzeltilmiş ve onaylı kararlarla güncellenmiş sürümü |
 | — | [ANA_DOKUMAN_0.1_KULLANICI.txt](ANA_DOKUMAN_0.1_KULLANICI.txt) | Ana dokümanın yapıştırıldığı gibi kopyası (Sürüm 0.1) |
 
@@ -35,6 +36,14 @@
 - **[YORUM]** kaynaktan çıkarım;
 - **[ÖNERİ]** onay bekleyen tasarım;
 - **[TAHMİN]** ölçülmemiş süre ya da olasılık.
+
+## Revizyon 17: Faz 1b metinleri onaylandı; B14c açık sorunu
+- **V-53:** Ö-5‴ (b) onaylandı. B9'a yalnızca avans ve bordro satırları eklenir. Faz 1b'nin yedi metninin hepsi onaylı; hiçbiri kaynağa uygulanmadı.
+- **21. belge:** Nihai onay tablosu (sürüm, metnin yeri, karar, uygulama durumu); onaylanmayan sürümler ve nedenleri.
+- **K-55 ve R47 (açık sorun):** B14c'de listenin şubeden Banu'ya nasıl geçtiği kaynakta açıklanmıyor. Çözüm yönleri: Y-A Nuri'nin iyi niyetli notu (önerim; yeni küçük eylem), Y-B Banu'nun kendi gözlemi (liste düşer, Ö-6 ve Ö-7 açılır), Y-C açık bırakmak. Metin yazılmadı; önce yön.
+- **Uygulama:** `06_SCENES.md` ve JSON'a uygulama, Kavşak'ın kaldırılmasıyla birlikte ayrıca onay bekliyor.
+
+**Değişenler (Revizyon 17):** Yeni belge: 21. Güncellendi: belge 7 (V-53, K-54, K-55, R47, plan), 19. ve 20. belgelerin durumu, 0.2 §19.5, README. Kaynak metin, JSON, kod, Story Bible, görsel ve ses değişmedi.
 
 ## Revizyon 16: B9 için kaynak taraması
 - **V-52:** Ö-5″ onaylanmadı. A10'daki işyeri kaydı maaş listesine erişimi göstermez; §4'teki gerekçe geri çekildi.
