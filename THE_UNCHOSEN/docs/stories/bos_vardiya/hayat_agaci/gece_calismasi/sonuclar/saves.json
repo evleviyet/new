@@ -1,0 +1,878 @@
+[
+ {
+  "senaryo": "S01",
+  "kontrol": "dosya yokken yeni oyun",
+  "ok": true,
+  "bilgi": "yeni"
+ },
+ {
+  "senaryo": "S01",
+  "kontrol": "not: oyuncuya söylenir",
+  "ok": true,
+  "bilgi": "['kayıt bulunamadı ya da okunamadı: yeni oyun; bozuk dosyalar saklandı']"
+ },
+ {
+  "senaryo": "S01",
+  "kontrol": "ilk yazım doğrulanır ve okunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S01",
+  "kontrol": "v1 boş kayıt göç eder",
+  "ok": true,
+  "bilgi": "save.json → göç"
+ },
+ {
+  "senaryo": "S01",
+  "kontrol": "save.v1.json yazıldı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S02",
+  "kontrol": "yeniden açınca aynı düğüm",
+  "ok": true,
+  "bilgi": "B5 → B5"
+ },
+ {
+  "senaryo": "S02",
+  "kontrol": "günlük aynı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S02",
+  "kontrol": "durum in_progress",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S02",
+  "kontrol": "her ekrandan sonra kapat-aç: aynı ekran",
+  "ok": true,
+  "bilgi": "40/40"
+ },
+ {
+  "senaryo": "S03",
+  "kontrol": "B yaşanışı tamamlandı",
+  "ok": true,
+  "bilgi": "('B', 'B', 'B18b~2')"
+ },
+ {
+  "senaryo": "S03",
+  "kontrol": "oturum kapandı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S03",
+  "kontrol": "anı B = bu yaşanış",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S03",
+  "kontrol": "son düğüm kolun sonu",
+  "ok": true,
+  "bilgi": "B18b~2"
+ },
+ {
+  "senaryo": "S03",
+  "kontrol": "arşiv ihlali yok",
+  "ok": true,
+  "bilgi": "[]"
+ },
+ {
+  "senaryo": "S03",
+  "kontrol": "kayıt doğrulaması",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S04",
+  "kontrol": "iki ayrı yaşanış",
+  "ok": true,
+  "bilgi": "[1, 2]"
+ },
+ {
+  "senaryo": "S04",
+  "kontrol": "ilk yaşanış bayt bayt aynı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S04",
+  "kontrol": "ikincinin öneki ilkinin öneki",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S04",
+  "kontrol": "B13 farklı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S04",
+  "kontrol": "anı varsayılanı en son",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S04",
+  "kontrol": "D-4 geçer",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S04",
+  "kontrol": "aynı günlük yeni kayıt açmaz",
+  "ok": true,
+  "bilgi": "(1, 2)"
+ },
+ {
+  "senaryo": "S05",
+  "kontrol": "iki A yaşanışı",
+  "ok": true,
+  "bilgi": "('A_TAKSI', 'A_ARABA')"
+ },
+ {
+  "senaryo": "S05",
+  "kontrol": "ikisi de A kolunda (tek panel)",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S05",
+  "kontrol": "tek A anısı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S05",
+  "kontrol": "anı = en son (ARABA)",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S05",
+  "kontrol": "TAKSİ arşivde ve değişmedi",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S05",
+  "kontrol": "sabitlenmiş anı yeni yaşanışla değişmez",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S06",
+  "kontrol": "B ve C ayrı yaşanış",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S06",
+  "kontrol": "B'de c_ / d_c_ / a_ yok",
+  "ok": true,
+  "bilgi": "['b_done', 'b_heard', 'b_shared', 'b_used', 'd_b_stayed', 'k_texted']"
+ },
+ {
+  "senaryo": "S06",
+  "kontrol": "C'de b_ / d_b_ / a_ yok",
+  "ok": true,
+  "bilgi": "['c_done', 'c_half', 'c_showed', 'c_went', 'd_c_opened', 'd_c_stayed', 'k_promised', 'p_answered', 'p_tea']"
+ },
+ {
+  "senaryo": "S06",
+  "kontrol": "B ve C'de B1 ortak, CAT3 iki tarafa",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S06",
+  "kontrol": "C'de B0 yok, B'de C0 yok",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S07",
+  "kontrol": "iç hikâyeler bu yaşanışa bağlı",
+  "ok": true,
+  "bilgi": "{'yanlis_kapi': 1, '200_tl': 2}"
+ },
+ {
+  "senaryo": "S07",
+  "kontrol": "iç 200 TL bağlamı yalnızca bu yaşanıştaki Yanlış Kapı",
+  "ok": true,
+  "bilgi": "{'yanlis_kapi': 1}"
+ },
+ {
+  "senaryo": "S07",
+  "kontrol": "iç 200 TL, koridordaki 200 TL ile ayrı yaşanış",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S07",
+  "kontrol": "Yanlış Kapı bağlamı boş (ilk iç hikâye)",
+  "ok": true,
+  "bilgi": "{}"
+ },
+ {
+  "senaryo": "S07",
+  "kontrol": "BV bayrakları iç hikâyeye kopyalanmaz",
+  "ok": true,
+  "bilgi": "[]"
+ },
+ {
+  "senaryo": "S07",
+  "kontrol": "ikinci yaşanışta iç kapı yok (aktarılmaz)",
+  "ok": true,
+  "bilgi": "{}"
+ },
+ {
+  "senaryo": "S07",
+  "kontrol": "D-5/D-6 geçer (bağlamla yeniden oynatma)",
+  "ok": true,
+  "bilgi": "[]"
+ },
+ {
+  "senaryo": "S07",
+  "kontrol": "iç hikâyede kapat-aç: iki oturum da geri gelir",
+  "ok": true,
+  "bilgi": "('y_known', 'B13b')"
+ },
+ {
+  "senaryo": "S07",
+  "kontrol": "D-7 iç oturumda paused_at dolu",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S08",
+  "kontrol": "kesik: save.bak ile açılır",
+  "ok": true,
+  "bilgi": "save.bak"
+ },
+ {
+  "senaryo": "S08",
+  "kontrol": "kesik: bozuk dosya saklandı",
+  "ok": true,
+  "bilgi": "['save.bak', 'save.broken.1796340647365.save.json.json', 'save.json']"
+ },
+ {
+  "senaryo": "S08",
+  "kontrol": "çöp: save.bak ile açılır",
+  "ok": true,
+  "bilgi": "save.bak"
+ },
+ {
+  "senaryo": "S08",
+  "kontrol": "çöp: bozuk dosya saklandı",
+  "ok": true,
+  "bilgi": "['save.bak', 'save.broken.1796340647365.save.json.json', 'save.json']"
+ },
+ {
+  "senaryo": "S08",
+  "kontrol": "boş: save.bak ile açılır",
+  "ok": true,
+  "bilgi": "save.bak"
+ },
+ {
+  "senaryo": "S08",
+  "kontrol": "boş: bozuk dosya saklandı",
+  "ok": true,
+  "bilgi": "['save.bak', 'save.broken.1796340647366.save.json.json', 'save.json']"
+ },
+ {
+  "senaryo": "S08",
+  "kontrol": "dizi: save.bak ile açılır",
+  "ok": true,
+  "bilgi": "save.bak"
+ },
+ {
+  "senaryo": "S08",
+  "kontrol": "dizi: bozuk dosya saklandı",
+  "ok": true,
+  "bilgi": "['save.bak', 'save.broken.1796340647366.save.json.json', 'save.json']"
+ },
+ {
+  "senaryo": "S08",
+  "kontrol": "sürüm 99 (daha yeni sürüm): dosyaya yazılmaz, oyuncuya söylenir",
+  "ok": true,
+  "bilgi": "save.json (daha yeni sürüm: salt okunur)"
+ },
+ {
+  "senaryo": "S08",
+  "kontrol": "geçersiz: save.bak ile açılır",
+  "ok": true,
+  "bilgi": "save.bak"
+ },
+ {
+  "senaryo": "S08",
+  "kontrol": "geçersiz: bozuk dosya saklandı",
+  "ok": true,
+  "bilgi": "['save.bak', 'save.broken.1796340647367.save.json.json', 'save.json']"
+ },
+ {
+  "senaryo": "S08",
+  "kontrol": "ikisi bozuk + v1 kopyası: yeniden göç",
+  "ok": true,
+  "bilgi": "save.v1.json → göç"
+ },
+ {
+  "senaryo": "S08",
+  "kontrol": "hepsi bozuk: yeni oyun, iki dosya da saklı",
+  "ok": true,
+  "bilgi": "['save.bak', 'save.broken.1796340647419.save.bak.json', 'save.broken.1796340647419.save.json.json', 'save.json']"
+ },
+ {
+  "senaryo": "S09",
+  "kontrol": "tmp_partial: geçerli kayıt açılır",
+  "ok": true,
+  "bilgi": "save.json"
+ },
+ {
+  "senaryo": "S09",
+  "kontrol": "after_tmp: geçerli kayıt açılır",
+  "ok": true,
+  "bilgi": "save.json"
+ },
+ {
+  "senaryo": "S09",
+  "kontrol": "bak_partial: geçerli kayıt açılır",
+  "ok": true,
+  "bilgi": "save.json"
+ },
+ {
+  "senaryo": "S09",
+  "kontrol": "after_bak: geçerli kayıt açılır",
+  "ok": true,
+  "bilgi": "save.json"
+ },
+ {
+  "senaryo": "S09",
+  "kontrol": "after_replace: geçerli kayıt açılır",
+  "ok": true,
+  "bilgi": "save.json"
+ },
+ {
+  "senaryo": "S10",
+  "kontrol": "son kol bitince kayıt yazıldı ve final hazır",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S10",
+  "kontrol": "yeniden açınca final hâlâ sunulur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S10",
+  "kontrol": "epilog sonrası, final seçilmeden kapandı: final yine sunulur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S10",
+  "kontrol": "final görüldükten sonra sunulmaz",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S10",
+  "kontrol": "v1 \"üç hayat bitti, final görülmedi\" göçten sonra bilgisi korunur",
+  "ok": true,
+  "bilgi": "save.json → göç"
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "v1_01_bos.json: aynı girdi aynı çıktı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "v1_02_200tl_yarim.json: aynı girdi aynı çıktı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "v1_03_04_tamam_final_goruldu.json: aynı girdi aynı çıktı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "v1_04_bv_kavsakta_A_bitti.json: aynı girdi aynı çıktı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "v1_05_bv_B_ortasi.json: aynı girdi aynı çıktı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "v1_06_bv_finalde.json: aynı girdi aynı çıktı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "v1_07_bv_tamam.json: aynı girdi aynı çıktı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "v1_full.json: aynı girdi aynı çıktı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "ikinci açılışta göç yapılmaz",
+  "ok": true,
+  "bilgi": "('save.json → göç', 'save.json')"
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "ikinci açılışta arşiv aynı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "save.v1.json asla üzerine yazılmaz",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "ama göç kopyadan yapıldığı için yeni v1 kaydı yok sayılır: BİLGİ",
+  "ok": true,
+  "bilgi": "yüklenen: save.json → göç; arşiv yaşanış sayısı 6"
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "göç after_v1copy anında çöktü: v1 kaybolmaz, ikinci açılış göçü tamamlar",
+  "ok": true,
+  "bilgi": "save.json → göç"
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "göç tmp_partial anında çöktü: v1 kaybolmaz, ikinci açılış göçü tamamlar",
+  "ok": true,
+  "bilgi": "save.json → göç"
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "göç after_tmp anında çöktü: v1 kaybolmaz, ikinci açılış göçü tamamlar",
+  "ok": true,
+  "bilgi": "save.json → göç"
+ },
+ {
+  "senaryo": "S11",
+  "kontrol": "göç after_bak anında çöktü: v1 kaybolmaz, ikinci açılış göçü tamamlar",
+  "ok": true,
+  "bilgi": "save.json → göç"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_01_bos.json: göç geçerli",
+  "ok": true,
+  "bilgi": "save.json → göç |  []"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_01_bos.json: v1 kopyası birebir saklı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_01_bos.json: kapı sayaçları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_02_200tl_yarim.json: göç geçerli",
+  "ok": true,
+  "bilgi": "save.json → göç | 200_tl:[(1, 'in_progress', 'v1_log')] []"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_02_200tl_yarim.json: v1 kopyası birebir saklı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_02_200tl_yarim.json: kapı sayaçları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_03_04_tamam_final_goruldu.json: göç geçerli",
+  "ok": true,
+  "bilgi": "save.json → göç | 200_tl:[(1, 'legacy', 'v1_flags')], son_mektup:[(1, 'completed', 'v1_log')], yanlis_kapi:[(1, 'legacy', 'v1_flags')] []"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_03_04_tamam_final_goruldu.json: v1 kopyası birebir saklı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_03_04_tamam_final_goruldu.json: kapı sayaçları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_03_04_tamam_final_goruldu.json: 200_tl bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_03_04_tamam_final_goruldu.json: son_mektup bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_03_04_tamam_final_goruldu.json: yanlis_kapi bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_04_bv_kavsakta_A_bitti.json: göç geçerli",
+  "ok": true,
+  "bilgi": "save.json → göç | 200_tl:[(1, 'legacy', 'v1_flags')], son_mektup:[(1, 'completed', 'v1_log')], yanlis_kapi:[(1, 'legacy', 'v1_flags')], bos_vardiya:[(1, 'completed', 'A_TAKSI')] []"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_04_bv_kavsakta_A_bitti.json: v1 kopyası birebir saklı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_04_bv_kavsakta_A_bitti.json: kapı sayaçları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_04_bv_kavsakta_A_bitti.json: 200_tl bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_04_bv_kavsakta_A_bitti.json: son_mektup bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_04_bv_kavsakta_A_bitti.json: yanlis_kapi bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_05_bv_B_ortasi.json: göç geçerli",
+  "ok": true,
+  "bilgi": "save.json → göç | 200_tl:[(1, 'legacy', 'v1_flags')], son_mektup:[(1, 'completed', 'v1_log')], yanlis_kapi:[(1, 'legacy', 'v1_flags')], bos_vardiya:[(1, 'completed', 'A_TAKSI'), (2, 'in_progress', 'v1_log')] []"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_05_bv_B_ortasi.json: v1 kopyası birebir saklı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_05_bv_B_ortasi.json: kapı sayaçları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_05_bv_B_ortasi.json: 200_tl bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_05_bv_B_ortasi.json: son_mektup bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_05_bv_B_ortasi.json: yanlis_kapi bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_06_bv_finalde.json: göç geçerli",
+  "ok": true,
+  "bilgi": "save.json → göç | 200_tl:[(1, 'legacy', 'v1_flags')], son_mektup:[(1, 'completed', 'v1_log')], yanlis_kapi:[(1, 'legacy', 'v1_flags')], bos_vardiya:[(1, 'completed', 'A_TAKSI'), (2, 'completed', 'B'), (3, 'completed', 'C')] []"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_06_bv_finalde.json: v1 kopyası birebir saklı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_06_bv_finalde.json: kapı sayaçları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_06_bv_finalde.json: 200_tl bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_06_bv_finalde.json: son_mektup bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_06_bv_finalde.json: yanlis_kapi bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_07_bv_tamam.json: göç geçerli",
+  "ok": true,
+  "bilgi": "save.json → göç | 200_tl:[(1, 'legacy', 'v1_flags')], son_mektup:[(1, 'completed', 'v1_log')], yanlis_kapi:[(1, 'legacy', 'v1_flags')], bos_vardiya:[(1, 'completed', 'A_TAKSI'), (2, 'completed', 'B'), (3, 'completed', 'C')] []"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_07_bv_tamam.json: v1 kopyası birebir saklı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_07_bv_tamam.json: kapı sayaçları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_07_bv_tamam.json: 200_tl bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_07_bv_tamam.json: BV bayrakları (k_promised dışında) korunur",
+  "ok": true,
+  "bilgi": "[]"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_07_bv_tamam.json: son_mektup bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_07_bv_tamam.json: yanlis_kapi bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "c_array.json: okunamayan v1 dosyası saklanır, oyun açılır",
+  "ok": true,
+  "bilgi": "yeni"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "c_badnode.json: göç geçerli",
+  "ok": true,
+  "bilgi": "save.json → göç | 200_tl:[(1, 'completed', 'v1_log')], son_mektup:[(1, 'legacy', 'v1_flags')], yanlis_kapi:[(1, 'in_progress', 'v1_log')] []"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "c_badnode.json: v1 kopyası birebir saklı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "c_badnode.json: kapı sayaçları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "c_badnode.json: 200_tl bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "c_badnode.json: son_mektup bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "c_badtypes.json: türleri bozuk v1: göç reddedilir, save.json ve v1 kopyası değişmez",
+  "ok": true,
+  "bilgi": "save.json (v1, göç yok) | göç başarısız (life_flags sözlük değil); oyun v1 kaydıyla açılır, save.json değişmez"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "c_empty.json: okunamayan v1 dosyası saklanır, oyun açılır",
+  "ok": true,
+  "bilgi": "yeni"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "c_future.json: sürüm 99 dosyası salt okunur açılır, üzerine yazılmaz",
+  "ok": true,
+  "bilgi": "save.json (daha yeni sürüm: salt okunur)"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "c_garbage.json: okunamayan v1 dosyası saklanır, oyun açılır",
+  "ok": true,
+  "bilgi": "yeni"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "c_trunc.json: okunamayan v1 dosyası saklanır, oyun açılır",
+  "ok": true,
+  "bilgi": "yeni"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_all3.json: göç geçerli",
+  "ok": true,
+  "bilgi": "save.json → göç | 200_tl:[(1, 'completed', 'v1_log')], son_mektup:[(1, 'legacy', 'v1_flags')], yanlis_kapi:[(1, 'legacy', 'v1_flags')] []"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_all3.json: v1 kopyası birebir saklı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_all3.json: kapı sayaçları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_all3.json: 200_tl bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_all3.json: son_mektup bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_all3.json: yanlis_kapi bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_bvlate.json: göç geçerli",
+  "ok": true,
+  "bilgi": "save.json → göç | 200_tl:[(1, 'completed', 'v1_log')], son_mektup:[(1, 'legacy', 'v1_flags')], yanlis_kapi:[(1, 'legacy', 'v1_flags')], bos_vardiya:[(1, 'completed', 'B'), (2, 'completed', 'C'), (3, 'in_progress', 'v1_log')] []"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_bvlate.json: v1 kopyası birebir saklı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_bvlate.json: kapı sayaçları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_bvlate.json: 200_tl bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_bvlate.json: son_mektup bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_bvlate.json: yanlis_kapi bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_full.json: göç geçerli",
+  "ok": true,
+  "bilgi": "save.json → göç | 200_tl:[(1, 'completed', 'v1_log')], son_mektup:[(1, 'legacy', 'v1_flags')], yanlis_kapi:[(1, 'in_progress', 'v1_log')] []"
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_full.json: v1 kopyası birebir saklı",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_full.json: kapı sayaçları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_full.json: 200_tl bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "senaryo": "S12",
+  "kontrol": "v1_full.json: son_mektup bayrakları korunur",
+  "ok": true,
+  "bilgi": ""
+ }
+]

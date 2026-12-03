@@ -1,0 +1,27 @@
+{
+	"04_bayraklari_bv_ye_akar": {
+		"info": 4,
+		"ok": true
+	},
+	"04_hikaye_diger_04_bayraklarini_okur": {
+		"info": 11,
+		"ok": true
+	},
+	"bv_bayraklari_04_hikayeye_kopyalanir_(V-42_ile_celisir)": {
+		"info": 14,
+		"ok": true
+	},
+	"bv_bayraklari_04e_akar": 14,
+	"fails": [],
+	"first_ending": "end",
+	"iki_oyun_farkli": true,
+	"ikinci_tamamlama_ilkini_ezer": {
+		"info": "life_flags['200_tl'] yalnızca son oyunu tutuyor",
+		"ok": true
+	},
+	"kayitta_ilk_oyunun_izi_yok": {
+		"info": "history tamamlanınca silinir; ilk oyunun karar dizisi kayıtta yok",
+		"ok": true
+	},
+	"second_ending": "end"
+}

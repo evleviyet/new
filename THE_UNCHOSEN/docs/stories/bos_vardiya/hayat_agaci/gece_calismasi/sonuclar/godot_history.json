@@ -1,0 +1,16 @@
+{
+	"branch_differs": 238,
+	"branch_reached_ending": 240,
+	"branches": 240,
+	"fails": [],
+	"gecmis_yeniden_oynatma_birebir": {
+		"info": "240/240",
+		"ok": true
+	},
+	"karar_noktasindan_dallanma_sona_ulasir": {
+		"info": "240/240",
+		"ok": true
+	},
+	"replay_mismatch": 0,
+	"replays": 240
+}
