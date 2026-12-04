@@ -1,0 +1,33 @@
+{
+	"_doc": "Test-only story for the 0.5 engine additions (line conditions, hub). Never shown in the game: it is not listed in data/doors.json.",
+	"id": "engine_test",
+	"title": "Engine test",
+	"start": "t_lines",
+	"ambience": "rain",
+	"perspectives": {"x": {"name": "X", "color": [0.8, 0.8, 0.8]}},
+	"nodes": {
+		"t_lines": {"type": "card", "perspective": "x", "art": "home_inside",
+			"text": ["Bir.", {"text": "İki (p).", "if": {"p": true}}, {"text": "İki (¬p).", "if": {"p": false}}, "Üç."],
+			"left": {"label": "p yok", "next": "t_mixed"},
+			"right": {"label": "p var", "set": {"p": true}, "next": "t_mixed"}},
+		"t_mixed": {"type": "text", "perspective": "x", "art": "home_inside",
+			"text": ["Önce.", {"text": "Varyantlı satır.", "variants": [{"if": {"p": true}, "text": "Varyantlı satır (p)."}]}, {"text": "", "if": {"p": true}}, "Sonra."],
+			"variants": [{"if": {"q": true}, "text": ["Bütün metin q ile değişti.", {"text": "Ve p.", "if": {"p": true}}]}],
+			"next": "t_plain"},
+		"t_plain": {"type": "text", "perspective": "x", "art": "home_inside", "text": "Düz bir metin.", "next": "hub"},
+		"hub": {"type": "hub", "perspective": "x", "art": "red_light",
+			"text": [{"text": "Her şey durur.", "if": {"a_done": false, "b_done": false, "c_done": false}}, "Kavşakta kapılar var."],
+			"options": [
+				{"label": "A", "if": {"a_done": false}, "next": "a1"},
+				{"label": "B", "if": {"b_done": false}, "next": "b1"},
+				{"label": "C", "if": {"c_done": false}, "set": {"c_seen": true}, "next": "c1"}],
+			"next": "final"},
+		"a1": {"type": "card", "perspective": "x", "art": "home_inside", "text": "A kartı.",
+			"left": {"label": "a sol", "next": "a_end"},
+			"right": {"label": "a sağ", "set": {"a_flag": true}, "next": "a_end"}},
+		"a_end": {"type": "text", "perspective": "x", "art": "home_inside", "text": "A biter.", "set": {"a_done": true}, "next": "hub"},
+		"b1": {"type": "text", "perspective": "x", "art": "home_inside", "text": "B.", "set": {"b_done": true}, "next": "hub"},
+		"c1": {"type": "text", "perspective": "x", "art": "home_inside", "text": "C.", "set": {"c_done": true}, "next": "hub"},
+		"final": {"type": "ending", "lines": ["Bir.", {"text": "A sağ.", "if": {"a_flag": true}}, ["Liste", {"text": "satırı", "if": {"c_seen": true}}]], "closing": "Son."}
+	}
+}

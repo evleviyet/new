@@ -1,0 +1,6 @@
+test_logic rc=0 4.456s :: 
+test_engine_ext rc=0 .1650s :: 
+test_bos_vardiya rc=0 7.052s :: 
+fit rc=0 :: 0 overflows
+tour rc=0 :: 55 png
+finale rc=0 :: 2 png

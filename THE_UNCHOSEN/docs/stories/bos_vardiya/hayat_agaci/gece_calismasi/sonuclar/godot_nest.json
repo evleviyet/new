@@ -1,0 +1,32 @@
+{
+	"corridor_200tl_flags": 2,
+	"dis_hikaye_sona_ulasir": {
+		"info": "F6",
+		"ok": true
+	},
+	"dis_oturum_bayraklari_birebir_geri_gelir": {
+		"info": [
+			"yanlis_kapi:lived"
+		],
+		"ok": false
+	},
+	"dis_oturum_dugumu_geri_gelir": true,
+	"dis_oturum_gecmisi_geri_gelir": true,
+	"fails": [
+		"dis_oturum_bayraklari_birebir_geri_gelir"
+	],
+	"ic_hikaye_basinda_dis_oturum_kayittan_duser": {
+		"info": "save.json tek oturum tutar: yanlis_kapi",
+		"ok": true
+	},
+	"ic_hikaye_profil_duzeyi_200tl_okur_(K-49_ile_celisir)": {
+		"info": 3,
+		"ok": true
+	},
+	"ic_hikaye_tamamlanmasi_koridor_kapisini_kapatir": true,
+	"outer_at": "B13",
+	"outer_extra_flags": [
+		"yanlis_kapi:lived"
+	],
+	"snap_len": 1790
+}
