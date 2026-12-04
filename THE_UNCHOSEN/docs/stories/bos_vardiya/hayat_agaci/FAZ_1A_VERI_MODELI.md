@@ -1,4 +1,6 @@
-# 18 · Faz 1a: Veri Modeli ve Göç Planı
+# 18 · Faz 1a: Veri Modeli ve Göç Planı · Sürüm 2
+
+*Sürüm 2 (Revizyon 19, K-59 · V-54): gece çalışmasının yedi eklemesi işlendi. Değişen yerler **[S2]** ile işaretli; her eklemenin gerekçesi, veri yapısına etkisi ve test gereksinimi §11'de. K-56 (göçte B14c ve F4) §4.6 ve §6.1'de. Kayıt v2 hâlâ yalnızca bir sözleşme: oyuna girmesi Faz 2'de, ayrı onayla. Bugünkü oyunun v1 kaydı 0.5.x'te aynı yazım ve yükleme kurallarına geçti (23. belge).*
 
 *Ana doküman 0.2 §11–§16 ve §18, Faz 1a. Bu belge veri sözleşmesidir. Oyun kodu, JSON ve kayıt sistemi değişmedi.*
 
@@ -47,17 +49,25 @@ Açık kararlar §9'da.
 
 | Dosya | Ne | Kural |
 | --- | --- | --- |
-| `user://save.json` | Geçerli kayıt | Atomik yazılır: `save.tmp` → doğrula → `save.bak` → yeniden adlandır |
-| `user://save.bak` | Bir önceki geçerli kayıt | Her başarılı yazımda yenilenir |
-| `user://save.v1.json` | Göçten önceki v1 kaydı | **Bir kez** yazılır; asla üzerine yazılmaz ve silinmez |
+| `user://save.json` | Geçerli kayıt | Atomik yazılır **[S2, Ö-3]**: metin önce hazırlanır → `save.tmp` yazılır, `flush` → geri okunur ve doğrulanır → var olan `save.json` `save.bak`'a **kopyalanır** → `save.tmp`, `save.json`'un üzerine yeniden adlandırılır. `save.json` hiçbir anda boş ya da eksik kalmaz. |
+| `user://save.tmp` | Yarım kalmış yazım | Yalnızca yazım rename'den önce kesildiyse bulunur. Okunabiliyorsa `save.bak`'tan yenidir. |
+| `user://save.bak` | Bir önceki geçerli kayıt | Her başarılı yazımda `save.json`'un kopyası olarak yenilenir (taşınmaz) |
+| `user://save.v1.json` | Göçten önceki ilk v1 kaydı | **Bir kez** yazılır; asla üzerine yazılmaz ve silinmez. Sonradan farklı bir v1 gelirse ayrı bir kopya: `save.v1.<unix>.json` **[S2, Ö-6]** |
 | `user://save.broken.<unix>.json` | Okunamayan kayıt | Silinmez |
 | `user://settings.json` | Ayarlar (`muted`) | Değişmez |
 
-**Yükleme sırası:**
-1. `save.json` okunur.
-2. Okunamazsa `save.bak` okunur.
-3. O da okunamazsa `save.v1.json` varsa göç yeniden yapılır.
-4. Hiçbiri yoksa yeni oyun açılır ve oyuncuya söylenir. Bozuk dosyalar saklanır.
+**Yükleme sırası [S2]:**
+1. `save.json` okunur. `version` 1 ise göç (§6). `version` 2'den büyükse kayıt **salt okunur** açılır (Ö-5, aşağıda).
+2. Okunamazsa `save.tmp` okunur (yalnızca tam ve geçerliyse).
+3. O da okunamazsa `save.bak` okunur.
+4. Hiçbiri okunamazsa ve `save.v1.json` varsa göç yeniden yapılır.
+5. Hiçbiri yoksa yeni oyun açılır ve oyuncuya söylenir.
+
+Okunamayan `save.json` ya da `save.bak` silinmez: `save.broken.<unix>.json` olarak kenara alınır, böylece sonraki yazım onun üzerine yazamaz. Geri getirilen kayıt hemen `save.json`'a yazılır (atomik). Okunamaz sayılan: JSON değil, kök nesne değil, D-1'i geçmiyor ya da yükleme doğrulaması (§7.1) başarısız.
+
+**Daha yeni sürüm [S2, Ö-5]:** `version > 2` olan kayıt okunmaz ve **üzerine yazılmaz**. Oyun bu açılışta kayıt yazmaz; oyuncuya "Bu kayıt oyunun daha yeni bir sürümünden. Güncelleyin." gibi bir bildirim gösterilir (metin Faz 2'de öneri). Dosya yerinde kalır.
+
+**0.5.x ile ilişki (K-58):** Bugünkü v1 kaydı da aynı yazım sırasını ve 1–3, 5. adımları kullanıyor (23. belge). Bir fark var: 0.5.x, sürümünü tanımadığı bir kaydı (ör. v2) okunamaz sayıp `save.broken.*` olarak kenara alır. v2 sürümü bu yüzden açılışta `save.broken.*` içindeki v2 kayıtlarını da aramalı (R54).
 
 ### 2.2 Kök
 
@@ -68,7 +78,7 @@ Açık kararlar §9'da.
 | `profile` | nesne | ✔ | §2.3 |
 | `archive` | `{hikâye: Arşiv}` | ✔ | §2.4 |
 | `sessions` | `[Oturum]`, en fazla 2 | ✔ | §2.6 |
-| `legacy` | nesne | — | `{"v1_copy": "user://save.v1.json", "migrated": unix}` |
+| `legacy` | nesne | — | `{"v1_copy": "user://save.v1.json", "v1_later": ["user://save.v1.<unix>.json"], "migrated": unix}` **[S2, Ö-6]** |
 
 ### 2.3 Profil
 
@@ -77,8 +87,8 @@ Açık kararlar §9'da.
 | `doors` | `{kapı: {peeks: int, turned_away: int, entered: bool, completed: bool}}` | v1'deki `door_states`. Eşya, MEMORY ve sayım buradan türetilir; ilk tamamlanmada kazanılır (K-15). |
 | `revealed` | `[kapı]` | Yalnızca büyür. Sürüm 1'den gelen oyuncuda bütün kapılar (K-25). Yeni oyuncuda `["bos_vardiya"]`. Faz 4'e kadar okunmaz; koridor bugünkü gibi davranır. |
 | `seen` | `{hikâye: [anahtar]}` | Hatırlanan ekranlar. Anahtar: `düğüm#özet8`. `özet8`, çözülmüş metnin SHA-1 özetinin ilk 8 karakteri. Ayrıntı §2.7. |
-| `finale_seen` | bool | Son Tren görüldü mü (v1'den) |
-| `pending_epilogue` | bool | Artık kayda yazılır (17. belge §4) |
+| `finale_seen` | bool | Son Tren görüldü mü (v1'den). **[S2, Ö-7]** Final bayrakla değil hesapla gelir: `finale_due = (üç kolun anısı var) ∧ ¬finale_seen`. Ayrı bir "bekleyen final" alanı yok. |
+| `pending_epilogue` | bool | Artık kayda yazılır (17. belge §4). Yalnızca "Arkanda bir kapı kapandı." altyazısını yönetir; **finali yönetmez** (Ö-7). |
 | `last_finale` | `{A, B, C}` ya da null | Son Perşembe en son hangi anılarla görüldü. Yeniden ziyaret içindir; bilgi amaçlı. |
 
 ### 2.4 Arşiv: hikâye başına
@@ -112,6 +122,8 @@ Açık kararlar §9'da.
 | `seq` | int \| null | ✔ | Tamamlanma sırası; süren yaşanışta null |
 | `inner` | `{kapı: yaşanış kimliği}` | ✔ | Bu yaşanışta oynanan 0.4 hikâyeleri (V-42). Kapının **yapılmış** olması kaydedilmez; hesaplanır (§4.5). |
 | `cache` | `{flags: {}, reached: []}` | ✔ | Günlükten türetilir. `legacy` yaşanışta tek doğru budur. |
+| `ctx` | `{hikâye: yaşanış kimliği}` \| null | ✔ **[S2, Ö-1]** | Yaşanış açılırken okuduğu öbür yaşanışlar: günlüğün yeniden oynatılacağı başlangıç bağlamı (D-5). Açılış koridorunda oynanan 0.4 yaşanışında o anki anılar; iç hikâyede dış yaşanışın o ana kadarki `inner`'ı; BV'de `{}`. v1'den gelende `null` (§6.1 adım 3'teki gibi alt kümeler denenir). Bir kez yazılır, değişmez. |
+| `synth` | `[düğüm]` | ✔ **[S2, Ö-2]** | Günlükte bulunan ama oyuncunun vermediği kararlar: göçün eklediği CAT2, CAT3 (K-52) ve B14c (K-56). Oynanan yaşanışta `[]`. Ağaç bu düğümleri "eski kayıttan" diye gösterebilir; final B14c için bunu okur (§4.6). |
 
 ### 2.6 Oturum
 
@@ -248,6 +260,16 @@ flags_finale = ∪ { k: v ∈ anı[kol].cache.flags  |  k, compose[kol] önekler
 - Final hiçbir yaşanışa yazmaz.
 - `a_done`, `b_done` ve `c_done` artık okunmaz. F0'a ancak üç anı varken girilir.
 
+**[S2] K-56 (V-54): göçle gelen B anısında Liste.** B anısının `synth` listesinde `B14c` varsa oyuncu Liste'yi hiç görmedi. Final bileşimi bunu bir türetilmiş bayrakla taşır:
+
+```
+flags_finale["b_list_seen"] = "B14c" ∉ anı[B].synth
+```
+
+- F4'ün iki Liste satırı ("Bankaya adını kendisi söyledi." / "Bankaya adını bir liste söyledi.") bu bayrağı da ister. Böylece göçle gelen B anısıyla Liste satırı **hiç** görünmez; yeni oynanan B'de B14c gerçekten yaşandıysa davranış normaldir.
+- Bayrağın adı ve F4 koşulunun yazımı Faz 1b uygulamasında, JSON'la birlikte ve ayrı onayla yazılır. Bu belge yalnızca kuralı tanımlar.
+- [ÖLÇÜM, prototip] Göçle gelen 300 oyunun 300'ünde final, bugünkü tek oyunun finaliyle bayt bayt aynı; Liste satırı 0. Yeni oynanan 768 B yolunun 768'inde doğru Liste satırı (384'ünde "kendisi", 384'ünde "bir liste"). 23. belge §9.
+
 ---
 
 ## 5. Konum: günlük ve düğüm
@@ -278,7 +300,7 @@ Hiçbir şey silinmez.
 
 | Adım | İş |
 | --- | --- |
-| 0 | `save.v1.json` yoksa `save.json`'dan kopyalanır. Göç her zaman bu kopyadan hesaplanır. |
+| 0 | **[S2, Ö-6]** Göç girdisi **`save.json`'daki v1**'dir. `save.v1.json` yoksa ondan kopyalanır (ilk yedek). Varsa ve içerik farklıysa (oyuncu eski sürüme dönüp oynadıysa) ayrı bir kopya `save.v1.<unix>.json` yazılır; hiçbir kopyanın üzerine yazılmaz. Göç `save.v1.json`'dan yalnızca `save.json` okunamıyorsa yeniden yapılır (§2.1 adım 4). |
 | 1 | `profile.doors` ← `door_states` (sayaçlar tamsayıya). `finale_seen` olduğu gibi kalır. `revealed` ← bütün kapılar (K-25). `pending_epilogue` ← false. |
 | 2 | **Tamamlanmış BV** (`life_flags.bos_vardiya`). Bayraklar gövde (`p_`, `k_`) ve kollar (A: `a_`, `d_a_`; B: `b_`, `d_b_`; C: `c_`, `d_c_`) olarak ayrılır. Gövde günlüğü gövde bayraklarından bulunur. Her kolun günlüğü, gövde ve kol seçimi sabitken kol bayraklarından bulunur. Üç yaşanış `v1_log` ve `completed` olur; `seq` A, B, C sırasıyla verilir. Üçü de kolunun anısı olur. |
 | 3 | **Tamamlanmış 0.4 hayatı.** Sıra bilinmediği için öbür tamamlanmış 0.4 hayatlarının **her alt kümesi** bağlam olarak denenir. Bayraklara uyan bütün günlükler toplanır. Tek günlükse `v1_log`, `completed`. Birden fazlaysa `v1_flags`, `legacy`: `log` ortak önek, `log_complete: false`, `candidates: n`, `end` ortaksa yazılır. Her durumda anı olur. |
@@ -290,7 +312,9 @@ Hiçbir şey silinmez.
 - `hub:0`, yani A → `CAT2` tarafı `k_promised = k_texted` olacak biçimde;
 - `hub:1`, `hub:2` → `CAT2 ≠ K3` biçiminde, ardından `CAT3` sol ya da sağ.
 
-Böylece günlüklerin içinde Kavşak hiç kalmaz.
+Böylece günlüklerin içinde Kavşak hiç kalmaz. Göçün seçtiği CAT2 ve CAT3 kararları yaşanışın `synth` listesine yazılır **[S2, Ö-2]**.
+
+**[S2] Faz 1b'nin yeni kartı B14c (K-56, V-54).** v1 B oyuncusu B14c'yi hiç görmedi. Göç, eski B günlüğünü yeni hikâyede yeniden oynatırken B14c kartına gelince ◀ "Hallettim." tarafını ekler (bayrak yazmaz; v1 bayraklarıyla birebir) ve `B14c`'yi `synth`'e yazar. Günlük B14c'nin hemen önünde bitiyorsa (yarım v1 B) kart eklenmez; oyuncu orada sürer ve kararı kendisi verir. Finalde bu anıyla Liste satırı gösterilmez (§4.6).
 
 ### 6.2 Sonuçlar: Faz 0'ın 7 örneği [ÖLÇÜM]
 
@@ -343,11 +367,19 @@ Bunun oyuncuya nasıl gösterileceği K-51'de onaylandı (V-47): "eski yaşanı�
 
 ## 7. Doğrulama kuralları
 
-### 7.1 Kayıt doğrulaması (yüklemede ve her yazımdan önce)
+### 7.1 Kayıt doğrulaması **[S2, Ö-4]: yüklemede tam, her yazımda hafif**
+
+| Ne zaman | Kurallar |
+| --- | --- |
+| **Yüklemede** (açılış, göçten sonra, yedekten dönüşte) | D-1 … D-10'un hepsi, D-5'in yeniden oynatması dahil |
+| **Her yazımdan önce** | D-5 hariç hepsi (D-1 … D-4, D-6 … D-10) ve D-11 |
+| **Göçte** | Yükleme doğrulaması; ek olarak §6.1 adım 5 |
+
+Yazım doğrulaması başarısızsa kayıt yazılmaz; `save.json` olduğu gibi kalır ve hata kaydedilir.
 
 | # | Kural |
 | --- | --- |
-| D-1 | `version == 2`. Bütün zorunlu alanlar var ve türleri doğru. |
+| D-1 | `version == 2` (`> 2`: salt okunur, §2.1). Bütün zorunlu alanlar var ve türleri doğru; `ctx` ve `synth` dahil **[S2]**. |
 | D-2 | `id`'ler hikâye içinde benzersiz ve `< next_id` |
 | D-3 | `memories[kol]`, o kola ait `completed` ya da `legacy` bir yaşanışı gösterir |
 | D-4 | `parent` varsa `fork.at ≤ len(parent.log)`. `log[:fork.at] == parent.log[:fork.at]`. `log[fork.at][0] == fork.node`. |
@@ -357,6 +389,8 @@ Bunun oyuncuya nasıl gösterileceği K-51'de onaylandı (V-47): "eski yaşanı�
 | D-8 | Oturum düğümü, günlüğün otomatik zincirinde (§5) |
 | D-9 | Aynı hikâyede aynı `log`'a sahip iki `completed` yaşanış yok |
 | D-10 | `revealed` önceki kayıttakini kapsar (yalnızca büyür) |
+| D-11 **[S2]** | `completed` ve `legacy` yaşanışlar bir önceki geçerli kayıttakiyle aynı (`id`, `log`, `synth`, `ctx`, `cache`, `end`). Değişebilenler yalnızca `memories` ve `pinned`. D-5'in her yazımda yerine geçer: tamamlanmış yaşanış yüklemede bir kez doğrulanır, sonra değişmediği denetlenir. |
+| D-12 **[S2]** | `synth` içindeki her düğüm aynı yaşanışın `log`'unda var; `origin: play` yaşanışta `synth` boş |
 
 ### 7.2 Ağaç ve içerik doğrulaması (yeni `tree_check.py`, Faz 2)
 
@@ -410,6 +444,8 @@ Bunun oyuncuya nasıl gösterileceği K-51'de onaylandı (V-47): "eski yaşanı�
 }
 ```
 
+**[S2] Not:** Bu örnek Sürüm 1 şemasıyla ve Faz 1b'den önceki (Kavşaklı) günlükle yazıldı. Sürüm 2'de her yaşanış `ctx` ve `synth` alanlarını da taşır. Faz 1b uygulandıktan sonra aynı göçte #1'in günlüğünde `["K5~hub","hub:0"]` yerine `CAT2` kararı bulunur ve `synth: ["CAT2"]` olur; B yaşanışında `CAT2`, `CAT3` ve (B14c'ye ulaşmışsa) `B14c` `synth`'tedir. BV yaşanışlarında `ctx: {}`. Gece prototipinin çıktıları bu biçimdedir (`gece_calismasi/prototip/v2.py`).
+
 ### 8.2 Buradan yeniden yaşa: aynı hayat kolunda iki bağımsız yaşanış
 
 - Kaynak: `v2_07` içindeki BV #1 (A·TAKSİ).
@@ -440,6 +476,8 @@ Bunun oyuncuya nasıl gösterileceği K-51'de onaylandı (V-47): "eski yaşanı�
 
 **Hâlâ açık:** K-04, K-14, K-18, K-20. Faz 1b ve Faz 4'ten önce gerekiyorlar; Faz 2'yi engellemiyorlar.
 
+**Sürüm 2'de eklenen (V-54):** K-56 (b) §4.6, §6.1; K-59 (a) §11. K-55 (c) ve K-57 (a) bu belgenin veri modelini değiştirmez (K-57: hikâye dosyasının koşul yazımı, 22. belge §3.3).
+
 ---
 
 ## 10. Sonraki adım
@@ -447,3 +485,21 @@ Bunun oyuncuya nasıl gösterileceği K-51'de onaylandı (V-47): "eski yaşanı�
 Faz 1b: kök dallanma ve Liste metinleri **öneri olarak** (0.2 §5.5).
 
 Bu adım senin onayınla başlar. Kaynak dosyalara uygulamak ayrıca onay ister.
+
+---
+
+## 11. Sürüm 2 eklemeleri (K-59, V-54) **[S2]**
+
+Kaynak: 22. belge §6. Test kimlikleri: S01 … S12 gece prototipi (`gece_calismasi/prototip/test_saves.py`, 146 kontrol); "0.5.x" bugünkü oyunun v1 düzeltmesi (23. belge).
+
+| # | Ekleme | Gerekçe | Veri yapısına etkisi | Test gereksinimi | Bugünkü kanıt |
+| --- | --- | --- | --- | --- | --- |
+| **Ö-1** | `ctx` | Bir 0.4 yaşanışının günlüğü ancak başladığı bağlamla aynı yolu verir. Koridorda oynanan 0.4 hikâyesi o anki anıları okur; anılar sonra değişebilir. Bağlam saklanmazsa D-5 yanlış "başarısız" der ya da yanlış bayraklar üretir. | Yaşanışa `ctx` (§2.5). D-1, D-11. Göçte `null`. | (1) Anı değiştikten sonra eski 0.4 yaşanışı aynı bayraklarla yeniden oynatılır. (2) İç hikâyenin `ctx`'i yalnızca dış yaşanışın `inner`'ı (K-49). (3) `null` bağlamda alt kümeler denenir, sonuç §6.3 ile aynı. | S07 (iç hikâye bağlamı), S12 (göç); 0.5.x'te yok (v1) |
+| **Ö-2** | `synth` | Göçün eklediği kararlar (CAT2, CAT3, B14c) oyuncunun vermediği kararlardır. Görünür kalmazsa ağaç ve final onları oyuncunun seçimi gibi gösterir (H-9). | Yaşanışa `synth` (§2.5); D-12; final bileşiminde `b_list_seen` (§4.6). | (1) Göçle gelen her B yaşanışında `B14c ∈ synth`. (2) Bu anıyla F4'te Liste satırı yok. (3) Oynanan yaşanışta `synth = []`. (4) Yarım v1 B, B14c önünde durursa kart eklenmez. | Göç 11/11; K-56: 300/300 ve 768/768 (23. belge §9) |
+| **Ö-3** | `save.bak` **kopya** | Taşıma (rename) ile yedek alınırsa `save.json` iki rename arasında **yoktur**; o anda kapanma kaydı yedeğe düşürür. Kopya ile `save.json` hiçbir anda eksik kalmaz. | §2.1 yazım sırası. Yeni alan yok. | `kill -9` ile sürekli yazım: her denemede ilerleme geri gelir; `save.json` hiçbir denemede eksik değil. Yazımın her aşamasında bırakılan dosya durumları (P-1 … P-6). | Gece Godot: kopya 40/40, `save.json` hiç eksik değil; taşıma 40/40 ama 10'u yedekten. 0.5.x: 40/40, P-1 … P-6 (23. belge §5) |
+| **Ö-4** | Yükleme / yazım doğrulaması ayrı | D-5 her yazımda bütün arşivi yeniden oynatır; ekran başına bir yazım olduğu için oturum boyunca yavaşlama karesel büyür. Tamamlanmış yaşanış zaten değişmemeli; bunu yeniden oynatmak yerine karşılaştırmak yeter. | §7.1 tablo; D-11. | (1) Yüklemede bozulmuş bir tamamlanmış yaşanış yakalanır (D-5). (2) Yazımda tamamlanmış bir yaşanışı değiştirmeye çalışan kod reddedilir (D-11). (3) Yazım süresi arşiv büyüklüğüyle doğrusal kalır. | Gece prototipi: her yazımda tam D-5 ile senaryo takımı makul sürede bitmedi; ayrılınca 146/146. 0.5.x yazımı: 300 kayıtta ortanca 23. belge §6 |
+| **Ö-5** | Daha yeni sürüm salt okunur | Eski sürümün, yeni sürümün kaydını kendi biçimiyle ezmesi geri dönüşsüz kayıptır (0.5.0 bunu yapıyordu: `version: 99` kaydı yüklenip üzerine yazıldı). | §2.1; D-1. Kayda alan eklenmez; oturum durumu. | (1) `version: 3` kaydı açılır, oynanır, kapatılır: dosya bayt bayt aynı. (2) Oyuncuya bildirim. (3) Yeni oyun başlatmak da dosyayı ezmez. | S08, S12 (`c_future`); 0.5.x: kenara alınır, silinmez (R54) |
+| **Ö-6** | Göç girdisi `save.json` | "Göç her zaman kopyadan" kuralı, oyuncu eski sürüme dönüp ilerledikten sonra yeni sürüme geçtiğinde o ilerlemeyi yok sayar (S11). | §6.1 adım 0; `legacy.v1_later`; `save.v1.<unix>.json`. | (1) İlk göç `save.v1.json` yazar. (2) Farklı bir v1 ile ikinci göç yeni kopya yazar, ilk kopya değişmez, göç yeni v1'den yapılır. (3) Aynı v1 ile ikinci göç aynı çıktıyı verir (idempotent). (4) Göç ortasında kapanma: v1 kopyası tek, `save.json` v1 olarak kalır. | S11 (16 kontrol), S12 (65 kontrol) |
+| **Ö-7** | Final hesaplanır | Ayrı bir "bekleyen" bayrağı yazılmadan önce ya da kullanılmadan önce uygulama kapanırsa final bir daha gelmez (H-3). Hesap, kayıtta zaten olan bilgiden çıkar. | `profile.finale_seen` (§2.3); `pending_epilogue` finali yönetmez. | Son hayattan sonra her kapanma noktasında final yeniden gelir; seçimden sonra bir daha gelmez; iki hayatla gelmez. | S10; 0.5.x: 8 senaryo (23. belge §7) |
+
+**Faz 2'de bu tablonun testleri `tools/` altına kalıcı test olarak girer (ayrı onay).** Gece prototipi ve 0.5.x betikleri başlangıç noktasıdır.

@@ -1007,9 +1007,10 @@ Mevcut koridorun görsel dili, ışık davranışı, sesleri, yaklaşma ritüeli
 | K-18 | İç koridordaki otel kapısı |
 | K-20 | Oyuncunun eşyaları iç koridorda |
 | K-54 | Faz 1b metin önerileri (19. belge). Ö-1, Ö-2, Ö-4, Ö-6, Ö-7 onaylandı (V-50); Ö-3′ onaylandı (V-51); Ö-5‴ (b) onaylandı (V-53). Bütün metinler onaylı, uygulanmadı (21. belge). |
-| K-55 | B14c'deki geçişin bilgi boşluğu: liste şubeden Banu'ya nasıl geçiyor? (21. belge §2) |
 
 **Bu sürümden sonra onaylananlar (Revizyon 13):** K-51 (V-47), K-52 (V-48), K-53 (V-49). Ayrıntı: 7. belge. K-51'e göre oyuncuya karar geçmişinin eksik olduğu açıkça bildirilir.
+
+**Revizyon 19'da onaylananlar (V-54):** K-55 (c): B14c'deki geçiş açıklanmadan kalır, Faz 3 testinde gözlenir. K-56 (b): göçle gelen B anısında B14c `synth`, F4'te Liste satırı yok. K-57 (a): K4 kaza koşulu iki düz koşul. K-58 (a): 0.5.x kayıt güvenliği düzeltmesi (uygulandı, 23. belge). K-59 (a): 18. belge Sürüm 2. Onay bekleyen yeni metin: Ö-6a, "Derya gündüz bankada" (21. belge §3).
 
 ---
 

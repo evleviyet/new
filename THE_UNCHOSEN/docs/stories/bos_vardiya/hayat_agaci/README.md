@@ -1,6 +1,6 @@
-# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 18)
+# Hayat Ağacı · Aşama 1: Analiz ve Tasarım (Revizyon 19)
 
-*Durum: **Onay bekliyor.** Bu klasörde yalnızca analiz ve tasarım belgeleri var. Kod, oyun verisi, sahne metni, görsel ve ses değiştirilmedi.*
+*Durum: **Onay bekliyor.** Bu klasörde analiz, tasarım ve test belgeleri var. Revizyon 19'da yalnızca onaylı K-58 kapsamında kod değişti: kayıt güvenliği (`save_manager.gd`, `game_manager.gd`, `corridor.gd`; 23. belge). Oyun verisi, sahne metni, Story Bible, görsel ve ses değiştirilmedi.*
 
 **Üst şartname: [ANA_DOKUMAN_0.2.md](ANA_DOKUMAN_0.2.md)** (V-37). 7. belge karar defteridir; çelişkide V kayıtları geçerlidir.
 
@@ -12,7 +12,7 @@
 | 4 | [KARAKTERLERIN_ALTERNATIF_HAYATLARI.md](KARAKTERLERIN_ALTERNATIF_HAYATLARI.md) | Karakter başına çekirdek, kollar ve bağımsız hayat |
 | 5 | [OYUN_ICINDE_OYUN.md](OYUN_ICINDE_OYUN.md) | Lobi ile 200 TL, Son Mektup ve Yanlış Kapı: Mert'le başlangıç, açılma koşulları, oyun anı, anlaşılma merdiveni |
 | 6 | [TEKNIK_SISTEM_ONERISI.md](TEKNIK_SISTEM_ONERISI.md) | Veri modeli, karar günlüğü, kayıt v2, açılış koridorunun kapı durumları, ağaç ekranı, doğrulama |
-| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-53; K-1 … K-59), onay bekleyen kararlar, riskler, üretim planı |
+| 7 | [RISKLER_VE_TASARIM_KARARLARI.md](RISKLER_VE_TASARIM_KARARLARI.md) | Senin kararların (V-1 … V-54; K-1 … K-59), onay bekleyen kararlar, riskler, üretim planı |
 | 8 | [ILK_KAPIYA_KADAR_DENEYIM.md](ILK_KAPIYA_KADAR_DENEYIM.md) | Oyunun açılışından ilk oyun-içi kapının açılmasına kadar adım adım deneyim; oyuncunun ne zaman neyi keşfettiği; koridor atmosferinin korunması |
 | 9 | [REVIZYON_4_INCELEMELER.md](REVIZYON_4_INCELEMELER.md) | Kazanın iki kararlı zinciri (dört durum); K-24 için tek kapı, koridor ve melez karşılaştırması; Derya'nın B ve C'sinin kendi olaylarıyla ayrışması; ilk kapı süresi ve kapalı oyun anı |
 | 10 | [REVIZYON_5_NETLESTIRMELER.md](REVIZYON_5_NETLESTIRMELER.md) | Kaan'ın mesajının dört akışı ekran ekran; K-24 (c)'nin onaylanan deneyimi; Derya'nın B ve C'sinin nedensel haritası (kararlar, ilişkiler, sonraki hayat); kapalı anın hata gibi değil bilinçli bir an gibi hissettirilmesi; temel hedefe göre denetim |
@@ -23,11 +23,13 @@
 | 15 | [REVIZYON_10_C13_DOGRULAMASI.md](REVIZYON_10_C13_DOGRULAMASI.md) | C13'ün altı testle doğrulanması (sonuç: farklı ara olay ve farklı son); Eskişehir ile otelde kalmanın değiştirdikleri; C13b açığının nedenselliğe etkisi; A13/A14 ile kopya karşılaştırması; kişi kişi kalıcı sonuçlar; F3 gerilimi; hatırlanan ekranın kuralları |
 | 16 | [ANA_DOKUMAN_UYUM_RAPORU.md](ANA_DOKUMAN_UYUM_RAPORU.md) | Ana dokümanın (Sürüm 0.1) kod ve kaynaklarla karşılaştırılması: bölüm bölüm doğrulama, çelişkiler, örtük kararlar, kesin veri modeli (kayıt sürüm 2), sürüm 1'den göç, motor etkisi, faz sırası, test planı, riskler, K-44 … K-50 |
 | 17 | [FAZ_0_ENVANTER.md](FAZ_0_ENVANTER.md) | Faz 0: Godot 4.7 testleri ve turlar (hepsi geçti), kod envanteri, veri akışı, sürüm 1 kayıt örnekleri, kayıt güvenliği, çelişen noktalar |
-| 18 | [FAZ_1A_VERI_MODELI.md](FAZ_1A_VERI_MODELI.md) | Faz 1a: kayıt sürüm 2 şeması, yaşanışın yaşam döngüsü, ağaç tanımı taslağı, ortak bölümün ölçümü, konum kuralı, göç ve sonuçları, 0.4 günlük ölçümü, doğrulama kuralları, örnek kayıtlar, K-51 … K-53 |
+| 18 | [FAZ_1A_VERI_MODELI.md](FAZ_1A_VERI_MODELI.md) | **Sürüm 2 (K-59).** Faz 1a: kayıt sürüm 2 şeması, yaşanışın yaşam döngüsü, ağaç tanımı taslağı, ortak bölümün ölçümü, konum kuralı, göç ve sonuçları, 0.4 günlük ölçümü, doğrulama kuralları, örnek kayıtlar, K-51 … K-53 |
 | 19 | [FAZ_1B_METIN_ONERILERI.md](FAZ_1B_METIN_ONERILERI.md) | Faz 1b: kök dallanma (Ç2 · Söz, K1b, K3a, K4, Ç3) ve Liste (B9, B14c–e, B18, F4) metin önerileri; her metin için nedensellik, A/B/C etkisi, oyuncunun bildiği ve bilmediği, karakter tutarlılığı; dört kaza akışının benzetimi; kelime sayımı; uygulama planı; K-54 |
 | 20 | [FAZ_1B_DUZELTMELER.md](FAZ_1B_DUZELTMELER.md) | Ö-3 ve Ö-5 düzeltmeleri: K3'ün sol etiketiyle telefonun konumu (K4 aynı kalır); B9'da bordro, Yıldız Bank otogar şubesi ve Derya'nın ekibi arasındaki ilişki; eski/yeni tam metinler, gerekçeler, dört akış ve Liste bileşimleri |
 | 21 | [FAZ_1B_NIHAI_DURUM.md](FAZ_1B_NIHAI_DURUM.md) | Faz 1b'nin nihai onay tablosu (bütün metinler onaylı, uygulanmadı); onaylanmayan sürümler; açık sorun K-55: B14c'deki geçiş ve çözüm yönleri |
-| 22 | [GECE_CALISMA_RAPORU.md](GECE_CALISMA_RAPORU.md) | **Yeni.** Gece çalışma raporu: mevcut testler, bugünkü motorun kayıt hataları (H-1 … H-9), kayıt v2 ve yaşam ağacı prototipi (146 + 17 kontrol), göç senaryoları, oyuncu deneyimi ölçümleri, B14c kaynak taraması, Faz 1b tek tablosu, K-55 … K-59 |
+| 22 | [GECE_CALISMA_RAPORU.md](GECE_CALISMA_RAPORU.md) | Gece çalışma raporu: mevcut testler, bugünkü motorun kayıt hataları (H-1 … H-9), kayıt v2 ve yaşam ağacı prototipi (146 + 17 kontrol), göç senaryoları, oyuncu deneyimi ölçümleri, B14c kaynak taraması, Faz 1b tek tablosu, K-55 … K-59 |
+| 23 | [KAYIT_GUVENLIGI_RAPORU.md](KAYIT_GUVENLIGI_RAPORU.md) | **Yeni.** 0.5.x kayıt güvenliği düzeltmesi (K-58): değişen dosyalar ve gerekçeleri, önce ve sonra testleri, çökme ve kurtarma sonuçları, bilinen riskler, test edilemeyen platformlar, K-55 … K-59 durumu |
+| — | [kayit_guvenligi/](kayit_guvenligi/) | 23. belgenin ekleri: test betikleri ve sonuçlar (JSON). Godot içe aktarmaz (`.gdignore`) |
 | — | [gece_calismasi/](gece_calismasi/) | 22. belgenin ekleri: Godot yoklama betikleri, Python prototipi (kayıt v2, göç, ağaç), ölçüm sonuçları (JSON). Godot içe aktarmaz (`.gdignore`); oyuna bağlı değil |
 | — | [ANA_DOKUMAN_0.2.md](ANA_DOKUMAN_0.2.md) | **Yeni. Üst şartname.** Ana dokümanın düzeltilmiş ve onaylı kararlarla güncellenmiş sürümü |
 | — | [ANA_DOKUMAN_0.1_KULLANICI.txt](ANA_DOKUMAN_0.1_KULLANICI.txt) | Ana dokümanın yapıştırıldığı gibi kopyası (Sürüm 0.1) |
@@ -38,6 +40,14 @@
 - **[YORUM]** kaynaktan çıkarım;
 - **[ÖNERİ]** onay bekleyen tasarım;
 - **[TAHMİN]** ölçülmemiş süre ya da olasılık.
+
+## Revizyon 19: Kararlar (V-54) ve kayıt güvenliği düzeltmesi
+- **V-54:** K-55 (c) Y-C, K-56 (b), K-57 (a), K-58 (a), K-59 (a) onaylandı.
+- **K-58 uygulandı (23. belge):** Kayıt atomik yazılıyor (`save.tmp`, geri okuma, `save.bak` kopyası); bozuk kayıt sessizce boş oyun açmıyor, silinmiyor, kenara alınıyor ve oyuncuya söyleniyor; final üç hayat ve `finale_seen` üzerinden hesaplanıyor. Kayıt biçimi v1.
+- **18. belge Sürüm 2 (K-59):** `ctx`, `synth`, kopya yedek, yükleme ve yazım doğrulaması, yeni sürüm salt okunur, göç girdisi, finalin hesaplanması; K-56'nın kuralı (§4.6, §6.1).
+- **21. belge §3:** "Derya gündüz şubede" ifadesinin kaynakla çelişmesi kaydedildi; "Derya gündüz bankada" düzeltmesi öneri (Ö-6a), uygulanmadı.
+
+**Değişenler (Revizyon 19):** Kod: `scripts/save_manager.gd`, `scripts/game_manager.gd`, `scripts/corridor.gd`. Yeni belge: 23 ve `kayit_guvenligi/` ekleri. Güncellendi: belge 7, 18, 21, 0.2 §19.5, README. `06_SCENES.md`, JSON, Story Bible, görsel ve ses değişmedi; gerçek kayıtlara göç uygulanmadı; Faz 1b ve Faz 2 başlamadı.
 
 ## Revizyon 18: Gece çalışması (test, prototip, ölçüm)
 - **22. belge:** Bütün mevcut testler yeniden çalıştırıldı (hepsi geçti). Bugünkü motorda kayıtla ilgili hatalar bulundu ve ölçüldü (H-1 … H-9): yazım atomik değil (kill -9 ile 40 denemenin 32'sinde boş dosya), bozuk kayıt sessizce yeni oyuna döner, final epilog sırasında kapanınca kaybolur.

@@ -1,5 +1,7 @@
 # 21 · Faz 1b: Nihai Onay Durumu ve Açık Sorun
 
+*Revizyon 19 · K-55 (c) onaylandı (V-54): B14c'deki geçiş açıklanmadan kalır. "Derya gündüz şubede" çelişkisi kaydedildi; düzeltme önerisi §3 (onay bekliyor, uygulanmadı).*
+
 *Revizyon 17 · Faz 1b metinlerinin hepsi onaylandı (V-50, V-51, V-53). **Hiçbiri kaynağa uygulanmadı.** Uygulama ayrı onay ister (V-46, V-48).*
 
 `06_SCENES.md`, JSON, kod, oyun verisi, Story Bible, görsel ve ses değişmedi.
@@ -15,7 +17,7 @@
 | **Ö-3** | Telefonun konumu ve K4 | K3 (sol etiket), K4 | **Ö-3′**: K3 ◀ "Telefon, kask, anahtar, kapı"; K4 değişmez | 20. belge §1.2; K4: 19. belge §4.1 | Onaylandı (V-51) | Uygulanmadı |
 | **Ö-4** | Ç3 · Altı hafta | CAT3 | (a) "Kapının arkasını düşün / Odayı dinle" | 19. belge §5.1 | Onaylandı (V-50) | Uygulanmadı |
 | **Ö-5** | Avans ve bordro | B9 | **Ö-5‴ (b)**: yalnızca avans ve bordro satırları | 20. belge §5.4 (b) | Onaylandı (V-53) | Uygulanmadı |
-| **Ö-6** | Liste | B14c, B14d, B14e | İlk öneri | 19. belge §8.1 | Onaylandı (V-50). **Açık tasarım sorunu: K-55** (§2) | Uygulanmadı |
+| **Ö-6** | Liste | B14c, B14d, B14e | İlk öneri | 19. belge §8.1 | Onaylandı (V-50). K-55: **(c) Y-C onaylandı (V-54)**, geçiş açıklanmadan kalır (§2). İlk satır için düzeltme önerisi Ö-6a (§3), onay bekliyor | Uygulanmadı |
 | **Ö-7** | Liste'nin izleri | B18 (kurulum satırı), F4 ("Ekran" satırı) | İlk öneri | 19. belge §9.1, §10.1 | Onaylandı (V-50) | Uygulanmadı |
 
 **Onaylanmayan ve geri çekilen sürümler:**
@@ -104,3 +106,44 @@ Onaylı B14c'de iki adım var:
 - K-55 açık kaldıkça B14c onaylı hâliyle durur.
 - K-55'in sonucu B14c'yi değiştirirse, o değişiklik ayrı bir öneri ve ayrı bir onay olur.
 - Uygulama sırasına etkisi: K-55 (a) ya da (b) seçilirse, Faz 1b uygulamasından önce B14c'nin yeni metni onaylanmalı; ya da Faz 1b B14c'nin bugünkü hâliyle uygulanır ve düzeltme sonra gelir. Bunu uygulama onayında sorarım.
+
+**K-55 kararı (V-54):** **(c) Y-C.** B14c'deki maaş listesinin Banu'ya nasıl ulaştığı açıklanmadan kalır. Yeni banka işleyişi ya da olay uydurulmaz. Faz 3 oyuncu testinde "Banu listeyi nereden buldu?" sorusu gözlenir (R47). Faz 1b, B14c'nin onaylı hâliyle uygulanır; §3'teki öneri onaylanırsa onunla.
+
+---
+
+## 3. Kaynakla çelişen ifade ve düzeltme önerisi Ö-6a
+
+### 3.1 Çelişki [KAYNAK]
+
+Onaylı B14c'nin ilk ekranı (19. belge §8.1):
+> Çeviri bu hafta yayınevine gidiyor. **Derya gündüz şubede**, gece masada.
+
+Kaynak Derya'yı şubede değil, bankanın tahsilat hattında gösteriyor:
+
+| Kaynak | Satır | Söylediği |
+| --- | --- | --- |
+| Story Bible, Derya Kılıç | 137 | "Gündüz Yıldız Bank tahsilat hattında borçlulara borçlarını hatırlatır (09–18). Ekibi Otogar şubesinin portföyünü arar." |
+| `06_SCENES.md` A7 | 278 | "Gündüz Yıldız Bank'ın tahsilat hattında çalışıyor. Ekibi Otogar şubesinin müşterilerini arıyor." |
+| `06_SCENES.md` A11a | 323 | Derya müşteriye: "Şubeye gidin, kart borcunu taksitli krediye çevirsinler." Şube, Derya'nın bulunmadığı bir yer. |
+| `06_SCENES.md` B9b | 637 | "Gündüz **bankada**, gece burada." |
+| Onaylı B9 (Ö-5‴ b) | 20. belge §5.4 | "— Gündüz ne iş yapıyorsun? — **Bankada.** Tahsilat." |
+
+"Şube" kaynakta iki yerde geçiyor: ekibin aradığı müşterilerin şubesi ve maaşların yattığı yer. Derya'nın çalıştığı yer olarak hiç geçmiyor.
+
+### 3.2 Öneri [ÖNERİ]
+
+| | Metin |
+| --- | --- |
+| Onaylı (Ö-6) | Çeviri bu hafta yayınevine gidiyor. Derya gündüz **şubede**, gece masada. |
+| Önerilen (Ö-6a) | Çeviri bu hafta yayınevine gidiyor. Derya gündüz **bankada**, gece masada. |
+
+- **Değişen:** Tek kelime. B14c'nin öbür satırları, B14d, B14e, B18 ve F4 değişmez.
+- **Dayanak:** B9b'nin ve onaylı B9'un kendi kelimesi. B14c, B9b'deki "Gündüz bankada, gece burada." cümlesini dört hafta sonra yankılar.
+- **İkinci satırla ilişki:** "Otel Lale'nin maaş listesi şubeye gelir." aynen kalır. Kaynakta maaşlar Otogar şubesinden yatar (Bible 137). Derya şubede değil bankada olunca bu satır, listenin Derya'nın bulunduğu yere değil, bankanın başka bir yerine geldiğini söyler.
+- **K-55 ile ilişki:** Ö-6a K-55'i çözmez ve çözmeye çalışmaz. Listenin şubeden Banu'ya nasıl geçtiği yine açıklanmaz (Y-C). Yalnızca kaynakla çelişen ifadeyi kaldırır. "Şubede" ifadesi bu boşluğu örtüyormuş gibi okunabiliyordu; "bankada" boşluğu olduğu gibi bırakır. Faz 3 testinde gözlenecek olan budur.
+- **Karakter ve sır:** Annesi bilmez; Liste önceden ele verilmez; yeni karakter, olay ya da banka işleyişi yok. Nevin görünmez.
+- **Kelime sayısı:** Aynı.
+- **Oyun verisine etkisi:** Yok; metin değişikliği. Koşullar, bayraklar ve akış aynı.
+
+**Durum:** Onay bekliyor. `06_SCENES.md`'ye ve JSON'a **uygulanmadı.** Onaylanırsa Faz 1b uygulamasında B14c ile birlikte yazılır.
+

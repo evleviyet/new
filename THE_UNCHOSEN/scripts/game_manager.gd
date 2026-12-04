@@ -38,6 +38,13 @@ func all_lives_completed() -> bool:
 	return true
 
 
+## The corridor's last moment is due: the three lives are lived and the
+## finale has not been answered yet. Worked out from the save itself, so it
+## survives the app closing at any moment (K-58, H-3).
+func finale_due() -> bool:
+	return all_lives_completed() and not finale_seen
+
+
 func get_state(id: String) -> Dictionary:
 	if not door_states.has(id):
 		door_states[id] = {"peeks": 0, "turned_away": 0, "entered": false, "completed": false}

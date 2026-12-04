@@ -164,6 +164,11 @@ func _walk_in() -> void:
 	_move_camera([IDLE_POS, 0.0, 0.0], 3.2, func() -> void:
 		menu.visible = false
 		state = State.IDLE
+		# the app closed after the last life but before the finale was answered
+		if GameManager.finale_due():
+			_finale()
+			return
+		_save_notice()
 		if not _hinted:
 			hint.text = "Bir kapıya dokun."
 			_fade_ui(hint, 1.0, 1.0))
@@ -180,9 +185,12 @@ func _start_return() -> void:
 	fade.color = Color(1, 0.97, 0.92, 1)
 	var tw := create_tween()
 	tw.tween_property(fade, "color:a", 0.0, 1.8)
-	if GameManager.pending_epilogue and GameManager.all_lives_completed() and not GameManager.finale_seen:
+	if GameManager.finale_due():
 		GameManager.pending_epilogue = false
 		tw.tween_callback(_finale)
+		return
+	if SaveManager.notice != "" and not GameManager.pending_epilogue:
+		tw.tween_callback(_save_notice)
 		return
 	if GameManager.pending_epilogue:
 		GameManager.pending_epilogue = false
@@ -194,6 +202,22 @@ func _start_return() -> void:
 				if state == State.IDLE:
 					_fade_ui(caption, 0.0, 1.5)
 					_fade_ui(note, 0.0, 1.5)))
+
+
+## A save could not be read on start (K-58): say so once, in the
+## corridor's own words, instead of opening an empty game in silence.
+func _save_notice() -> bool:
+	if SaveManager.notice == "":
+		return false
+	_show_caption(SaveManager.notice, SaveManager.notice_sub)
+	SaveManager.notice = ""
+	var later := create_tween()
+	later.tween_interval(6.0)
+	later.tween_callback(func() -> void:
+		if state == State.IDLE:
+			_fade_ui(caption, 0.0, 1.5)
+			_fade_ui(note, 0.0, 1.5))
+	return true
 
 
 # --- input ---------------------------------------------------------------

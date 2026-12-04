@@ -1,0 +1,13 @@
+test_logic rc=0 7.880s :: 50054 checks, 0 failures
+test_engine_ext rc=0 .2594s :: 32 checks, 0 failures
+test_bos_vardiya rc=0 11.88s :: 3495 checks, 0 failures
+test_engine_ext.py rc=0 :: 17 checks, 0 failures
+validate 200_tl rc=0 :: decisions per run: 6-13   screens per run: 18-31
+validate son_mektup rc=0 :: decisions per run: 7-12   screens per run: 18-26
+validate yanlis_kapi rc=0 :: decisions per run: 6-7   screens per run: 18-21
+validate bos_vardiya rc=0 :: decisions per run: 24-28   screens per run: 155-174
+bv_check rc=0 :: 13 satır; KNOWN OPEN (06, C13b before C15): T6 never shown: C13b~2 line t.2 OK (with 1 known open issue) 
+narrative rc=0 :: games: 30000  conditional texts/options shown: 142/142  leaks: 0
+fit rc=0 :: 0 overflows
+tour rc=0 :: 55 png
+finale rc=0 :: 2 png
