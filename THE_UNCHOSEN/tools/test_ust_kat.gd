@@ -65,6 +65,8 @@ func _process(_d: float) -> bool:
 	var door: Dictionary = root.get_node("DoorManager").get_door("ust_kat")
 	check(door.get("enterable", false) and not door.get("finale", true), "Üst Kat is a door that stands alone (finale: false)")
 	check(String(door.get("story", "")) == STORY, "door points at the story")
+	check(bool(door.get("sealed", false)), "Üst Kat is sealed")
+	check(not root.get_node("DoorManager").get_doors().any(func(d): return d["id"] == "ust_kat"), "a sealed door is not in the corridor")
 
 	# --- the same paths as the Python tools ---------------------------------
 	for p: Array in PATHS:

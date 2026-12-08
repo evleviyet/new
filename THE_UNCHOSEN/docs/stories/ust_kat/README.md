@@ -159,7 +159,9 @@ Her sonun ilk sayfası o sona özgüdür. İkinci sayfa, yaşanan zincirin satı
 
 ## Kapı ve görseller
 
-- Koridorun sağında, girişe yakın yeni bir kapı var: **ÜST KAT** (`data/doors.json`, Son Tren'den önce).
+**Kapı mühürlüdür** (`"sealed": true`). Koridorda görünmez; hikâye, çizimler ve testler yerinde durur. Mührü kaldırmak için `data/doors.json` içindeki satırı silmek yeter.
+
+- Mühür kalkınca koridorun sağında, girişe yakın yeni bir kapı var: **ÜST KAT** (`data/doors.json`, Son Tren'den önce).
   - Işığı bir merdiven otomatiği gibi yanar, sonra söner (`light_pattern: "timer"`).
   - Yaşandıktan sonra önünde bir ekmek torbası durur (`token: "bread"`).
   - `finale: false`: Son Tren finali yine yalnızca 0.4'ün üç hayatını sayar.

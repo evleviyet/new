@@ -26,8 +26,11 @@ func _load() -> void:
 		return
 	for raw: Variant in parsed["doors"]:
 		var door: Dictionary = _normalize(raw)
-		_doors.append(door)
 		_by_id[door["id"]] = door
+		# A sealed door stays in the data (its story, art and any save that
+		# points at it still work) but the corridor does not show it.
+		if not door["sealed"]:
+			_doors.append(door)
 
 
 func _normalize(raw: Dictionary) -> Dictionary:
@@ -40,6 +43,7 @@ func _normalize(raw: Dictionary) -> Dictionary:
 	# Does this life belong to the corridor's own ending (Son Tren)? The
 	# three lives of 0.4 do; a life that stands alone (Boş Vardiya) says false.
 	d["finale"] = bool(d.get("finale", true))
+	d["sealed"] = bool(d.get("sealed", false))
 	d["light_pattern"] = String(d.get("light_pattern", "steady"))
 	d["peek_style"] = String(d.get("peek_style", ""))
 	for key in ["title", "sound", "moment", "entry_text", "sound_after", "moment_after", "loop", "story", "sound_more", "token"]:
@@ -53,6 +57,8 @@ func _to_color(v: Variant) -> Color:
 	return Color.WHITE
 
 
+## The doors in the corridor, in order. Sealed doors are left out;
+## get_door(id) still finds them.
 func get_doors() -> Array[Dictionary]:
 	return _doors
 

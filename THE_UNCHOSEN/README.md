@@ -56,9 +56,11 @@ Yaşanan bir hayatın kapısı bir daha açılmaz. Diğer kapıların ardındaki
 - **Bütün karar ve sonuç bağları:** [`docs/narrative/CAUSAL_MAP.md`](docs/narrative/CAUSAL_MAP.md) (otomatik üretilir)
 - **Paylaşılan koşullar** ("dünya gerçekleri"): `data/world.json`
 
-### Üst Kat: sahne havuzlarıyla dallanan bir hayat
+### Üst Kat (mühürlü): sahne havuzlarıyla dallanan bir hayat
 
-Koridorun sağında, girişe yakın bir kapının ışığı bir merdiven otomatiği gibi yanıp söner. Saniye 71 yaşında, dul ve zemin katta oturuyor. Üst kattaki kiracısı iki aydır kira vermedi. Ayın ikisinde on dokuz basamağı çıkıp kirayı isteyip istemeyeceği, sonraki on beş günde hangi sahnelerin yaşanacağını seçer: kim kiminle tanışır, deprem gecesi üst katta kim vardır, belediyenin kentsel dönüşüm mektubuna karşı elinde ne kalır.
+**Bu kapı mühürlüdür.** Hikâye, çizimleri ve testleri oyunun içinde durur, ama koridorda kapısı görünmez. `data/doors.json` içindeki `"sealed": true` satırı kaldırılırsa kapı geri gelir.
+
+Saniye 71 yaşında, dul ve zemin katta oturuyor. Üst kattaki kiracısı iki aydır kira vermedi. Ayın ikisinde on dokuz basamağı çıkıp kirayı isteyip istemeyeceği, sonraki on beş günde hangi sahnelerin yaşanacağını seçer: kim kiminle tanışır, deprem gecesi üst katta kim vardır, belediyenin kentsel dönüşüm mektubuna karşı elinde ne kalır.
 
 Hikâye bir ağaç değildir. Üç sabit anın arasında üç **sahne havuzu** vardır. Her sahnenin bir koşulu vardır ve oyun, koşulu tutanlardan ilk birkaçını gösterir. 88 düğüm, dört son ve 104 farklı son metni içerir. Diğer hayatlardan bağımsızdır; Son Tren finalini etkilemez.
 

@@ -106,7 +106,7 @@ func _start_menu() -> void:
 	_tween = create_tween().set_parallel(true)
 	_tween.tween_property(fade, "color:a", 0.0, 2.2)
 	_tween.tween_property(title_box, "modulate:a", 1.0, 2.0).set_delay(0.5)
-	var order := [4, 0, 2, 1, 3, 5]
+	var order := [4, 0, 2, 1, 3]
 	for i in order.size():
 		if order[i] < world.doors.size():
 			_tween.tween_property(world.doors[order[i]], "light_level", 1.0, 1.6).set_delay(0.8 + i * 0.5)

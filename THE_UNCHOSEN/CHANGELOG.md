@@ -1,10 +1,12 @@
 # Değişiklikler
 
-## Yayınlanmamış: Üst Kat
+## Yayınlanmamış: Üst Kat (mühürlü)
 
 Boş Vardiya ve 0.4'ün üç hayatı değişmedi. Belge: `docs/stories/ust_kat/README.md`.
 
-- **Koridorda yeni kapı:** ÜST KAT (sağda, Son Tren'den önce).
+- **Mühür:** Kapılara `"sealed": true` eklendi. Mühürlü kapı koridorda görünmez, ama verisi, hikâyesi ve ona bağlı bir kayıt çalışmaya devam eder (`DoorManager.get_door`). Üst Kat mühürlüdür; koridor yine altı kapıdır.
+
+- **Kapı (mühürlü):** ÜST KAT (mühür kalkınca sağda, Son Tren'den önce).
   - Işığı bir merdiven otomatiği gibi yanıp söner.
   - Yaşandıktan sonra önünde bir ekmek torbası durur.
   - Son Tren finalini etkilemez.

@@ -129,6 +129,7 @@
 		},
 		{
 			"id": "ust_kat",
+			"sealed": true,
 			"title": "Üst Kat",
 			"wall": "right",
 			"z": 2.35,
