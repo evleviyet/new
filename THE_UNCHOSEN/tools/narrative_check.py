@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Checks the three lives as one world and writes docs/narrative/CAUSAL_MAP.md.
+"""Checks the connected lives as one world and writes docs/narrative/CAUSAL_MAP.md.
+
+The three lives of 0.4 and Zindan, the game the boy of 200 TL plays that
+night (its door appears only once 200 TL has been lived).
 
 usage: python3 tools/narrative_check.py [--games 30000] [--map docs/narrative/CAUSAL_MAP.md]
 
@@ -26,8 +29,10 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import story_logic as L  # noqa: E402
 
-LIVES = ["200_tl", "son_mektup", "yanlis_kapi"]
-TITLES = {"200_tl": "200 TL", "son_mektup": "Son Mektup", "yanlis_kapi": "Yanlış Kapı"}
+LIVES = ["200_tl", "son_mektup", "yanlis_kapi", "zindan"]
+TITLES = {"200_tl": "200 TL", "son_mektup": "Son Mektup", "yanlis_kapi": "Yanlış Kapı", "zindan": "Zindan"}
+# a life whose door appears only after another one ("appears_after" in data/doors.json)
+AFTER = {"zindan": "200_tl"}
 ROOT = L.ROOT
 
 
@@ -44,9 +49,31 @@ errors = []
 
 
 # ------------------------------------------------------------ static index
+def _list_conditions(v):
+    """Conditions inside a text written as a list of lines (and their variants)."""
+    if isinstance(v, list):
+        for e in v:
+            yield from _list_conditions(e)
+    elif isinstance(v, dict):
+        if "if" in v:
+            yield v["if"]
+        for x in v.get("variants", []):
+            if "if" in x:
+                yield x["if"]
+            yield from _list_conditions(x.get("text", ""))
+        yield from _list_conditions(v.get("text", ""))
+
+
 def conditions(story):
     """Yields (node_id, kind, cond) for every condition in a story."""
     for nid, n in story["nodes"].items():
+        if "when" in n:
+            yield nid, "pool", n["when"]
+        for c in _list_conditions(n.get("text", "")):
+            yield nid, "line", c
+        for v in n.get("variants", []):
+            for c in _list_conditions(v.get("text", "")):
+                yield nid, "line", c
         for i, c in enumerate(n.get("cases", [])):
             yield nid, "branch", c["if"]
         for v in n.get("variants", []):
@@ -58,7 +85,9 @@ def conditions(story):
                 for v in b.get("variants", []):
                     yield nid, "beat", v["if"]
         for ln in n.get("lines", []):
-            for v in ln.get("variants", []):
+            if isinstance(ln, dict) and "if" in ln:
+                yield nid, "ending", ln["if"]
+            for v in (ln.get("variants", []) if isinstance(ln, dict) else []):
                 yield nid, "ending", v["if"]
         for side in ("left", "right"):
             for v in n.get(side, {}).get("variants", []):
@@ -68,17 +97,17 @@ def conditions(story):
 def writes(story):
     """Yields (node_id, side_or_None, label, flags_dict) for every write."""
     for nid, n in story["nodes"].items():
-        if n.get("set"):
-            yield nid, None, "", n["set"]
+        if n.get("set") or n.get("add"):
+            yield nid, None, "", {**(n.get("set") or {}), **(n.get("add") or {})}
         for side in ("left", "right"):
             if side not in n:
                 continue
             o = n[side]
-            if o.get("set"):
-                yield nid, side, o["label"], o["set"]
+            if o.get("set") or o.get("add"):
+                yield nid, side, o["label"], {**(o.get("set") or {}), **(o.get("add") or {})}
             for v in o.get("variants", []):
-                if v.get("set"):
-                    yield nid, side, v.get("label", o["label"]), v["set"]
+                if v.get("set") or v.get("add"):
+                    yield nid, side, v.get("label", o["label"]), {**(v.get("set") or {}), **(v.get("add") or {})}
 
 
 def qualify(life, key):
@@ -129,7 +158,7 @@ for key, where in sorted(reads.items()):
     life, flag = key.split(":", 1)
     if flag == "lived":
         continue
-    if key not in written and not (life in STORIES and any(flag in (n.get("set") or {}) for n in STORIES[life]["nodes"].values())):
+    if key not in written and not (life in STORIES and any(flag in {**(n.get("set") or {}), **(n.get("add") or {})} for n in STORIES[life]["nodes"].values())):
         errors.append(f"dead condition: {key} is read at {where[0][0]}:{where[0][1]} but never written")
 
 # every option leads somewhere distinct or writes something read
@@ -139,8 +168,8 @@ for life, st in STORIES.items():
             continue
         l, r = n["left"], n["right"]
         consequential = l["next"] != r["next"]
-        for o in (l, r):
-            for k in o.get("set", {}):
+        for o in [l, r] + l.get("variants", []) + r.get("variants", []):
+            for k in {**(o.get("set") or {}), **(o.get("add") or {})}:
                 if reads.get(f"{life}:{k}"):
                     consequential = True
         if not consequential:
@@ -159,9 +188,12 @@ def play(life, lived, rng):
     nid = st["start"]
     for _ in range(400):
         n = nodes[nid]
-        flags.update(n.get("set", {}))
+        L.apply(flags, n)
         ctx = L.Ctx(life, flags, FACTS)
         t = n["type"]
+        if t == "pick":
+            nid = L.pick(ctx, nodes, nid)
+            continue
         if t == "branch":
             nxt = n["next"]
             for c in n["cases"]:
@@ -177,14 +209,21 @@ def play(life, lived, rng):
 
         if t == "ending":
             for li, ln in enumerate(n["lines"]):
+                if not isinstance(ln, dict) or "variants" not in ln:
+                    continue
                 for vi, v in enumerate(ln["variants"]):
                     if ctx.matches(v["if"]):
                         mark(f"line{li}", vi, v["if"])
                         break
-            return {k: v for k, v in flags.items() if ":" not in k}
+            return {k: v for k, v in flags.items() if ":" not in k and not k.startswith("_")}
         if "variants" in n:
             r = L.resolve(ctx, {"text": n.get("text", ""), "variants": n["variants"]})
             mark("text", r[2], n["variants"][r[2]]["if"] if r[2] >= 0 else {})
+        for ln in n.get("text", []) if isinstance(n.get("text"), list) else []:
+            if isinstance(ln, dict):
+                r = L.resolve(ctx, ln)
+                if r is not None:
+                    check_leak(life, lived, nid, ln.get("variants", [{}])[r[2]].get("if", {}) if r[2] >= 0 else ln.get("if", {}), ctx)
         for bi, b in enumerate(n.get("beats", [])):
             if isinstance(b, dict):
                 r = L.resolve(ctx, b)
@@ -197,7 +236,7 @@ def play(life, lived, rng):
                 if "_variant" in o:
                     mark(f"{sd}_option", o["_variant"], n[sd]["variants"][o["_variant"]]["if"])
             o = L.option(ctx, n, side)
-            flags.update(o.get("set", {}))
+            L.apply(flags, o)
             nid = o["next"]
         else:
             nid = n["next"]
@@ -222,11 +261,14 @@ def check_leak(life, lived, nid, cond, ctx):
 
 def simulate(games, seed=4):
     rng = random.Random(seed)
-    orders = list(itertools.permutations(LIVES))
+    orders = [o for o in itertools.permutations(LIVES)
+              if all(o.index(AFTER[x]) < o.index(x) for x in AFTER)]
     for g in range(games):
         order = orders[g % len(orders)]
         lived = {}
         for life in order[: 1 + g % 3] if g % 7 == 0 else order:
+            if life in AFTER and AFTER[life] not in lived:
+                continue
             lived[life] = play(life, dict(lived), rng)
 
 
@@ -243,7 +285,7 @@ def all_shownable():
                     for vi in range(len(b.get("variants", []))):
                         out.append((life, nid, f"beat{bi}", vi))
             for li, ln in enumerate(n.get("lines", [])):
-                for vi in range(len(ln["variants"])):
+                for vi in range(len(ln.get("variants", [])) if isinstance(ln, dict) else 0):
                     out.append((life, nid, f"line{li}", vi))
             for sd in ("left", "right"):
                 for vi in range(len(n.get(sd, {}).get("variants", []))):

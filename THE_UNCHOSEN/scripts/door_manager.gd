@@ -44,6 +44,9 @@ func _normalize(raw: Dictionary) -> Dictionary:
 	# three lives of 0.4 do; a life that stands alone (Boş Vardiya) says false.
 	d["finale"] = bool(d.get("finale", true))
 	d["sealed"] = bool(d.get("sealed", false))
+	# A door that is only there once another life has been lived (Zindan:
+	# the light under the boy's door, after 200 TL).
+	d["appears_after"] = String(d.get("appears_after", ""))
 	d["light_pattern"] = String(d.get("light_pattern", "steady"))
 	d["peek_style"] = String(d.get("peek_style", ""))
 	for key in ["title", "sound", "moment", "entry_text", "sound_after", "moment_after", "loop", "story", "sound_more", "token"]:
@@ -57,10 +60,20 @@ func _to_color(v: Variant) -> Color:
 	return Color.WHITE
 
 
-## The doors in the corridor, in order. Sealed doors are left out;
-## get_door(id) still finds them.
+## The doors in the corridor, in order. Sealed doors are left out, and so is
+## a door whose "appears_after" life has not been lived yet; get_door(id)
+## still finds them.
 func get_doors() -> Array[Dictionary]:
-	return _doors
+	var out: Array[Dictionary] = []
+	for d in _doors:
+		if d["appears_after"] == "" or _lived(d["appears_after"]):
+			out.append(d)
+	return out
+
+
+func _lived(id: String) -> bool:
+	var st: Variant = GameManager.door_states.get(id, {})
+	return typeof(st) == TYPE_DICTIONARY and bool(st.get("completed", false))
 
 
 func get_door(id: String) -> Dictionary:

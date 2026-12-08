@@ -1,0 +1,24 @@
+{
+	"_doc": "Test-only story for hidden counters (\"add\" and {\"gte\"|\"lte\"|\"eq\"}). Never shown in the game: it is not listed in data/doors.json.",
+	"id": "counter_test",
+	"title": "Counter test",
+	"start": "c0",
+	"ambience": "rain",
+	"perspectives": {"x": {"name": "X", "color": [0.8, 0.8, 0.8]}},
+	"nodes": {
+		"c0": {"type": "card", "perspective": "x", "art": "home_inside", "text": "Başlangıç.",
+			"left": {"label": "bir yara", "add": {"yara": 1}, "next": "c1"},
+			"right": {"label": "iki yara, bir üstünlük", "add": {"yara": 2, "ust": 1}, "next": "c1"}},
+		"c1": {"type": "card", "perspective": "x", "art": "home_inside", "add": {"adim": 1},
+			"text": [{"text": "Hafif.", "if": {"yara": {"lte": 1}}}, {"text": "Ağır.", "if": {"yara": {"gte": 2}}}, {"text": "Tek adım.", "if": {"adim": {"eq": 1}}}],
+			"left": {"label": "bir yara daha", "add": {"yara": 1}, "next": "c2"},
+			"right": {"label": "geç", "next": "c2",
+				"variants": [{"if": {"yara": {"gte": 2}}, "label": "Dayan.", "set": {"dayandi": true}}]}},
+		"c2": {"type": "branch", "cases": [
+			{"if": {"yara": {"gte": 3}}, "next": "e_bad"},
+			{"if": {"ust": {"gte": 1}, "yara": {"lte": 2}}, "next": "e_mid"}], "next": "e_good"},
+		"e_bad": {"type": "ending", "lines": ["Yenildi."], "closing": "Son."},
+		"e_mid": {"type": "ending", "lines": ["Kıl payı.", {"text": "Dayandı.", "if": {"dayandi": true}}], "closing": "Son."},
+		"e_good": {"type": "ending", "lines": ["Kazandı."], "closing": "Son."}
+	}
+}

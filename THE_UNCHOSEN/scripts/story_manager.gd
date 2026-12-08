@@ -35,7 +35,12 @@ extends Node
 ##               ends by leading back to its pick. So a choice does not open a
 ##               branch: it changes which scenes can still happen, and when.
 ##               Bookkeeping flags start with "_" and stay inside the life.
-## There are no meters and no scores. Choices only set flags.
+## Counters:     a node or an option may also carry "add": {"name": n}; the
+##               counter starts at 0. A condition compares it with
+##               {"name": {"gte": n}} (also "lte", "eq"). Counters stay hidden:
+##               they decide what happens, the player only ever reads words.
+## There are no meters and no scores on screen. Choices set flags and,
+## at most, quietly count.
 
 const HUB_MAX := 3
 
@@ -109,8 +114,40 @@ func matches(cond: Variant) -> bool:
 	if typeof(cond) != TYPE_DICTIONARY:
 		return true
 	for k: String in cond:
-		if value_of(k) != cond[k]:
+		var want: Variant = cond[k]
+		if typeof(want) == TYPE_DICTIONARY:
+			if not _compare(_num(value_of(k)), want):
+				return false
+		elif value_of(k) != want:
 			return false
+	return true
+
+
+## A counter's value: a missing flag is 0. Saves bring numbers back as floats.
+static func _num(v: Variant) -> int:
+	if v is bool:
+		return 1 if v else 0
+	if v is int or v is float:
+		return int(v)
+	return 0
+
+
+static func _compare(have: int, ops: Dictionary) -> bool:
+	for op: String in ops:
+		var want := int(ops[op])
+		match op:
+			"gte":
+				if have < want:
+					return false
+			"lte":
+				if have > want:
+					return false
+			"eq":
+				if have != want:
+					return false
+			_:
+				push_error("StoryManager: unknown comparison %s" % op)
+				return false
 	return true
 
 
@@ -179,10 +216,13 @@ func option(n: Dictionary, side: String) -> Dictionary:
 	return base
 
 
-func _apply(set_flags: Variant) -> void:
+func _apply(set_flags: Variant, add: Variant = null) -> void:
 	if typeof(set_flags) == TYPE_DICTIONARY:
 		for k in set_flags:
 			flags[k] = set_flags[k]
+	if typeof(add) == TYPE_DICTIONARY:
+		for k in add:
+			flags[k] = _num(flags.get(k, 0)) + int(add[k])
 
 
 ## Move to a node, applying its flags and resolving branches.
@@ -195,7 +235,7 @@ func _enter(id: String) -> void:
 			push_error("StoryManager: missing node %s" % id)
 			node_id = ""
 			return
-		_apply(n.get("set"))
+		_apply(n.get("set"), n.get("add"))
 		if String(n.get("type", "")) == "branch":
 			var nxt := String(n.get("next", ""))
 			for c: Dictionary in n.get("cases", []):
@@ -260,7 +300,7 @@ func _echoes(cond: Variant) -> bool:
 	if not _echo_positive:
 		return true
 	for k in cond:
-		if cond[k] == true:
+		if typeof(cond[k]) == TYPE_BOOL and cond[k]:
 			return true
 	return false
 
@@ -356,7 +396,7 @@ func choose(side: String) -> void:
 		return
 	var o: Dictionary = option(n, side)
 	history.append({"node": node_id, "choice": side})
-	_apply(o.get("set"))
+	_apply(o.get("set"), o.get("add"))
 	_enter(String(o["next"]))
 	SaveManager.save()
 
@@ -374,7 +414,7 @@ func choose_option(index: int) -> void:
 		return
 	var o: Dictionary = n["options"][index]
 	history.append({"node": node_id, "choice": "hub:%d" % index})
-	_apply(o.get("set"))
+	_apply(o.get("set"), o.get("add"))
 	_enter(String(o["next"]))
 	SaveManager.save()
 

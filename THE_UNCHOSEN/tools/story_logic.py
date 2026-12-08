@@ -5,6 +5,8 @@ judge the stories exactly the way the game does.
 - flags of a lived life:     "<life>:<flag>", plus "<life>:lived"
 - world facts:               "@name" from data/world.json
 - missing flags are false
+- counters: "add": {"name": n} on a node or option; compared with
+  {"name": {"gte"|"lte"|"eq": n}}; a missing counter is 0
 """
 import json
 import os
@@ -47,7 +49,13 @@ class Ctx:
     def matches(self, cond):
         if not isinstance(cond, dict):
             return True
-        return all(self.value(k) == v for k, v in cond.items())
+        for k, v in cond.items():
+            if isinstance(v, dict):
+                if not compare(num(self.value(k)), v):
+                    return False
+            elif self.value(k) != v:
+                return False
+        return True
 
     def fact(self, name):
         if name not in self.facts:
@@ -65,6 +73,34 @@ class Ctx:
         if "not" in expr:
             return not self.eval(expr["not"])
         return self.matches(expr)
+
+
+def num(v):
+    """Same as StoryManager._num: a counter's value, a missing flag is 0."""
+    if isinstance(v, bool):
+        return 1 if v else 0
+    if isinstance(v, (int, float)):
+        return int(v)
+    return 0
+
+
+OPS = {"gte": lambda a, b: a >= b, "lte": lambda a, b: a <= b, "eq": lambda a, b: a == b}
+
+
+def compare(have, ops):
+    for op, want in ops.items():
+        if op not in OPS:
+            raise KeyError("unknown comparison " + op)
+        if not OPS[op](have, int(want)):
+            return False
+    return True
+
+
+def apply(flags, entry):
+    """Same as StoryManager._apply: "set" then "add" of a node or option."""
+    flags.update(entry.get("set") or {})
+    for k, v in (entry.get("add") or {}).items():
+        flags[k] = num(flags.get(k, 0)) + int(v)
 
 
 def resolve(ctx, entry):

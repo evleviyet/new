@@ -66,6 +66,24 @@ Hikâye bir ağaç değildir. Üç sabit anın arasında üç **sahne havuzu** v
 
 - **Tasarım, bayrak tablosu ve nedensellik zincirleri:** [`docs/stories/ust_kat/README.md`](docs/stories/ust_kat/README.md)
 
+### Zindan: 200 TL'deki çocuğun o gece oynadığı oyun
+
+Kapı **yalnızca 200 TL yaşandıktan sonra** belirir: sağda, Yanlış Kapı'nın karşısında, Son Tren'den önce. Altından mavi, titreyen bir ekran ışığı sızar.
+
+200 TL'nin babası gece oğlunun kapısının altından ince bir ışık görür. O ışık bu oyundur. Çocuk, babasının eski ve ekranı çatlak telefonunda bir zindana girer. Sonunda bir **Hükümdar** onu bekler.
+
+Hükümdar babanın kötü bir kopyası değildir. Çocuğun zihnindeki otorite, korku ve beklentidir. 200 TL'deki olaylar zindana birebir geçmez; çocuğun yorumuyla geçer:
+- Sert bir baba, emir veren bir Hükümdar olur.
+- Sessiz bir baba, cevap vermeyen kapılara dönüşür.
+- Havlu uzatan bir baba, gizli bir pelerin bırakır.
+- Çocuğun kendi günü de dört küçük iz olarak taşınır: çikolata, geri verilen mal, kaçış, geç kalma.
+
+Savaş kartlarla ve anlatıyla ilerler. Ekranda sayı görünmez: bir seçimin bedeli söylenir, Hükümdar'ın onu nasıl kullanacağı söylenmez.
+
+Üç sonuç vardır: zafer, kıl payı, yenilgi. Babanın her hâlinde üçü de mümkündür. Sonuç, Son Mektup'ta oğlun bölümüne tek bir satır olarak geçer. Zindan Son Tren finalini etkilemez.
+
+- **Tasarım, bayrak tablosu, sonuç kuralı ve ölçümler:** [`docs/stories/zindan/TASARIM.md`](docs/stories/zindan/TASARIM.md)
+
 ### 0.3: Duygusal derinlik
 
 Yeni hikâye eklenmedi; mevcut üç hayatın içinde daha uzun kalmak için yapıldı.
@@ -143,7 +161,7 @@ THE_UNCHOSEN/
 
 ### Yeni bir hayat eklemek
 
-1. `data/stories/<id>.json` yaz. Birden fazla yerde gereken bir koşulu `data/world.json` içine gerçek olarak yaz ve `{"@ad": true}` diye oku. Bir seçeneği önceki kararlara bağlamak için seçeneğe `"variants": [{"if": {...}, "label": ..., "set": ..., "next": ...}]` ekle. Ara sahne için `"type": "interlude"`, `"art"`, `"beats"` (metin ya da `{"text","if","variants"}`), isteğe bağlı `"walk": true` ve `"text_at": "top|middle|bottom"` kullan. Ağır bir karara `"pause": 2.5` eklersen ardından o kadar saniye sessizlik olur. Daha önce yaşanmış bir hayatın bayrakları `"<hayat>:<bayrak>"` adıyla okunabilir (örneğin `"200_tl:father_harsh"`). Bir düğüme `"sfx"` eklersen kart açılırken o ses çalar. Düğüm tipleri: `chapter`, `text`, `card` (sol/sağ seçenekli), `branch`, `pick`, `ending`. `pick` bir sahne havuzudur: `{"type": "pick", "pool": [...], "take": 3, "next": ...}`. Havuzdaki henüz görülmemiş ve `"when"` koşulu tutan ilk sahneye gider; en fazla `take` sahneden sonra `next` düğümüne geçer. Havuz sahnesi `next` ile havuza döner (örnek: Üst Kat). Koşullar `{"bayrak": değer}` biçiminde yazılır ve hepsinin tutması gerekir; tanımsız bayrak `false` sayılır. `variants` içinde koşulu tutan ilk metin seçilir; geç gelen sonuçlar bu yolla yazılır.
+1. `data/stories/<id>.json` yaz. Birden fazla yerde gereken bir koşulu `data/world.json` içine gerçek olarak yaz ve `{"@ad": true}` diye oku. Bir seçeneği önceki kararlara bağlamak için seçeneğe `"variants": [{"if": {...}, "label": ..., "set": ..., "next": ...}]` ekle. Ara sahne için `"type": "interlude"`, `"art"`, `"beats"` (metin ya da `{"text","if","variants"}`), isteğe bağlı `"walk": true` ve `"text_at": "top|middle|bottom"` kullan. Ağır bir karara `"pause": 2.5` eklersen ardından o kadar saniye sessizlik olur. Daha önce yaşanmış bir hayatın bayrakları `"<hayat>:<bayrak>"` adıyla okunabilir (örneğin `"200_tl:father_harsh"`). Bir düğüme `"sfx"` eklersen kart açılırken o ses çalar. Düğüm tipleri: `chapter`, `text`, `card` (sol/sağ seçenekli), `branch`, `pick`, `ending`. `pick` bir sahne havuzudur: `{"type": "pick", "pool": [...], "take": 3, "next": ...}`. Havuzdaki henüz görülmemiş ve `"when"` koşulu tutan ilk sahneye gider; en fazla `take` sahneden sonra `next` düğümüne geçer. Havuz sahnesi `next` ile havuza döner (örnek: Üst Kat). Koşullar `{"bayrak": değer}` biçiminde yazılır ve hepsinin tutması gerekir; tanımsız bayrak `false` sayılır. `variants` içinde koşulu tutan ilk metin seçilir; geç gelen sonuçlar bu yolla yazılır. Gizli sayılar için bir düğüme ya da seçeneğe `"add": {"yara": 1}` yaz; koşulda `{"yara": {"gte": 2}}` (ya da `lte`, `eq`) diye karşılaştır. Tanımsız sayaç 0 sayılır, ve sayaç düz bir değerle (`true`, `2`) karşılaştırılırsa doğrulayıcı hata verir (örnek: Zindan). Kapı tanımında `"appears_after": "<hayat>"` yazarsan, kapı o hayat yaşanana kadar koridorda görünmez. `"sealed": true` yazarsan kapı hiç görünmez, ama verisi yüklenmeye devam eder.
 2. `python3 tools/validate_story.py data/stories/<id>.json -v` ile bütün yolları, `python3 tools/narrative_check.py` ile hayatlar arası bağları kontrol et.
 3. `data/doors.json` içinde ilgili kapıya `"enterable": true` ve `"story": "res://data/stories/<id>.json"` ekle.
 4. Kartlardaki `art` anahtarları `scripts/peek_scene.gd` içindeki sahnelere karşılık gelir.
@@ -200,6 +218,7 @@ python3 tools/validate_story.py data/stories/200_tl.json
 python3 tools/narrative_check.py --games 30000
 godot --headless --path . --script res://tools/test_logic.gd
 godot --headless --path . --script res://tools/test_ust_kat.gd
+godot --headless --path . --script res://tools/test_zindan.gd
 TOUR_OUT=/tmp/shots xvfb-run godot --path . --rendering-driver opengl3 --resolution 720x1280 --script res://tools/screenshot_tour.gd
 ```
 

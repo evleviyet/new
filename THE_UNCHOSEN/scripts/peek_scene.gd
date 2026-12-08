@@ -183,6 +183,46 @@ func _draw() -> void:
 			_draw_stairwell(false)
 		"uk_phone_kerem":
 			_draw_bv_phone("KEREM")
+		"z_room":
+			_draw_z_room()
+		"z_screen":
+			_draw_z_screen()
+		"z_gate":
+			_draw_z_gate()
+		"z_armor":
+			_draw_z_armor()
+		"z_rain":
+			_draw_z_rain()
+		"z_letters":
+			_draw_z_letters()
+		"z_door":
+			_draw_z_door()
+		"z_names":
+			_draw_z_names()
+		"z_map":
+			_draw_z_map()
+		"z_bridge":
+			_draw_z_bridge()
+		"z_merchant":
+			_draw_z_merchant()
+		"z_guard":
+			_draw_z_guard()
+		"z_cloak":
+			_draw_z_cloak()
+		"z_light":
+			_draw_z_light()
+		"z_peephole":
+			_draw_z_peephole()
+		"z_altar":
+			_draw_z_altar()
+		"z_throne":
+			_draw_z_throne()
+		"z_fight":
+			_draw_z_fight()
+		"z_win":
+			_draw_z_win()
+		"z_lose":
+			_draw_z_lose()
 		_:
 			_draw_dark()
 
@@ -2012,3 +2052,394 @@ func _draw_uk_fence() -> void:
 		_rect(0.43, 0.64 + j * 0.03, 0.59, 0.65 + j * 0.03, Color(0.55, 0.62, 0.72))
 	# an old woman in front of it
 	_person(_p(0.30, 0.94), s.y * 0.30, Color(0.10, 0.09, 0.10))
+
+
+# --- ZİNDAN --------------------------------------------------------------
+# The game the boy of 200 TL plays that night, on his father's old phone.
+# The room is drawn like the rest of 200 TL; the dungeon is drawn inside a
+# cracked phone screen, in a cruder, brighter "phone game" palette.
+
+const Z_STONE := Color(0.24, 0.22, 0.34)
+const Z_STONE_D := Color(0.13, 0.12, 0.21)
+const Z_FLOOR := Color(0.18, 0.15, 0.24)
+const Z_HERO := Color(0.35, 0.95, 0.80)
+const Z_STEEL := Color(0.62, 0.66, 0.74)
+const Z_BOSS := Color(0.30, 0.10, 0.36)
+const Z_TORCH := Color(1.0, 0.62, 0.22)
+const Z_MAGIC := Color(0.78, 0.35, 1.0)
+const Z_GOLD := Color(1.0, 0.86, 0.40)
+const Z_TEXT := Color(0.92, 0.95, 1.0)
+
+var _zr := Rect2()
+
+
+func _zp(x: float, y: float) -> Vector2:
+	return _zr.position + Vector2(x * _zr.size.x, y * _zr.size.y)
+
+
+func _zrect(x0: float, y0: float, x1: float, y1: float, c: Color) -> void:
+	var a := _zp(x0, y0)
+	var b := _zp(x1, y1)
+	draw_rect(Rect2(a, b - a), c)
+
+
+func _zpoly(pts: Array, c: Color) -> void:
+	var out := PackedVector2Array()
+	for v: Vector2 in pts:
+		out.append(_zp(v.x, v.y))
+	draw_colored_polygon(out, c)
+
+
+func _zcirc(x: float, y: float, r: float, c: Color) -> void:
+	draw_circle(_zp(x, y), r * _zr.size.x, c)
+
+
+func _ztext(x: float, y: float, s: String, size: float, c: Color) -> void:
+	draw_string(ThemeDB.fallback_font, _zp(x, y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(_zr.size.x * size), c)
+
+
+## The room around the phone, the phone, and a dungeon room inside it.
+func _z_begin(back: Color = Z_STONE, torch: bool = true) -> void:
+	var s := _s()
+	_gradient(Color(0.01, 0.012, 0.025), Color(0.0, 0.0, 0.005))
+	_glow(_p(0.5, 0.48), s.x * 0.62, Color(0.45, 0.62, 1.0), 0.55)
+	# the phone, held a little crooked under the blanket
+	_rect(0.09, 0.05, 0.91, 0.95, Color(0.035, 0.035, 0.045))
+	_rect(0.10, 0.06, 0.90, 0.94, Color(0.06, 0.06, 0.075))
+	_zr = Rect2(_p(0.13, 0.10), _p(0.87, 0.90) - _p(0.13, 0.10))
+	# a dungeon room: back wall, floor, bricks
+	_zrect(0.0, 0.0, 1.0, 0.62, back)
+	_zrect(0.0, 0.62, 1.0, 1.0, Z_FLOOR)
+	for row in 7:
+		var y := 0.04 + row * 0.085
+		_zrect(0.0, y, 1.0, y + 0.006, Z_STONE_D)
+		for i in 5:
+			var x := fposmod(0.1 + i * 0.22 + (0.11 if row % 2 == 1 else 0.0), 1.0)
+			_zrect(x, y, x + 0.008, y + 0.085, Z_STONE_D)
+	for i in 6:
+		_zrect(0.0, 0.66 + i * 0.06, 1.0, 0.663 + i * 0.06, Color(0.12, 0.10, 0.17))
+	if torch:
+		for x: float in [0.08, 0.92]:
+			var f := _flicker(9.0 + x, 0.35)
+			draw_circle(_zp(x, 0.30), _zr.size.x * 0.13 * f, Color(Z_TORCH.r, Z_TORCH.g, Z_TORCH.b, 0.18))
+			_zrect(x - 0.012, 0.30, x + 0.012, 0.38, Color(0.30, 0.20, 0.12))
+			_zrect(x - 0.018, 0.27 - 0.02 * f, x + 0.018, 0.30, Z_TORCH)
+
+
+## The crack in the top left corner, the screen's glare, the battery.
+func _z_end(battery: String = "14") -> void:
+	var c := Color(0.85, 0.92, 1.0, 0.55)
+	var o := _zp(0.0, 0.0)
+	var pts: Array = [Vector2(0.0, 0.0), Vector2(0.07, 0.04), Vector2(0.11, 0.03), Vector2(0.17, 0.09), Vector2(0.24, 0.10)]
+	for i in pts.size() - 1:
+		draw_line(_zp(pts[i].x, pts[i].y), _zp(pts[i + 1].x, pts[i + 1].y), c, 1.0)
+	draw_line(_zp(0.07, 0.04), _zp(0.05, 0.12), c, 1.0)
+	draw_line(_zp(0.11, 0.03), _zp(0.13, 0.0), c, 1.0)
+	draw_line(o, o + Vector2(_zr.size.x * 0.03, _zr.size.y * 0.07), c, 1.0)
+	_zrect(0.0, 0.0, 1.0, 0.035, Color(0, 0, 0, 0.55))
+	_ztext(0.80, 0.028, "%" + battery, 0.045, Color(1.0, 0.45 if battery.to_int() < 10 else 1.0, 0.45 if battery.to_int() < 10 else 1.0, 0.85))
+	# rows of the screen
+	var step := maxf(2.0, _zr.size.y / 90.0)
+	var y := _zr.position.y
+	while y < _zr.end.y:
+		draw_line(Vector2(_zr.position.x, y), Vector2(_zr.end.x, y), Color(0, 0, 0, 0.10), 1.0)
+		y += step
+
+
+## The warrior, as a phone game draws him: a few blocks.
+func _z_knight(x: float, feet: float, h: float, facing: float = 1.0) -> void:
+	var bob := sin(t * 2.2 + x * 7.0) * 0.004
+	var armored := _f("zirh")
+	var body := Z_STEEL if armored else Z_HERO
+	var w := h * (0.30 if armored else 0.24)
+	if _f("pelerin"):
+		_zpoly([Vector2(x - w * 0.7, feet - h * 0.78 + bob), Vector2(x + w * 0.7, feet - h * 0.78 + bob),
+			Vector2(x + w * 0.9, feet - h * 0.10), Vector2(x - w * 0.9, feet - h * 0.10)], Color(0.62, 0.22, 0.16))
+	_zrect(x - w * 0.5, feet - h * 0.75 + bob, x + w * 0.5, feet - h * 0.30 + bob, body)
+	_zrect(x - w * 0.45, feet - h * 0.30, x - w * 0.10, feet, body * Color(0.8, 0.8, 0.8))
+	_zrect(x + w * 0.10, feet - h * 0.30, x + w * 0.45, feet, body * Color(0.8, 0.8, 0.8))
+	_zrect(x - w * 0.38, feet - h * 1.0 + bob, x + w * 0.38, feet - h * 0.75 + bob, body if armored else Color(0.95, 0.80, 0.62))
+	if armored:
+		_zrect(x - w * 0.30, feet - h * 0.90 + bob, x + w * 0.30, feet - h * 0.86 + bob, Color(0.05, 0.05, 0.08))
+	var hx := x + facing * w * 0.65
+	if _f("balta"):
+		_zrect(hx - 0.006, feet - h * 0.95 + bob, hx + 0.006, feet - h * 0.35 + bob, Color(0.35, 0.22, 0.12))
+		_zpoly([Vector2(hx, feet - h * 0.95 + bob), Vector2(hx + facing * h * 0.22, feet - h * 1.02 + bob),
+			Vector2(hx + facing * h * 0.22, feet - h * 0.70 + bob), Vector2(hx, feet - h * 0.78 + bob)], Color(0.12, 0.12, 0.14))
+	else:
+		_zrect(hx - 0.005, feet - h * 1.05 + bob, hx + 0.005, feet - h * 0.45 + bob, Color(0.85, 0.88, 0.95))
+		_zrect(hx - 0.02, feet - h * 0.50 + bob, hx + 0.02, feet - h * 0.47 + bob, Z_GOLD)
+	if _f("isik"):
+		var lx := x - facing * w * 1.1
+		var ly := feet - h * 0.55 + sin(t * 3.0) * 0.01
+		draw_circle(_zp(lx, ly), _zr.size.x * 0.05, Color(1.0, 0.85, 0.5, 0.25))
+		_zcirc(lx, ly, 0.012, Color(1.0, 0.92, 0.7))
+
+
+## The Ruler: a helmet with nothing inside it.
+func _z_boss(x: float, feet: float, h: float, kneel: bool = false) -> void:
+	var lift := 0.0 if kneel else sin(t * 1.1) * 0.006
+	var top := feet - (h * 0.62 if kneel else h)
+	var w := h * 0.42
+	_zpoly([Vector2(x - w * 0.5, feet), Vector2(x - w * 0.62, top + h * 0.28 + lift), Vector2(x + w * 0.62, top + h * 0.28 + lift), Vector2(x + w * 0.5, feet)], Z_BOSS)
+	_zrect(x - w * 0.34, top + lift, x + w * 0.34, top + h * 0.27 + lift, Z_BOSS * Color(1.3, 1.3, 1.3))
+	_zrect(x - w * 0.22, top + h * 0.08 + lift, x + w * 0.22, top + h * 0.22 + lift, Color(0, 0, 0))
+	for i in 3:
+		var cx := x - w * 0.24 + i * w * 0.24
+		_zpoly([Vector2(cx - 0.02, top + lift), Vector2(cx, top - h * 0.08 + lift), Vector2(cx + 0.02, top + lift)], Z_GOLD)
+	if not kneel:
+		# shield on its left, sword raised on its right
+		_zrect(x - w * 0.95, top + h * 0.35, x - w * 0.55, top + h * 0.75, Color(0.20, 0.06, 0.24))
+		_zrect(x - w * 0.80, top + h * 0.40, x - w * 0.70, top + h * 0.70, Z_GOLD * Color(0.7, 0.7, 0.7))
+		var a := sin(t * 1.4) * 0.03
+		_zrect(x + w * 0.62, top - h * 0.10 + a, x + w * 0.68, top + h * 0.55, Color(0.55, 0.55, 0.62))
+	if _f("zayif_nokta"):
+		draw_line(_zp(x - w * 0.55, top + h * 0.30), _zp(x - w * 0.40, top + h * 0.42), Z_TORCH, 1.0)
+
+
+func _draw_z_room() -> void:
+	var s := _s()
+	_gradient(Color(0.025, 0.025, 0.04), Color(0.008, 0.008, 0.012))
+	# the door, and the strip of light under it (the father's side)
+	_rect(0.03, 0.17, 0.25, 0.80, Color(0.09, 0.08, 0.07))
+	_rect(0.04, 0.18, 0.24, 0.80, Color(0.06, 0.05, 0.045))
+	draw_circle(_p(0.21, 0.50), maxf(1.0, s.x * 0.008), Color(0.28, 0.24, 0.16))
+	var f := 0.8 + 0.2 * sin(t * 1.3)
+	_rect(0.04, 0.795, 0.24, 0.805, Color(1.0, 0.82, 0.5) * Color(f, f, f))
+	# radiator, tissue packets drying on it
+	_rect(0.30, 0.50, 0.56, 0.62, Color(0.15, 0.14, 0.13))
+	for i in 5:
+		_rect(0.31 + i * 0.05, 0.46, 0.35 + i * 0.05, 0.50, Color(0.75, 0.75, 0.72))
+	# the brother's bed
+	if _f("200_tl:chocolate"):
+		_rect(0.62, 0.50, 0.98, 0.58, Color(0.14, 0.12, 0.16))
+		draw_circle(_p(0.68, 0.49), s.x * 0.035, Color(0.05, 0.045, 0.05))
+		_rect(0.74, 0.475, 0.78, 0.49, Color(0.55, 0.25, 0.15))
+	# the bed, and the boy: a lump under the blanket, blue light leaking out
+	_rect(0.22, 0.70, 0.98, 0.86, Color(0.16, 0.13, 0.18))
+	_rect(0.24, 0.64, 0.38, 0.71, Color(0.32, 0.30, 0.34))
+	draw_circle(_p(0.34, 0.64), s.x * 0.045, Color(0.07, 0.06, 0.07))
+	_poly([Vector2(0.36, 0.71), Vector2(0.44, 0.62), Vector2(0.80, 0.63), Vector2(0.96, 0.71)], Color(0.24, 0.19, 0.27))
+	var g := 0.75 + 0.25 * fposmod(sin(floorf(t * 0.8) * 78.233) * 43758.5453, 1.0)
+	_glow(_p(0.55, 0.69), s.x * 0.28, Color(0.45, 0.62, 1.0), 0.9 * g)
+	_rect(0.46, 0.685, 0.64, 0.705, Color(0.55, 0.72, 1.0) * Color(g, g, g))
+
+
+func _draw_z_screen() -> void:
+	_z_begin(Color(0.02, 0.02, 0.05), false)
+	_zrect(0.0, 0.0, 1.0, 1.0, Color(0.02, 0.02, 0.05))
+	_ztext(0.16, 0.40, "ZİNDAN", 0.16, Z_MAGIC)
+	_ztext(0.165, 0.395, "ZİNDAN", 0.16, Z_TEXT)
+	if fposmod(t, 1.6) < 1.2:
+		_ztext(0.28, 0.62, "YENİ OYUN", 0.07, Z_GOLD)
+	_z_knight(0.5, 0.88, 0.16)
+	_z_end()
+
+
+func _draw_z_gate() -> void:
+	_z_begin()
+	_zpoly([Vector2(0.30, 0.62), Vector2(0.30, 0.22), Vector2(0.50, 0.12), Vector2(0.70, 0.22), Vector2(0.70, 0.62)], Color(0.05, 0.04, 0.08))
+	_zrect(0.28, 0.16, 0.72, 0.19, Z_STONE_D)
+	for i in 6:
+		_zrect(0.31 + i * 0.065, 0.165, 0.35 + i * 0.065, 0.18, Color(0.70, 0.68, 0.80))
+	if not _f("zirh") and not _f("hafif"):
+		_zrect(0.60, 0.72, 0.80, 0.73, Color(0.75, 0.78, 0.85))
+	_z_knight(0.42, 0.90, 0.22)
+	_z_end()
+
+
+func _draw_z_armor() -> void:
+	_z_begin()
+	if not _f("zirh"):
+		_zrect(0.52, 0.70, 0.74, 0.80, Z_STEEL)
+		_zrect(0.56, 0.64, 0.68, 0.70, Z_STEEL * Color(0.85, 0.85, 0.85))
+		_zrect(0.59, 0.66, 0.65, 0.67, Color(0.05, 0.05, 0.08))
+	_z_knight(0.32, 0.90, 0.22)
+	_z_end()
+
+
+func _draw_z_rain() -> void:
+	_z_begin(Z_STONE * Color(0.8, 0.85, 1.0))
+	for i in 14:
+		var x := fposmod(i * 0.137, 1.0)
+		var y := fposmod(t * (0.5 + 0.05 * i) + i * 0.31, 0.62)
+		_zrect(x, y, x + 0.006, y + 0.03, Color(0.55, 0.75, 1.0, 0.8))
+		_zrect(x - 0.03, 0.80 + 0.02 * (i % 3), x + 0.04, 0.808 + 0.02 * (i % 3), Color(0.35, 0.45, 0.70, 0.6))
+	_z_knight(0.50, 0.90, 0.22)
+	_z_end()
+
+
+func _draw_z_letters() -> void:
+	_z_begin()
+	var msg := "ÖYLENENİ YAP" if _f("karsi_geldi") else "SÖYLENENİ YAP"
+	_ztext(0.04 if not _f("karsi_geldi") else 0.10, 0.30, msg, 0.095, Color(0.85, 0.20, 0.18))
+	_ztext(0.04, 0.48, "SÖYLENENİ YAP", 0.095, Color(0.55, 0.14, 0.13))
+	_z_knight(0.50, 0.90, 0.20 if not _f("karsi_geldi") else 0.22)
+	_z_end()
+
+
+func _draw_z_door() -> void:
+	_z_begin()
+	_zrect(0.36, 0.20, 0.64, 0.62, Color(0.22, 0.14, 0.10))
+	_zrect(0.38, 0.22, 0.62, 0.62, Color(0.30, 0.19, 0.12))
+	_zcirc(0.58, 0.44, 0.012, Z_GOLD)
+	# no light under this one
+	_zrect(0.36, 0.615, 0.64, 0.625, Color(0, 0, 0))
+	_z_knight(0.50, 0.90, 0.22)
+	_z_end("11")
+
+
+func _draw_z_names() -> void:
+	_z_begin()
+	for row in 6:
+		for i in 4:
+			_zrect(0.08 + i * 0.22, 0.12 + row * 0.07, 0.20 + i * 0.22 - (row * i % 3) * 0.02, 0.13 + row * 0.07, Color(0.55, 0.52, 0.66))
+	_zpoly([Vector2(0.24, 0.12), Vector2(0.25, 0.09), Vector2(0.26, 0.11), Vector2(0.27, 0.09), Vector2(0.28, 0.12)], Z_GOLD)
+	_z_knight(0.62, 0.90, 0.22, -1.0)
+	_z_end()
+
+
+func _draw_z_map() -> void:
+	_z_begin()
+	_zpoly([Vector2(0.25, 0.70), Vector2(0.75, 0.68), Vector2(0.78, 0.86), Vector2(0.22, 0.88)], Color(0.80, 0.72, 0.52))
+	_zpoly([Vector2(0.52, 0.69), Vector2(0.75, 0.68), Vector2(0.78, 0.86), Vector2(0.50, 0.87)], Color(0.80, 0.72, 0.52, 0.0))
+	draw_line(_zp(0.28, 0.80), _zp(0.40, 0.74), Color(0.30, 0.20, 0.10), 1.0)
+	draw_line(_zp(0.40, 0.74), _zp(0.50, 0.78), Color(0.30, 0.20, 0.10), 1.0)
+	_zrect(0.52, 0.69, 0.77, 0.87, Color(0.80, 0.72, 0.52, 0.35))
+	_z_knight(0.20, 0.66, 0.16)
+	_z_end()
+
+
+func _draw_z_bridge() -> void:
+	_z_begin(Z_STONE, false)
+	_zrect(0.0, 0.62, 1.0, 1.0, Color(0.0, 0.0, 0.02))
+	_zrect(0.0, 0.62, 0.30, 0.70, Z_FLOOR)
+	_zrect(0.70, 0.62, 1.0, 0.70, Z_FLOOR)
+	for i in 3:
+		_zrect(0.30 + i * 0.045, 0.62, 0.335 + i * 0.045, 0.645, Color(0.40, 0.28, 0.16))
+		_zrect(0.565 + i * 0.045, 0.62, 0.60 + i * 0.045, 0.645, Color(0.40, 0.28, 0.16))
+	for i in 5:
+		_zrect(0.10 + i * 0.03, 0.10 + (i % 2) * 0.02, 0.12 + i * 0.03, 0.12 + (i % 2) * 0.02, Color(0.55, 0.32, 0.18))
+	if _f("zincir"):
+		draw_line(_zp(0.30, 0.60), _zp(0.70, 0.60), Color(0.55, 0.32, 0.18), 2.0)
+	var crossed := _f("zincir") or _f("atladi")
+	if _f("atladi"):
+		var wave := fposmod(t * 0.4, 1.0)
+		_zpoly([Vector2(wave - 0.3, 0.80), Vector2(wave, 0.68), Vector2(wave + 0.1, 0.80)], Color(0.40, 0.65, 1.0, 0.7))
+	_z_knight(0.82 if crossed else 0.18, 0.62, 0.20, -1.0 if crossed else 1.0)
+	_z_end()
+
+
+func _draw_z_merchant() -> void:
+	_z_begin(Z_STONE * Color(0.7, 0.7, 0.8), false)
+	var f := _flicker(8.0, 0.3)
+	draw_circle(_zp(0.62, 0.52), _zr.size.x * 0.32 * f, Color(1.0, 0.7, 0.3, 0.16))
+	_zrect(0.615, 0.50, 0.625, 0.56, Color(0.95, 0.92, 0.80))
+	_zrect(0.614, 0.47 - 0.01 * f, 0.626, 0.50, Z_TORCH)
+	_zpoly([Vector2(0.66, 0.80), Vector2(0.72, 0.40), Vector2(0.80, 0.34), Vector2(0.88, 0.40), Vector2(0.94, 0.80)], Color(0.10, 0.08, 0.10))
+	_zcirc(0.80, 0.42, 0.03, Color(0, 0, 0))
+	if not _f("balta"):
+		_zrect(0.70, 0.52, 0.71, 0.78, Color(0.35, 0.22, 0.12))
+		_zpoly([Vector2(0.71, 0.52), Vector2(0.77, 0.50), Vector2(0.77, 0.60), Vector2(0.71, 0.58)], Color(0.10, 0.10, 0.12))
+	_z_knight(0.30, 0.90, 0.22)
+	_z_end("9")
+
+
+func _draw_z_guard() -> void:
+	_z_begin()
+	for i in 4:
+		_zrect(0.40 - i * 0.05, 0.62 + i * 0.06, 0.95, 0.66 + i * 0.06, Z_STONE_D * Color(1.2 + i * 0.1, 1.2 + i * 0.1, 1.2 + i * 0.1))
+	var down := _f("zayif_nokta")
+	if down:
+		_zrect(0.58, 0.76, 0.86, 0.82, Color(0.06, 0.06, 0.08))
+		draw_line(_zp(0.60, 0.77), _zp(0.65, 0.79), Z_TORCH, 1.0)
+	else:
+		_zrect(0.62, 0.30, 0.80, 0.62, Color(0.06, 0.06, 0.08))
+		_zrect(0.65, 0.20, 0.77, 0.30, Color(0.06, 0.06, 0.08))
+		_zrect(0.67, 0.24, 0.75, 0.255, Color(0.7, 0.1, 0.1))
+	if _f("gecit"):
+		_zrect(0.04, 0.20, 0.12, 0.62, Color(0, 0, 0))
+		_z_knight(0.08, 0.62, 0.12)
+	else:
+		_z_knight(0.30, 0.90, 0.22)
+	_z_end()
+
+
+func _draw_z_cloak() -> void:
+	_z_begin(Color(0.30, 0.26, 0.30))
+	_zcirc(0.50, 0.18, 0.012, Color(0.6, 0.6, 0.6))
+	if not _f("pelerin"):
+		_zpoly([Vector2(0.44, 0.19), Vector2(0.56, 0.19), Vector2(0.62, 0.55), Vector2(0.38, 0.55)], Color(0.62, 0.22, 0.16))
+	draw_circle(_zp(0.50, 0.40), _zr.size.x * 0.30, Color(1.0, 0.7, 0.4, 0.10))
+	_z_knight(0.50 if _f("pelerin") else 0.24, 0.90, 0.22)
+	_z_end()
+
+
+func _draw_z_light() -> void:
+	_z_begin(Z_STONE * Color(0.6, 0.6, 0.7))
+	if not _f("isik") and not _f("isik_gitti"):
+		var y := 0.62 + sin(t * 2.6) * 0.03
+		draw_circle(_zp(0.66, y), _zr.size.x * 0.10, Color(1.0, 0.85, 0.5, 0.22))
+		_zcirc(0.66, y, 0.018, Color(1.0, 0.92, 0.7))
+	_z_knight(0.40, 0.90, 0.22)
+	_z_end()
+
+
+func _draw_z_peephole() -> void:
+	_z_begin()
+	_zcirc(0.50, 0.36, 0.10, Color(0.03, 0.02, 0.05))
+	var look := 0.5 + 0.5 * sin(t * 0.7)
+	_zcirc(0.50, 0.36, 0.07, Color(0.20, 0.06, 0.24))
+	_zrect(0.47, 0.31, 0.53, 0.35, Color(0, 0, 0))
+	_zrect(0.475 + 0.01 * look, 0.325, 0.49 + 0.01 * look, 0.335, Color(0.9, 0.2, 0.2, 0.8))
+	_z_knight(0.50, 0.90, 0.22)
+	_z_end()
+
+
+func _draw_z_altar() -> void:
+	_z_begin(Z_STONE * Color(0.8, 0.7, 0.9))
+	_zrect(0.36, 0.52, 0.64, 0.70, Color(0.16, 0.14, 0.20))
+	_zrect(0.33, 0.50, 0.67, 0.53, Color(0.26, 0.22, 0.32))
+	var f := _flicker(7.0, 0.35)
+	draw_circle(_zp(0.50, 0.40), _zr.size.x * 0.34 * f, Color(Z_MAGIC.r, Z_MAGIC.g, Z_MAGIC.b, 0.22))
+	_zpoly([Vector2(0.43, 0.50), Vector2(0.50, 0.30 - 0.04 * f), Vector2(0.57, 0.50)], Z_MAGIC)
+	_zpoly([Vector2(0.47, 0.50), Vector2(0.50, 0.40 - 0.02 * f), Vector2(0.53, 0.50)], Color(1.0, 0.85, 1.0))
+	_z_knight(0.22, 0.90, 0.22)
+	_z_end("6")
+
+
+func _draw_z_throne() -> void:
+	_z_begin(Color(0.22, 0.12, 0.26))
+	_zrect(0.36, 0.20, 0.64, 0.62, Color(0.14, 0.06, 0.16))
+	_zrect(0.33, 0.16, 0.67, 0.22, Z_GOLD * Color(0.6, 0.6, 0.6))
+	_z_boss(0.50, 0.66, 0.40)
+	_z_knight(0.50, 0.95, 0.16)
+	_z_end("5")
+
+
+func _draw_z_fight() -> void:
+	_z_begin(Color(0.22, 0.12, 0.26))
+	_z_boss(0.66, 0.84, 0.48)
+	_z_knight(0.26, 0.92, 0.24)
+	var k := fposmod(t * 0.9, 1.0)
+	if k < 0.25:
+		draw_line(_zp(0.42, 0.40 + k), _zp(0.58, 0.70 - k), Color(1, 1, 1, 0.8 - k * 3.0), 2.0)
+	_z_end("4")
+
+
+func _draw_z_win() -> void:
+	_z_begin(Color(0.22, 0.12, 0.26))
+	_z_boss(0.62, 0.84, 0.48, true)
+	_zrect(0.80, 0.80, 0.90, 0.86, Z_BOSS * Color(1.3, 1.3, 1.3))
+	_z_knight(0.30, 0.92, 0.24)
+	_ztext(0.28, 0.24, "ZAFER", 0.13, Z_GOLD)
+	_z_end("3")
+
+
+func _draw_z_lose() -> void:
+	_z_begin(Color(0.10, 0.04, 0.10), false)
+	_zrect(0.0, 0.0, 1.0, 1.0, Color(0, 0, 0, 0.75))
+	_ztext(0.14, 0.42, "OYUN BİTTİ", 0.11, Color(0.95, 0.15, 0.12))
+	if fposmod(t, 1.4) < 0.8:
+		_ztext(0.26, 0.58, "YENİDEN DENE", 0.06, Color(0.75, 0.75, 0.80))
+	_z_end("2")

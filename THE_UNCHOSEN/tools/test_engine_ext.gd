@@ -7,6 +7,7 @@ extends SceneTree
 
 const FIXTURE := "res://tools/fixtures/engine_test.json"
 const PICK := "res://tools/fixtures/pick_test.json"
+const COUNTER := "res://tools/fixtures/counter_test.json"
 
 var failures := 0
 var checks := 0
@@ -125,6 +126,33 @@ func _process(_d: float) -> bool:
 	sm.advance()
 	sm.choose("left")
 	check(sm.node_id == "s_d", "pick: unopened scene skipped (%s)" % sm.node_id)
+
+	# --- counters: "add" and {"gte"|"lte"|"eq"} ------------------------------
+	sm.stop()
+	sm.start("counter_test", COUNTER)
+	sm.choose("left")
+	check(sm.current()["text"] == "Hafif.\nTek adım." and sm.current()["right"] == "geç", "counters: lte / eq in lines (%s)" % sm.current()["text"])
+	sm.choose("right")
+	check(sm.node_id == "e_good", "counters: one wound, no edge -> good (%s)" % sm.node_id)
+	sm.stop()
+	sm.start("counter_test", COUNTER)
+	sm.choose("right")
+	check(int(sm.flags.get("yara", 0)) == 2 and int(sm.flags.get("ust", 0)) == 1 and int(sm.flags.get("adim", 0)) == 1, "counters: add on option and node (%s)" % sm.flags)
+	save.save()
+	sm.stop()
+	save.load_game()
+	check(sm.node_id == "c1" and sm.current()["text"] == "Ağır.\nTek adım." and sm.current()["right"] == "Dayan.", "counters survive a reload and open an option (%s)" % sm.flags)
+	sm.choose("right")
+	check(sm.node_id == "e_mid" and sm.current()["lines"] == ["Kıl payı.", "Dayandı."], "counters: branch after a reload (%s)" % sm.node_id)
+	check(sm.own_flags().has("yara"), "counters are the life's own flags")
+	sm.stop()
+	sm.start("counter_test", COUNTER)
+	sm.choose("right")
+	sm.choose("left")
+	check(sm.node_id == "e_bad", "counters: gte 3 -> bad (%s)" % sm.node_id)
+	sm.flags["x:yara"] = 2.0
+	check(sm.matches({"x:yara": {"gte": 2}}) and not sm.matches({"x:yara": {"gte": 3}}), "counters: another life's counter, as a float from a save")
+	check(sm.matches({"nope": {"lte": 0}}) and not sm.matches({"nope": {"gte": 1}}), "counters: a missing counter is 0")
 
 	sm.stop()
 	gm.reset()

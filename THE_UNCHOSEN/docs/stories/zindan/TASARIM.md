@@ -1,7 +1,7 @@
-# Zindan: tasarım taslağı (onay bekliyor)
+# Zindan: tasarım
 
-Durum: **taslak.** Bu belge onaylanmadan hikâye metni, kapı ya da motor kodu yazılmaz.
-Çalışma adları: hayat **Zindan**, boss **Hükümdar**. İkisi de değişebilir.
+Durum: **onaylandı ve uygulandı.** §10'daki dört önerinin dördü de kabul edildi. Uygulamada değişen ve ölçülen her şey §11'dedir.
+Adlar: hayat **Zindan**, boss **Hükümdar**.
 
 ## 0. Alınmış kararlar
 
@@ -181,7 +181,7 @@ Sahne havuzu (`pick`) zaten var. Gereken iki küçük ek:
 - Eski üç hayatın bütün testleri aynen geçer. Son Mektup'a dokunulursa `narrative_check` sızıntı vermez.
 - Telefon ekranında hiçbir sayfa taşmaz (`FIT_STORY`).
 
-## 10. Senin kararını bekleyenler
+## 10. Kararlar (hepsi önerildiği gibi kabul edildi)
 
 1. **Kapının görünme anı:** yalnızca 200 TL'den sonra görünsün (önerim), ya da baştan görünsün ve 200 TL yaşanmadıysa "yüzsüz" bir Hükümdar olsun?
 2. **Son Mektup'a dokunmak:** zindanın sonucu Son Mektup'ta bir ya da iki satırla görünsün mü? (Önerim: evet, ama yalnızca oğlun bölümünde ve en fazla iki satır.)
@@ -194,3 +194,59 @@ Onaydan sonra yapılacaklar sırasıyla şöyle:
 3. kapı ve çizimler (zindanın kendi "telefon oyunu" paleti ve çatlak ekran çerçevesi);
 4. ölçümler;
 5. APK.
+
+## 11. Uygulama
+
+**Dosyalar**
+- Hikâye: `data/stories/zindan.json` (77 düğüm). JSON kaynağın kendisidir; üretici betik yoktur.
+- Kapı: `data/doors.json` içindeki `zindan`.
+- Çizimler: `scripts/peek_scene.gd` içinde `z_*` stilleri (20 sahne). Hepsi çatlak bir telefon ekranının içinde çizilir.
+- Son Mektup: yalnızca `o_end` düğümüne bir satır eklendi. Zindan yaşanmadıysa satır görünmez ve metin birebir eskisi gibidir.
+- Dünya gerçekleri (`data/world.json`): `father_harsh_that_night`, `father_tender_that_night`, `father_silent_that_night`.
+
+**Tasarımdan sapmalar**
+- **Babanın hâli üçtür, dört değil.** Kapı yalnızca 200 TL'den sonra göründüğü için "yaşanmadı" hâli oyunda hiç oluşmaz. Hâller şunlardır:
+  - sert (`father_harsh`);
+  - havlu (`father_tender`);
+  - sessiz (ikisi de yoksa).
+- **Belirteç.** Kapının önünde mendil paketleri değil, babanın çatlak ekranlı eski telefonu durur. Ekranı hâlâ hafifçe yanar. Telefon, kapının ne olduğunu koridorda tek başına anlatıyor.
+
+**Sonuç kuralı (gizli).** İki sayaç vardır: `yara` ve `ust` (üstünlük). Hiçbiri ekranda görünmez.
+
+| Koşul | Sonuç |
+| --- | --- |
+| `ust` ≥ 2 ve `yara` ≤ 3 | Zafer |
+| `ust` ≥ 2 | Kıl payı |
+| `ust` ≥ 1 ve `yara` ≤ 2 | Kıl payı |
+| geri kalan | Yenilgi |
+
+Pelerin, yara 4 ya da daha fazlaysa bir yarayı geri alır.
+
+**Ölçümler**
+
+Rastgele kaydırmalar kullanıldı; 200 TL'nin hâli ve günlük izleri eşit olasılıkla seçildi.
+
+| Babanın hâli | Zafer | Kıl payı | Yenilgi |
+| --- | --- | --- | --- |
+| sert | %33 | %30 | %38 |
+| sessiz | %33 | %24 | %43 |
+| havlu | %40 | %23 | %37 |
+| **hepsi** | **%35** | **%26** | **%39** |
+
+Yuvarlama nedeniyle satır toplamları 100'den bir puan sapabilir. Hiçbir sonuç %50'yi geçmez, hiçbiri %10'un altında kalmaz.
+
+- **Doğrulayıcı.** `validate_story.py`, kapının `appears_after` alanını okur. Hikâyeyi, Zindan'ın okuduğu 200 TL bayraklarının bütün evet/hayır birleşimleriyle (128 küme) yürür. Sonuç: 221.184 oyun, hata yok.
+  - Oyun başına 9–12 karar ve 28–33 ekran.
+  - Okunmayan düğüm yok.
+- **Anlatı denetimi.** `narrative_check`: 179/179 koşullu metin gösterildi, sızıntı yok.
+- **Godot testi.** `tools/test_zindan.gd` şunları denetler:
+  - Kapı 200 TL'den önce görünmez.
+  - Dokuz sabit yol Python araçlarıyla aynı düğümlerden geçer ve aynı sonuçla biter.
+  - 600 rastgele oyunda her düğüme ulaşılır, ve her hâlde üç sonucun üçü de görülür.
+  - Savaşın ortasında kaydedilen oyun, sayaçlarıyla birlikte devam eder.
+  - Son Mektup satırı, sonuca göre ve yalnızca Zindan oynandıysa görünür.
+
+**Motor**
+- Sayaçlar: `"add"` ile artırılır; koşullarda `{"gte"|"lte"|"eq": n}` ile karşılaştırılır.
+- Kapılarda `"appears_after"` alanı.
+- Olumlu yankı (`"echo": "positive"`) artık sayaç koşullarında hata vermez: sayı karşılaştırması bir yankı sayılmaz.

@@ -3,11 +3,17 @@
 (missing targets, unreachable nodes, interludes without beats or art,
 silences that are too long, unknown world facts).
 
-usage: python3 tools/validate_story.py data/stories/200_tl.json [-v] [--lived LIFE:flag=1,...]
+usage: python3 tools/validate_story.py data/stories/200_tl.json [-v] [--lived LIFE:flag=1,...]...
 Same rules as scripts/story_manager.gd (via tools/story_logic.py): flags are
 AND-ed, missing flags are false, the first matching variant wins, option
 variants can open or change a choice, @facts come from data/world.json.
-Other lives are not lived unless --lived gives their flags.
+Other lives are not lived unless --lived gives their flags. --lived may be
+given more than once: every playthrough is walked once per set of lived lives
+(and once with none), and a node is unreachable only if no set reaches it.
+A story whose door in data/doors.json "appears_after" another life is never
+played before that life: with no --lived, it is walked once for every
+combination of that life's flags it reads (and never with none).
+Counters ("add") start at 0 and may only be compared ({"gte"|"lte"|"eq": n}).
 """
 import json
 import os
@@ -29,12 +35,89 @@ def parse_lived(arg):
     return lived
 
 
-def main(path, verbose=False, lived=None):
+def after_sets(path, nodes, facts, limit=10):
+    """Sets of lived lives for a story whose door appears only after another
+    life: every true/false combination of the flags it reads from that life."""
+    import itertools
+    try:
+        doors = json.load(open(os.path.join(L.ROOT, "data", "doors.json"), encoding="utf-8"))["doors"]
+    except (OSError, KeyError, ValueError):
+        return []
+    name = os.path.basename(path)
+    after = next((d.get("appears_after", "") for d in doors
+                  if os.path.basename(str(d.get("story", ""))) == name), "")
+    if not after:
+        return []
+    keys = set()
+
+    def collect(v):
+        if isinstance(v, dict):
+            for key in ("if", "when"):
+                c = v.get(key)
+                if isinstance(c, dict):
+                    for k in c:
+                        if k.startswith("@") and k[1:] in facts:
+                            keys.update(L.fact_flag_keys(facts, k[1:]))
+                        else:
+                            keys.add(k)
+            for x in v.values():
+                collect(x)
+        elif isinstance(v, list):
+            for x in v:
+                collect(x)
+    collect(nodes)
+    flags = sorted(k.split(":", 1)[1] for k in keys
+                   if k.startswith(after + ":") and k != after + ":lived")
+    if len(flags) > limit:
+        raise SystemExit(f"{name} reads {len(flags)} flags of {after}; give --lived sets instead")
+    return [{after: dict(zip(flags, bits))}
+            for bits in itertools.product([False, True], repeat=len(flags))]
+
+
+def counter_problems(nodes):
+    """A counter compared with a plain value (true/false/number) is a mistake:
+    the game compares a missing counter as false, not as 0."""
+    counters = set()
+
+    def collect(v):
+        if isinstance(v, dict):
+            counters.update((v.get("add") or {}).keys())
+            for x in v.values():
+                collect(x)
+        elif isinstance(v, list):
+            for x in v:
+                collect(x)
+    collect(nodes)
+    out = []
+
+    def check(v, nid):
+        if isinstance(v, dict):
+            for key in ("if", "when"):
+                c = v.get(key)
+                if isinstance(c, dict):
+                    for k, want in c.items():
+                        if k in counters and not isinstance(want, dict):
+                            out.append(f"{nid}: counter {k} compared with {want!r}; use {{\"gte\": n}}")
+                        if isinstance(want, dict):
+                            bad = set(want) - set(L.OPS)
+                            if bad:
+                                out.append(f"{nid}: unknown comparison {sorted(bad)}")
+            for x in v.values():
+                check(x, nid)
+        elif isinstance(v, list):
+            for x in v:
+                check(x, nid)
+    for nid, n in nodes.items():
+        check(n, nid)
+    return out
+
+
+def main(path, verbose=False, lived=None, lived_sets=None):
     story = json.load(open(path, encoding="utf-8"))
     sid = story["id"]
     facts = L.load_world()
     nodes = story["nodes"]
-    errors = []
+    errors = counter_problems(nodes)
     for nid, n in nodes.items():
         targets = [n.get("next")] if "next" in n else []
         for side in ("left", "right"):
@@ -84,7 +167,7 @@ def main(path, verbose=False, lived=None):
         n = nodes[nid]
         seen.add(nid)
         flags = dict(flags)
-        flags.update(n.get("set", {}))
+        L.apply(flags, n)
         ctx = L.Ctx(sid, flags, facts)
         t = n["type"]
         if t == "branch":
@@ -105,7 +188,7 @@ def main(path, verbose=False, lived=None):
             for side in ("left", "right"):
                 o = L.option(ctx, n, side)
                 f2 = dict(flags)
-                f2.update(o.get("set", {}))
+                L.apply(f2, o)
                 walk(o["next"], f2, cards + 1, shown + 1, depth + 1)
             return
         if t == "hub":
@@ -115,7 +198,7 @@ def main(path, verbose=False, lived=None):
                 return
             for _, o in opts:
                 f2 = dict(flags)
-                f2.update(o.get("set", {}))
+                L.apply(f2, o)
                 walk(o["next"], f2, cards + 1, shown + 1, depth + 1)
             if opts:
                 return
@@ -131,7 +214,7 @@ def main(path, verbose=False, lived=None):
             for _step in range(5000):
                 n = nodes[nid]
                 seen.add(nid)
-                flags.update(n.get("set", {}))
+                L.apply(flags, n)
                 ctx = L.Ctx(sid, flags, facts)
                 t = n["type"]
                 if t == "branch":
@@ -149,12 +232,12 @@ def main(path, verbose=False, lived=None):
                 shown += 1
                 if t == "card":
                     o = L.option(ctx, n, rng.choice(["left", "right"]))
-                    flags.update(o.get("set", {}))
+                    L.apply(flags, o)
                     cards += 1
                     nid = o["next"]
                 elif t == "hub" and L.hub_options(ctx, n):
                     _, o = rng.choice(L.hub_options(ctx, n))
-                    flags.update(o.get("set", {}))
+                    L.apply(flags, o)
                     cards += 1
                     nid = o["next"]
                 else:
@@ -163,13 +246,20 @@ def main(path, verbose=False, lived=None):
                 errors.append("a sampled game did not end")
 
     has_hub = any(n.get("type") == "hub" for n in nodes.values())
+    sets = [lived or {}] + [s for s in (lived_sets or []) if s != (lived or {})]
+    if not lived and not lived_sets:
+        sets = after_sets(path, nodes, facts) or sets
     try:
-        if has_hub:
-            sample()
-        else:
-            walk(story["start"], base, 0, 0, 0)
+        for s in sets:
+            base = L.inherited(s)
+            if has_hub:
+                sample()
+            else:
+                walk(story["start"], base, 0, 0, 0)
     except KeyError as e:
         errors.append(str(e))
+    if len(sets) > 1:
+        print(f"(walked once per set of lived lives: {len(sets)} sets)")
     if has_hub:
         print("(hub story: 3000 sampled games instead of every playthrough)")
     unreached = sorted(set(nodes) - seen)
@@ -187,9 +277,9 @@ def main(path, verbose=False, lived=None):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    lived = {}
-    if "--lived" in args:
+    sets = []
+    while "--lived" in args:
         i = args.index("--lived")
-        lived = parse_lived(args[i + 1])
+        sets.append(parse_lived(args[i + 1]))
         del args[i:i + 2]
-    sys.exit(main(args[0], "-v" in args, lived))
+    sys.exit(main(args[0], "-v" in args, None, sets))

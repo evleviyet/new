@@ -1,0 +1,1644 @@
+{
+	"_doc": "Zindan. Hand-written; design: docs/stories/zindan/. The game the boy of 200 TL plays that night, under the light his father sees under the door. Pools (pick) and hidden counters (add).",
+	"id": "zindan",
+	"title": "Zindan",
+	"start": "G0",
+	"ambience": "rain",
+	"echo": "positive",
+	"perspectives": {
+		"cocuk": {
+			"name": "Çocuk",
+			"color": [
+				0.95,
+				0.75,
+				0.4
+			]
+		},
+		"savasci": {
+			"name": "Savaşçı",
+			"color": [
+				0.55,
+				0.85,
+				0.75
+			]
+		}
+	},
+	"nodes": {
+		"G0": {
+			"type": "chapter",
+			"perspective": "cocuk",
+			"title": "AYNI GECE",
+			"text": [
+				"On yaşında.",
+				{
+					"text": "Saçları hâlâ ıslak. Odasının kapısını kapattı.",
+					"variants": [
+						{
+							"if": {
+								"@father_harsh_that_night": true
+							},
+							"text": "Saçları hâlâ ıslak. Babasının sesi hâlâ duvarlarda. Kapıyı yavaşça kapattı."
+						},
+						{
+							"if": {
+								"@father_silent_that_night": true
+							},
+							"text": "Saçları hâlâ ıslak. Babası hiçbir şey söylemedi. Kapıyı kapattı."
+						},
+						{
+							"if": {
+								"@father_tender_that_night": true
+							},
+							"text": "Saçları kuru. Babası bir havluyla kurulamıştı. Neden, anlamadı."
+						}
+					]
+				}
+			],
+			"next": "G1"
+		},
+		"G1": {
+			"type": "text",
+			"perspective": "cocuk",
+			"art": "z_room",
+			"text": [
+				"Yorganın altında babasının eski telefonu. Ekranın sol üst köşesi çatlak.",
+				"Şarj: yüzde on dört.",
+				{
+					"text": "Kardeşi öbür yatakta uyuyor. Yastığının yanında bir çikolata kâğıdı.",
+					"if": {
+						"200_tl:chocolate": true
+					}
+				}
+			],
+			"next": "G2",
+			"speaker": "Aynı gece, çocuğun odası"
+		},
+		"G2": {
+			"type": "text",
+			"perspective": "cocuk",
+			"art": "z_screen",
+			"text": [
+				"Ekranda harfler, kare kare: ZİNDAN.",
+				"Altında bir satır yanıp sönüyor: YENİ OYUN."
+			],
+			"next": "Z0"
+		},
+		"Z0": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_gate",
+			"text": [
+				"Taş bir kapı. Üstüne kazınmış: EN DİPTE HÜKÜMDAR BEKLER.",
+				"Kapının dibinde eski bir kılıç. Senin değil; yine de alıyorsun.",
+				{
+					"text": "Bir ses: — Gir.",
+					"variants": [
+						{
+							"if": {
+								"@father_harsh_that_night": true
+							},
+							"text": "Bir ses, her yerden: — GİR. DURMA. SORU SORMA."
+						},
+						{
+							"if": {
+								"@father_silent_that_night": true
+							},
+							"text": "Ses yok. Bir yerlerde damlayan su."
+						},
+						{
+							"if": {
+								"@father_tender_that_night": true
+							},
+							"text": "Çok uzaktan bir ses. Ne dediğini anlamıyorsun; ama sesi sıcak."
+						}
+					]
+				}
+			],
+			"next": "Z_zirh"
+		},
+		"Z_zirh": {
+			"type": "card",
+			"perspective": "savasci",
+			"art": "z_armor",
+			"text": [
+				"Yerde eski bir savaşçının zırhı. Sağlam, ama çok ağır.",
+				{
+					"text": "— ZIRHI GİY.",
+					"if": {
+						"@father_harsh_that_night": true
+					}
+				}
+			],
+			"left": {
+				"label": "Zırhı giy.",
+				"next": "Z_zirh_a",
+				"set": {
+					"zirh": true
+				}
+			},
+			"right": {
+				"label": "Hafif kal.",
+				"next": "Z_zirh_b",
+				"set": {
+					"hafif": true,
+					"karsi_geldi": true
+				}
+			}
+		},
+		"Z_zirh_a": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_armor",
+			"text": [
+				"Omuzların çöküyor. Her adım biraz daha uzun sürüyor.",
+				"Ama hiçbir şey seni kolay kolay delemez."
+			],
+			"next": "H1"
+		},
+		"Z_zirh_b": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_gate",
+			"text": [
+				"Hafifsin. Taşların üstünde adımın bile duyulmuyor.",
+				"Ama bir darbe seni bulursa, bulur."
+			],
+			"next": "H1"
+		},
+		"H1": {
+			"type": "pick",
+			"pool": [
+				"Z_yagmur",
+				"Z_buyruk",
+				"Z_kapi",
+				"Z_isimler",
+				"Z_harita"
+			],
+			"take": 2,
+			"next": "Z_kopru",
+			"doc": "Havuz 1: üst kat. Çocuğun günü ve babanın sesi hangi odaların açılacağını seçer."
+		},
+		"Z_yagmur": {
+			"type": "card",
+			"perspective": "savasci",
+			"art": "z_rain",
+			"text": [
+				"Tavandan su sızıyor. Damlalar ensene, ellerine.",
+				"Kılıcın sapı kayıyor. Parmakların uyuşmuş; sanki bütün gün yağmurda kalmışsın."
+			],
+			"left": {
+				"label": "Ellerini koltuk altında ısıt. Bekle.",
+				"next": "Z_yagmur_a",
+				"add": {
+					"gozlem": 1
+				}
+			},
+			"right": {
+				"label": "Üşüyen ellerle devam et.",
+				"next": "Z_yagmur_b",
+				"add": {
+					"yara": 1
+				}
+			},
+			"when": {
+				"200_tl:stayed_late": true
+			}
+		},
+		"Z_yagmur_a": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_rain",
+			"text": [
+				"Parmakların yavaş yavaş geri geliyor.",
+				"Aşağıda bir yerde bir şey seni dinliyor."
+			],
+			"next": "H1"
+		},
+		"Z_yagmur_b": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_rain",
+			"text": [
+				"Kılıcı iki elinle tutuyorsun. Yine de kayıyor."
+			],
+			"next": "H1"
+		},
+		"Z_buyruk": {
+			"type": "card",
+			"perspective": "savasci",
+			"art": "z_letters",
+			"text": [
+				"Bir koridorun iki duvarı boyunca kocaman harfler: SÖYLENENİ YAP.",
+				"Harfler yeni kazınmış. Tozu hâlâ yerde."
+			],
+			"left": {
+				"label": "Başını eğ, geç.",
+				"next": "Z_buyruk_a"
+			},
+			"right": {
+				"label": "Kılıcınla harfleri kazı.",
+				"next": "Z_buyruk_b",
+				"set": {
+					"karsi_geldi": true
+				},
+				"add": {
+					"gozlem": 1
+				}
+			},
+			"when": {
+				"@father_harsh_that_night": true
+			}
+		},
+		"Z_buyruk_a": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_letters",
+			"text": [
+				"Harflerin altından geçiyorsun. Daha küçük görünüyorsun."
+			],
+			"next": "H1"
+		},
+		"Z_buyruk_b": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_letters",
+			"text": [
+				"S harfi düşüyor. Sesi aşağılara kadar iniyor."
+			],
+			"next": "H1"
+		},
+		"Z_kapi": {
+			"type": "card",
+			"perspective": "savasci",
+			"art": "z_door",
+			"text": [
+				"Bir kapı. Çalıyorsun.",
+				"Cevap yok. Bir daha çalıyorsun.",
+				"Arkasında biri var gibi. Ama cevap yok."
+			],
+			"left": {
+				"label": "Bekle.",
+				"next": "Z_kapi_a",
+				"set": {
+					"bekledi": true
+				},
+				"add": {
+					"gozlem": 1
+				}
+			},
+			"right": {
+				"label": "Geç.",
+				"next": "Z_kapi_b"
+			},
+			"when": {
+				"@father_silent_that_night": true
+			}
+		},
+		"Z_kapi_a": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_door",
+			"text": [
+				"Bekliyorsun. Kapı açılmıyor.",
+				"Sonunda sen gidiyorsun."
+			],
+			"next": "H1"
+		},
+		"Z_kapi_b": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_door",
+			"text": [
+				"Arkana bakmadan yürüyorsun. Bir süre sonra kapıyı unutuyorsun.",
+				"Tam unutamıyorsun."
+			],
+			"next": "H1"
+		},
+		"Z_isimler": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_names",
+			"text": [
+				"Bir duvar boyunca eski savaşçıların isimleri kazınmış.",
+				"Birinin yanına küçük bir taç çizilmiş. Gerisinin yanında hiçbir şey yok."
+			],
+			"next": "H1"
+		},
+		"Z_harita": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_map",
+			"text": [
+				"Yerde yarısı silinmiş bir harita.",
+				"Köprüye kadar çizilmiş. Ötesi boş."
+			],
+			"next": "H1"
+		},
+		"Z_kopru": {
+			"type": "card",
+			"perspective": "savasci",
+			"art": "z_bridge",
+			"text": [
+				"Bir uçurumun üstünde kırık bir köprü. Ortası yok.",
+				"Yan duvarda paslı zincirler.",
+				{
+					"text": "— ATLA.",
+					"if": {
+						"@father_harsh_that_night": true
+					}
+				}
+			],
+			"left": {
+				"label": "Zincirleri bağla, yavaşça geç.",
+				"next": "Z_kopru_a",
+				"set": {
+					"zincir": true,
+					"karsi_geldi": true
+				}
+			},
+			"right": {
+				"label": "Atla.",
+				"next": "Z_kopru_b",
+				"set": {
+					"atladi": true
+				},
+				"add": {
+					"gozlem": 1,
+					"yara": 1
+				},
+				"variants": [
+					{
+						"if": {
+							"200_tl:c_ran": true
+						},
+						"label": "Atla. Su arkadan gelecek.",
+						"next": "Z_kopru_c",
+						"set": {
+							"atladi": true,
+							"su_bildi": true
+						},
+						"add": {
+							"gozlem": 1
+						}
+					}
+				]
+			}
+		},
+		"Z_kopru_a": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_bridge",
+			"text": [
+				"Uzun sürüyor. Ellerin pastan kızarıyor.",
+				"Ama hiç ses çıkarmadan karşıdasın."
+			],
+			"next": "Z1"
+		},
+		"Z_kopru_b": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_bridge",
+			"text": [
+				"Karşıya ulaşıyorsun. Arkadan bir su dalgası geliyor; dizin taşa çarpıyor.",
+				"Sıçrayışının sesi aşağılara kadar iniyor."
+			],
+			"next": "Z1"
+		},
+		"Z_kopru_c": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_bridge",
+			"text": [
+				"Atlarken arkadan bir dalga geliyor. Biliyordun; eğiliyorsun.",
+				"Islanıyorsun, o kadar. Sıçrayışının sesi aşağılara kadar iniyor."
+			],
+			"next": "Z1"
+		},
+		"Z1": {
+			"type": "text",
+			"perspective": "cocuk",
+			"art": "z_room",
+			"text": [
+				{
+					"text": "Evin bir yerinde bir kapı kapanıyor.",
+					"variants": [
+						{
+							"if": {
+								"@father_harsh_that_night": true
+							},
+							"text": "Mutfakta bir bardak masaya sert konuyor. Telefonun sesini kısıyor."
+						},
+						{
+							"if": {
+								"@father_silent_that_night": true
+							},
+							"text": "Evde hiç ses yok. Yalnızca buzdolabının uğultusu."
+						},
+						{
+							"if": {
+								"@father_tender_that_night": true
+							},
+							"text": "Mutfaktan su ısıtıcısının sesi. Biri iki bardak çıkarıyor."
+						}
+					]
+				},
+				"Şarj: yüzde dokuz."
+			],
+			"next": "Z_tuccar"
+		},
+		"Z_tuccar": {
+			"type": "card",
+			"perspective": "savasci",
+			"art": "z_merchant",
+			"text": [
+				"Bir köşede, mumun arkasında bir tüccar. Yüzü görünmüyor.",
+				"Elinde kara bir balta. — Kılıcını ver, bunu al. Vurduğun şey kalkmaz. Ama vurduktan sonra bir an açıkta kalırsın.",
+				{
+					"text": "— BALTAYI AL.",
+					"if": {
+						"@father_harsh_that_night": true
+					}
+				},
+				{
+					"text": "Tüccar kılıcına bakıyor. — O kılıç kimin?",
+					"if": {
+						"200_tl:returned_goods": true
+					}
+				}
+			],
+			"left": {
+				"label": "Kılıcını ver, baltayı al.",
+				"next": "Z_tuccar_a",
+				"set": {
+					"balta": true
+				}
+			},
+			"right": {
+				"label": "Kılıcını koru.",
+				"next": "Z_tuccar_b",
+				"set": {
+					"kilic": true,
+					"karsi_geldi": true
+				},
+				"variants": [
+					{
+						"if": {
+							"200_tl:returned_goods": true
+						},
+						"label": "— Benim değil. Kapının dibinde buldum.",
+						"next": "Z_tuccar_c",
+						"set": {
+							"kilic": true,
+							"sag_el": true,
+							"karsi_geldi": true
+						}
+					}
+				]
+			}
+		},
+		"Z_tuccar_a": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_merchant",
+			"text": [
+				"Balta elinde. Taşı bile yarabilecekmiş gibi.",
+				"Kolların şimdiden yoruluyor."
+			],
+			"next": "M0"
+		},
+		"Z_tuccar_b": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_merchant",
+			"text": [
+				"Tüccar omuz silkiyor; mumun ardına çekiliyor."
+			],
+			"next": "M0"
+		},
+		"Z_tuccar_c": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_merchant",
+			"text": [
+				"Tüccar uzun süre susuyor. Sonra eğiliyor:",
+				"— Hükümdar kalkanını kaldırınca sağı açılır. Kimse sormaz; ben de kimseye söylemem."
+			],
+			"next": "M0"
+		},
+		"M0": {
+			"type": "card",
+			"perspective": "savasci",
+			"art": "z_guard",
+			"text": [
+				"Hükümdar'a inen merdivende bir muhafız. Zırhı kapkara; miğferinde bir yarık.",
+				{
+					"text": "— SAVAŞ.",
+					"if": {
+						"@father_harsh_that_night": true
+					}
+				}
+			],
+			"left": {
+				"label": "Savaş.",
+				"next": "M0_a",
+				"add": {
+					"yara": 1
+				},
+				"variants": [
+					{
+						"if": {
+							"zirh": true
+						},
+						"next": "M0_z",
+						"add": {}
+					},
+					{
+						"if": {
+							"balta": true
+						},
+						"next": "M0_b",
+						"add": {}
+					}
+				]
+			},
+			"right": {
+				"label": "Gizli geçitten in.",
+				"next": "M0_g",
+				"set": {
+					"gecit": true,
+					"karsi_geldi": true
+				}
+			}
+		},
+		"M0_a": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_guard",
+			"text": [
+				"Uzun sürüyor. Bir darbesi seni buluyor. Sonunda düşüyor.",
+				"Düşerken sol omzundaki çatlağı görüyorsun. Hükümdar'ın zırhı da böyledir, diye düşünüyorsun."
+			],
+			"next": "H2",
+			"set": {
+				"zayif_nokta": true
+			}
+		},
+		"M0_z": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_guard",
+			"text": [
+				"Uzun sürüyor. Darbelerini zırhın alıyor. Sonunda düşüyor.",
+				"Düşerken sol omzundaki çatlağı görüyorsun. Hükümdar'ın zırhı da böyledir, diye düşünüyorsun."
+			],
+			"next": "H2",
+			"set": {
+				"zayif_nokta": true
+			}
+		},
+		"M0_b": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_guard",
+			"text": [
+				"Balta bir kez iniyor. Muhafız düşüyor.",
+				"Düşerken sol omzundaki çatlağı görüyorsun. Hükümdar'ın zırhı da böyledir, diye düşünüyorsun."
+			],
+			"next": "H2",
+			"set": {
+				"zayif_nokta": true
+			}
+		},
+		"M0_g": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_guard",
+			"text": [
+				"Duvarın içinde dar bir geçit. Muhafız seni hiç görmüyor.",
+				"Sen de onu tam göremiyorsun."
+			],
+			"next": "H2"
+		},
+		"H2": {
+			"type": "pick",
+			"pool": [
+				"Z_pelerin",
+				"Z_isik",
+				"Z_gozetleme",
+				"Z_dinlen"
+			],
+			"take": 2,
+			"next": "Z_sunak",
+			"doc": "Havuz 2: alt kat. Babanın havlusu ve kardeşin çikolatası burada başka bir biçimde döner."
+		},
+		"Z_pelerin": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_cloak",
+			"text": [
+				"Duvarın içinde küçük, kuru bir oda. Burada su sızmıyor.",
+				"Bir çivide bir pelerin asılı. Kuru, sıcak.",
+				"Omzuna alıyorsun. Neden aldığını bilmiyorsun."
+			],
+			"next": "H2",
+			"when": {
+				"@father_tender_that_night": true
+			},
+			"set": {
+				"pelerin": true
+			}
+		},
+		"Z_isik": {
+			"type": "card",
+			"perspective": "savasci",
+			"art": "z_light",
+			"text": [
+				"Taşların arasında küçük bir ışık. Sen yürüyünce o da yürüyor.",
+				"Konuşmuyor. Yalnızca peşinden geliyor."
+			],
+			"left": {
+				"label": "Avucuna al, yanında kalsın.",
+				"next": "Z_isik_a",
+				"set": {
+					"isik": true
+				}
+			},
+			"right": {
+				"label": "Geri gönder. Aşağısı ona göre değil.",
+				"next": "Z_isik_b",
+				"set": {
+					"isik_gitti": true
+				}
+			},
+			"when": {
+				"200_tl:chocolate": true
+			}
+		},
+		"Z_isik_a": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_light",
+			"text": [
+				"Avucunda ılık. Karanlıkta yolu biraz daha iyi görüyorsun."
+			],
+			"next": "H2"
+		},
+		"Z_isik_b": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_light",
+			"text": [
+				"Işık bir süre bekliyor. Sonra geri dönüyor.",
+				"Aşağıya yalnız iniyorsun."
+			],
+			"next": "H2"
+		},
+		"Z_gozetleme": {
+			"type": "card",
+			"perspective": "savasci",
+			"art": "z_peephole",
+			"text": [
+				"Duvarda bir delik. Öbür tarafta bir taht odası.",
+				"Tahtta biri oturuyor. Başını çeviriyor."
+			],
+			"left": {
+				"label": "Bak.",
+				"next": "Z_goz_a",
+				"set": {
+					"gordu": true
+				},
+				"add": {
+					"gozlem": 1
+				}
+			},
+			"right": {
+				"label": "Bakma, geç.",
+				"next": "Z_goz_b"
+			}
+		},
+		"Z_goz_a": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_peephole",
+			"text": [
+				"Kılıcını iki eliyle kaldırışını görüyorsun. Hep soldan indiriyor.",
+				"O da seni görüyor."
+			],
+			"next": "H2"
+		},
+		"Z_goz_b": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_peephole",
+			"text": [
+				"Deliğin önünden eğilerek geçiyorsun.",
+				"Bir şey kaçırmış gibisin."
+			],
+			"next": "H2"
+		},
+		"Z_dinlen": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_names",
+			"text": [
+				"Kuru bir köşe. Kılıcını bırakıp oturuyorsun.",
+				"Kalktığında bacakların biraz daha hafif."
+			],
+			"next": "H2"
+		},
+		"Z_sunak": {
+			"type": "card",
+			"perspective": "savasci",
+			"art": "z_altar",
+			"text": [
+				"Son kapıdan önce bir oda. Ortada bir sunak; üstünde mor bir ateş.",
+				"Duvarda: DOKUNAN GÜÇ ALIR. GÜÇ DE BİR ŞEY ALIR.",
+				{
+					"text": "— DOKUN.",
+					"if": {
+						"@father_harsh_that_night": true
+					}
+				}
+			],
+			"left": {
+				"label": "Sunağa dokun.",
+				"next": "Z_sunak_a",
+				"set": {
+					"sunak": true
+				},
+				"add": {
+					"yara": 1
+				}
+			},
+			"right": {
+				"label": "Dokunma.",
+				"next": "Z_sunak_b",
+				"set": {
+					"karsi_geldi": true
+				}
+			}
+		},
+		"Z_sunak_a": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_altar",
+			"text": [
+				"Ateş koluna geçiyor. Avucunda bir yanma kalıyor.",
+				"Bir şeyini de alıp gidiyor. Neyi, bilmiyorsun."
+			],
+			"next": "B0"
+		},
+		"Z_sunak_b": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_altar",
+			"text": [
+				"Ateş arkandan bir süre seni izliyor."
+			],
+			"next": "B0"
+		},
+		"B0": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_throne",
+			"text": [
+				"En dipte bir taht. Hükümdar kalkıyor.",
+				"Miğferinin altında yüz yok; yalnızca karanlık.",
+				{
+					"text": "Kılıcını çekiyor.",
+					"variants": [
+						{
+							"if": {
+								"@father_harsh_that_night": true
+							},
+							"text": "— DİZ ÇÖK."
+						},
+						{
+							"if": {
+								"@father_silent_that_night": true
+							},
+							"text": "Hiçbir şey söylemiyor. Hiçbir şey söylemeyecek."
+						},
+						{
+							"if": {
+								"@father_tender_that_night": true
+							},
+							"text": "Sana uzun süre bakıyor. Kılıcını sonra çekiyor."
+						}
+					]
+				},
+				{
+					"text": "— Seni duydum, diyor.",
+					"if": {
+						"gozlem": {
+							"gte": 2
+						}
+					},
+					"variants": [
+						{
+							"if": {
+								"@father_silent_that_night": true,
+								"gozlem": {
+									"gte": 2
+								}
+							},
+							"text": "Seni bekliyormuş gibi duruyor."
+						}
+					]
+				}
+			],
+			"next": "B0x",
+			"sfx": "steps"
+		},
+		"B0x": {
+			"type": "branch",
+			"cases": [
+				{
+					"if": {
+						"@father_harsh_that_night": true,
+						"karsi_geldi": false
+					},
+					"next": "B0D"
+				}
+			],
+			"next": "B0y"
+		},
+		"B0D": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_throne",
+			"text": [
+				"Dizlerin kendiliğinden bükülüyor. Bir an, yalnızca bir an.",
+				"Hükümdar'a o an yetiyor."
+			],
+			"next": "B0y",
+			"add": {
+				"yara": 1
+			}
+		},
+		"B0y": {
+			"type": "branch",
+			"cases": [
+				{
+					"if": {
+						"gozlem": {
+							"gte": 2
+						}
+					},
+					"next": "B0H"
+				}
+			],
+			"next": "B1"
+		},
+		"B0H": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_throne",
+			"text": [
+				"İlk hamleyi o yapıyor. Hazırlıklıydı."
+			],
+			"next": "B1",
+			"add": {
+				"yara": 1
+			}
+		},
+		"B1": {
+			"type": "card",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				{
+					"text": "Hükümdar kılıcını yerde bir daire çizerek savuruyor. Kaçacak yer bırakmıyor.",
+					"variants": [
+						{
+							"if": {
+								"zirh": true
+							},
+							"text": "Hükümdar kılıcını iki eliyle kaldırıyor. Darbe ağır, yavaş; tam senin hızında."
+						}
+					]
+				}
+			],
+			"left": {
+				"label": "Geri sıçra.",
+				"next": "B1L",
+				"variants": [
+					{
+						"if": {
+							"zirh": true
+						},
+						"label": "Darbeyi zırhınla karşıla."
+					}
+				]
+			},
+			"right": {
+				"label": "Ona doğru atıl.",
+				"next": "B1R",
+				"variants": [
+					{
+						"if": {
+							"gordu": true
+						},
+						"label": "Soldan ineceğini biliyorsun. Sağa kay, vur.",
+						"next": "B1G"
+					},
+					{
+						"if": {
+							"zirh": true
+						},
+						"label": "Altına gir, karnına vur."
+					}
+				]
+			}
+		},
+		"B1L": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				{
+					"text": "Daire seni de içine alıyor. Kaçacak yer yokmuş.",
+					"variants": [
+						{
+							"if": {
+								"zirh": true
+							},
+							"text": "Zırhın içe göçüyor. Darbe kemiklerine kadar iniyor."
+						}
+					]
+				}
+			],
+			"next": "B2",
+			"add": {
+				"yara": 1
+			}
+		},
+		"B1R": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				{
+					"text": "Dairenin içine, ona doğru atılıyorsun. Kılıcın zırhına değiyor; onunki de sana.",
+					"variants": [
+						{
+							"if": {
+								"zirh": true
+							},
+							"text": "Zırhın seni yavaşlatıyor. Vuruyorsun; o da vuruyor."
+						}
+					]
+				}
+			],
+			"next": "B2",
+			"add": {
+				"ust": 1,
+				"yara": 1
+			}
+		},
+		"B1G": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				"Kılıç soldan iniyor. Sen sağdasın.",
+				"Kılıcın ilk kez onun zırhını buluyor."
+			],
+			"next": "B2",
+			"add": {
+				"ust": 1
+			}
+		},
+		"B2": {
+			"type": "card",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				{
+					"text": "Hükümdar kalkanını kaldırıyor. Arkasına çekiliyor.",
+					"variants": [
+						{
+							"if": {
+								"sunak": true
+							},
+							"text": "Hükümdar avucunu açıyor. Sunaktan aldığın ateş, kolunun içinde bir mum gibi sönüyor."
+						},
+						{
+							"if": {
+								"balta": true
+							},
+							"text": "Hükümdar bekliyor. Baltanın ağırlığını biliyor; inmesini bekliyor."
+						}
+					]
+				}
+			],
+			"left": {
+				"label": "Kalkana var gücünle vur.",
+				"next": "B2L",
+				"variants": [
+					{
+						"if": {
+							"sunak": true
+						},
+						"label": "Ateşi yine de çağır.",
+						"next": "B2S"
+					},
+					{
+						"if": {
+							"balta": true
+						},
+						"label": "Baltayı indir.",
+						"next": "B2B"
+					}
+				]
+			},
+			"right": {
+				"label": "Etrafında dön, açık ara.",
+				"next": "B2R",
+				"variants": [
+					{
+						"if": {
+							"sag_el": true
+						},
+						"label": "Kalkanı kaldırınca sağı açılıyor. Oraya vur.",
+						"next": "B2E"
+					}
+				]
+			}
+		},
+		"B2L": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				"Kılıç kalkandan seker. Kolun titriyor."
+			],
+			"next": "BP",
+			"add": {
+				"yara": 1
+			}
+		},
+		"B2S": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				"Ateş gelmiyor. Avucun yanıyor, o kadar."
+			],
+			"next": "BP",
+			"add": {
+				"yara": 1
+			}
+		},
+		"B2B": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				"Balta kalkanı ikiye ayırıyor.",
+				"Ama sen de açıkta kalıyorsun. Hükümdar bunu bekliyordu."
+			],
+			"next": "BP",
+			"add": {
+				"ust": 1,
+				"yara": 1
+			}
+		},
+		"B2R": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				"Etrafında dönüyorsunuz. Kimse vurmuyor.",
+				"Nefesin daralıyor."
+			],
+			"next": "BP"
+		},
+		"B2E": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				"Tüccar doğru söylemiş.",
+				"Kılıcın kalkanın sağından giriyor."
+			],
+			"next": "BP",
+			"add": {
+				"ust": 1
+			}
+		},
+		"BP": {
+			"type": "branch",
+			"cases": [
+				{
+					"if": {
+						"pelerin": true,
+						"yara": {
+							"gte": 4
+						}
+					},
+					"next": "B_pel"
+				}
+			],
+			"next": "B3"
+		},
+		"B_pel": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_cloak",
+			"text": [
+				"Omzuna kuru bir pelerin düşüyor.",
+				"Bir an hiç ıslanmamışsın gibi."
+			],
+			"next": "B3",
+			"add": {
+				"yara": -1
+			}
+		},
+		"B3": {
+			"type": "card",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				{
+					"text": "Hükümdar son kez kalkıyor.",
+					"variants": [
+						{
+							"if": {
+								"isik": true
+							},
+							"text": "Hükümdar başını avucundaki küçük ışığa çeviriyor. Kılıcını yavaşça ona doğru kaldırıyor."
+						},
+						{
+							"if": {
+								"@father_harsh_that_night": true
+							},
+							"text": "— DİZ ÇÖK, diyor yine. Bu kez daha yavaş."
+						},
+						{
+							"if": {
+								"@father_silent_that_night": true
+							},
+							"text": "Hükümdar duruyor. Hiçbir şey yapmıyor. Seni bekliyor."
+						},
+						{
+							"if": {
+								"@father_tender_that_night": true
+							},
+							"text": "Hükümdar bir an duraksıyor. Sanki bir şey hatırlıyor."
+						}
+					]
+				},
+				{
+					"text": "Sol kolun artık kalkmıyor.",
+					"if": {
+						"yara": {
+							"gte": 3
+						}
+					}
+				}
+			],
+			"left": {
+				"label": "Son gücünle saldır.",
+				"next": "B3L",
+				"variants": [
+					{
+						"if": {
+							"isik": true
+						},
+						"label": "Işığın önüne geç.",
+						"next": "B3K",
+						"set": {
+							"korudu": true
+						}
+					},
+					{
+						"if": {
+							"zayif_nokta": true
+						},
+						"label": "Sol omzundaki çatlağa vur.",
+						"next": "B3Z"
+					},
+					{
+						"if": {
+							"sunak": true
+						},
+						"label": "Sunağın ateşini bırak.",
+						"next": "B3A"
+					}
+				]
+			},
+			"right": {
+				"label": "Savunmada kal.",
+				"next": "B3D",
+				"variants": [
+					{
+						"if": {
+							"isik": true
+						},
+						"label": "Işığa döndüğü an vur.",
+						"next": "B3I"
+					},
+					{
+						"if": {
+							"@father_harsh_that_night": true
+						},
+						"label": "Diz çökme.",
+						"next": "B3H"
+					},
+					{
+						"if": {
+							"@father_silent_that_night": true,
+							"bekledi": true
+						},
+						"label": "Bekleme. Bu kez sen yürü.",
+						"next": "B3W"
+					},
+					{
+						"if": {
+							"@father_silent_that_night": true
+						},
+						"label": "Sen de bekle."
+					},
+					{
+						"if": {
+							"@father_tender_that_night": true
+						},
+						"label": "Duraksadığı an vur.",
+						"next": "B3T"
+					}
+				]
+			},
+			"pause": 1.5
+		},
+		"B3L": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				"Kılıcın onu buluyor. Onunki de seni."
+			],
+			"next": "S",
+			"add": {
+				"ust": 1,
+				"yara": 1
+			}
+		},
+		"B3K": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_light",
+			"text": [
+				"Kılıç senin omzuna iniyor.",
+				"Işık avucunda, sapasağlam."
+			],
+			"next": "S",
+			"add": {
+				"yara": 1
+			}
+		},
+		"B3Z": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				"Çatlak açılıyor.",
+				"Muhafızın düşerken gösterdiği yer."
+			],
+			"next": "S",
+			"add": {
+				"ust": 1
+			}
+		},
+		"B3A": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_altar",
+			"text": [
+				"Bu kez ateş geliyor.",
+				"Hükümdar geri sendeliyor."
+			],
+			"next": "S",
+			"add": {
+				"ust": 1
+			}
+		},
+		"B3D": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				"Kalkanını kaldırıp bekliyorsun. Hükümdar da bekliyor.",
+				"Kimse kazanmıyor."
+			],
+			"next": "S"
+		},
+		"B3I": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_light",
+			"text": [
+				"Hükümdar ışığa döndüğü an vuruyorsun.",
+				"Işık bir an titriyor."
+			],
+			"next": "S",
+			"add": {
+				"ust": 1
+			}
+		},
+		"B3H": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				"Dizlerin bükülmek istiyor. Bükülmüyor.",
+				"Bunun bir bedeli var."
+			],
+			"next": "S",
+			"add": {
+				"ust": 1,
+				"yara": 1
+			}
+		},
+		"B3W": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				"Bu kez beklemiyorsun. Hükümdar'ın üstüne yürüyorsun.",
+				"O geri çekiliyor."
+			],
+			"next": "S",
+			"add": {
+				"ust": 1
+			}
+		},
+		"B3T": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_fight",
+			"text": [
+				"Duraksadığı an vuruyorsun. Hükümdar bunu senden beklemiyordu.",
+				"Kılıcı bir an sonra iniyor. Ama o an senindi."
+			],
+			"next": "S",
+			"add": {
+				"ust": 1,
+				"yara": 1
+			}
+		},
+		"S": {
+			"type": "branch",
+			"cases": [
+				{
+					"if": {
+						"ust": {
+							"gte": 2
+						},
+						"yara": {
+							"lte": 3
+						}
+					},
+					"next": "R_zafer"
+				},
+				{
+					"if": {
+						"ust": {
+							"gte": 2
+						}
+					},
+					"next": "R_kil"
+				},
+				{
+					"if": {
+						"ust": {
+							"gte": 1
+						},
+						"yara": {
+							"lte": 2
+						}
+					},
+					"next": "R_kil"
+				}
+			],
+			"next": "R_yen"
+		},
+		"R_zafer": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_win",
+			"text": [
+				"Hükümdar diz çöküyor. Miğferi yuvarlanıyor.",
+				{
+					"text": "Altında yorgun bir yüz. Kimin olduğunu çıkaramıyorsun.",
+					"variants": [
+						{
+							"if": {
+								"@father_harsh_that_night": true
+							},
+							"text": "Altında bağıracak bir ağız yok. Yalnızca yorgun bir yüz."
+						},
+						{
+							"if": {
+								"@father_silent_that_night": true
+							},
+							"text": "Düşerken bile ses çıkarmıyor. Altında yorgun bir yüz."
+						},
+						{
+							"if": {
+								"@father_tender_that_night": true
+							},
+							"text": "Düşmeden önce bir an elini omzuna koyuyor. Altında yorgun bir yüz."
+						}
+					]
+				},
+				"Ekranda: ZAFER."
+			],
+			"next": "E",
+			"set": {
+				"zafer": true
+			},
+			"pause": 1.5
+		},
+		"R_kil": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_win",
+			"text": [
+				"Hükümdar düşüyor. Sen de yanına düşüyorsun.",
+				"İkiniz de bir süre kalkmıyorsunuz.",
+				"Ekranda: ZAFER. Savaşçı yerinden kalkmıyor."
+			],
+			"next": "E",
+			"set": {
+				"kil_payi": true
+			},
+			"pause": 1.5
+		},
+		"R_yen": {
+			"type": "text",
+			"perspective": "savasci",
+			"art": "z_lose",
+			"text": [
+				"Hükümdar kılıcını indiriyor. Ekran kararıyor.",
+				"Kırmızı harflerle: OYUN BİTTİ.",
+				"Altında: YENİDEN DENE. Basmıyorsun."
+			],
+			"next": "E",
+			"set": {
+				"yenildi": true
+			},
+			"pause": 1.5
+		},
+		"E": {
+			"type": "ending",
+			"perspective": "cocuk",
+			"art": "z_room",
+			"lines": [
+				{
+					"variants": [
+						{
+							"if": {
+								"zirh": true
+							},
+							"text": "Savaşçı ağır zırhı giydi."
+						},
+						{
+							"if": {
+								"hafif": true
+							},
+							"text": "Savaşçı hafif kaldı."
+						}
+					]
+				},
+				{
+					"variants": [
+						{
+							"if": {
+								"su_bildi": true
+							},
+							"text": "Köprüde suyun arkadan geleceğini biliyordu."
+						},
+						{
+							"if": {
+								"atladi": true
+							},
+							"text": "Köprüden atladı; dizi taşa çarptı."
+						},
+						{
+							"if": {
+								"zincir": true
+							},
+							"text": "Köprüyü zincirlerle geçti; kimse duymadı."
+						}
+					]
+				},
+				{
+					"variants": [
+						{
+							"if": {
+								"sag_el": true
+							},
+							"text": "Tüccara kılıcın kimin olduğunu söyledi."
+						},
+						{
+							"if": {
+								"balta": true
+							},
+							"text": "Kılıcını verip lanetli baltayı aldı."
+						},
+						{
+							"if": {
+								"kilic": true
+							},
+							"text": "Kılıcını kimseye vermedi."
+						}
+					]
+				},
+				{
+					"variants": [
+						{
+							"if": {
+								"zayif_nokta": true
+							},
+							"text": "Muhafızı yendi; çatlağı gördü."
+						},
+						{
+							"if": {
+								"gecit": true
+							},
+							"text": "Muhafızın yanından görünmeden geçti."
+						}
+					]
+				},
+				{
+					"variants": [
+						{
+							"if": {
+								"@father_harsh_that_night": true,
+								"karsi_geldi": true
+							},
+							"text": "Bir buyruğa karşı geldi."
+						},
+						{
+							"if": {
+								"@father_harsh_that_night": true
+							},
+							"text": "Hiçbir buyruğa karşı gelmedi."
+						},
+						{
+							"if": {
+								"@father_silent_that_night": true,
+								"bekledi": true
+							},
+							"text": "Bir kapının önünde bekledi. Açılmadı."
+						},
+						{
+							"if": {
+								"pelerin": true
+							},
+							"text": "Omzunda kuru bir pelerin vardı."
+						}
+					]
+				},
+				{
+					"variants": [
+						{
+							"if": {
+								"korudu": true
+							},
+							"text": "Küçük ışığı korudu; omzunu verdi."
+						},
+						{
+							"if": {
+								"isik": true
+							},
+							"text": "Küçük ışık onunla en dibe kadar indi."
+						},
+						{
+							"if": {
+								"isik_gitti": true
+							},
+							"text": "Küçük ışığı geri gönderdi."
+						}
+					]
+				},
+				{
+					"variants": [
+						{
+							"if": {
+								"200_tl:father_peeked": true
+							},
+							"text": "Kapı bir an aralandı. Çocuk uyuyordu; görmedi."
+						},
+						{
+							"if": {},
+							"text": "Kapının altındaki ışık bir süre daha yandı. Sonra söndü."
+						}
+					]
+				}
+			],
+			"closing": "ZİNDAN"
+		}
+	}
+}

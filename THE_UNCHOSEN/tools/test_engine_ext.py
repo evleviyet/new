@@ -89,5 +89,45 @@ seen, flags = play_pick("right", "left")
 check(seen == ["s_r", "s_a", "s_d"], "pick: a choice before the pool opens a scene first (%s)" % seen)
 check(flags.get("_took_pool") == 2 and flags.get("_seen_s_r"), "pick bookkeeping")
 
+# counters: "add" and {"gte"|"lte"|"eq"} (same paths as test_engine_ext.gd)
+ct = json.load(open(os.path.join(HERE, "fixtures", "counter_test.json"), encoding="utf-8"))["nodes"]
+
+
+def play_counter(sides):
+    flags, nid, texts, labels = {}, "c0", [], []
+    for _ in range(20):
+        n = ct[nid]
+        L.apply(flags, n)
+        c = L.Ctx("counter_test", flags, facts)
+        if n["type"] == "branch":
+            nid = next((x["next"] for x in n["cases"] if c.matches(x["if"])), n["next"])
+            continue
+        if n["type"] == "ending":
+            return nid, flags, texts, labels
+        texts.append(L.resolve(c, n["text"])[0])
+        labels.append(L.option(c, n, "right")["label"])
+        o = L.option(c, n, sides.pop(0))
+        L.apply(flags, o)
+        nid = o["next"]
+
+
+end, flags, texts, labels = play_counter(["left", "right"])
+check(end == "e_good" and flags["yara"] == 1 and flags["adim"] == 1, "counters: add on option and node (%s %s)" % (end, flags))
+check(texts[1] == "Hafif.\nTek adım." and labels[1] == "geç", "counters: lte / eq in lines, no option variant")
+end, flags, texts, labels = play_counter(["right", "right"])
+check(end == "e_mid" and texts[1] == "Ağır.\nTek adım." and labels[1] == "Dayan.", "counters: gte opens an option variant (%s %s)" % (end, labels))
+end, flags, _, _ = play_counter(["right", "left"])
+check(end == "e_bad" and flags["yara"] == 3, "counters: branch on gte (%s)" % end)
+check(L.num(None) == 0 and L.num(False) == 0 and L.num(2.0) == 2, "counters: missing is 0, floats from a save are ints")
+check(L.Ctx("z", {"x:yara": 2.0}, facts).matches({"x:yara": {"gte": 2}}), "counters: another life's counter after a save")
+check(L.Ctx("z", {}, facts).matches({"yara": {"lte": 0}}) and not L.Ctx("z", {}, facts).matches({"yara": {"gte": 1}}), "counters: missing counter compares as 0")
+
+# a story whose door appears only after 200 TL is walked over 200 TL's flags
+import validate_story as V  # noqa: E402
+zs = json.load(open(os.path.join(L.ROOT, "data", "stories", "zindan.json"), encoding="utf-8"))["nodes"]
+sets = V.after_sets("data/stories/zindan.json", zs, facts)
+check(len(sets) == 128 and all(list(s) == ["200_tl"] for s in sets), "appears_after: every combination of the 200 TL flags Zindan reads (%d)" % len(sets))
+check(V.after_sets("data/stories/200_tl.json", {}, facts) == [], "appears_after: a door without it is walked as before")
+
 print("%d checks, %d failures" % (checks, failures))
 sys.exit(1 if failures else 0)

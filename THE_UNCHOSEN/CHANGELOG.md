@@ -1,5 +1,35 @@
 # Değişiklikler
 
+## Yayınlanmamış: Zindan
+
+Eski hayatlar değişmedi. Son Mektup'ta yalnızca oğlun son sayfasına, Zindan oynandıysa, bir satır eklendi. Belge: `docs/stories/zindan/TASARIM.md`.
+
+- **Kapı:** ZİNDAN. Sağda, Yanlış Kapı'nın karşısında, Son Tren'den önce durur.
+  - Yalnızca 200 TL yaşandıktan sonra belirir.
+  - Altından mavi, titreyen bir ekran ışığı sızar (yeni ışık deseni: `screen`).
+  - Yaşandıktan sonra önünde babanın çatlak ekranlı eski telefonu durur.
+  - Son Tren finalini etkilemez.
+- **Hayat:** 200 TL'deki çocuğun o gece, babasının eski telefonunda oynadığı oyun.
+  - Babanın o akşamki hâli (sert, sessiz, havlu) zindanın sesini, odalarını ve Hükümdar'ın davranışını değiştirir.
+  - Çocuğun kendi günü dört iz olarak taşınır: çikolata, geri verilen mal, kaçış, geç kalma.
+  - Kart tabanlı bir Hükümdar savaşı vardır. Ekranda sayı yoktur.
+  - Üç sonuç: zafer, kıl payı, yenilgi. Babanın her hâlinde üçü de mümkündür.
+  - Gerçek odaya üç kez dönülür.
+- **Son Mektup:** Oğlun son sayfasına, Zindan'ın sonucuna göre tek bir satır eklendi.
+- **Motor:**
+  - Sayaçlar: `"add"` ve `{"gte"|"lte"|"eq": n}` koşulları. Kayıttan ondalık gelen sayılar tamsayıya çevrilir.
+  - Kapılarda `"appears_after"` alanı.
+  - Olumlu yankı artık sayaç koşullarında hata vermez.
+- **Görseller:** 20 yeni sahne, hepsi çatlak bir telefon ekranının içinde. Çocuğun odası, zindan kapısı, zırh, köprü, tüccar, muhafız, pelerin, küçük ışık, sunak, taht, savaş, zafer ve yenilgi ekranları bunlardan bazılarıdır.
+- **Araçlar:**
+  - `tools/test_zindan.gd`.
+  - `tools/fixtures/counter_test.json`.
+  - `validate_story.py` birkaç yeni şey yapar:
+    - `--lived` artık birden çok kez verilebilir.
+    - `appears_after` kapılarını, okunan bayrakların bütün birleşimleriyle yürür.
+    - Sayaç hatalarını yakalar.
+  - `narrative_check.py` Zindan'ı 200 TL'den sonra oynar. `docs/narrative/CAUSAL_MAP.md` yeniden üretildi.
+
 ## Yayınlanmamış: Üst Kat (mühürlü)
 
 Boş Vardiya ve 0.4'ün üç hayatı değişmedi. Belge: `docs/stories/ust_kat/README.md`.

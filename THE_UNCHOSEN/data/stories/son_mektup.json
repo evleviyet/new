@@ -427,20 +427,104 @@
 			"type": "text",
 			"perspective": "ogul",
 			"art": "uphill",
-			"text": "Eve giden yokuş. Bir pencerede ışık var. Senin pencerende değil.",
+			"text": [
+				"Eve giden yokuş. Bir pencerede ışık var. Senin pencerende değil.",
+				{
+					"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarı yenmişti. Kimseye söylemedi.",
+					"if": {
+						"zindan:lived": true
+					},
+					"variants": [
+						{
+							"if": {
+								"zindan:zafer": true
+							},
+							"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarı yenmişti. Kimseye söylemedi."
+						},
+						{
+							"if": {
+								"zindan:kil_payi": true
+							},
+							"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarı güç bela yenmişti. Kimseye söylemedi."
+						},
+						{
+							"if": {
+								"zindan:yenildi": true
+							},
+							"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdara yenilmişti. O oyunu bir daha açmadı."
+						}
+					]
+				}
+			],
 			"next": "k_ch",
 			"variants": [
 				{
 					"if": {
 						"o_window": true
 					},
-					"text": "Eve giden yokuş. İçinde hafif, sıcak bir şey. Bir pencerede ışık var. Senin pencerende değil."
+					"text": [
+						"Eve giden yokuş. İçinde hafif, sıcak bir şey. Bir pencerede ışık var. Senin pencerende değil.",
+						{
+							"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarı yenmişti. Kimseye söylemedi.",
+							"if": {
+								"zindan:lived": true
+							},
+							"variants": [
+								{
+									"if": {
+										"zindan:zafer": true
+									},
+									"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarı yenmişti. Kimseye söylemedi."
+								},
+								{
+									"if": {
+										"zindan:kil_payi": true
+									},
+									"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarı güç bela yenmişti. Kimseye söylemedi."
+								},
+								{
+									"if": {
+										"zindan:yenildi": true
+									},
+									"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdara yenilmişti. O oyunu bir daha açmadı."
+								}
+							]
+						}
+					]
 				},
 				{
 					"if": {
 						"o_turned": true
 					},
-					"text": "Eve giden yokuş. Dikiz aynasında bir çocuk, bir sonraki arabanın camına yürüyor."
+					"text": [
+						"Eve giden yokuş. Dikiz aynasında bir çocuk, bir sonraki arabanın camına yürüyor.",
+						{
+							"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarı yenmişti. Kimseye söylemedi.",
+							"if": {
+								"zindan:lived": true
+							},
+							"variants": [
+								{
+									"if": {
+										"zindan:zafer": true
+									},
+									"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarı yenmişti. Kimseye söylemedi."
+								},
+								{
+									"if": {
+										"zindan:kil_payi": true
+									},
+									"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarı güç bela yenmişti. Kimseye söylemedi."
+								},
+								{
+									"if": {
+										"zindan:yenildi": true
+									},
+									"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdara yenilmişti. O oyunu bir daha açmadı."
+								}
+							]
+						}
+					]
 				}
 			]
 		},

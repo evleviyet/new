@@ -17,21 +17,21 @@ Her karar → hangi bayrağı yazar → nerede okunur. `200_tl:x` biçimi başka
 | `a_wait2` | Biraz daha bekle | `waited_long` | 200 TL: `b3` (text)<br>200 TL: `b4` (text)<br>200 TL: `c_market_route` (branch)<br>200 TL: `end` (ending)<br>scene art: `peek_scene.gd` (drawing) |
 | `a_wait2` | Git. Çocuk anlar. | `man_left` | 200 TL: `b_night` (text)<br>200 TL: `end` (ending)<br>world: `@boy_saw_the_car_go` (fact)<br>world: `@honk_sent_him_away` (fact) |
 | `a_return_kid` | — | `change_his` | 200 TL: `c_market2` (text)<br>200 TL: `c_walk_market` (beat) |
-| `c_closed2` | Bir saat daha kal | `stayed_late` | 200 TL: `b3` (text)<br>200 TL: `b4` (text) |
+| `c_closed2` | Bir saat daha kal | `stayed_late` | 200 TL: `b3` (text)<br>200 TL: `b4` (text)<br>Zindan: `Z_yagmur` (pool) |
 | `c_gift2` | Hemen eve koş | `went_home_early` | 200 TL: `b3` (text) |
-| `c_gift2` | Kal, biraz daha sat | `stayed_late` | 200 TL: `b3` (text)<br>200 TL: `b4` (text) |
-| `c_market2` | Çikolatayı da al | `chocolate` | 200 TL: `b3` (text)<br>200 TL: `b_peek` (text)<br>200 TL: `c_return` (text)<br>200 TL: `end` (ending)<br>Son Mektup: `k_choc` (text)<br>Son Mektup: `m2` (text)<br>scene art: `peek_scene.gd` (drawing) |
+| `c_gift2` | Kal, biraz daha sat | `stayed_late` | 200 TL: `b3` (text)<br>200 TL: `b4` (text)<br>Zindan: `Z_yagmur` (pool) |
+| `c_market2` | Çikolatayı da al | `chocolate` | 200 TL: `b3` (text)<br>200 TL: `b_peek` (text)<br>200 TL: `c_return` (text)<br>200 TL: `end` (ending)<br>Son Mektup: `k_choc` (text)<br>Son Mektup: `m2` (text)<br>Zindan: `G1` (line)<br>Zindan: `Z_isik` (pool)<br>scene art: `peek_scene.gd` (drawing) |
 | `c_car_gone` | Bekle, belki döner | `waited_for_man` | 200 TL: `b3` (text)<br>200 TL: `b4` (text) |
-| `c_car_gone` | Arkasından koş | `c_ran` | 200 TL: `b2` (text)<br>200 TL: `b3` (text)<br>200 TL: `b4` (text)<br>200 TL: `end` (ending)<br>world: `@boy_ran_after_the_car` (fact) |
+| `c_car_gone` | Arkasından koş | `c_ran` | 200 TL: `b2` (text)<br>200 TL: `b3` (text)<br>200 TL: `b4` (text)<br>200 TL: `end` (ending)<br>Zindan: `Z_kopru` (choice)<br>world: `@boy_ran_after_the_car` (fact) |
 | `c_car_gone` | Poşetle eve dön | `brought_bag` | 200 TL: `b3` (text)<br>200 TL: `b4` (text)<br>200 TL: `b5` (text)<br>200 TL: `c_uphill` (beat)<br>scene art: `peek_scene.gd` (drawing) |
-| `c_waiting` | Poşeti markete geri ver | `returned_goods` | 200 TL: `b3` (text)<br>200 TL: `b4` (text)<br>200 TL: `c_uphill` (beat)<br>200 TL: `end` (ending)<br>scene art: `peek_scene.gd` (drawing)<br>world: `@boy_brought_the_note` (fact)<br>world: `@debt_paid_late` (fact)<br>world: `@debt_paid_next_day` (fact) |
+| `c_waiting` | Poşeti markete geri ver | `returned_goods` | 200 TL: `b3` (text)<br>200 TL: `b4` (text)<br>200 TL: `c_uphill` (beat)<br>200 TL: `end` (ending)<br>Zindan: `Z_tuccar` (choice)<br>Zindan: `Z_tuccar` (line)<br>scene art: `peek_scene.gd` (drawing)<br>world: `@boy_brought_the_note` (fact)<br>world: `@debt_paid_late` (fact)<br>world: `@debt_paid_next_day` (fact) |
 | `c_waiting` | Eve dön | `brought_bag` | 200 TL: `b3` (text)<br>200 TL: `b4` (text)<br>200 TL: `b5` (text)<br>200 TL: `c_uphill` (beat)<br>scene art: `peek_scene.gd` (drawing) |
 | `b1` | Korna çal | `father_honked` | 200 TL: `b2` (text)<br>200 TL: `b_night` (text)<br>200 TL: `end` (ending)<br>Yanlış Kapı: `y1` (text)<br>world: `@honk_sent_him_away` (fact) |
-| `b4` | Sesini yükselt | `father_harsh` | 200 TL: `b5` (text)<br>200 TL: `b_peek` (text)<br>200 TL: `end` (ending)<br>Son Mektup: `m1` (text)<br>Son Mektup: `m3_evening` (text)<br>Son Mektup: `m_night` (beat)<br>Son Mektup: `o_read` (text)<br>Yanlış Kapı: `y_ch` (text)<br>scene art: `peek_scene.gd` (drawing) |
-| `b4` | Bir havlu getir | `father_tender` | 200 TL: `b5` (text)<br>200 TL: `end` (ending)<br>Son Mektup: `o_read` (text) |
-| `b_night` | Kapıyı arala | `father_peeked` | 200 TL: `end` (ending)<br>Son Mektup: `m3_evening` (text) |
+| `b4` | Sesini yükselt | `father_harsh` | 200 TL: `b5` (text)<br>200 TL: `b_peek` (text)<br>200 TL: `end` (ending)<br>Son Mektup: `m1` (text)<br>Son Mektup: `m3_evening` (text)<br>Son Mektup: `m_night` (beat)<br>Son Mektup: `o_read` (text)<br>Yanlış Kapı: `y_ch` (text)<br>scene art: `peek_scene.gd` (drawing)<br>world: `@father_harsh_that_night` (fact)<br>world: `@father_silent_that_night` (fact) |
+| `b4` | Bir havlu getir | `father_tender` | 200 TL: `b5` (text)<br>200 TL: `end` (ending)<br>Son Mektup: `o_read` (text)<br>world: `@father_silent_that_night` (fact)<br>world: `@father_tender_that_night` (fact) |
+| `b_night` | Kapıyı arala | `father_peeked` | 200 TL: `end` (ending)<br>Son Mektup: `m3_evening` (text)<br>Zindan: `E` (ending) |
 | `c_queue` | Önden geç | `c_ahead` | 200 TL: `c_car_gone` (choice)<br>200 TL: `c_car_gone` (text)<br>200 TL: `c_market3` (text)<br>world: `@boy_saw_the_car_go` (fact)<br>world: `@she_let_him_ahead` (fact) |
-| `c_after_run` | Poşeti markete geri ver | `returned_goods` | 200 TL: `b3` (text)<br>200 TL: `b4` (text)<br>200 TL: `c_uphill` (beat)<br>200 TL: `end` (ending)<br>scene art: `peek_scene.gd` (drawing)<br>world: `@boy_brought_the_note` (fact)<br>world: `@debt_paid_late` (fact)<br>world: `@debt_paid_next_day` (fact) |
+| `c_after_run` | Poşeti markete geri ver | `returned_goods` | 200 TL: `b3` (text)<br>200 TL: `b4` (text)<br>200 TL: `c_uphill` (beat)<br>200 TL: `end` (ending)<br>Zindan: `Z_tuccar` (choice)<br>Zindan: `Z_tuccar` (line)<br>scene art: `peek_scene.gd` (drawing)<br>world: `@boy_brought_the_note` (fact)<br>world: `@debt_paid_late` (fact)<br>world: `@debt_paid_next_day` (fact) |
 | `c_after_run` | Eve dön | `brought_bag` | 200 TL: `b3` (text)<br>200 TL: `b4` (text)<br>200 TL: `b5` (text)<br>200 TL: `c_uphill` (beat)<br>scene art: `peek_scene.gd` (drawing) |
 
 ## Son Mektup
@@ -74,6 +74,75 @@ Her karar → hangi bayrağı yazar → nerede okunur. `200_tl:x` biçimi başka
 | `n_last` | Kapıyı aç | `n_opened` | Yanlış Kapı: `end` (ending) |
 | `y_debt` | “Merdivendeki adam sizinle mi?” | `y_stayed` | Yanlış Kapı: `end` (ending)<br>Yanlış Kapı: `n1` (branch)<br>Yanlış Kapı: `n_window` (text)<br>Yanlış Kapı: `s3_found` (text)<br>Yanlış Kapı: `s_morning` (text)<br>Yanlış Kapı: `s_open` (text)<br>Yanlış Kapı: `s_peep` (text)<br>Yanlış Kapı: `y_leave` (text)<br>world: `@courier_stood_by_her` (fact)<br>world: `@debt_forgiven` (fact)<br>world: `@debt_paid_late` (fact)<br>world: `@debt_paid_next_day` (fact) |
 
+## Zindan
+
+| Karar (düğüm) | Seçenek | Yazdığı | Okunduğu yerler |
+| --- | --- | --- | --- |
+| `Z_zirh` | Zırhı giy. | `zirh` | Zindan: `B1L` (line)<br>Zindan: `B1R` (line)<br>Zindan: `B1` (choice)<br>Zindan: `B1` (line)<br>Zindan: `E` (ending)<br>Zindan: `M0` (choice)<br>scene art: `peek_scene.gd` (drawing) |
+| `Z_zirh` | Hafif kal. | `hafif` | Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `Z_zirh` | Hafif kal. | `karsi_geldi` | Zindan: `B0x` (branch)<br>Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `Z_yagmur` | Ellerini koltuk altında ısıt. Bekle. | `gozlem` | Zindan: `B0` (line)<br>Zindan: `B0y` (branch) |
+| `Z_yagmur` | Üşüyen ellerle devam et. | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `Z_buyruk` | Kılıcınla harfleri kazı. | `karsi_geldi` | Zindan: `B0x` (branch)<br>Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `Z_buyruk` | Kılıcınla harfleri kazı. | `gozlem` | Zindan: `B0` (line)<br>Zindan: `B0y` (branch) |
+| `Z_kapi` | Bekle. | `bekledi` | Zindan: `B3` (choice)<br>Zindan: `E` (ending) |
+| `Z_kapi` | Bekle. | `gozlem` | Zindan: `B0` (line)<br>Zindan: `B0y` (branch) |
+| `Z_kopru` | Zincirleri bağla, yavaşça geç. | `zincir` | Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `Z_kopru` | Zincirleri bağla, yavaşça geç. | `karsi_geldi` | Zindan: `B0x` (branch)<br>Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `Z_kopru` | Atla. | `atladi` | Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `Z_kopru` | Atla. | `gozlem` | Zindan: `B0` (line)<br>Zindan: `B0y` (branch) |
+| `Z_kopru` | Atla. | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `Z_kopru` | Atla. Su arkadan gelecek. | `atladi` | Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `Z_kopru` | Atla. Su arkadan gelecek. | `su_bildi` | Zindan: `E` (ending) |
+| `Z_kopru` | Atla. Su arkadan gelecek. | `gozlem` | Zindan: `B0` (line)<br>Zindan: `B0y` (branch) |
+| `Z_tuccar` | Kılıcını ver, baltayı al. | `balta` | Zindan: `B2` (choice)<br>Zindan: `B2` (line)<br>Zindan: `E` (ending)<br>Zindan: `M0` (choice)<br>scene art: `peek_scene.gd` (drawing) |
+| `Z_tuccar` | Kılıcını koru. | `kilic` | Zindan: `E` (ending) |
+| `Z_tuccar` | Kılıcını koru. | `karsi_geldi` | Zindan: `B0x` (branch)<br>Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `Z_tuccar` | — Benim değil. Kapının dibinde buldum. | `kilic` | Zindan: `E` (ending) |
+| `Z_tuccar` | — Benim değil. Kapının dibinde buldum. | `sag_el` | Zindan: `B2` (choice)<br>Zindan: `E` (ending) |
+| `Z_tuccar` | — Benim değil. Kapının dibinde buldum. | `karsi_geldi` | Zindan: `B0x` (branch)<br>Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `M0` | Savaş. | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `M0` | Gizli geçitten in. | `gecit` | Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `M0` | Gizli geçitten in. | `karsi_geldi` | Zindan: `B0x` (branch)<br>Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `M0_a` | — | `zayif_nokta` | Zindan: `B3` (choice)<br>Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `M0_z` | — | `zayif_nokta` | Zindan: `B3` (choice)<br>Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `M0_b` | — | `zayif_nokta` | Zindan: `B3` (choice)<br>Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `Z_pelerin` | — | `pelerin` | Zindan: `BP` (branch)<br>Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `Z_isik` | Avucuna al, yanında kalsın. | `isik` | Zindan: `B3` (choice)<br>Zindan: `B3` (line)<br>Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `Z_isik` | Geri gönder. Aşağısı ona göre değil. | `isik_gitti` | Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `Z_gozetleme` | Bak. | `gordu` | Zindan: `B1` (choice) |
+| `Z_gozetleme` | Bak. | `gozlem` | Zindan: `B0` (line)<br>Zindan: `B0y` (branch) |
+| `Z_sunak` | Sunağa dokun. | `sunak` | Zindan: `B2` (choice)<br>Zindan: `B2` (line)<br>Zindan: `B3` (choice) |
+| `Z_sunak` | Sunağa dokun. | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `Z_sunak` | Dokunma. | `karsi_geldi` | Zindan: `B0x` (branch)<br>Zindan: `E` (ending)<br>scene art: `peek_scene.gd` (drawing) |
+| `B0D` | — | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `B0H` | — | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `B1L` | — | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `B1R` | — | `ust` | Zindan: `S` (branch) |
+| `B1R` | — | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `B1G` | — | `ust` | Zindan: `S` (branch) |
+| `B2L` | — | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `B2S` | — | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `B2B` | — | `ust` | Zindan: `S` (branch) |
+| `B2B` | — | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `B2E` | — | `ust` | Zindan: `S` (branch) |
+| `B_pel` | — | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `B3` | Işığın önüne geç. | `korudu` | Zindan: `E` (ending) |
+| `B3L` | — | `ust` | Zindan: `S` (branch) |
+| `B3L` | — | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `B3K` | — | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `B3Z` | — | `ust` | Zindan: `S` (branch) |
+| `B3A` | — | `ust` | Zindan: `S` (branch) |
+| `B3I` | — | `ust` | Zindan: `S` (branch) |
+| `B3H` | — | `ust` | Zindan: `S` (branch) |
+| `B3H` | — | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `B3W` | — | `ust` | Zindan: `S` (branch) |
+| `B3T` | — | `ust` | Zindan: `S` (branch) |
+| `B3T` | — | `yara` | Zindan: `B3` (line)<br>Zindan: `BP` (branch)<br>Zindan: `S` (branch) |
+| `R_zafer` | — | `zafer` | Son Mektup: `o_end` (line) |
+| `R_kil` | — | `kil_payi` | Son Mektup: `o_end` (line) |
+| `R_yen` | — | `yenildi` | Son Mektup: `o_end` (line) |
+
 ## Dünya gerçekleri
 
 | Gerçek | Dayandığı bayraklar | Kullanıldığı yerler |
@@ -88,6 +157,9 @@ Her karar → hangi bayrağı yazar → nerede okunur. `200_tl:x` biçimi başka
 | `@courier_saw_her_fear` | `yanlis_kapi:y_handed`, `yanlis_kapi:y_let_in` | 200 TL: `b4` |
 | `@debt_forgiven` | `yanlis_kapi:y_stayed`, `yanlis_kapi:y_warned` | Son Mektup: `k_receipt`<br>Son Mektup: `m_night`<br>Son Mektup: `o_read` |
 | `@debt_paid_next_day` | `200_tl:gift`, `200_tl:returned_goods`, `yanlis_kapi:y_stayed`, `yanlis_kapi:y_warned` | Son Mektup: `k_receipt` |
+| `@father_harsh_that_night` | `200_tl:father_harsh` | Zindan: `B0`<br>Zindan: `B0x`<br>Zindan: `B3`<br>Zindan: `E`<br>Zindan: `G0`<br>Zindan: `M0`<br>Zindan: `R_zafer`<br>Zindan: `Z0`<br>Zindan: `Z1`<br>Zindan: `Z_buyruk`<br>Zindan: `Z_kopru`<br>Zindan: `Z_sunak`<br>Zindan: `Z_tuccar`<br>Zindan: `Z_zirh` |
+| `@father_tender_that_night` | `200_tl:father_tender` | Zindan: `B0`<br>Zindan: `B3`<br>Zindan: `G0`<br>Zindan: `R_zafer`<br>Zindan: `Z0`<br>Zindan: `Z1`<br>Zindan: `Z_pelerin` |
+| `@father_silent_that_night` | `200_tl:father_harsh`, `200_tl:father_tender`, `200_tl:lived` | Zindan: `B0`<br>Zindan: `B3`<br>Zindan: `E`<br>Zindan: `G0`<br>Zindan: `R_zafer`<br>Zindan: `Z0`<br>Zindan: `Z1`<br>Zindan: `Z_kapi` |
 | `@debt_paid_late` | `200_tl:gift`, `200_tl:lived`, `200_tl:returned_goods`, `yanlis_kapi:y_stayed`, `yanlis_kapi:y_warned` | Son Mektup: `k_receipt` |
 
 ## Hayatlar arası okumalar
@@ -104,14 +176,34 @@ Bir hayatın, başka bir hayatın kararına doğrudan ya da bir gerçek üzerind
 - **Son Mektup** `m3_evening` ← `200_tl:father_harsh`, `200_tl:father_peeked`
 - **Son Mektup** `m_night` ← `200_tl:father_harsh`, `@boy_ran_after_the_car`, `@debt_forgiven`, `@honk_sent_him_away`, `yanlis_kapi:y_let_in`
 - **Son Mektup** `o1` ← `200_tl:gift`, `200_tl:man_turned`
+- **Son Mektup** `o_end` ← `zindan:kil_payi`, `zindan:lived`, `zindan:yenildi`, `zindan:zafer`
 - **Son Mektup** `o_read` ← `200_tl:father_harsh`, `200_tl:father_tender`, `@debt_forgiven`
 - **Yanlış Kapı** `s_ch` ← `@she_let_him_ahead`
 - **Yanlış Kapı** `y1` ← `200_tl:father_honked`
 - **Yanlış Kapı** `y_ch` ← `200_tl:father_harsh`
+- **Zindan** `B0` ← `@father_harsh_that_night`, `@father_silent_that_night`, `@father_tender_that_night`
+- **Zindan** `B0x` ← `@father_harsh_that_night`
+- **Zindan** `B3` ← `@father_harsh_that_night`, `@father_silent_that_night`, `@father_tender_that_night`
+- **Zindan** `E` ← `200_tl:father_peeked`, `@father_harsh_that_night`, `@father_silent_that_night`
+- **Zindan** `G0` ← `@father_harsh_that_night`, `@father_silent_that_night`, `@father_tender_that_night`
+- **Zindan** `G1` ← `200_tl:chocolate`
+- **Zindan** `M0` ← `@father_harsh_that_night`
+- **Zindan** `R_zafer` ← `@father_harsh_that_night`, `@father_silent_that_night`, `@father_tender_that_night`
+- **Zindan** `Z0` ← `@father_harsh_that_night`, `@father_silent_that_night`, `@father_tender_that_night`
+- **Zindan** `Z1` ← `@father_harsh_that_night`, `@father_silent_that_night`, `@father_tender_that_night`
+- **Zindan** `Z_buyruk` ← `@father_harsh_that_night`
+- **Zindan** `Z_isik` ← `200_tl:chocolate`
+- **Zindan** `Z_kapi` ← `@father_silent_that_night`
+- **Zindan** `Z_kopru` ← `200_tl:c_ran`, `@father_harsh_that_night`
+- **Zindan** `Z_pelerin` ← `@father_tender_that_night`
+- **Zindan** `Z_sunak` ← `@father_harsh_that_night`
+- **Zindan** `Z_tuccar` ← `200_tl:returned_goods`, `@father_harsh_that_night`
+- **Zindan** `Z_yagmur` ← `200_tl:stayed_late`
+- **Zindan** `Z_zirh` ← `@father_harsh_that_night`
 
 ## Doğrulama
 
 - Simüle edilen oyun: 30000 (hayatların bütün sıraları, rastgele kararlar)
-- Gösterilen koşullu metin / seçenek: 142 / 142
+- Gösterilen koşullu metin / seçenek: 179 / 179
 - Sızıntı (yaşanmamış hayattan gelen olay): 0
 - Sorun: 0
