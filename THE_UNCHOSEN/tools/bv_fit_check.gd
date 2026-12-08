@@ -13,6 +13,8 @@ extends SceneTree
 #   - hub: its text above the card, its door labels on one line each
 #   - card options: each label fits its (grown) button, buttons stay on screen
 # Prints every overflow. Exit code 1 if there is one.
+# FIT_STORY=res://data/stories/<id>.json checks another story the same way
+# (Üst Kat: every flag combination, no BV_REACH).
 
 const STORY := "res://data/stories/bos_vardiya.json"
 const MAX_ASSIGN := 256
@@ -33,7 +35,10 @@ func _process(_d: float) -> bool:
 		started = true
 		sm = root.get_node("StoryManager")
 		root.get_node("GameManager").reset()
-		sm.start("bos_vardiya", STORY)
+		var path := OS.get_environment("FIT_STORY")
+		if path == "":
+			path = STORY
+		sm.start(path.get_file().get_basename(), path)
 		change_scene_to_file("res://scenes/story_scene.tscn")
 		wait = 30
 		return false

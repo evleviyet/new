@@ -121,6 +121,9 @@ func _pattern(t: float) -> float:
 			return 0.85
 		"passing":
 			return 0.30 + 0.9 * pow(maxf(0.0, sin(ts * 0.55)), 14.0)
+		"timer":
+			# a stairwell's timed light: on for a while, then out, then someone presses it again
+			return 0.85 if fposmod(ts * 0.09, 1.0) < 0.75 else 0.10
 	return 0.8
 
 
@@ -256,6 +259,11 @@ func _draw_token() -> void:
 			_floor_quad(f + right * 0.02, 0.05, 0.05, Color(0.70, 0.56, 0.28))
 			_floor_quad(f + right * 0.08, 0.08, 0.018, Color(0.75, 0.60, 0.30))
 			_floor_quad(f - right * 0.05 + normal * 0.02, 0.07, 0.04, Color(0.62, 0.16, 0.12))
+		"bread":
+			# a thin plastic bag, two loaves
+			_floor_quad(f, 0.20, 0.12, Color(0.80, 0.80, 0.78))
+			for i in 2:
+				_floor_quad(f + right * (0.06 * i - 0.03), 0.05, 0.09, Color(0.72, 0.48, 0.22))
 		"flowers":
 			_floor_quad(f, 0.22, 0.03, Color(0.12, 0.25, 0.10))
 			for i in 4:

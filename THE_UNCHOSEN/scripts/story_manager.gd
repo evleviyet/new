@@ -27,6 +27,14 @@ extends Node
 ##               "echo": "positive": then only a condition with a flag that
 ##               is true echoes (something that was done, not left undone).
 ##               A node may set "echo": false (a hub's own doors).
+## Pick:         a pool of scenes ("storylets") instead of a fixed path:
+##               {"type": "pick", "pool": [ids], "take": n, "next": id}.
+##               Each time it is entered it goes to the first scene of the
+##               pool, in order, whose own "when" holds and which has not been
+##               shown yet, at most "take" times; then on to "next". A scene
+##               ends by leading back to its pick. So a choice does not open a
+##               branch: it changes which scenes can still happen, and when.
+##               Bookkeeping flags start with "_" and stay inside the life.
 ## There are no meters and no scores. Choices only set flags.
 
 const HUB_MAX := 3
@@ -196,9 +204,27 @@ func _enter(id: String) -> void:
 					break
 			id = nxt
 			continue
+		if String(n.get("type", "")) == "pick":
+			id = _pick(id, n)
+			continue
 		node_id = id
 		node_changed.emit()
 		return
+
+
+## The next scene of a pool (see "Pick" above), or the pick's "next".
+func _pick(id: String, n: Dictionary) -> String:
+	var took := int(flags.get("_took_" + id, 0))
+	if took < int(n.get("take", 1)):
+		for c: Variant in n.get("pool", []):
+			var cid := String(c)
+			if bool(flags.get("_seen_" + cid, false)):
+				continue
+			if matches(_node(cid).get("when")):
+				flags["_seen_" + cid] = true
+				flags["_took_" + id] = took + 1
+				return cid
+	return String(n.get("next", ""))
 
 
 ## Resolves any text entry: a plain string, {"text", "variants", "if"}, or a
@@ -374,7 +400,7 @@ func ambience() -> String:
 func own_flags() -> Dictionary:
 	var out := {}
 	for k: String in flags:
-		if not k.contains(":"):
+		if not k.contains(":") and not k.begins_with("_"):
 			out[k] = flags[k]
 	return out
 

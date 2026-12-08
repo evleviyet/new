@@ -161,6 +161,28 @@ func _draw() -> void:
 			_draw_night_letter()
 		"stair_wait":
 			_draw_stair_wait()
+		"uk_building":
+			_draw_uk_building()
+		"uk_door_bread":
+			_draw_uk_door_bread()
+		"uk_bakery":
+			_draw_uk_bakery()
+		"uk_jeweler":
+			_draw_uk_jeweler()
+		"uk_tower":
+			_draw_uk_tower()
+		"uk_tremor":
+			_draw_uk_tremor()
+		"uk_street_night":
+			_draw_uk_street_night()
+		"uk_column":
+			_draw_uk_column()
+		"uk_fence":
+			_draw_uk_fence()
+		"uk_stairs":
+			_draw_stairwell(false)
+		"uk_phone_kerem":
+			_draw_bv_phone("KEREM")
 		_:
 			_draw_dark()
 
@@ -969,7 +991,7 @@ func _draw_apartment_entry() -> void:
 	_rain_layer(Color(0.7, 0.7, 0.9, 0.12), 30, 0.5)
 
 
-func _draw_stairwell() -> void:
+func _draw_stairwell(flowers: bool = true) -> void:
 	var s := _s()
 	var on := 1.0 if fmod(t * 0.2, 1.0) < 0.9 else 0.6
 	_gradient(Color(0.20 * on, 0.21 * on, 0.18 * on), Color(0.07, 0.07, 0.065))
@@ -987,7 +1009,7 @@ func _draw_stairwell() -> void:
 	# a figure waiting one floor down, phone light on the face
 	_person(_p(0.30, 0.90), s.y * 0.34, Color(0.03, 0.03, 0.035))
 	_rect(0.32, 0.66, 0.34, 0.68, Color(0.7, 0.85, 1.0))
-	if not _f("y_refused"):
+	if flowers and not _f("y_refused"):
 		for i in 3:
 			draw_circle(_p(0.24 + i * 0.02, 0.72), maxf(1.0, s.x * 0.012), Color(0.85, 0.35, 0.4))
 
@@ -1700,3 +1722,293 @@ func _draw_bv_selim_room() -> void:
 	draw_circle(_p(0.28, 0.45), s.x * 0.045, man)
 	_poly([Vector2(0.18, 0.66), Vector2(0.20, 0.50), Vector2(0.36, 0.50), Vector2(0.38, 0.66)], man)
 	_rect(0.0, 0.86, 1.0, 1.0, Color(0.05, 0.04, 0.03))
+
+
+# --- Üst Kat ---------------------------------------------------------------
+# A three-storey building from 1974 on a slope; the ground floor, the empty
+# middle floor, the top floor. Warm for Saniye, cool for the stairwell.
+
+const UK_WARM := Color(1.0, 0.78, 0.48)
+const UK_STAIR := Color(0.80, 0.92, 0.78)
+const UK_WALL := Color(0.30, 0.27, 0.24)
+
+
+## A sloping street; returns nothing, draws the asphalt from left (high) to right (low).
+func _uk_slope(y_left: float, y_right: float, c: Color) -> void:
+	_poly([Vector2(0, y_left), Vector2(1, y_right), Vector2(1, 1), Vector2(0, 1)], c)
+
+
+## The building at night. The top floor is lit unless Yusuf works nights.
+func _draw_uk_building() -> void:
+	var s := _s()
+	_gradient(Color(0.05, 0.06, 0.10), Color(0.10, 0.09, 0.10))
+	_lit_windows(0.10, 0.40, 74, Color(UK_WARM, 0.5))
+	# the neighbours: lower, already a building site on the right
+	_rect(0.0, 0.34, 0.16, 0.86, Color(0.13, 0.12, 0.12))
+	_rect(0.80, 0.50, 1.0, 0.92, Color(0.10, 0.12, 0.16))
+	for i in 5:
+		_rect(0.80 + i * 0.04, 0.50, 0.81 + i * 0.04, 0.92, Color(0.85, 0.85, 0.90, 0.5))
+	# the building: three floors, a flat roof, a water tank
+	_rect(0.22, 0.16, 0.74, 0.88, UK_WALL)
+	_rect(0.20, 0.14, 0.76, 0.17, Color(0.22, 0.20, 0.18))
+	_rect(0.30, 0.08, 0.40, 0.14, Color(0.20, 0.20, 0.22))
+	# floor lines
+	for y in [0.40, 0.63]:
+		_rect(0.22, y, 0.74, y + 0.012, Color(0.24, 0.22, 0.20))
+	# stairwell window strip on the left: the timer light
+	var on := 1.0 if fmod(t * 0.13, 1.0) < 0.7 else 0.25
+	_rect(0.26, 0.20, 0.31, 0.84, Color(UK_STAIR * on, 1.0) * Color(0.55, 0.55, 0.55, 1))
+	_glow(_p(0.285, 0.5), s.x * 0.12, UK_STAIR, 0.35 * on)
+	# windows: top, middle (dark, empty since spring), ground (Saniye)
+	var top_lit := not _f("gece_isi")
+	for x in [0.38, 0.56]:
+		_rect(x, 0.22, x + 0.12, 0.34, Color(UK_WARM * 0.9, 1) if top_lit else Color(0.05, 0.06, 0.08))
+		_rect(x, 0.45, x + 0.12, 0.57, Color(0.05, 0.06, 0.08))
+		_rect(x, 0.68, x + 0.12, 0.80, Color(UK_WARM, 1))
+	if top_lit:
+		_glow(_p(0.50, 0.28), s.x * 0.22, UK_WARM, 0.45)
+	_glow(_p(0.50, 0.74), s.x * 0.25, UK_WARM, 0.6)
+	# a curtain moves on the ground floor; a radio is on in there
+	_rect(0.56, 0.68, 0.60 + 0.01 * sin(t * 0.7), 0.80, Color(0.85, 0.62, 0.38))
+	# the entrance and three steps
+	_rect(0.32, 0.76, 0.37, 0.88, Color(0.12, 0.10, 0.08))
+	_uk_slope(0.86, 0.93, Color(0.07, 0.07, 0.08))
+	# a street lamp
+	_rect(0.10, 0.40, 0.11, 0.90, Color(0.05, 0.05, 0.06))
+	_glow(_p(0.105, 0.40), s.x * 0.25, Color(1.0, 0.85, 0.6), 0.7)
+	# a woman standing on the third step, looking up
+	_person(_p(0.345, 0.885), s.y * 0.11, Color(0.03, 0.03, 0.035))
+
+
+## The door of the ground floor at six in the morning: a bag on the handle.
+func _draw_uk_door_bread() -> void:
+	var s := _s()
+	var on := 1.0 if fmod(t * 0.15, 1.0) < 0.8 else 0.5
+	_gradient(Color(0.16 * on, 0.17 * on, 0.15 * on), Color(0.06, 0.06, 0.055))
+	_glow(_p(0.5, 0.0), s.x * 0.5, UK_STAIR, 0.5 * on)
+	_rect(0.26, 0.10, 0.74, 0.94, Color(0.30, 0.20, 0.13))
+	_rect(0.29, 0.13, 0.71, 0.50, Color(0.34, 0.23, 0.15))
+	_rect(0.29, 0.54, 0.71, 0.91, Color(0.34, 0.23, 0.15))
+	# the handle, and a thin white plastic bag; two loaves, still steaming
+	_rect(0.62, 0.52, 0.69, 0.54, Color(0.75, 0.65, 0.40))
+	_poly([Vector2(0.60, 0.54), Vector2(0.70, 0.54), Vector2(0.73, 0.74), Vector2(0.57, 0.74)], Color(0.88, 0.88, 0.85, 0.85))
+	for x in [0.61, 0.66]:
+		_rect(x, 0.60, x + 0.045, 0.72, Color(0.78, 0.52, 0.24))
+	for i in 3:
+		var y := fmod(t * 0.07 + i * 0.33, 1.0)
+		draw_circle(_p(0.65 + sin(t + i) * 0.015, 0.54 - y * 0.16), s.x * (0.01 + y * 0.015), Color(1, 1, 1, 0.12 * (1.0 - y)))
+	# the doormat, a name on the bell
+	_rect(0.30, 0.94, 0.70, 0.97, Color(0.20, 0.16, 0.10))
+	_rect(0.78, 0.48, 0.86, 0.53, Color(0.85, 0.82, 0.70))
+	_rect(0.0, 0.97, 1.0, 1.0, Color(0.05, 0.05, 0.05))
+
+
+## Kemal Usta's bakery: the oven mouth, the long peel, trays.
+func _draw_uk_bakery() -> void:
+	var s := _s()
+	var f := _flicker(3.0, 0.12)
+	_gradient(Color(0.10, 0.07, 0.05), Color(0.05, 0.035, 0.03))
+	# the oven: a brick arch, fire inside
+	_rect(0.10, 0.20, 0.70, 0.78, Color(0.30, 0.16, 0.10))
+	for i in 6:
+		_rect(0.10, 0.22 + i * 0.09, 0.70, 0.225 + i * 0.09, Color(0.22, 0.11, 0.07))
+	_rect(0.22, 0.40, 0.58, 0.66, Color(0.04, 0.02, 0.01))
+	draw_circle(_p(0.40, 0.40), s.x * 0.18, Color(0.04, 0.02, 0.01))
+	_rect(0.25, 0.50, 0.55, 0.66, Color(1.0, 0.45 * f, 0.10, 1.0))
+	_glow(_p(0.40, 0.58), s.x * 0.45, Color(1.0, 0.55, 0.2), 1.1 * f)
+	# loaves on the hearth
+	for i in 4:
+		_rect(0.27 + i * 0.07, 0.58, 0.32 + i * 0.07, 0.62, Color(0.55, 0.30, 0.10))
+	# trays on a rack, right
+	for i in 6:
+		_rect(0.76, 0.20 + i * 0.10, 0.98, 0.21 + i * 0.10, Color(0.40, 0.40, 0.42))
+		for j in 3:
+			_rect(0.78 + j * 0.065, 0.17 + i * 0.10, 0.83 + j * 0.065, 0.20 + i * 0.10, Color(0.80, 0.58, 0.30))
+	# a young man with the long peel, flour on his shoulders
+	var feet := _p(0.62, 0.95)
+	_person(feet, s.y * 0.42, Color(0.04, 0.03, 0.03))
+	draw_line(_p(0.58, 0.68), _p(0.38, 0.60), Color(0.45, 0.32, 0.18), 3.0)
+	_rect(0.58, 0.58, 0.66, 0.60, Color(0.85, 0.82, 0.78, 0.5))
+	# flour in the air
+	for i in 18:
+		var r: Vector3 = _rain[i]
+		var y := fmod(r.y + t * 0.02 * r.z, 1.0)
+		draw_circle(_p(r.x, y), maxf(1.0, s.x * 0.004), Color(1, 0.95, 0.85, 0.25))
+	_rect(0.0, 0.95, 1.0, 1.0, Color(0.08, 0.06, 0.05))
+
+
+## Garbis's window at dusk: gold on velvet, one steel watch with a paper tag.
+func _draw_uk_jeweler() -> void:
+	var s := _s()
+	_gradient(Color(0.08, 0.07, 0.09), Color(0.04, 0.035, 0.04))
+	# shop front and the lit window
+	_rect(0.05, 0.12, 0.95, 0.80, Color(0.12, 0.10, 0.08))
+	_rect(0.10, 0.18, 0.90, 0.70, Color(0.95, 0.88, 0.70))
+	_glow(_p(0.5, 0.44), s.x * 0.5, Color(1.0, 0.9, 0.7), 0.7)
+	# dark red velvet steps
+	for i in 3:
+		_rect(0.12, 0.34 + i * 0.12, 0.88, 0.44 + i * 0.12, Color(0.36 - i * 0.05, 0.06, 0.08))
+	# bracelets and rings: glints
+	for i in 14:
+		var r: Vector3 = _rain[i + 20]
+		var x := 0.15 + r.x * 0.68
+		var y := 0.36 + floorf(r.y * 3.0) * 0.12
+		var tw := 0.6 + 0.4 * sin(t * (2.0 + r.z) + i)
+		draw_arc(_p(x, y + 0.04), s.x * 0.02, 0, TAU, 10, Color(1.0, 0.80, 0.30, tw), 2.0)
+	# the steel watch, in the middle, alone on a little stand
+	var c := _p(0.50, 0.50)
+	_rect(0.47, 0.53, 0.53, 0.58, Color(0.20, 0.20, 0.22))
+	draw_circle(c, s.x * 0.05, Color(0.72, 0.74, 0.76))
+	draw_circle(c, s.x * 0.04, Color(0.10, 0.12, 0.16))
+	draw_line(c, c + Vector2(0, -s.x * 0.03), Color(0.9, 0.9, 0.9), 1.5)
+	draw_line(c, c + Vector2(s.x * 0.02, s.x * 0.01), Color(0.9, 0.9, 0.9), 1.5)
+	_rect(0.54, 0.52, 0.60, 0.555, Color(0.95, 0.95, 0.90))
+	draw_line(_p(0.53, 0.51), _p(0.54, 0.535), Color(0.9, 0.2, 0.2), 1.0)
+	# her reflection in the glass
+	_person(_p(0.30, 0.98), s.y * 0.55, Color(0.05, 0.05, 0.06, 0.55))
+	_rect(0.0, 0.80, 1.0, 1.0, Color(0.06, 0.06, 0.07))
+
+
+## The fourteenth floor: a window over a car park, two glasses on the sill.
+func _draw_uk_tower() -> void:
+	var s := _s()
+	_gradient(Color(0.30, 0.34, 0.40), Color(0.18, 0.20, 0.24))
+	# outside: the car park far below, rows of cars, lamps
+	_rect(0.12, 0.14, 0.88, 0.66, Color(0.22, 0.23, 0.25))
+	for row in 5:
+		for col in 9:
+			var x := 0.14 + col * 0.082
+			var y := 0.20 + row * 0.09
+			var tint := 0.25 + 0.05 * ((row * 3 + col) % 4)
+			_rect(x, y, x + 0.05, y + 0.035, Color(tint, tint, tint + 0.03))
+	for i in 3:
+		draw_circle(_p(0.25 + i * 0.25, 0.17), s.x * 0.008, Color(1.0, 0.9, 0.6))
+	# the window frame, PVC white
+	_rect(0.10, 0.12, 0.90, 0.14, Color(0.85, 0.86, 0.85))
+	_rect(0.10, 0.66, 0.90, 0.70, Color(0.85, 0.86, 0.85))
+	_rect(0.10, 0.12, 0.12, 0.70, Color(0.85, 0.86, 0.85))
+	_rect(0.88, 0.12, 0.90, 0.70, Color(0.85, 0.86, 0.85))
+	_rect(0.49, 0.12, 0.51, 0.70, Color(0.85, 0.86, 0.85))
+	# the sill: tea glasses
+	for g in [[0.30, Color(0.75, 0.30, 0.10, 0.85)], [0.40, Color(0.75, 0.30, 0.10, 0.85)]]:
+		var x: float = g[0]
+		_poly([Vector2(x - 0.025, 0.58), Vector2(x + 0.025, 0.58), Vector2(x + 0.012, 0.62), Vector2(x + 0.022, 0.66),
+			Vector2(x - 0.022, 0.66), Vector2(x - 0.012, 0.62)], g[1])
+	_rect(0.0, 0.70, 1.0, 1.0, Color(0.16, 0.15, 0.15))
+	# an old woman looking down
+	_person(_p(0.70, 1.0), s.y * 0.50, Color(0.06, 0.06, 0.07))
+
+
+## 03:12. The stairwell shakes, dust falls. Alone, or with a torch coming down.
+func _draw_uk_tremor() -> void:
+	var s := _s()
+	var k := clampf(1.0 - fmod(t, 9.0) / 4.0, 0.0, 1.0)
+	var shake := Vector2(sin(t * 47.0), sin(t * 31.0) * 0.5) * s.x * 0.008 * k
+	_gradient(Color(0.05, 0.05, 0.06), Color(0.02, 0.02, 0.025))
+	draw_set_transform(shake)
+	for i in 7:
+		var y := 0.95 - i * 0.1
+		var x := 0.1 + i * 0.09
+		_rect(x, y, x + 0.5, y + 0.03, Color(0.16, 0.16, 0.15))
+		_rect(x, y + 0.03, x + 0.5, y + 0.10, Color(0.08, 0.08, 0.08))
+	draw_line(_p(0.08, 0.80), _p(0.70, 0.18), Color(0.03, 0.03, 0.03), 3)
+	draw_set_transform(Vector2.ZERO)
+	# dust from the ceiling
+	for i in 30:
+		var r: Vector3 = _rain[i]
+		var y := fmod(r.y + t * 0.12 * r.z, 1.0)
+		draw_circle(_p(r.x, y), maxf(1.0, s.x * 0.004), Color(0.8, 0.78, 0.7, 0.35 * (0.3 + k)))
+	if _f("gece_isi"):
+		# alone at the bottom of the stairs, sitting against the street door,
+		# its glass lit by a lamp outside; one hand held to her chest
+		_rect(0.06, 0.48, 0.30, 0.92, Color(0.18, 0.20, 0.24))
+		_rect(0.08, 0.50, 0.28, 0.72, Color(0.42, 0.46, 0.52))
+		_glow(_p(0.18, 0.60), s.x * 0.20, Color(0.7, 0.8, 1.0), 0.45)
+		_rect(0.10, 0.84, 0.28, 0.92, Color(0.02, 0.02, 0.025))
+		_rect(0.14, 0.70, 0.24, 0.86, Color(0.02, 0.02, 0.025))
+		draw_circle(_p(0.19, 0.66), s.x * 0.035, Color(0.02, 0.02, 0.025))
+		_rect(0.22, 0.76, 0.27, 0.79, Color(0.85, 0.85, 0.82))
+	else:
+		# a torch coming down, a beam across the steps; she waits below
+		var a := _p(0.62, 0.28)
+		_poly([Vector2(0.62, 0.28), Vector2(0.20, 0.80), Vector2(0.40, 0.92)], Color(1.0, 0.95, 0.80, 0.18))
+		_glow(a, s.x * 0.08, Color(1.0, 0.95, 0.8), 0.9)
+		_person(_p(0.66, 0.40), s.y * 0.30, Color(0.03, 0.03, 0.035))
+		_person(_p(0.22, 0.92), s.y * 0.30, Color(0.03, 0.03, 0.035))
+
+
+## After the tremor: the street at night, neighbours in coats and blankets.
+func _draw_uk_street_night() -> void:
+	var s := _s()
+	_gradient(Color(0.04, 0.05, 0.08), Color(0.08, 0.08, 0.09))
+	# dark buildings, no electricity; one car's headlights
+	for i in 4:
+		var x := 0.02 + i * 0.25
+		_rect(x, 0.12 + 0.05 * (i % 2), x + 0.22, 0.70, Color(0.09, 0.09, 0.10))
+		for j in 4:
+			_rect(x + 0.03, 0.20 + j * 0.12, x + 0.07, 0.25 + j * 0.12, Color(0.04, 0.04, 0.05))
+	_uk_slope(0.70, 0.78, Color(0.11, 0.11, 0.12))
+	_rect(0.78, 0.66, 0.98, 0.74, Color(0.15, 0.15, 0.17))
+	_poly([Vector2(0.78, 0.70), Vector2(0.20, 0.86), Vector2(0.20, 0.96), Vector2(0.78, 0.73)], Color(1.0, 0.95, 0.80, 0.10))
+	_glow(_p(0.79, 0.70), s.x * 0.06, Color(1.0, 0.95, 0.85), 0.9)
+	# people: clusters, some phones lit
+	var xs := [0.10, 0.16, 0.30, 0.36, 0.41, 0.58, 0.64]
+	for i in xs.size():
+		var x: float = xs[i]
+		_person(_p(x, 0.92 + 0.01 * (i % 2)), s.y * (0.20 + 0.02 * (i % 3)), Color(0.03, 0.03, 0.035))
+		if i % 3 == 0:
+			_rect(x + 0.01, 0.78, x + 0.025, 0.80, Color(0.7, 0.85, 1.0))
+	# an old woman with a blanket around her, a young man beside her
+	_person(_p(0.48, 0.97), s.y * 0.24, Color(0.28, 0.18, 0.22))
+	_person(_p(0.53, 0.97), s.y * 0.30, Color(0.03, 0.03, 0.035))
+
+
+## A column on the ground floor, a core drill against it; two people watch.
+func _draw_uk_column() -> void:
+	var s := _s()
+	_gradient(Color(0.12, 0.12, 0.11), Color(0.05, 0.05, 0.05))
+	_glow(_p(0.5, 0.05), s.x * 0.5, UK_STAIR, 0.5)
+	# the column
+	_rect(0.38, 0.0, 0.56, 0.92, Color(0.50, 0.48, 0.44))
+	_rect(0.38, 0.0, 0.40, 0.92, Color(0.40, 0.38, 0.35))
+	# the drill on its stand, turning
+	_rect(0.58, 0.40, 0.80, 0.52, Color(0.80, 0.25, 0.12))
+	_rect(0.56, 0.44, 0.58, 0.48, Color(0.55, 0.55, 0.58))
+	_rect(0.68, 0.52, 0.70, 0.92, Color(0.30, 0.30, 0.32))
+	_rect(0.62, 0.90, 0.78, 0.92, Color(0.30, 0.30, 0.32))
+	var spin := fmod(t * 6.0, 1.0)
+	_rect(0.56, 0.45 + 0.01 * spin, 0.565, 0.47, Color(0.9, 0.9, 0.9))
+	# grey dust and water running down
+	for i in 12:
+		var r: Vector3 = _rain[i]
+		var y := fmod(r.y + t * 0.15 * r.z, 1.0)
+		draw_circle(_p(0.52 + r.x * 0.08, 0.47 + y * 0.45), maxf(1.0, s.x * 0.005), Color(0.75, 0.75, 0.72, 0.5))
+	# two on the stairs, left
+	_person(_p(0.12, 0.92), s.y * 0.30, Color(0.06, 0.05, 0.06))
+	_person(_p(0.24, 0.92), s.y * 0.36, Color(0.03, 0.03, 0.035))
+	_rect(0.0, 0.92, 1.0, 1.0, Color(0.08, 0.08, 0.08))
+
+
+## Where the building was: a building-site fence on the slope, a crane.
+func _draw_uk_fence() -> void:
+	var s := _s()
+	_gradient(Color(0.55, 0.62, 0.70), Color(0.80, 0.78, 0.72))
+	# the crane
+	_rect(0.70, 0.10, 0.72, 0.70, Color(0.85, 0.65, 0.15))
+	_rect(0.30, 0.10, 0.95, 0.12, Color(0.85, 0.65, 0.15))
+	var hook := 0.40 + 0.05 * sin(t * 0.5)
+	draw_line(_p(0.40, 0.12), _p(0.40, hook), Color(0.2, 0.2, 0.2), 1.0)
+	# neighbours on both sides, the gap between them
+	_rect(0.0, 0.30, 0.22, 0.80, Color(0.55, 0.50, 0.45))
+	_rect(0.78, 0.38, 1.0, 0.82, Color(0.50, 0.48, 0.46))
+	_uk_slope(0.78, 0.84, Color(0.35, 0.33, 0.32))
+	# the fence: blue and white panels, a printed picture of the new building
+	for i in 7:
+		var x := 0.20 + i * 0.085
+		var c := Color(0.20, 0.35, 0.65) if i % 2 == 0 else Color(0.92, 0.92, 0.94)
+		_rect(x, 0.58, x + 0.085, 0.82, c)
+	_rect(0.40, 0.62, 0.62, 0.76, Color(0.85, 0.88, 0.92))
+	for j in 4:
+		_rect(0.43, 0.64 + j * 0.03, 0.59, 0.65 + j * 0.03, Color(0.55, 0.62, 0.72))
+	# an old woman in front of it
+	_person(_p(0.30, 0.94), s.y * 0.30, Color(0.10, 0.09, 0.10))

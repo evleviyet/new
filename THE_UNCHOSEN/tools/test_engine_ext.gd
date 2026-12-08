@@ -6,6 +6,7 @@ extends SceneTree
 # game and the Python tools are held to one rule. Exits 1 on any failure.
 
 const FIXTURE := "res://tools/fixtures/engine_test.json"
+const PICK := "res://tools/fixtures/pick_test.json"
 
 var failures := 0
 var checks := 0
@@ -100,6 +101,30 @@ func _process(_d: float) -> bool:
 	v = sm.current()
 	check(v["type"] == "ending", "an empty hub is passed like a text")
 	check(v["lines"] == ["Bir.", "A sağ.", "Liste\nsatırı"], "ending lines: condition and list (%s)" % [v["lines"]])
+
+	# --- pick: a pool of scenes ---------------------------------------------
+	sm.stop()
+	sm.start("pick_test", PICK)
+	sm.choose("left")
+	check(sm.node_id == "s_a", "pick: first open scene of the pool (%s)" % sm.node_id)
+	sm.choose("right")
+	check(sm.node_id == "s_b", "pick: next unseen scene (%s)" % sm.node_id)
+	save.save()
+	sm.stop()
+	save.load_game()
+	check(sm.node_id == "s_b" and int(sm.flags.get("_took_pool", 0)) == 2, "pick bookkeeping survives a reload")
+	sm.advance()
+	check(sm.node_id == "s_c", "pick: take reached, next pool; a scene opened by a choice (%s)" % sm.node_id)
+	check(not sm.own_flags().has("_seen_s_a") and sm.own_flags().get("ax", false), "bookkeeping flags stay inside the life")
+	sm.advance()
+	check(sm.current()["lines"] == ["A sağ.", "Son."], "pick ending (%s)" % [sm.current()["lines"]])
+	sm.stop()
+	sm.start("pick_test", PICK)
+	sm.choose("right")
+	check(sm.node_id == "s_r", "pick: a choice before the pool opens a scene first (%s)" % sm.node_id)
+	sm.advance()
+	sm.choose("left")
+	check(sm.node_id == "s_d", "pick: unopened scene skipped (%s)" % sm.node_id)
 
 	sm.stop()
 	gm.reset()

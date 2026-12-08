@@ -1,5 +1,30 @@
 # Değişiklikler
 
+## Yayınlanmamış: Üst Kat
+
+Boş Vardiya ve 0.4'ün üç hayatı değişmedi. Belge: `docs/stories/ust_kat/README.md`.
+
+- **Koridorda yeni kapı:** ÜST KAT (sağda, Son Tren'den önce).
+  - Işığı bir merdiven otomatiği gibi yanıp söner.
+  - Yaşandıktan sonra önünde bir ekmek torbası durur.
+  - Son Tren finalini etkilemez.
+- **Hayat:** Saniye (71) ve üst kattaki kiracısı Yusuf, on beş gün.
+  - Üç sabit an: belediyenin mektubu, deprem gecesi, on beşinci gün.
+  - Aralarda üç sahne havuzu.
+  - Dört son: Numune, Doksan gün, Köln, Yokuşun aşağısı.
+  - Son sayfası, oyuncunun yaşadığı neden-sonuç zincirini satır satır verir.
+- **Motor: `pick` düğümü (sahne havuzu).**
+  - Önceki kararlar tek bir sonraki kartı değil, hangi sahnelerin geleceğini seçer.
+  - Havuzun ortasında kaydedip devam etmek mümkündür.
+  - Gizli sayaçlar (`_seen_*`, `_took_*`) başka hayatlara sızmaz.
+  - Python ikizi ve doğrulayıcı desteği eklendi.
+- **Görseller:** Bina, merdiven (çiçeksiz), kapıdaki ekmek, fırın, kuyumcu vitrini, on dördüncü kat, deprem gecesi, gece sokağı, kolon, şantiye çiti, Kerem'in araması.
+- **Araçlar:**
+  - `tools/test_ust_kat.gd`.
+  - `tools/fixtures/pick_test.json`.
+  - `bv_fit_check.gd` içinde `FIT_STORY` ile başka bir hikâyeyi ölçme.
+- **Belge:** `docs/stories/bos_vardiya/hayat_agaci/SONRAKI_ASAMA_KARAR_RAPORU.md` (önceki inceleme görevi).
+
 ## 0.5.0 — Boş Vardiya (oynanabilir sürüm)
 
 Hikâye metni Revizyon 02.2'den birebir aktarıldı (`docs/stories/bos_vardiya/06_SCENES.md`); hiçbir cümle değiştirilmedi.

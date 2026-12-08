@@ -42,6 +42,19 @@ def main(path, verbose=False, lived=None):
                 targets.append(n[side]["next"])
                 targets += [v["next"] for v in n[side].get("variants", []) if "next" in v]
         targets += [c["next"] for c in n.get("cases", [])]
+        if n.get("type") == "pick":
+            pool = n.get("pool", [])
+            if not pool:
+                errors.append(f"{nid}: pick needs a pool")
+            if int(n.get("take", 1)) < 1:
+                errors.append(f"{nid}: pick needs take >= 1")
+            targets += pool
+            for c in pool:
+                owners = [k for k, m in nodes.items() if m.get("type") == "pick" and c in m.get("pool", [])]
+                if len(owners) > 1:
+                    errors.append(f"{c}: in more than one pool ({', '.join(owners)})")
+        if "when" in n and not any(n_id for n_id, m in nodes.items() if m.get("type") == "pick" and nid in m.get("pool", [])):
+            errors.append(f"{nid}: has 'when' but is in no pool")
         if n.get("type") == "hub":
             opts = n.get("options", [])
             if not 1 <= len(opts) <= L.HUB_MAX:
@@ -79,6 +92,8 @@ def main(path, verbose=False, lived=None):
                 if ctx.matches(c["if"]):
                     return walk(c["next"], flags, cards, shown, depth + 1)
             return walk(n["next"], flags, cards, shown, depth + 1)
+        if t == "pick":
+            return walk(L.pick(ctx, nodes, nid), flags, cards, shown, depth + 1)
         if t == "ending":
             # a line whose own "if" does not hold is left out, as in the game
             lines = tuple(r[0] for r in (L.resolve(ctx, ln) for ln in n["lines"]) if r is not None)
@@ -121,6 +136,9 @@ def main(path, verbose=False, lived=None):
                 t = n["type"]
                 if t == "branch":
                     nid = next((c["next"] for c in n["cases"] if ctx.matches(c["if"])), n["next"])
+                    continue
+                if t == "pick":
+                    nid = L.pick(ctx, nodes, nid)
                     continue
                 if t == "ending":
                     lines = tuple(r[0] for r in (L.resolve(ctx, ln) for ln in n["lines"]) if r is not None)

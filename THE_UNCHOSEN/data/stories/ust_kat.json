@@ -1,0 +1,1754 @@
+{
+	"_doc": "Üst Kat. Hand-written; design and causal map: docs/stories/ust_kat/. Three pools of scenes (pick nodes) between three fixed moments.",
+	"id": "ust_kat",
+	"title": "Üst Kat",
+	"start": "U0",
+	"ambience": "room",
+	"echo": "positive",
+	"perspectives": {
+		"saniye": {
+			"name": "Saniye",
+			"color": [
+				0.92,
+				0.76,
+				0.56
+			]
+		},
+		"yusuf": {
+			"name": "Yusuf",
+			"color": [
+				0.62,
+				0.8,
+				0.78
+			]
+		}
+	},
+	"nodes": {
+		"U0": {
+			"type": "chapter",
+			"perspective": "saniye",
+			"title": "ÜST KAT",
+			"text": [
+				"Yokuşun ortasında üç katlı bir bina.",
+				"1974'te yapıldı. Zemin kat, orta kat, üst kat."
+			],
+			"next": "U0b"
+		},
+		"U0b": {
+			"type": "chapter",
+			"perspective": "saniye",
+			"title": "SANİYE",
+			"text": [
+				"Yetmiş bir yaşında. Zemin katta oturuyor.",
+				"Binayı kocası Rasim ile kayınbiraderi kendi elleriyle yaptı. Rasim on bir yıl önce öldü.",
+				"Orta kat bahardan beri boş. Üst katta beş aydır bir kiracı var."
+			],
+			"next": "U1"
+		},
+		"U1": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_building",
+			"text": [
+				"Eczanede ilacın farkını tamamlayamadı. Kutuyu tezgâhta bıraktı, \"yarın gelirim\" dedi.",
+				"Üst kattaki çocuk iki aydır kira vermedi. On sekiz bin.",
+				"Yukarıdan su sesi geliyor. Çocuk işten dönmüş."
+			],
+			"next": "U2",
+			"speaker": "Ekim, ayın ikisi, akşam"
+		},
+		"U2": {
+			"type": "card",
+			"perspective": "saniye",
+			"art": "stair_wait",
+			"text": [
+				"Bir kat yukarı, on dokuz basamak. Rasim saymıştı.",
+				"Üçüncü basamakta durur."
+			],
+			"left": {
+				"label": "Geri in. Bu ay da sorma.",
+				"set": {
+					"sormadi": true
+				},
+				"next": "U3b"
+			},
+			"right": {
+				"label": "Çık. Kirayı iste.",
+				"set": {
+					"kira_istedi": true
+				},
+				"next": "U3a"
+			},
+			"pause": 1.5
+		},
+		"U3a": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "door_ajar",
+			"text": [
+				"Kapıyı çalar. Yusuf'un saçı ıslak, elinde havlu.",
+				"— Yusuf, oğlum. Kira.",
+				"— Biliyorum teyze. Ay sonuna kadar. Söz.",
+				"Kapının arkasında bir valiz duruyor. Beş aydır açılmamış gibi."
+			],
+			"next": "H1",
+			"sfx": "knock"
+		},
+		"U3b": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_building",
+			"text": [
+				"Basamaktan geri iner. Mutfakta çaydanlığı koyar.",
+				"Eczaneye yarın da gidemeyecek. Öbür gün belki.",
+				"Yukarıda biri merdivenden gelen sesi dinliyor; sonra o da susuyor."
+			],
+			"next": "H1",
+			"sfx": "steps"
+		},
+		"H1": {
+			"type": "pick",
+			"pool": [
+				"Y1",
+				"Y2",
+				"S_ekmek",
+				"S_kerem",
+				"S_kitap"
+			],
+			"take": 3,
+			"next": "M0",
+			"doc": "Havuz 1: ilk iki hafta. Kira kararı hangi sahnelerin açılacağını seçer."
+		},
+		"Y1": {
+			"type": "chapter",
+			"perspective": "yusuf",
+			"title": "YUSUF",
+			"text": [
+				"Yirmi dört yaşında. Kars'tan geleli beş ay oldu.",
+				"Köşedeki fırında sabahçı: altıdan ikiye. Maaşının yarısı annesine gidiyor.",
+				"İnşaat mühendisliğini ikinci sınıfta, babası ölünce bıraktı."
+			],
+			"next": "Y1b",
+			"when": {
+				"kira_istedi": true
+			}
+		},
+		"Y1b": {
+			"type": "card",
+			"perspective": "yusuf",
+			"art": "uk_bakery",
+			"text": [
+				"Teyze kapıda \"kira\" dedi. Kendisi daha çok utandı.",
+				"Kemal Usta gece için adam arıyor. Yarı yarıya fazla.",
+				"Bir de babasının saati var, çelik bir Seiko. Kuyumcu Garbis \"iyi saat\" demişti."
+			],
+			"left": {
+				"label": "Saati sat.",
+				"set": {
+					"saat_satildi": true
+				},
+				"next": "Y1s"
+			},
+			"right": {
+				"label": "Gece vardiyasına gir.",
+				"set": {
+					"gece_isi": true
+				},
+				"next": "Y1g"
+			}
+		},
+		"Y1s": {
+			"type": "text",
+			"perspective": "yusuf",
+			"art": "uk_jeweler",
+			"text": [
+				"Garbis saati çevirir, arkasındaki yazıyı okur: *Y.K. 1998.*",
+				"Babası onu askerden dönünce almış. On dokuz bin.",
+				"Bin lirayı cebine koyar. On sekizi bir zarfa."
+			],
+			"next": "H1"
+		},
+		"Y1g": {
+			"type": "text",
+			"perspective": "yusuf",
+			"art": "uk_bakery",
+			"text": [
+				"Gece on birden sabah yediye.",
+				"Gündüz uyuyacak. Kitapları kutuda kalacak.",
+				"Kemal Usta omzuna vurur: \"Bir ay dayanan kalır.\""
+			],
+			"next": "H1"
+		},
+		"Y2": {
+			"type": "chapter",
+			"perspective": "yusuf",
+			"title": "YUSUF",
+			"text": [
+				"Yirmi dört yaşında. Kars'tan geleli beş ay oldu.",
+				"Köşedeki fırında sabahçı: altıdan ikiye. Maaşının yarısı annesine gidiyor.",
+				"İnşaat mühendisliğini ikinci sınıfta, babası ölünce bıraktı."
+			],
+			"next": "Y2b",
+			"when": {
+				"sormadi": true
+			}
+		},
+		"Y2b": {
+			"type": "card",
+			"perspective": "yusuf",
+			"art": "uk_stairs",
+			"text": [
+				"Akşam merdivende ayak sesi. Üç basamak çıktı, durdu, indi.",
+				"Teyzenin kapısının önünden her sabah altıda geçiyor. İçeride radyo açık, hep aynı istasyon."
+			],
+			"left": {
+				"label": "Bir şey yapma. Ay sonunu bekle.",
+				"next": "Y2a"
+			},
+			"right": {
+				"label": "Kapısına sıcak ekmek bırak.",
+				"set": {
+					"ekmek": true
+				},
+				"next": "Y2e"
+			}
+		},
+		"Y2a": {
+			"type": "text",
+			"perspective": "yusuf",
+			"art": "uk_stairs",
+			"text": [
+				"Ay sonunda öderim, diye düşünür.",
+				"Ay sonu geldiğinde annesinin kirası da gelir."
+			],
+			"next": "H1"
+		},
+		"Y2e": {
+			"type": "text",
+			"perspective": "yusuf",
+			"art": "uk_door_bread",
+			"text": [
+				"Ertesi sabah kapının kolunda bir poşet: iki sıcak somun.",
+				"Not yok. Ertesi sabah yine."
+			],
+			"next": "H1"
+		},
+		"S_ekmek": {
+			"type": "card",
+			"perspective": "saniye",
+			"art": "uk_door_bread",
+			"text": [
+				"Üçüncü sabah da kapının kolunda iki somun.",
+				"Kimin bıraktığını biliyor. Yokuşta bir tek fırın var."
+			],
+			"left": {
+				"label": "Ekmeği al, bir şey deme.",
+				"next": "S_ekmek_a"
+			},
+			"right": {
+				"label": "Yukarı çık, teşekkür et.",
+				"set": {
+					"tanisti": true,
+					"kitap_sordu": true
+				},
+				"next": "S_ekmek_b"
+			},
+			"when": {
+				"ekmek": true
+			}
+		},
+		"S_ekmek_a": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "home_inside",
+			"text": [
+				"Ekmeği keser, yarısını dondurucuya koyar.",
+				"Kira lafını o da etmez. Bir alışveriş gibi."
+			],
+			"next": "H1"
+		},
+		"S_ekmek_b": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "door_ajar",
+			"text": [
+				"Kapı açık. Yerde bir koli kitap: *Betonarme I. Zemin Mekaniği.*",
+				"— Okuyor musun bunları?",
+				"— Okuyordum. İkinci sınıfta bıraktım. Babam öldü."
+			],
+			"next": "S_ekmek_c"
+		},
+		"S_ekmek_c": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "door_ajar",
+			"text": [
+				"— Bu binayı benim kocam yaptı, der Saniye. Kayınbiraderiyle. Kendi elleriyle.",
+				"Yusuf kapının pervazına elini koyar. — Belli, der. Kolonlar kalın."
+			],
+			"next": "H1"
+		},
+		"S_kerem": {
+			"type": "card",
+			"perspective": "saniye",
+			"art": "uk_phone_kerem",
+			"text": [
+				"Pazar, on bir. Köln'den Kerem arıyor. Arkada torunu Mira'nın sesi, Almanca bir şey söylüyor.",
+				"— Kiracı ödüyor mu anne?",
+				{
+					"text": "\"Ay sonuna kadar\" demişti çocuk.",
+					"if": {
+						"kira_istedi": true
+					}
+				}
+			],
+			"left": {
+				"label": "\"Ödüyor, merak etme.\"",
+				"next": "S_kerem_a"
+			},
+			"right": {
+				"label": "\"İki aydır ödemiyor.\"",
+				"set": {
+					"kerem_bildi": true
+				},
+				"next": "S_kerem_b"
+			},
+			"when": {}
+		},
+		"S_kerem_a": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_phone_kerem",
+			"text": [
+				"— İyi. Belediyeden bir şey geldi mi? Sizin oralarda dönüşüm başlamış, haberlerde gördüm.",
+				"— Gelmedi.",
+				"Gelmemişti. Daha."
+			],
+			"next": "H1"
+		},
+		"S_kerem_b": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_phone_kerem",
+			"text": [
+				"— Anne! O binayı idare edemiyorsun. Sat, gel. Mira'nın odasının yanında bir oda var.",
+				"— Rasim'in binası o.",
+				"— Babam öldü anne.",
+				"Telefon kapanınca uzun süre oturur. Radyo başka bir şarkıya geçer."
+			],
+			"next": "H1"
+		},
+		"S_kitap": {
+			"type": "card",
+			"perspective": "saniye",
+			"art": "door_ajar",
+			"text": [
+				"Posta kutusunda Yusuf'a bir zarf. Bankadan.",
+				"Üst kata çıkarır. Kapı aralık; yerde bir koli kitap."
+			],
+			"left": {
+				"label": "Zarfı bırak, in.",
+				"next": "S_kitap_a"
+			},
+			"right": {
+				"label": "\"Bunlar senin mi?\" diye sor.",
+				"set": {
+					"kitap_sordu": true
+				},
+				"next": "S_kitap_b",
+				"variants": [
+					{
+						"if": {
+							"gece_isi": true
+						},
+						"label": "Kapıyı çal.",
+						"set": {},
+						"next": "S_kitap_c"
+					}
+				]
+			},
+			"when": {
+				"tanisti": false
+			}
+		},
+		"S_kitap_a": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "door_ajar",
+			"text": [
+				"Zarfı paspasın üstüne koyar.",
+				"Kolinin üstündeki kitabın adını okur, anlamaz: *Betonarme I.*"
+			],
+			"next": "H1"
+		},
+		"S_kitap_b": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "door_ajar",
+			"text": [
+				"— Benimdi. İnşaat. İkinci sınıfta bıraktım; babam öldü, annem yalnız kaldı.",
+				"— Bu binayı benim kocam yaptı. Kayınbiraderiyle. Kendi elleriyle.",
+				"Yusuf pervaza elini koyar. — Belli, der. Kolonlar kalın."
+			],
+			"next": "H1"
+		},
+		"S_kitap_c": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "night_door",
+			"text": [
+				"Ses yok. Kapının arkasında, gündüz uyuyan birinin sessizliği.",
+				"Zarfı paspasın altına sıkıştırır, iner.",
+				"Kitapların ne kitabı olduğunu hiç öğrenmeyecek."
+			],
+			"next": "H1"
+		},
+		"M0": {
+			"type": "chapter",
+			"perspective": "saniye",
+			"title": "ÜÇÜNCÜ HAFTA",
+			"text": "Kapının altından atılmış bir zarf.",
+			"next": "M1"
+		},
+		"M1": {
+			"type": "card",
+			"perspective": "saniye",
+			"art": "envelope_door",
+			"text": [
+				"Üstünde belediyenin mührü. *6306 sayılı Kanun kapsamında…*",
+				"Rasim olsa açardı. Rasim her şeyi açardı."
+			],
+			"left": {
+				"label": "Çekmeceye koy.",
+				"set": {
+					"mektup_sakli": true
+				},
+				"next": "M2s"
+			},
+			"right": {
+				"label": "Aç, oku.",
+				"next": "M2a"
+			},
+			"sfx": "paper"
+		},
+		"M2a": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "envelope_door",
+			"text": [
+				"Bina \"riskli yapı\" olarak tespit edilmiş. İtiraz için on beş gün.",
+				"Altında bir laboratuvar adı, bir rapor numarası, bir imza.",
+				"Yetmiş bir yılda okuduğu en kısa mektup."
+			],
+			"next": "N1"
+		},
+		"M2s": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "drawer",
+			"text": [
+				"Çekmecede Rasim'in tapusu, iki eski fatura, bir de bu zarf.",
+				"Çekmece zor kapanır."
+			],
+			"next": "N1"
+		},
+		"N1": {
+			"type": "card",
+			"perspective": "saniye",
+			"art": "apartment_entry",
+			"text": [
+				"İki gün sonra kapıda takım elbiseli bir adam. Necdet Bey. Müteahhidin adamı.",
+				{
+					"text": "— Oğlunuz Kerem Bey aradı bizi, Almanya'dan. Çok makul biri.",
+					"if": {
+						"kerem_bildi": true
+					}
+				},
+				{
+					"text": "— Oğlunuzun numarasını alabilir miyim? Bu işler aile işi.",
+					"if": {
+						"kerem_bildi": false
+					}
+				},
+				{
+					"text": "— Belediyenin yazısı geldi, değil mi? On beş gün diyor. Saniye çekmeceyi düşünür.",
+					"if": {
+						"mektup_sakli": true
+					}
+				}
+			],
+			"left": {
+				"label": "\"Kapıda konuşalım.\"",
+				"next": "N2b"
+			},
+			"right": {
+				"label": "\"İçeri gelin, çay koyayım.\"",
+				"set": {
+					"teklif_dinledi": true
+				},
+				"next": "N2a"
+			}
+		},
+		"N2a": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "home_inside",
+			"text": [
+				"Çayını iki şekerle içer. Kâğıtları masaya yayar.",
+				"Yeni binada bir daire, iki buçuk yılda. O sürede kira yardımı.",
+				"— Kiracınıza da bir ay süre veririz. Gençtir, bulur."
+			],
+			"next": "H2",
+			"sfx": "kettle"
+		},
+		"N2b": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "apartment_entry",
+			"text": [
+				"Ayakta konuşurlar. Adam bir kartvizit uzatır, bir de broşür:",
+				"Yeni binanın resmi. Camlı, balkonlu, mavi.",
+				"Resimde yokuş yok. Bina düz bir yerde duruyor."
+			],
+			"next": "H2"
+		},
+		"H2": {
+			"type": "pick",
+			"pool": [
+				"S_cekmece",
+				"S_odeme",
+				"S_rapor",
+				"S_vitrin",
+				"S_yakin",
+				"S_fevziye",
+				"S_bakkal"
+			],
+			"take": 3,
+			"next": "D0",
+			"doc": "Havuz 2: mektup haftası. Saklanan mektup, ödenen kira, okunan kitaplar."
+		},
+		"S_cekmece": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "drawer",
+			"text": [
+				"Yedi gün sonra çekmeceyi açar. Zarfı okur.",
+				"Bina \"riskli yapı\" olarak tespit edilmiş. İtiraz için on beş gün.",
+				"Yedisi geçmiş. Sekiz gün kaldı."
+			],
+			"next": "H2",
+			"when": {
+				"mektup_sakli": true
+			},
+			"set": {
+				"gec_okudu": true
+			}
+		},
+		"S_odeme": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "envelope_door",
+			"text": [
+				"Ayın son günü kapının altında bir zarf. İçinde on sekiz bin.",
+				{
+					"text": "Paraların arasında unutulmuş bir kuyumcu fişi: *Seiko, çelik, ikinci el.*",
+					"if": {
+						"saat_satildi": true
+					}
+				},
+				{
+					"text": "Zarf sabah yedide bırakılmış. Merdivende un izi.",
+					"if": {
+						"gece_isi": true
+					}
+				},
+				"Ertesi gün eczaneye gider. Kutu hâlâ tezgâhın arkasında."
+			],
+			"next": "H2",
+			"when": {
+				"kira_istedi": true
+			}
+		},
+		"S_rapor": {
+			"type": "card",
+			"perspective": "saniye",
+			"art": "home_inside",
+			"text": [
+				"Mektubu üst kata çıkarır. Kitapları okuyan biri okusun.",
+				{
+					"text": "Yusuf'un elleri unlu. Kâğıdı mutfak bezine silip öyle alır.",
+					"if": {
+						"gece_isi": false
+					}
+				}
+			],
+			"left": {
+				"label": "Vazgeç. Kimseye gösterme.",
+				"next": "S_rapor_a"
+			},
+			"right": {
+				"label": "Yusuf'a göster.",
+				"set": {
+					"rapor_supheli": true
+				},
+				"next": "S_rapor_b"
+			},
+			"when": {
+				"kitap_sordu": true
+			}
+		},
+		"S_rapor_a": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_stairs",
+			"text": [
+				"Kapının önünde durur, zarfı göğsüne bastırır, iner.",
+				"Rasim'in işiydi bu kâğıtlar."
+			],
+			"next": "H2"
+		},
+		"S_rapor_b": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "home_inside",
+			"text": [
+				"Yusuf raporu iki kez okur.",
+				"— Karot numunesi alınmış diyor, teyze. Kolondan beton kesmişler. Duvarda delik var mı?",
+				"— Yok."
+			],
+			"next": "S_rapor_c"
+		},
+		"S_rapor_c": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "home_inside",
+			"text": [
+				"— O zaman numuneyi bu binadan almamışlar.",
+				"Kâğıdın köşesine kurşun kalemle bir şey yazar: *14?*"
+			],
+			"next": "H2"
+		},
+		"S_vitrin": {
+			"type": "card",
+			"perspective": "saniye",
+			"art": "uk_jeweler",
+			"text": [
+				"Garbis'in vitrininde, kırmızı kadifenin ortasında çelik bir saat.",
+				"Etiketinde fiyat: yirmi iki bin."
+			],
+			"left": {
+				"label": "Yürü.",
+				"next": "S_vitrin_a"
+			},
+			"right": {
+				"label": "İçeri gir.",
+				"set": {
+					"saati_aldi": true
+				},
+				"next": "S_vitrin_b"
+			},
+			"when": {
+				"saat_satildi": true
+			}
+		},
+		"S_vitrin_a": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_jeweler",
+			"text": [
+				"Yokuşu çıkar. Saati düşünmemeye çalışır.",
+				"Düşünür."
+			],
+			"next": "H2"
+		},
+		"S_vitrin_b": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_jeweler",
+			"text": [
+				"— Bu saat. Para yok bende. Bir bileziğim var.",
+				"Garbis bileziği tartar. Saati vitrinden alır, çevirir. Arkasını okur: *Y.K. 1998.*",
+				"— Değişelim, der. Ama bileziğe de yazık, Saniye Hanım.",
+				"— Bilezik Rasim'in değil. Kendim almıştım."
+			],
+			"next": "H2"
+		},
+		"S_yakin": {
+			"type": "card",
+			"perspective": "saniye",
+			"art": "home_inside",
+			"text": [
+				"Yusuf balkon kapısını tamir etmeye iner. Rasim'in alet çantasını ilk defa biri açıyor.",
+				"— Babam da inşaatta çalışırdı, der. Kalıpçı. Bunu sorarsan sana bir tek o anlatırdı."
+			],
+			"left": {
+				"label": "Çay koy, dinle.",
+				"set": {
+					"yakin": true
+				},
+				"next": "S_yakin_b"
+			},
+			"right": {
+				"label": "Teşekkür et, kapıyı kapa.",
+				"next": "S_yakin_a"
+			},
+			"when": {
+				"tanisti": true
+			}
+		},
+		"S_yakin_a": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "home_inside",
+			"text": [
+				"Kapı artık sürtmüyor.",
+				"Alet çantasını yerine kaldırırken bir anahtarın eksik olduğunu fark eder."
+			],
+			"next": "H2"
+		},
+		"S_yakin_b": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "home_inside",
+			"text": [
+				"Babası kalıp çakarmış; Kars'ta, Erzurum'da, bir yıl da İstanbul'da.",
+				"— Kolon dökülürken vibratör hep açık olsun derdi. Yoksa içinde boşluk kalır.",
+				"— Rasim de derdi, der Saniye. Aynı lafı."
+			],
+			"next": "H2",
+			"sfx": "kettle"
+		},
+		"S_fevziye": {
+			"type": "card",
+			"perspective": "saniye",
+			"art": "phone_table",
+			"text": [
+				"Fevziye arıyor. Karşı binada otuz yıl komşuydular. Geçen yıl sattı, gitti.",
+				"— Gel bir gün. Otobüs kapıdan geçiyor."
+			],
+			"left": {
+				"label": "\"Gelemem, dizim.\"",
+				"next": "S_fevziye_a"
+			},
+			"right": {
+				"label": "Otobüse bin, git.",
+				"set": {
+					"fevziye_gordu": true
+				},
+				"next": "S_fevziye_b"
+			},
+			"when": {}
+		},
+		"S_fevziye_a": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "phone_table",
+			"text": [
+				"— Dizin değil, der Fevziye. Biliyorum ben seni.",
+				"Sonra ikisi de bir süre susar."
+			],
+			"next": "H2"
+		},
+		"S_fevziye_b": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_tower",
+			"text": [
+				"On dördüncü kat. Asansörde kimse kimseye bakmıyor.",
+				"Fevziye pencereden aşağıyı gösterir. — Otopark. Bütün gün otopark.",
+				"İki bardak çay koyar. Sonra alışkanlıktan bir üçüncüsünü."
+			],
+			"next": "H2"
+		},
+		"S_bakkal": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "market",
+			"text": [
+				"Bakkal Rıza paranın üstünü verirken sesini alçaltır.",
+				"— Takım elbiseli biri sordu senin binayı. \"Sahibi yaşlı mı\" dedi.",
+				"— Ne dedin?",
+				"— Yaşlı dedim, ama inatçı."
+			],
+			"next": "H2",
+			"when": {}
+		},
+		"D0": {
+			"type": "chapter",
+			"perspective": "saniye",
+			"title": "SEKİZİNCİ GECE",
+			"text": "Saat 03:12.",
+			"next": "D1"
+		},
+		"D1": {
+			"type": "interlude",
+			"perspective": "saniye",
+			"art": "uk_tremor",
+			"beats": [
+				"Önce bardaklar. Sonra kapı kasası.",
+				"Sonra bütün bina, bir nefes alır gibi.",
+				"Yirmi saniye. Belki daha az.",
+				"Elektrik gider."
+			],
+			"next": "D2"
+		},
+		"D2": {
+			"type": "branch",
+			"cases": [
+				{
+					"if": {
+						"gece_isi": true
+					},
+					"next": "DY1"
+				}
+			],
+			"next": "DS0"
+		},
+		"DY1": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_tremor",
+			"text": [
+				"Kapıya üç adım. İkincide terliği kayar.",
+				"Bileğinin üstüne düşer.",
+				"Üst kat boş. Yusuf fırında, gece ekmeğinde."
+			],
+			"next": "DY2",
+			"set": {
+				"bilek": true
+			}
+		},
+		"DY2": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_tremor",
+			"text": [
+				"Sabaha kadar sokak kapısının dibinde oturur. Dışarıda insanlar var; sesleri geliyor.",
+				"Altıyı on geçe merdivende ayak sesi. Un kokusu.",
+				"— Teyze? Teyze!"
+			],
+			"next": "H3",
+			"sfx": "steps"
+		},
+		"DS0": {
+			"type": "card",
+			"perspective": "saniye",
+			"art": "uk_tremor",
+			"text": [
+				"Merdivenden bir fener iner. Yusuf, çıplak ayak.",
+				"— Teyze! Çık, çık dışarı!"
+			],
+			"left": {
+				"label": "\"Ben evimden çıkmam.\"",
+				"set": {
+					"merdiven": true
+				},
+				"next": "DS1"
+			},
+			"right": {
+				"label": "Yusuf'un koluna gir, sokağa çık.",
+				"set": {
+					"sokakta": true
+				},
+				"next": "DS2"
+			}
+		},
+		"DS1": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_tremor",
+			"text": [
+				"Yusuf da çıkmaz. Merdivenin ikinci basamağına oturur, feneri dizine koyar.",
+				"Sabaha kadar konuşurlar. Rasim'i, Kars'ı, kalıpçı bir babayı.",
+				{
+					"text": "Bir ara Yusuf kalkar, feneri kolonlara tutar, tek tek.",
+					"variants": [
+						{
+							"if": {
+								"yakin": true
+							},
+							"text": "Bir ara Yusuf kalkar. — Vibratör, der. Feneri kolonlara tutar, tek tek."
+						}
+					]
+				}
+			],
+			"next": "H3"
+		},
+		"DS2": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_street_night",
+			"text": [
+				"Bütün yokuş sokakta: battaniyeler, terlikler, telefon ışıkları.",
+				"14 numaradan Gönül, otuz yıldır selamlaştığı kadın, ona bir hırka uzatır.",
+				"— O mektup bizim binaya da geldi. Hepimize."
+			],
+			"next": "H3"
+		},
+		"H3": {
+			"type": "pick",
+			"pool": [
+				"S_hastane",
+				"S_liste",
+				"S_kolon",
+				"S_kerem_gelir",
+				"S_kerem_ev",
+				"S_fevziye2",
+				"S_bakkal2"
+			],
+			"take": 2,
+			"next": "SON0",
+			"doc": "Havuz 3: depremden sonra. Gecenin nasıl geçtiği, kimin yanında olduğu."
+		},
+		"S_hastane": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_phone_kerem",
+			"text": [
+				"Bilek kırık. Alçı, altı hafta.",
+				"Kerem havaalanından arıyor: — Uçağa biniyorum anne. Bu iş bu kadar.",
+				"Alçının üstüne Yusuf bir şey yazmak istiyor; yazmıyor."
+			],
+			"next": "H3",
+			"when": {
+				"bilek": true
+			},
+			"set": {
+				"kerem_geldi": true
+			}
+		},
+		"S_liste": {
+			"type": "card",
+			"perspective": "saniye",
+			"art": "apartment_entry",
+			"text": [
+				"Sabah Gönül kapıda, elinde bir dosya.",
+				"— Yokuşta yirmi üç daire hep birlikte itiraz ediyoruz. Raporların hepsi aynı laboratuvardan, aynı günün tarihi."
+			],
+			"left": {
+				"label": "\"Ben karışmam.\"",
+				"next": "S_liste_a"
+			},
+			"right": {
+				"label": "Dosyayı al, oku.",
+				"set": {
+					"itiraz_listesi": true
+				},
+				"next": "S_liste_b"
+			},
+			"when": {
+				"sokakta": true
+			}
+		},
+		"S_liste_a": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "apartment_entry",
+			"text": [
+				"Gönül dosyayı kapatır. — Son gün akşam altıda belediyedeyiz, der. İstersen."
+			],
+			"next": "H3"
+		},
+		"S_liste_b": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "apartment_entry",
+			"text": [
+				"Yirmi üç adres. On dokuz rapor aynı gün imzalanmış.",
+				"Bir satırda kendi adresi: *No. 12.* Karşısında: *yerinde inceleme yapılmamıştır.*"
+			],
+			"next": "H3"
+		},
+		"S_kolon": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_stairs",
+			"text": [
+				"Sabah Yusuf telefonunu uzatır: gece kolonlara tuttuğu fenerin fotoğrafları.",
+				"— Tek çatlak yok teyze. Sıva bile dökülmemiş.",
+				{
+					"text": "— Rasim vibratörü hiç kapatmazdı, der Saniye.",
+					"variants": [
+						{
+							"if": {
+								"yakin": true
+							},
+							"text": "— Senin baban da kapatmazdı, der Saniye."
+						}
+					]
+				}
+			],
+			"next": "H3",
+			"when": {
+				"merdiven": true
+			},
+			"set": {
+				"saglam": true
+			}
+		},
+		"S_kerem_gelir": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_phone_kerem",
+			"text": [
+				"Kerem arıyor: depremi haberlerde görmüş.",
+				"— Bir hafta izin aldım. Necdet Bey'le de konuştum. Geliyorum, hallederiz."
+			],
+			"next": "H3",
+			"when": {
+				"kerem_bildi": true,
+				"bilek": false
+			},
+			"set": {
+				"kerem_geldi": true
+			}
+		},
+		"S_kerem_ev": {
+			"type": "card",
+			"perspective": "saniye",
+			"art": "home_inside",
+			"text": [
+				"Kerem zemin katta, babasının koltuğunda. Kâğıtlara sarı yapışkanlar yapıştırıyor: *Buraya imza.*",
+				"— Ben hallederim anne. Sen yalnızca imzala."
+			],
+			"left": {
+				"label": "\"Sen bilirsin.\"",
+				"next": "S_kerem_ev_a"
+			},
+			"right": {
+				"label": "\"Bu bina babanın.\"",
+				"next": "S_kerem_ev_b",
+				"variants": [
+					{
+						"if": {
+							"fevziye_gordu": true
+						},
+						"label": "\"Fevziye'nin evini gördüm.\"",
+						"set": {
+							"kerem_dinledi": true
+						},
+						"next": "S_kerem_ev_c"
+					}
+				]
+			},
+			"when": {
+				"kerem_geldi": true
+			}
+		},
+		"S_kerem_ev_a": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "home_inside",
+			"text": [
+				"Kerem başını kaldırmadan gülümser.",
+				"Koltuğun kolunda Rasim'in sigara yanığı. Kerem eliyle örter, farkında olmadan."
+			],
+			"next": "H3"
+		},
+		"S_kerem_ev_b": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "home_inside",
+			"text": [
+				"— Babam öldü anne. Bina da ölüyor. Raporu okumadın mı?",
+				"Okudu. Bir kere."
+			],
+			"next": "H3"
+		},
+		"S_kerem_ev_c": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "home_inside",
+			"text": [
+				"Fevziye'yi anlatır: on dördüncü kat, otopark, üçüncü bardak.",
+				"Kerem kalemi bırakır. Uzun süre bir şey demez.",
+				"— Köln'de de otopark var anne, der sonunda. Ama ben varım."
+			],
+			"next": "H3"
+		},
+		"S_fevziye2": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "phone_table",
+			"text": [
+				"Fevziye arıyor. — Sizde sallandı mı? Bizim bina hiç sallanmadı. On dördüncü kat, hiç.",
+				"— Hiç mi?",
+				"— Hiç. Bazen sallansın istiyorum."
+			],
+			"next": "H3",
+			"when": {
+				"fevziye_gordu": true
+			}
+		},
+		"S_bakkal2": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "market",
+			"text": [
+				"Rıza dükkânın önüne iki sandalye koymuş. Depremden beri herkes biraz oturup gidiyor.",
+				"— Senin bina ne yaptı?",
+				"— Hiçbir şey. Durdu."
+			],
+			"next": "H3",
+			"when": {}
+		},
+		"SON0": {
+			"type": "chapter",
+			"perspective": "saniye",
+			"title": "ON BEŞİNCİ GÜN",
+			"text": [
+				{
+					"text": "Mektup yedi gün çekmecede kaldı. Kalan sekiz gün bugün bitiyor.",
+					"if": {
+						"gec_okudu": true
+					}
+				},
+				{
+					"text": "İtiraz süresi bugün bitiyor.",
+					"if": {
+						"gec_okudu": false
+					}
+				}
+			],
+			"next": "SON"
+		},
+		"SON": {
+			"type": "card",
+			"perspective": "saniye",
+			"art": "home_inside",
+			"text": [
+				{
+					"text": "Masada iki kâğıt.",
+					"variants": [
+						{
+							"if": {
+								"bilek": true
+							},
+							"text": "Masada iki kâğıt. Sol eli alçıda; sağıyla yazacak."
+						}
+					]
+				},
+				{
+					"text": "Biri Kerem'in getirdiği sözleşme. Sarı yapışkanlı: *Buraya imza.*",
+					"if": {
+						"kerem_geldi": true
+					},
+					"variants": [
+						{
+							"if": {
+								"kerem_dinledi": true
+							},
+							"text": "Biri Kerem'in sözleşmesi. Yapışkanları sökmüş: — Sen karar ver anne."
+						}
+					]
+				},
+				{
+					"text": "Biri Necdet Bey'in çay içerken masaya yaydığı sözleşme.",
+					"if": {
+						"kerem_geldi": false,
+						"teklif_dinledi": true
+					}
+				},
+				{
+					"text": "Biri kapıda verilen broşür. Arkasında Necdet Bey'in numarası.",
+					"if": {
+						"kerem_geldi": false,
+						"teklif_dinledi": false
+					}
+				},
+				{
+					"text": "Öbürü boş bir itiraz dilekçesi.",
+					"variants": [
+						{
+							"if": {
+								"rapor_supheli": true
+							},
+							"text": "Öbürü Yusuf'un el yazısıyla bir dilekçe: *Numune bu binadan alınmamıştır.*"
+						},
+						{
+							"if": {
+								"itiraz_listesi": true
+							},
+							"text": "Öbürü Gönül'ün dosyası: yirmi üç adres, on dokuz aynı tarih."
+						},
+						{
+							"if": {
+								"saglam": true
+							},
+							"text": "Öbürü boş bir dilekçe, yanında Yusuf'un fotoğrafları: çatlaksız kolonlar."
+						}
+					]
+				}
+			],
+			"left": {
+				"label": "İmzala.",
+				"set": {
+					"imza": true
+				},
+				"next": "W0",
+				"variants": [
+					{
+						"if": {
+							"kerem_geldi": true
+						},
+						"label": "Kerem'in gösterdiği yere imza at."
+					}
+				]
+			},
+			"right": {
+				"label": "İtiraz et.",
+				"set": {
+					"itiraz": true
+				},
+				"next": "W0",
+				"variants": [
+					{
+						"if": {
+							"rapor_supheli": true
+						},
+						"label": "Yusuf'un dilekçesini belediyeye götür."
+					},
+					{
+						"if": {
+							"itiraz_listesi": true
+						},
+						"label": "Akşam altıda Gönül'lerle belediyeye git."
+					}
+				]
+			},
+			"pause": 2.0
+		},
+		"W0": {
+			"type": "branch",
+			"cases": [
+				{
+					"if": {
+						"saati_aldi": true
+					},
+					"next": "W1"
+				}
+			],
+			"next": "E0"
+		},
+		"W1": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_stairs",
+			"text": [
+				"O akşam merdiveni çıkar. Yusuf'un avucunu açar, saati bırakır.",
+				"— Y.K. 1998, der. Garbis okudu bana."
+			],
+			"next": "E0"
+		},
+		"E0": {
+			"type": "branch",
+			"cases": [
+				{
+					"if": {
+						"itiraz": true,
+						"rapor_supheli": true
+					},
+					"next": "EN1"
+				},
+				{
+					"if": {
+						"itiraz": true,
+						"itiraz_listesi": true
+					},
+					"next": "EN1"
+				},
+				{
+					"if": {
+						"itiraz": true,
+						"saglam": true
+					},
+					"next": "EN1"
+				},
+				{
+					"if": {
+						"itiraz": true
+					},
+					"next": "ET1"
+				},
+				{
+					"if": {
+						"kerem_geldi": true
+					},
+					"next": "EK1"
+				}
+			],
+			"next": "EY1"
+		},
+		"EK1": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "suitcase",
+			"text": [
+				"Kasımın sonunda kamyon gelir. Kerem kolilere numara yazar: yirmi üç koli.",
+				"Rasim'in alet çantası yirmi dördüncü olur."
+			],
+			"next": "EKb"
+		},
+		"EKb": {
+			"type": "branch",
+			"cases": [
+				{
+					"if": {
+						"ekmek": true
+					},
+					"next": "EKe"
+				},
+				{
+					"if": {
+						"gece_isi": true
+					},
+					"next": "EKg"
+				}
+			],
+			"next": "EK2"
+		},
+		"EKe": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_door_bread",
+			"text": [
+				"Son sabah kapının kolunda yine iki somun.",
+				"Birini el çantasına koyar."
+			],
+			"next": "EK2"
+		},
+		"EKg": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "night_door",
+			"text": [
+				"Yusuf'u göremez; fırında.",
+				"Kapısına bir not bırakır: *Anahtarı Rıza'ya ver.*"
+			],
+			"next": "EK2"
+		},
+		"EK2": {
+			"type": "ending",
+			"perspective": "saniye",
+			"art": "uk_tower",
+			"lines": [
+				[
+					{
+						"text": "Ayın ikisinde on dokuz basamağı çıktı, kirayı istedi.",
+						"if": {
+							"kira_istedi": true
+						}
+					},
+					{
+						"text": "Ayın ikisinde üçüncü basamaktan geri döndü.",
+						"if": {
+							"sormadi": true
+						}
+					},
+					{
+						"text": "Yusuf parayı bulmak için gece vardiyasına girdi.",
+						"if": {
+							"gece_isi": true
+						}
+					},
+					{
+						"text": "Yusuf parayı bulmak için babasının saatini sattı.",
+						"if": {
+							"saat_satildi": true
+						}
+					},
+					{
+						"text": "Kapısının koluna her sabah iki somun asıldı.",
+						"if": {
+							"ekmek": true
+						}
+					},
+					{
+						"text": "Pazar günü Kerem'e kiranın ödenmediğini söyledi.",
+						"if": {
+							"kerem_bildi": true
+						}
+					},
+					{
+						"text": "Belediyenin mektubunu yedi gün çekmecede tuttu.",
+						"if": {
+							"mektup_sakli": true
+						}
+					},
+					{
+						"text": "Bileziğini verdi, bir saati geri aldı.",
+						"if": {
+							"saati_aldi": true
+						}
+					},
+					{
+						"text": "Deprem gecesi üst kat boştu. Merdivenin dibinde yalnızdı.",
+						"if": {
+							"bilek": true
+						}
+					},
+					{
+						"text": "Deprem gecesini merdivende, Yusuf'un feneriyle geçirdi.",
+						"if": {
+							"merdiven": true
+						}
+					},
+					{
+						"text": "Deprem gecesini sokakta, komşularının arasında geçirdi.",
+						"if": {
+							"sokakta": true
+						}
+					}
+				],
+				[
+					"Köln'de, Mira'nın odasının yanındaki odada bir pencere var. Aşağıda bir otopark.",
+					{
+						"text": "Fevziye'ninki gibi. Yalnızca daha alçak.",
+						"if": {
+							"fevziye_gordu": true
+						}
+					}
+				]
+			],
+			"closing": "ÜST KAT"
+		},
+		"EY1": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_fence",
+			"text": [
+				{
+					"text": "Necdet Bey'in kâğıdına imza atar. İki buçuk yıl kira yardımı.",
+					"variants": [
+						{
+							"if": {
+								"teklif_dinledi": false
+							},
+							"text": "Broşürün arkasındaki numarayı arar. Necdet Bey ikinci çalışta açar. İki buçuk yıl kira yardımı."
+						}
+					]
+				},
+				"Yokuşun aşağısında bir ikinci kat buluyor. Merdiveni on dört basamak.",
+				{
+					"text": "Yusuf'a bir ay süre veriliyor. Kemal Usta fırının üstündeki odayı veriyor.",
+					"if": {
+						"tanisti": false
+					}
+				},
+				{
+					"text": "Yusuf eşyalarını taşır, sonra kendininkileri. Alet çantasını kimseye vermez; kendisi taşır.",
+					"if": {
+						"tanisti": true
+					}
+				}
+			],
+			"next": "EY2"
+		},
+		"EY2": {
+			"type": "ending",
+			"perspective": "saniye",
+			"art": "uk_fence",
+			"lines": [
+				[
+					{
+						"text": "Ayın ikisinde on dokuz basamağı çıktı, kirayı istedi.",
+						"if": {
+							"kira_istedi": true
+						}
+					},
+					{
+						"text": "Ayın ikisinde üçüncü basamaktan geri döndü.",
+						"if": {
+							"sormadi": true
+						}
+					},
+					{
+						"text": "Yusuf parayı bulmak için gece vardiyasına girdi.",
+						"if": {
+							"gece_isi": true
+						}
+					},
+					{
+						"text": "Yusuf parayı bulmak için babasının saatini sattı.",
+						"if": {
+							"saat_satildi": true
+						}
+					},
+					{
+						"text": "Kapısının koluna her sabah iki somun asıldı.",
+						"if": {
+							"ekmek": true
+						}
+					},
+					{
+						"text": "Pazar günü Kerem'e kiranın ödenmediğini söyledi.",
+						"if": {
+							"kerem_bildi": true
+						}
+					},
+					{
+						"text": "Belediyenin mektubunu yedi gün çekmecede tuttu.",
+						"if": {
+							"mektup_sakli": true
+						}
+					},
+					{
+						"text": "Bileziğini verdi, bir saati geri aldı.",
+						"if": {
+							"saati_aldi": true
+						}
+					},
+					{
+						"text": "Deprem gecesi üst kat boştu. Merdivenin dibinde yalnızdı.",
+						"if": {
+							"bilek": true
+						}
+					},
+					{
+						"text": "Deprem gecesini merdivende, Yusuf'un feneriyle geçirdi.",
+						"if": {
+							"merdiven": true
+						}
+					},
+					{
+						"text": "Deprem gecesini sokakta, komşularının arasında geçirdi.",
+						"if": {
+							"sokakta": true
+						}
+					}
+				],
+				[
+					"Temel atıldığında her sabah yokuşa çıkar, tel örgünün önünde durur.",
+					"Broşürdeki balkonlardan birini kendine seçmiş. Hangisi olduğunu kimseye söylemiyor."
+				]
+			],
+			"closing": "ÜST KAT"
+		},
+		"EN1": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_column",
+			"text": [
+				"Üç hafta sonra cevap gelir: numune yeniden alınacak.",
+				{
+					"text": "Raporda başka binanın numarası varmış: 14. Bu bina 12.",
+					"if": {
+						"rapor_supheli": true
+					}
+				},
+				{
+					"text": "Yokuştaki yirmi üç daireye de aynı cevap.",
+					"if": {
+						"itiraz_listesi": true
+					}
+				},
+				{
+					"text": "Dosyanın en üstünde Yusuf'un fotoğrafları.",
+					"if": {
+						"saglam": true
+					}
+				}
+			],
+			"next": "EN1b"
+		},
+		"EN1b": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_column",
+			"text": [
+				{
+					"text": "Kerem bir hafta daha kalır, sonra döner. Havaalanında bir şey demeden sarılır.",
+					"if": {
+						"kerem_geldi": true
+					}
+				},
+				"Bir sabah iki adam gelir. Zemin kattaki kolona bir matkap dayarlar."
+			],
+			"next": "EN2"
+		},
+		"EN2": {
+			"type": "ending",
+			"perspective": "saniye",
+			"art": "uk_column",
+			"lines": [
+				[
+					{
+						"text": "Ayın ikisinde on dokuz basamağı çıktı, kirayı istedi.",
+						"if": {
+							"kira_istedi": true
+						}
+					},
+					{
+						"text": "Ayın ikisinde üçüncü basamaktan geri döndü.",
+						"if": {
+							"sormadi": true
+						}
+					},
+					{
+						"text": "Yusuf parayı bulmak için gece vardiyasına girdi.",
+						"if": {
+							"gece_isi": true
+						}
+					},
+					{
+						"text": "Yusuf parayı bulmak için babasının saatini sattı.",
+						"if": {
+							"saat_satildi": true
+						}
+					},
+					{
+						"text": "Kapısının koluna her sabah iki somun asıldı.",
+						"if": {
+							"ekmek": true
+						}
+					},
+					{
+						"text": "Pazar günü Kerem'e kiranın ödenmediğini söyledi.",
+						"if": {
+							"kerem_bildi": true
+						}
+					},
+					{
+						"text": "Belediyenin mektubunu yedi gün çekmecede tuttu.",
+						"if": {
+							"mektup_sakli": true
+						}
+					},
+					{
+						"text": "Bileziğini verdi, bir saati geri aldı.",
+						"if": {
+							"saati_aldi": true
+						}
+					},
+					{
+						"text": "Deprem gecesi üst kat boştu. Merdivenin dibinde yalnızdı.",
+						"if": {
+							"bilek": true
+						}
+					},
+					{
+						"text": "Deprem gecesini merdivende, Yusuf'un feneriyle geçirdi.",
+						"if": {
+							"merdiven": true
+						}
+					},
+					{
+						"text": "Deprem gecesini sokakta, komşularının arasında geçirdi.",
+						"if": {
+							"sokakta": true
+						}
+					}
+				],
+				[
+					"Saniye merdivenin ikinci basamağında oturuyor; Yusuf bir üstünde. Matkap dönüyor.",
+					"Sonuç üç hafta sonra."
+				]
+			],
+			"closing": "ÜST KAT"
+		},
+		"ET1": {
+			"type": "text",
+			"perspective": "saniye",
+			"art": "uk_stairs",
+			"text": [
+				"Dilekçeyi kendi el yazısıyla doldurur, belediyeye kendisi götürür.",
+				"Üç hafta sonra cevap gelir: itiraz reddedildi. Yıkım için doksan gün.",
+				{
+					"text": "Kerem bir hafta daha kalır, sonra döner. Havaalanında: — Doksan gün anne. Sonra gel.",
+					"if": {
+						"kerem_geldi": true
+					},
+					"variants": [
+						{
+							"if": {
+								"kerem_dinledi": true
+							},
+							"text": "Kerem bir hafta daha kalır. Havaalanında: — Doksan gün anne. Son hafta ben de gelirim."
+						}
+					]
+				}
+			],
+			"next": "ET2"
+		},
+		"ET2": {
+			"type": "ending",
+			"perspective": "saniye",
+			"art": "uk_stairs",
+			"lines": [
+				[
+					{
+						"text": "Ayın ikisinde on dokuz basamağı çıktı, kirayı istedi.",
+						"if": {
+							"kira_istedi": true
+						}
+					},
+					{
+						"text": "Ayın ikisinde üçüncü basamaktan geri döndü.",
+						"if": {
+							"sormadi": true
+						}
+					},
+					{
+						"text": "Yusuf parayı bulmak için gece vardiyasına girdi.",
+						"if": {
+							"gece_isi": true
+						}
+					},
+					{
+						"text": "Yusuf parayı bulmak için babasının saatini sattı.",
+						"if": {
+							"saat_satildi": true
+						}
+					},
+					{
+						"text": "Kapısının koluna her sabah iki somun asıldı.",
+						"if": {
+							"ekmek": true
+						}
+					},
+					{
+						"text": "Pazar günü Kerem'e kiranın ödenmediğini söyledi.",
+						"if": {
+							"kerem_bildi": true
+						}
+					},
+					{
+						"text": "Belediyenin mektubunu yedi gün çekmecede tuttu.",
+						"if": {
+							"mektup_sakli": true
+						}
+					},
+					{
+						"text": "Bileziğini verdi, bir saati geri aldı.",
+						"if": {
+							"saati_aldi": true
+						}
+					},
+					{
+						"text": "Deprem gecesi üst kat boştu. Merdivenin dibinde yalnızdı.",
+						"if": {
+							"bilek": true
+						}
+					},
+					{
+						"text": "Deprem gecesini merdivende, Yusuf'un feneriyle geçirdi.",
+						"if": {
+							"merdiven": true
+						}
+					},
+					{
+						"text": "Deprem gecesini sokakta, komşularının arasında geçirdi.",
+						"if": {
+							"sokakta": true
+						}
+					}
+				],
+				[
+					"Her akşam merdivenin ışığını yakar. Otomatik, bir dakika sonra söner. Yeniden yakar.",
+					"Doksan gün."
+				]
+			],
+			"closing": "ÜST KAT"
+		}
+	}
+}

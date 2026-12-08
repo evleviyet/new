@@ -110,6 +110,23 @@ def resolve_lines(ctx, lines):
 HUB_MAX = 3
 
 
+def pick(ctx, nodes, nid):
+    """Same as StoryManager._pick: the next scene of a pool, or the pick's
+    "next". Updates ctx.flags (the "_seen_" / "_took_" bookkeeping) in place."""
+    n = nodes[nid]
+    flags = ctx.flags
+    took = int(flags.get("_took_" + nid, 0))
+    if took < int(n.get("take", 1)):
+        for cid in n.get("pool", []):
+            if flags.get("_seen_" + cid, False):
+                continue
+            if ctx.matches(nodes[cid].get("when")):
+                flags["_seen_" + cid] = True
+                flags["_took_" + nid] = took + 1
+                return cid
+    return n["next"]
+
+
 def hub_options(ctx, node):
     """Same as StoryManager.hub_options: [(index, option)] open now."""
     return [(i, o) for i, o in enumerate(node.get("options", [])[:HUB_MAX])

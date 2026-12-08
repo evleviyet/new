@@ -62,5 +62,32 @@ check(L.hub_options(ctx({"a_done": True, "b_done": True, "c_done": True}), nodes
 end = [r[0] for r in (L.resolve(ctx({"a_flag": True, "c_seen": True}), ln) for ln in nodes["final"]["lines"]) if r]
 check(end == ["Bir.", "A sağ.", "Liste\nsatırı"], "ending lines")
 
+# pick: a pool of scenes (same paths as test_engine_ext.gd)
+pk = json.load(open(os.path.join(HERE, "fixtures", "pick_test.json"), encoding="utf-8"))["nodes"]
+
+
+def play_pick(first, a_side):
+    flags, seen, nid = {}, [], "p0"
+    flags.update(pk["p0"][first].get("set", {}))
+    nid = pk["p0"][first]["next"]
+    while pk[nid]["type"] != "ending":
+        n = pk[nid]
+        flags.update(n.get("set", {}))
+        if n["type"] == "pick":
+            nid = L.pick(L.Ctx("pick_test", flags, facts), pk, nid)
+            continue
+        seen.append(nid)
+        nid = n[a_side]["next"] if n["type"] == "card" else n["next"]
+        if n["type"] == "card":
+            flags.update(n[a_side].get("set", {}))
+    return seen, flags
+
+
+seen, flags = play_pick("left", "right")
+check(seen == ["s_a", "s_b", "s_c"], "pick: first open scenes, take 2, then a scene opened by a choice (%s)" % seen)
+seen, flags = play_pick("right", "left")
+check(seen == ["s_r", "s_a", "s_d"], "pick: a choice before the pool opens a scene first (%s)" % seen)
+check(flags.get("_took_pool") == 2 and flags.get("_seen_s_r"), "pick bookkeeping")
+
 print("%d checks, %d failures" % (checks, failures))
 sys.exit(1 if failures else 0)
