@@ -1,6 +1,8 @@
 # Zindan: tasarım
 
-Durum: **onaylandı ve uygulandı.** §10'daki dört önerinin dördü de kabul edildi. Uygulamada değişen ve ölçülen her şey §11'dedir.
+Durum: **onaylandı ve uygulandı, ikinci sürüm.** §10'daki dört önerinin dördü de kabul edildi. İlk denemeden sonra gelen geri bildirimle keşif katları, sandıklar, savaş kaydı ve yeniden deneme eklendi (§12). Bugünkü hâl ve ölçümler §11'dedir.
+
+§3–§6 ilk sürümün tasarımını anlatır. Akışın bugünkü hâli §12'dedir.
 Adlar: hayat **Zindan**, boss **Hükümdar**.
 
 ## 0. Alınmış kararlar
@@ -198,9 +200,11 @@ Onaydan sonra yapılacaklar sırasıyla şöyle:
 ## 11. Uygulama
 
 **Dosyalar**
-- Hikâye: `data/stories/zindan.json` (77 düğüm). JSON kaynağın kendisidir; üretici betik yoktur.
+- Hikâye: `data/stories/zindan.json` (105 düğüm). JSON kaynağın kendisidir.
 - Kapı: `data/doors.json` içindeki `zindan`.
-- Çizimler: `scripts/peek_scene.gd` içinde `z_*` stilleri (20 sahne). Hepsi çatlak bir telefon ekranının içinde çizilir.
+- Çizimler: `scripts/peek_scene.gd` içinde `z_*` stilleri (31 sahne). Hepsi çatlak bir telefon ekranının içinde çizilir.
+  - Ekrandaki pil göstergesi her yeni oyunda biraz daha düşüktür.
+  - Savaşçı bulduğunu üstünde taşır: zırh, balta, kalkan, yüzük, altın, pelerin, ışık.
 - Son Mektup: yalnızca `o_end` düğümüne bir satır eklendi. Zindan yaşanmadıysa satır görünmez ve metin birebir eskisi gibidir.
 - Dünya gerçekleri (`data/world.json`): `father_harsh_that_night`, `father_tender_that_night`, `father_silent_that_night`.
 
@@ -220,33 +224,147 @@ Onaydan sonra yapılacaklar sırasıyla şöyle:
 | `ust` ≥ 1 ve `yara` ≤ 2 | Kıl payı |
 | geri kalan | Yenilgi |
 
-Pelerin, yara 4 ya da daha fazlaysa bir yarayı geri alır.
+- Pelerin, yara 4 ya da daha fazlaysa bir yarayı geri alır.
+- Eski kalkan, son darbeden sonra bir yarayı geri alır.
 
 **Ölçümler**
 
-Rastgele kaydırmalar kullanıldı; 200 TL'nin hâli ve günlük izleri eşit olasılıkla seçildi.
+200 TL'nin hâli ve günlük izleri eşit olasılıkla seçildi. Kaydırmalar ve kat kapıları rastgele seçildi. 60.000 oyun oynandı.
+
+*İlk deneme:*
 
 | Babanın hâli | Zafer | Kıl payı | Yenilgi |
 | --- | --- | --- | --- |
-| sert | %33 | %30 | %38 |
-| sessiz | %33 | %24 | %43 |
-| havlu | %40 | %23 | %37 |
-| **hepsi** | **%35** | **%26** | **%39** |
+| sert | %25 | %34 | %41 |
+| sessiz | %26 | %25 | %49 |
+| havlu | %34 | %27 | %39 |
+| **hepsi** | **%28** | **%29** | **%43** |
 
-Yuvarlama nedeniyle satır toplamları 100'den bir puan sapabilir. Hiçbir sonuç %50'yi geçmez, hiçbiri %10'un altında kalmaz.
+Hiçbir sonuç %50'yi geçmez, hiçbiri %10'un altında kalmaz.
 
-- **Doğrulayıcı.** `validate_story.py`, kapının `appears_after` alanını okur. Hikâyeyi, Zindan'ın okuduğu 200 TL bayraklarının bütün evet/hayır birleşimleriyle (128 küme) yürür. Sonuç: 221.184 oyun, hata yok.
-  - Oyun başına 9–12 karar ve 28–33 ekran.
+*Her yenilgiden sonra yeniden denenirse:*
+
+| Deneme | Zafer | Kıl payı | Yenilgi |
+| --- | --- | --- | --- |
+| 1. | %28 | %29 | %43 |
+| 2. | %38 | %25 | %37 |
+| 3. | %41 | %24 | %35 |
+
+Rastgele oynayan biri bile her denemede biraz daha iyi oynar, çünkü öğrendikleri yanında kalır.
+
+*Yenilgiden sonra %70 olasılıkla yeniden denenirse son sonuç:* zafer %43, kıl payı %38, yenilgi %16, şarjın bitmesi %3.
+- Oyunların %70'i tek denemede, %22'si iki denemede, %8'i üç denemede biter.
+- Ekran sayısı: ortanca 38, en çok 125.
+
+**Denetimler**
+- **Doğrulayıcı.** `validate_story.py`, kapının `appears_after` alanını okur. Hikâyeyi, Zindan'ın okuduğu 200 TL bayraklarının bütün evet/hayır birleşimleriyle (128 küme) yürür.
+  - Katlar yüzünden yollar tek tek sayılamayacak kadar çok. Bu yüzden her küme için 3000 rastgele oyun oynanır: toplam 384.000 oyun, hata yok.
   - Okunmayan düğüm yok.
-- **Anlatı denetimi.** `narrative_check`: 179/179 koşullu metin gösterildi, sızıntı yok.
+- **Anlatı denetimi.** `narrative_check` artık kat seçimlerini de oynar. Sonuç: 197/197 koşullu metin gösterildi, sızıntı yok.
+- **Ekrana sığma.** `FIT_STORY` ile 839 sayfa ölçüldü; hiçbiri taşmıyor.
 - **Godot testi.** `tools/test_zindan.gd` şunları denetler:
   - Kapı 200 TL'den önce görünmez.
-  - Dokuz sabit yol Python araçlarıyla aynı düğümlerden geçer ve aynı sonuçla biter.
-  - 600 rastgele oyunda her düğüme ulaşılır, ve her hâlde üç sonucun üçü de görülür.
-  - Savaşın ortasında kaydedilen oyun, sayaçlarıyla birlikte devam eder.
-  - Son Mektup satırı, sonuca göre ve yalnızca Zindan oynandıysa görünür.
+  - 17 sabit yol Python araçlarıyla aynı düğümlerden geçer ve aynı sonuçla biter. Bunlar yeniden denemeyi ve şarjın bitmesini de kapsar.
+  - Yüzük, tüccarın yüzüğü istemesi ve dişli sandığın yüzüğü yutması doğru işler.
+  - Yeni oyunda eşyalar sıfırlanır, öğrenilenler kalır. İlk oyunda görülen oda tekrar gelmez.
+  - Kapı, oda ve sandık yeniden denendiğini dolaylı yoldan bilir.
+  - 1000 rastgele oyunda her düğüme ulaşılır. Her hâlde üç sonucun üçü de görülür; şarj da bitebilir.
+  - Savaşın ve yeni bir oyunun ortasında kaydedilen oyun aynen devam eder.
+  - Son Mektup satırı sonuca ve deneme sayısına göre değişir, ve yalnızca Zindan oynandıysa görünür.
 
 **Motor**
 - Sayaçlar: `"add"` ile artırılır; koşullarda `{"gte"|"lte"|"eq": n}` ile karşılaştırılır.
 - Kapılarda `"appears_after"` alanı.
 - Olumlu yankı (`"echo": "positive"`) artık sayaç koşullarında hata vermez: sayı karşılaştırması bir yankı sayılmaz.
+- Yeniden deneme için motora yeni kod gerekmedi. "Yeniden dene" seçeneği bayrakları `set` ile sıfırlar ve `deneme` sayacını bir artırır.
+
+## 12. İkinci sürüm: keşif, sandıklar, kayıt, yeniden dene
+
+**Geri bildirim.** İlk sürümü oynayan kişi Zindan'ın atmosferini beğendi. Ama:
+- Yenildi ve nedenini göremedi.
+- "Yeniden dene"ye basamadı; oyun onun yerine karar verdi.
+- Kaçırdığı şeyleri (delik, tüccar) merak etti.
+- Oyunda sürpriz bulamadı.
+
+Önerisi: "Oda boş görünüyor; gir ya da girme. İçeride, göremediğin bir köşede bir hazine sandığı. Açıyorsun, bir yüzük çıkıyor."
+
+**Kararlar:**
+- Yeniden deneme şarj bitene kadar sürer. Oyun yeniden denendiğini bilir, ama bunu doğrudan değil dolaylı söyler: "bu sefer daha çok şey biliyorsun, ama hâlâ bilmediğin şeyler var."
+- Tuzak sandıklar olsun.
+- Her eşyanın savaşta adıyla anılan bir anı olsun.
+
+**Akış:**
+
+1. Taş kapı ve zırh kartı.
+2. Havuz 1'den bir oda gelir. Her yeni oyunda, daha önce görülmemiş bir oda gelir.
+3. **Birinci kat** (kapı seçimi):
+   - **Boş oda:** "gir / girme." İçeride karanlık bir köşede bir sandık; içinde bir yüzük.
+   - **Mum:** tüccar.
+   - **Köprü:** aşağı iner; geri dönülmez.
+4. Köprü, gerçek oda (şarj) ve muhafız.
+5. Havuz 2'den pelerin, küçük ışık ya da dinlenme gelir.
+6. **İkinci kat:**
+   - **Sandıklar:** biri parlak, biri eski.
+   - **Delik.**
+   - **Son kapı:** aşağı iner; geri dönülmez.
+7. Sunak.
+8. Hükümdar.
+9. Sonuç.
+10. **Kayıt.**
+11. Yenilgiden sonra **Yeniden dene** ya da **Telefonu bırak**.
+
+**Eşyalar ve savaştaki anları**
+
+| Eşya | Nerede bulunur | Sürpriz ya da bedeli | Savaştaki anı |
+| --- | --- | --- | --- |
+| Güç yüzüğü | Boş odanın karanlık köşesindeki sandık | Tüccar onu ister. Dişli sandık onu yutabilir. | "— O benimdi, diyor. Bir an duruyor." Üstünlük +1. |
+| Harita (öbür yarısı) | Tüccar, yüzük karşılığında verir | — | Parlak sandığın üstünde bir çarpı gösterir. Savaşta: "Haritadaki boşluğa, tahtın arkasına dolan." |
+| Balta | Tüccar, kılıç karşılığında verir | Vurunca açıkta kalırsın. | Kalkanı ikiye ayırır. |
+| Eski kalkan | Eski sandık | Altınla birlikte alınamaz. | Son darbeyi o alır; bir yara geri gelir. |
+| Altın | Eski sandık | **Tuzak.** Sert babanın sesi "ALTINI AL" der. | Cepler şıngırdar, Hükümdar seni duyar: yara +1. |
+| Küçük ışık | Havuz 2 (çikolata izi) | — | Hükümdar'ı oyalar, ya da sen onu korursun. |
+| Pelerin | Havuz 2 (havlu izi) | — | En kötü anda bir yara geri gelir. |
+| Sunak ateşi | Sunak | Bir şeyini alır. | İkinci turda gelmez; üçüncü turda gelir. |
+
+**Tuzak.** Parlak sandığın içinde dişler vardır. Açan kişi yara alır; parmağında yüzük varsa yüzüğü de kaybeder. Bunu önceden haber veren iki şey var:
+- Tüccarın haritasındaki çarpı.
+- Bir sonraki oyunda kolun sızlaması.
+
+**Savaşçının kaydı.** Sonuçtan sonra, oyunun kendi ekranında üç satır görünür:
+- seni en çok taşıyan şey;
+- sana en çok pahalıya patlayan şey;
+- geride bıraktığın ilk kapı.
+
+Satırlar, savaşta gerçekten işe yarayan anlardan yazılır (`iz_*` bayrakları). Bir eşyanın sadece sende olması yetmez. Ekranda sayı yoktur. Sebep, oyun sırasında değil, sonunda görünür.
+
+**Yeniden dene ve şarj.**
+- Telefon yüzde 14 ile başlar. Bir oyun bittiğinde yüzde 6, ikinci oyun bittiğinde yüzde 3 kalır.
+- En fazla üç oyun oynanır. Üçüncü yenilgide parmak düğmenin üstündeyken ekran kararır: "Şarj bitti."
+- Babanın kapının altında gördüğü ışık burada söner. Son sayfanın son satırı: "Kapının altındaki ışık birden söndü."
+
+**Yeni oyunda ne gider, ne kalır.**
+- **Gider:** eşyalar, yaralar, üstünlük, gezilen odalar, sonuç.
+- **Kalır:** çocuğun öğrendikleri:
+  - kılıcın soldan indiği (`gordu`);
+  - muhafızın çatlağı (`zayif_nokta`);
+  - kalkanın sağı (`sag_el`);
+  - sandığın yeri (`bildi_sandik`);
+  - tuzak (`bildi_tuzak`);
+  - dalga (`bildi_su`);
+  - tüccar (`bildi_tuccar`).
+- **Havuz 1** görülen odayı bir daha göstermez. Her yeni oyun yeni bir oda açar.
+- **Havuz 2'de** pelerin ve ışık her oyunda yine yerindedir.
+- **Delik,** ikinci bakışta yeni bir şey gösterir: kalkan kalkmadan önce Hükümdar bir adım geri atar.
+
+**Dolaylı söyleyiş.** Oyun hiçbir yerde "yeniden denedin" demez. Bunu şöyle söyler:
+- Taş kapı: "Üstündeki yazıyı okumadan geçiyorsun. … Ama zindan biraz değişmiş gibi. Ya da sen."
+- Boş oda: "O köşeye doğru yürümek istiyorsun. Nereden bildiğini bilmiyorsun."
+- Sandıklar: "Parlak olana bakınca kolun sızlıyor. Neden, bilmiyorsun."
+- Tüccar: "Seni görünce başını eğiyor; sanki tanıyor."
+- Merdivenin dibindeki yazı: "BURAYI BİLİYORSUN. HER YERİNİ DEĞİL."
+- Hükümdar: "Bu salonu biliyorsun. Hükümdar'ı bildiğinden emin değilsin."
+- Yeni odalarda: "Burayı daha önce hiç görmemiştin."
+
+**Son Mektup.** Satır yine tektir. Şu iki durumda değişir:
+- "…bir hükümdarı yenmişti; ilk denemede değil."
+- "…bir hükümdarla telefonun şarjı bitene kadar savaşmıştı."

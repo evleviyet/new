@@ -132,6 +132,8 @@ written = defaultdict(list)     # "life:flag" -> [(node, side, label)]
 for life, st in STORIES.items():
     for nid, side, label, fl in writes(st):
         for k in fl:
+            if k.startswith("_"):
+                continue    # the engine's own bookkeeping (pools), reset by a new game
             written[f"{life}:{k}"].append((nid, side, label))
 
 # facts: used and defined
@@ -186,7 +188,7 @@ def play(life, lived, rng):
     nodes = st["nodes"]
     flags = L.inherited(lived)
     nid = st["start"]
-    for _ in range(400):
+    for _ in range(2000):
         n = nodes[nid]
         L.apply(flags, n)
         ctx = L.Ctx(life, flags, FACTS)
@@ -236,6 +238,10 @@ def play(life, lived, rng):
                 if "_variant" in o:
                     mark(f"{sd}_option", o["_variant"], n[sd]["variants"][o["_variant"]]["if"])
             o = L.option(ctx, n, side)
+            L.apply(flags, o)
+            nid = o["next"]
+        elif t == "hub" and L.hub_options(ctx, n):
+            _, o = rng.choice(L.hub_options(ctx, n))
             L.apply(flags, o)
             nid = o["next"]
         else:

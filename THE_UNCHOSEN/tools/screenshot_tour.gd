@@ -2,7 +2,8 @@ extends SceneTree
 # Dev-only: plays the whole game once and saves a screenshot at each step.
 #   TOUR_OUT=/some/dir xvfb-run godot --path . --rendering-driver opengl3 \
 #     --resolution 720x1280 --script res://tools/screenshot_tour.gd
-# TOUR_CHOICES="right,right,left,..." overrides the card decisions.
+# TOUR_CHOICES="right,right,left,..." overrides the card decisions (and the
+# hub doors: left = the first open door, right = the last).
 
 var out := OS.get_environment("TOUR_OUT")
 var choices: Array = []
@@ -115,6 +116,14 @@ func _story_step(scene, delta: float) -> bool:
 				return false
 			_shot("ending_full")
 			scene._leave_life()
+		"hub":
+			# a door of the hub: "left" the first open one, "right" the last
+			var opts: Array = view.get("options", [])
+			if opts.is_empty():
+				scene._advance()
+			else:
+				var side: String = choices.pop_front() if choices.size() > 0 else "left"
+				scene._choose_hub(int((opts[0] if side == "left" else opts[-1])["index"]))
 		_:
 			scene._advance()
 	return false

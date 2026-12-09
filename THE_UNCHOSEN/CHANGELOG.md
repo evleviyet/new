@@ -1,5 +1,31 @@
 # Değişiklikler
 
+## Yayınlanmamış: Zindan, ikinci sürüm
+
+Geri bildirimden sonra: sebep–sonuç daha görünür olsun, sürpriz olsun, yenilgi bir duvar olmasın. Belge: `docs/stories/zindan/TASARIM.md` §12.
+
+- **Keşif katları:** İki kat vardır ve her katta kapı seçilir (motorun kapı seçimi ekranı).
+  - Birinci kat: boş oda, mum (tüccar), köprü.
+  - İkinci kat: sandıklar, delik, son kapı.
+  - Aşağı inen kapı geri dönülmezdir.
+- **Sürprizler:**
+  - Boş odanın karanlık köşesinde bir sandık; içinde güç yüzüğü.
+  - Tüccar yüzüğü görünce onu ister, karşılığında haritanın öbür yarısını verir.
+  - Parlak sandık bir tuzaktır: ısırır, ve yüzüğü yutabilir.
+  - Eski sandıkta altın ve bir kalkan vardır. Altın bir tuzaktır: cepler şıngırdar.
+- **Her eşyanın savaşta bir anı var:** yüzük ("— O benimdi"), harita, kalkan, altın. Eskileri (zırh, balta, ışık, pelerin, sunak) yerinde kaldı.
+- **Kayıt:** Sonuçtan sonra üç satır görünür: seni taşıyan, pahalıya patlayan, geride bıraktığın.
+- **Yeniden dene:** Şarj bitene kadar sürer (yüzde 14, 6, 3); en fazla üç oyun.
+  - Eşyalar gider, öğrenilenler kalır. Yeni oyunda yeni bir oda açılır.
+  - Oyun bunu dolaylı söyler ("Burayı biliyorsun. Her yerini değil.").
+  - Üçüncü yenilgide ekran kararır.
+- **Son Mektup:** "ilk denemede değil" ve "şarjı bitene kadar" satırları.
+- **Çizimler:** 11 yeni sahne: iki kat, boş oda, sandık, yüzük, iki sandık, dişli sandık, altın ve kalkan, kayıt, yeniden dene, kararan ekran. Pil göstergesi her denemede düşer. Savaşçı kalkanını, yüzüğünü ve altınını taşır.
+- **Araçlar:**
+  - `narrative_check` kat seçimlerini oynar; motorun kendi `_` sayaçlarını karar saymaz.
+  - `screenshot_tour` kat kapılarını seçebilir.
+  - `test_zindan.gd` yeniden yazıldı.
+
 ## Yayınlanmamış: Zindan
 
 Eski hayatlar değişmedi. Son Mektup'ta yalnızca oğlun son sayfasına, Zindan oynandıysa, bir satır eklendi. Belge: `docs/stories/zindan/TASARIM.md`.

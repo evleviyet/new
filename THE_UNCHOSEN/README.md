@@ -80,6 +80,18 @@ Hükümdar babanın kötü bir kopyası değildir. Çocuğun zihnindeki otorite,
 
 Savaş kartlarla ve anlatıyla ilerler. Ekranda sayı görünmez: bir seçimin bedeli söylenir, Hükümdar'ın onu nasıl kullanacağı söylenmez.
 
+Zindan iki kattır, ve her katta kapı seçilir:
+- boş görünen bir oda (karanlık köşesinde bir sandık ve bir yüzük);
+- bir tüccar;
+- iki sandık (biri tuzak);
+- duvarda bir delik.
+
+Aşağı inersen geri dönemezsin. Her eşyanın savaşta adıyla anılan bir anı vardır.
+
+Oyun bitince ekranda kısa bir **kayıt** görünür: seni taşıyan şey, sana pahalıya patlayan şey ve geride bıraktığın kapı.
+
+Yenilince **yeniden denenebilir,** telefonun şarjı bitene kadar. Eşyalar gider, öğrenilenler kalır. Oyun bunu hiç açıkça söylemez: "Burayı biliyorsun. Her yerini değil."
+
 Üç sonuç vardır: zafer, kıl payı, yenilgi. Babanın her hâlinde üçü de mümkündür. Sonuç, Son Mektup'ta oğlun bölümüne tek bir satır olarak geçer. Zindan Son Tren finalini etkilemez.
 
 - **Tasarım, bayrak tablosu, sonuç kuralı ve ölçümler:** [`docs/stories/zindan/TASARIM.md`](docs/stories/zindan/TASARIM.md)

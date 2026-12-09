@@ -437,6 +437,21 @@
 					"variants": [
 						{
 							"if": {
+								"zindan:sarj_bitti": true
+							},
+							"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarla telefonun şarjı bitene kadar savaşmıştı. Kimseye söylemedi."
+						},
+						{
+							"if": {
+								"zindan:zafer": true,
+								"zindan:deneme": {
+									"gte": 1
+								}
+							},
+							"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarı yenmişti; ilk denemede değil. Kimseye söylemedi."
+						},
+						{
+							"if": {
 								"zindan:zafer": true
 							},
 							"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarı yenmişti. Kimseye söylemedi."
@@ -472,6 +487,21 @@
 							"variants": [
 								{
 									"if": {
+										"zindan:sarj_bitti": true
+									},
+									"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarla telefonun şarjı bitene kadar savaşmıştı. Kimseye söylemedi."
+								},
+								{
+									"if": {
+										"zindan:zafer": true,
+										"zindan:deneme": {
+											"gte": 1
+										}
+									},
+									"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarı yenmişti; ilk denemede değil. Kimseye söylemedi."
+								},
+								{
+									"if": {
 										"zindan:zafer": true
 									},
 									"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarı yenmişti. Kimseye söylemedi."
@@ -504,6 +534,21 @@
 								"zindan:lived": true
 							},
 							"variants": [
+								{
+									"if": {
+										"zindan:sarj_bitti": true
+									},
+									"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarla telefonun şarjı bitene kadar savaşmıştı. Kimseye söylemedi."
+								},
+								{
+									"if": {
+										"zindan:zafer": true,
+										"zindan:deneme": {
+											"gte": 1
+										}
+									},
+									"text": "Bir gece, kapısının altından ışık sızarken, bir oyunda bir hükümdarı yenmişti; ilk denemede değil. Kimseye söylemedi."
+								},
 								{
 									"if": {
 										"zindan:zafer": true

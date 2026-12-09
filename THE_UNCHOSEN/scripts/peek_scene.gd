@@ -223,6 +223,28 @@ func _draw() -> void:
 			_draw_z_win()
 		"z_lose":
 			_draw_z_lose()
+		"z_hub1":
+			_draw_z_hub1()
+		"z_hub2":
+			_draw_z_hub2()
+		"z_empty":
+			_draw_z_empty()
+		"z_chest":
+			_draw_z_chest()
+		"z_chests":
+			_draw_z_chests()
+		"z_mimic":
+			_draw_z_mimic()
+		"z_gold":
+			_draw_z_gold()
+		"z_ring":
+			_draw_z_ring()
+		"z_record":
+			_draw_z_record()
+		"z_retry":
+			_draw_z_retry()
+		"z_dead":
+			_draw_z_dead()
 		_:
 			_draw_dark()
 
@@ -2137,7 +2159,15 @@ func _z_end(battery: String = "14") -> void:
 	draw_line(_zp(0.11, 0.03), _zp(0.13, 0.0), c, 1.0)
 	draw_line(o, o + Vector2(_zr.size.x * 0.03, _zr.size.y * 0.07), c, 1.0)
 	_zrect(0.0, 0.0, 1.0, 0.035, Color(0, 0, 0, 0.55))
-	_ztext(0.80, 0.028, "%" + battery, 0.045, Color(1.0, 0.45 if battery.to_int() < 10 else 1.0, 0.45 if battery.to_int() < 10 else 1.0, 0.85))
+	# every new game starts on less battery (14, 6, 3)
+	var n := battery.to_int()
+	var d := int(flags.get("deneme", 0))
+	if d == 1:
+		n = maxi(1, roundi(n * 6.0 / 14.0))
+	elif d >= 2:
+		n = maxi(1, roundi(n * 3.0 / 14.0))
+	var low := 0.45 if n < 10 else 1.0
+	_ztext(0.80, 0.028, "%" + str(n), 0.045, Color(1.0, low, low, 0.85))
 	# rows of the screen
 	var step := maxf(2.0, _zr.size.y / 90.0)
 	var y := _zr.position.y
@@ -2169,6 +2199,17 @@ func _z_knight(x: float, feet: float, h: float, facing: float = 1.0) -> void:
 	else:
 		_zrect(hx - 0.005, feet - h * 1.05 + bob, hx + 0.005, feet - h * 0.45 + bob, Color(0.85, 0.88, 0.95))
 		_zrect(hx - 0.02, feet - h * 0.50 + bob, hx + 0.02, feet - h * 0.47 + bob, Z_GOLD)
+	if _f("kalkan"):
+		var sx := x - facing * w * 0.75
+		_zrect(sx - h * 0.09, feet - h * 0.72 + bob, sx + h * 0.09, feet - h * 0.38 + bob, Color(0.42, 0.40, 0.36))
+		_zrect(sx - h * 0.02, feet - h * 0.66 + bob, sx + h * 0.02, feet - h * 0.44 + bob, Color(0.30, 0.28, 0.26))
+	if _f("yuzuk"):
+		var rg := 0.6 + 0.4 * sin(t * 4.0)
+		draw_circle(_zp(hx, feet - h * 0.47 + bob), _zr.size.x * 0.02, Color(Z_GOLD.r, Z_GOLD.g, Z_GOLD.b, 0.35 * rg))
+		_zcirc(hx, feet - h * 0.47 + bob, 0.006, Z_GOLD)
+	if _f("altin"):
+		for i in 3:
+			_zcirc(x - w * 0.3 + i * w * 0.3, feet - h * 0.33 + bob, 0.007, Z_GOLD)
 	if _f("isik"):
 		var lx := x - facing * w * 1.1
 		var ly := feet - h * 0.55 + sin(t * 3.0) * 0.01
@@ -2443,3 +2484,188 @@ func _draw_z_lose() -> void:
 	if fposmod(t, 1.4) < 0.8:
 		_ztext(0.26, 0.58, "YENİDEN DENE", 0.06, Color(0.75, 0.75, 0.80))
 	_z_end("2")
+
+
+## A doorway in the back wall; lit = something waits inside.
+func _z_doorway(x0: float, x1: float, top: float, c: Color = Color(0.03, 0.025, 0.05)) -> void:
+	_zrect(x0 - 0.015, top - 0.02, x1 + 0.015, 0.62, Z_STONE_D)
+	_zrect(x0, top, x1, 0.62, c)
+
+
+## A chest; open shows its lid up.
+func _z_chest_at(x: float, feet: float, w: float, body: Color, open: bool) -> void:
+	var h := w * 0.62
+	_zrect(x - w * 0.5, feet - h, x + w * 0.5, feet, body)
+	_zrect(x - w * 0.5, feet - h * 0.62, x + w * 0.5, feet - h * 0.52, body * Color(0.6, 0.6, 0.6))
+	if open:
+		_zrect(x - w * 0.5, feet - h * 1.9, x + w * 0.5, feet - h * 1.0, body * Color(0.75, 0.75, 0.75))
+		_zrect(x - w * 0.44, feet - h * 1.02, x + w * 0.44, feet - h * 0.9, Color(0.02, 0.01, 0.02))
+	else:
+		_zrect(x - w * 0.5, feet - h * 1.25, x + w * 0.5, feet - h, body * Color(1.1, 1.1, 1.1))
+		_zrect(x - w * 0.05, feet - h * 0.75, x + w * 0.05, feet - h * 0.55, Z_GOLD * Color(0.7, 0.7, 0.7))
+
+
+func _draw_z_hub1() -> void:
+	_z_begin()
+	# the empty room, the merchant's candle, the way down to the bridge
+	_z_doorway(0.05, 0.27, 0.24)
+	if _f("k1_oda"):
+		_zrect(0.10, 0.40, 0.22, 0.41, Color(0.45, 0.42, 0.55))
+	_z_doorway(0.39, 0.61, 0.30, Color(0.06, 0.04, 0.06))
+	if not _f("k1_tuccar"):
+		var f := _flicker(8.0, 0.3)
+		draw_circle(_zp(0.50, 0.50), _zr.size.x * 0.09 * f, Color(1.0, 0.7, 0.3, 0.25))
+		_zrect(0.495, 0.50, 0.505, 0.55, Color(0.95, 0.92, 0.80))
+		_zrect(0.494, 0.47, 0.506, 0.50, Z_TORCH)
+	_z_doorway(0.73, 0.95, 0.24, Color(0.0, 0.0, 0.02))
+	for i in 4:
+		_zrect(0.74 + i * 0.05, 0.40 + i * 0.055, 0.95, 0.42 + i * 0.055, Z_STONE_D * Color(1.6, 1.6, 1.6))
+	_z_knight(0.50, 0.92, 0.18)
+	_z_end()
+
+
+func _draw_z_hub2() -> void:
+	_z_begin(Z_STONE * Color(0.85, 0.80, 0.95))
+	# two chests behind a door, a hole in the wall, the last door
+	_z_doorway(0.05, 0.29, 0.28)
+	if not _f("k2_sandik"):
+		_z_chest_at(0.12, 0.60, 0.07, Color(0.85, 0.70, 0.30), false)
+		_z_chest_at(0.22, 0.60, 0.07, Color(0.30, 0.36, 0.22), false)
+	_zcirc(0.50, 0.34, 0.045, Color(0.03, 0.02, 0.05))
+	if not _f("k2_delik"):
+		_zcirc(0.50, 0.34, 0.012, Color(0.9, 0.2, 0.2, 0.7))
+	_z_doorway(0.68, 0.95, 0.18, Color(0.10, 0.03, 0.14))
+	var f := _flicker(6.0, 0.3)
+	_glow(_zp(0.815, 0.50), _zr.size.x * 0.22 * f, Z_MAGIC, 0.45)
+	_z_knight(0.48, 0.92, 0.18)
+	_z_end()
+
+
+func _draw_z_empty() -> void:
+	_z_begin(Z_STONE * Color(0.75, 0.75, 0.80), false)
+	# dust in the air, cobwebs, and one corner the light does not reach
+	_zpoly([Vector2(0.62, 0.0), Vector2(1.0, 0.0), Vector2(1.0, 1.0), Vector2(0.78, 1.0), Vector2(0.70, 0.62)], Color(0.0, 0.0, 0.01, 0.92))
+	draw_line(_zp(0.0, 0.10), _zp(0.12, 0.0), Color(0.75, 0.75, 0.80, 0.5), 1.0)
+	draw_line(_zp(0.0, 0.05), _zp(0.10, 0.08), Color(0.75, 0.75, 0.80, 0.5), 1.0)
+	for i in 9:
+		var y := fposmod(i * 0.21 + t * 0.03, 0.6) + 0.05
+		_zrect(0.1 + i * 0.06, y, 0.106 + i * 0.06, y + 0.006, Color(0.8, 0.8, 0.9, 0.35))
+	_z_knight(0.24, 0.92, 0.20)
+	_z_end()
+
+
+func _draw_z_chest() -> void:
+	_z_begin(Z_STONE * Color(0.55, 0.55, 0.60), false)
+	_zpoly([Vector2(0.62, 0.0), Vector2(1.0, 0.0), Vector2(1.0, 1.0), Vector2(0.78, 1.0), Vector2(0.70, 0.62)], Color(0.0, 0.0, 0.01, 0.55))
+	var open := _f("yuzuk")
+	_z_chest_at(0.78, 0.86, 0.24, Color(0.34, 0.24, 0.16), open)
+	if open:
+		var g := 0.6 + 0.4 * sin(t * 3.0)
+		draw_circle(_zp(0.78, 0.74), _zr.size.x * 0.09 * g, Color(Z_GOLD.r, Z_GOLD.g, Z_GOLD.b, 0.25))
+	_z_knight(0.38, 0.92, 0.22)
+	_z_end()
+
+
+func _draw_z_chests() -> void:
+	_z_begin()
+	var shine := 0.5 + 0.5 * sin(t * 2.5)
+	_z_chest_at(0.30, 0.86, 0.22, Color(0.95, 0.78, 0.30), false)
+	draw_circle(_zp(0.24 + 0.12 * shine, 0.70), _zr.size.x * 0.012, Color(1, 1, 1, 0.9 * shine))
+	_z_chest_at(0.72, 0.86, 0.22, Color(0.30, 0.34, 0.22), false)
+	for i in 4:
+		_zrect(0.62 + i * 0.05, 0.71, 0.65 + i * 0.05, 0.73, Color(0.25, 0.55, 0.25))
+	if _f("harita"):
+		draw_line(_zp(0.24, 0.52), _zp(0.36, 0.62), Color(0.95, 0.15, 0.12), 2.0)
+		draw_line(_zp(0.36, 0.52), _zp(0.24, 0.62), Color(0.95, 0.15, 0.12), 2.0)
+	_z_knight(0.51, 0.96, 0.16)
+	_z_end()
+
+
+func _draw_z_mimic() -> void:
+	_z_begin(Color(0.20, 0.10, 0.14))
+	var bite := absf(sin(t * 3.0))
+	var x := 0.62
+	_zrect(x - 0.16, 0.70, x + 0.16, 0.88, Color(0.95, 0.78, 0.30))
+	_zrect(x - 0.15, 0.62 - 0.10 * bite, x + 0.15, 0.70, Color(0.55, 0.05, 0.08))
+	_zrect(x - 0.16, 0.50 - 0.12 * bite, x + 0.16, 0.62 - 0.10 * bite, Color(0.95, 0.78, 0.30))
+	for i in 6:
+		var tx := x - 0.14 + i * 0.056
+		_zpoly([Vector2(tx, 0.62 - 0.10 * bite), Vector2(tx + 0.028, 0.66 - 0.10 * bite), Vector2(tx + 0.056, 0.62 - 0.10 * bite)], Color(0.95, 0.95, 0.90))
+		_zpoly([Vector2(tx, 0.70), Vector2(tx + 0.028, 0.665), Vector2(tx + 0.056, 0.70)], Color(0.95, 0.95, 0.90))
+	_zcirc(x - 0.07, 0.55 - 0.12 * bite, 0.012, Color(1.0, 0.2, 0.1))
+	_zcirc(x + 0.07, 0.55 - 0.12 * bite, 0.012, Color(1.0, 0.2, 0.1))
+	_z_knight(0.22, 0.92, 0.20)
+	_z_end()
+
+
+func _draw_z_gold() -> void:
+	_z_begin()
+	_z_chest_at(0.62, 0.88, 0.30, Color(0.30, 0.34, 0.22), true)
+	if not _f("altin"):
+		for i in 9:
+			_zcirc(0.50 + (i % 5) * 0.06, 0.70 - floorf(i / 5.0) * 0.03, 0.02, Z_GOLD * Color(1.0 - 0.06 * (i % 3), 1.0, 1.0))
+	if not _f("kalkan"):
+		_zrect(0.70, 0.62, 0.80, 0.70, Color(0.42, 0.40, 0.36))
+	_z_knight(0.26, 0.92, 0.22)
+	_z_end()
+
+
+func _draw_z_ring() -> void:
+	_z_begin(Color(0.22, 0.12, 0.26))
+	_z_boss(0.68, 0.84, 0.46)
+	_z_knight(0.28, 0.92, 0.24)
+	var g := 0.5 + 0.5 * sin(t * 2.0)
+	draw_circle(_zp(0.36, 0.74), _zr.size.x * (0.10 + 0.04 * g), Color(Z_GOLD.r, Z_GOLD.g, Z_GOLD.b, 0.22))
+	_zcirc(0.36, 0.74, 0.018, Z_GOLD)
+	_zcirc(0.36, 0.74, 0.010, Color(0.22, 0.12, 0.26))
+	_z_end("4")
+
+
+func _draw_z_record() -> void:
+	_z_begin(Color(0.02, 0.02, 0.05), false)
+	_zrect(0.0, 0.0, 1.0, 1.0, Color(0.02, 0.02, 0.05))
+	_ztext(0.30, 0.16, "KAYIT", 0.10, Z_TEXT)
+	_zrect(0.10, 0.20, 0.90, 0.205, Color(0.4, 0.4, 0.5))
+	# what carried you, what cost you, what you left behind: three rows, no numbers
+	_zpoly([Vector2(0.14, 0.34), Vector2(0.17, 0.28), Vector2(0.20, 0.34)], Z_GOLD)
+	_zrect(0.26, 0.30, 0.82, 0.32, Color(0.75, 0.75, 0.85, 0.6))
+	_zcirc(0.17, 0.48, 0.025, Color(0.95, 0.20, 0.18))
+	_zrect(0.26, 0.47, 0.70, 0.49, Color(0.75, 0.75, 0.85, 0.6))
+	_zrect(0.145, 0.60, 0.195, 0.66, Color(0.45, 0.45, 0.55))
+	_zrect(0.155, 0.61, 0.185, 0.65, Color(0.02, 0.02, 0.05))
+	_zrect(0.26, 0.63, 0.76, 0.65, Color(0.75, 0.75, 0.85, 0.6))
+	_z_knight(0.50, 0.95, 0.14)
+	_z_end("6")
+
+
+func _draw_z_retry() -> void:
+	_z_begin(Color(0.02, 0.02, 0.05), false)
+	_zrect(0.0, 0.0, 1.0, 1.0, Color(0.02, 0.02, 0.05))
+	var on := fposmod(t, 1.4) < 1.0
+	_zrect(0.14, 0.40, 0.86, 0.54, Color(0.75, 0.75, 0.80) if on else Color(0.35, 0.35, 0.40))
+	_zrect(0.15, 0.41, 0.85, 0.53, Color(0.02, 0.02, 0.05))
+	_ztext(0.20, 0.50, "YENİDEN DENE", 0.07, Color(0.85, 0.85, 0.90))
+	# the battery, almost empty
+	_zrect(0.38, 0.70, 0.58, 0.78, Color(0.85, 0.85, 0.90))
+	_zrect(0.385, 0.705, 0.575, 0.775, Color(0.02, 0.02, 0.05))
+	_zrect(0.58, 0.725, 0.60, 0.755, Color(0.85, 0.85, 0.90))
+	var fill := 0.05 if int(flags.get("deneme", 0)) >= 1 else 0.09
+	_zrect(0.39, 0.71, 0.39 + fill, 0.77, Color(0.95, 0.2, 0.15))
+	_z_end("6")
+
+
+func _draw_z_dead() -> void:
+	var s := _s()
+	_gradient(Color(0.01, 0.012, 0.025), Color(0.0, 0.0, 0.005))
+	# the phone under the blanket, its screen gone dark; only the crack catches the light
+	_rect(0.09, 0.05, 0.91, 0.95, Color(0.035, 0.035, 0.045))
+	_rect(0.10, 0.06, 0.90, 0.94, Color(0.06, 0.06, 0.075))
+	_zr = Rect2(_p(0.13, 0.10), _p(0.87, 0.90) - _p(0.13, 0.10))
+	_zrect(0.0, 0.0, 1.0, 1.0, Color(0.005, 0.005, 0.01))
+	var fade := maxf(0.0, 1.0 - fposmod(t, 6.0) / 2.5)
+	if fade > 0.0:
+		_glow(_zp(0.5, 0.5), s.x * 0.30, Color(0.45, 0.62, 1.0), 0.35 * fade)
+	var c := Color(0.55, 0.60, 0.70, 0.35)
+	for seg: Array in [[0.0, 0.0, 0.07, 0.04], [0.07, 0.04, 0.11, 0.03], [0.11, 0.03, 0.17, 0.09], [0.17, 0.09, 0.24, 0.10], [0.07, 0.04, 0.05, 0.12]]:
+		draw_line(_zp(seg[0], seg[1]), _zp(seg[2], seg[3]), c, 1.0)
+
