@@ -1,0 +1,14 @@
+[
+ {
+  "bölüm": "kill",
+  "kontrol": "kill -9 (200 deneme): ilerleme hiçbir denemede kaybolmaz",
+  "ok": true,
+  "bilgi": {
+   "yuklenen": {
+    "save.json": 200
+   },
+   "bos_veya_kayip": 0,
+   "hata": 0
+  }
+ }
+]

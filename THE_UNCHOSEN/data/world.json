@@ -1,0 +1,19 @@
+{
+	"_doc": "World facts: named conditions shared by every life. A story writes {\"@fact\": true} instead of repeating the flags. Flags of another life are '<life>:<flag>' and exist only if that life has been lived; '<life>:lived' marks a lived life. A fact is {\"all\": [...]}, {\"any\": [...]}, {\"not\": ...}, a flag dict or another '@fact'.",
+	"facts": {
+		"honk_sent_him_away": {"all": [{"200_tl:errand": true}, {"200_tl:father_honked": true}, {"200_tl:man_left": true}]},
+		"boy_saw_the_car_go": {"all": [{"200_tl:c_ahead": true}, {"200_tl:man_left": true}]},
+		"boy_ran_after_the_car": {"200_tl:c_ran": true},
+		"boy_brought_the_note": {"any": [{"200_tl:gift": true}, {"200_tl:returned_goods": true}]},
+		"she_let_him_ahead": {"200_tl:c_ahead": true},
+		"she_had_to_leave": {"yanlis_kapi:y_let_in": true},
+		"courier_stood_by_her": {"any": [{"yanlis_kapi:y_warned": true}, {"yanlis_kapi:y_stayed": true}]},
+		"courier_saw_her_fear": {"all": [{"yanlis_kapi:y_let_in": true}, {"yanlis_kapi:y_handed": true}]},
+		"debt_forgiven": "@courier_stood_by_her",
+		"debt_paid_next_day": {"all": ["@boy_brought_the_note", {"not": "@debt_forgiven"}]},
+		"father_harsh_that_night": {"200_tl:father_harsh": true},
+		"father_tender_that_night": {"200_tl:father_tender": true},
+		"father_silent_that_night": {"all": [{"200_tl:lived": true}, {"not": "@father_harsh_that_night"}, {"not": "@father_tender_that_night"}]},
+		"debt_paid_late": {"all": [{"200_tl:lived": true}, {"not": "@boy_brought_the_note"}, {"not": "@debt_forgiven"}]}
+	}
+}

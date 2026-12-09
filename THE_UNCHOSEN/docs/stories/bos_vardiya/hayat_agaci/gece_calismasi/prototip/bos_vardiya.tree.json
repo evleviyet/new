@@ -1,0 +1,116 @@
+{
+ "id": "bos_vardiya",
+ "forks": {
+  "CAT2": {
+   "tier": "root"
+  },
+  "K3": {
+   "tier": "root"
+  },
+  "CAT3": {
+   "tier": "root"
+  },
+  "A2": {
+   "tier": "life"
+  },
+  "B13": {
+   "tier": "point"
+  },
+  "C13": {
+   "tier": "point"
+  }
+ },
+ "default_tier": "twig",
+ "kols": {
+  "A": {
+   "title": "FREN",
+   "via_any": [
+    {
+     "CAT2": "left",
+     "K3": "left"
+    },
+    {
+     "CAT2": "right",
+     "K3": "right"
+    }
+   ]
+  },
+  "B": {
+   "title": "EKRAN",
+   "via_any": [
+    {
+     "CAT2": "left",
+     "K3": "right",
+     "CAT3": "left"
+    },
+    {
+     "CAT2": "right",
+     "K3": "left",
+     "CAT3": "left"
+    }
+   ]
+  },
+  "C": {
+   "title": "EV",
+   "via_any": [
+    {
+     "CAT2": "left",
+     "K3": "right",
+     "CAT3": "right"
+    },
+    {
+     "CAT2": "right",
+     "K3": "left",
+     "CAT3": "right"
+    }
+   ]
+  }
+ },
+ "lives": {
+  "A_TAKSI": {
+   "kol": "A",
+   "via": {
+    "A2": "right"
+   }
+  },
+  "A_ARABA": {
+   "kol": "A",
+   "via": {
+    "A2": "left"
+   }
+  },
+  "B": {
+   "kol": "B"
+  },
+  "C": {
+   "kol": "C"
+  }
+ },
+ "ends": {
+  "END_A": "A",
+  "END_B": "B",
+  "END_C": "C"
+ },
+ "finale": {
+  "start": "F0",
+  "requires": [
+   "A",
+   "B",
+   "C"
+  ],
+  "compose": {
+   "A": [
+    "a_",
+    "d_a_"
+   ],
+   "B": [
+    "b_",
+    "d_b_"
+   ],
+   "C": [
+    "c_",
+    "d_c_"
+   ]
+  }
+ }
+}

@@ -1,0 +1,6 @@
+.godot/
+*.import.tmp
+export/
+
+# Python bytecode (new caches; already-tracked ones stay)
+tools/__pycache__/bv_*.pyc
