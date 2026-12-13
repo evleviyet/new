@@ -301,10 +301,10 @@ function rocket(x, gy, hue, big) {
   S.rk.push({ x, y: gy - 20, vx: (Math.random() - 0.5) * 50, vy: -(430 + Math.random() * 170) * (big ? 1.15 : 1), hue, big, shape: S.fest.fw.shape, py: gy });
 }
 function explode(r) {
-  const n = r.big ? 24 : 15, sh = r.shape, warmT = S.fest.fw;
+  const n = r.big ? 28 : 18, sh = r.shape, warmT = S.fest.fw;
   for (let i = 0; i < n && S.sp.length < 260; i++) {
     const an = i / n * TAU + Math.random() * 0.2;
-    let v = sh === 'sogut' ? 90 + Math.random() * 40 : sh === 'yildiz' ? (i % 2 ? 80 : 190) : 150 + Math.random() * 30;
+    let v = sh === 'sogut' ? 130 + Math.random() * 50 : sh === 'yildiz' ? (i % 2 ? 110 : 260) : 220 + Math.random() * 40;
     if (r.big) v *= 1.25;
     const L = sh === 'sogut' ? 2.4 : 1.4;
     S.sp.push({ x: r.x, y: r.y, vx: Math.cos(an) * v, vy: Math.sin(an) * v, life: L, L, hue: r.hue + (Math.random() - 0.5) * 30, g: sh === 'sogut' ? 70 : 140 });
@@ -315,7 +315,7 @@ function explode(r) {
 function stepFx(dt) {
   for (let i = S.rk.length - 1; i >= 0; i--) { const r = S.rk[i]; r.vy += 300 * dt; r.x += r.vx * dt; r.y += r.vy * dt; if (r.vy > -70) { S.rk.splice(i, 1); explode(r); } }
   const sp = S.sp; let j = 0;
-  for (let i = 0; i < sp.length; i++) { const p = sp[i]; p.life -= dt; if (p.life <= 0) continue; const d = Math.exp(-dt * 1.3); p.vx *= d; p.vy = p.vy * d + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; sp[j++] = p; }
+  for (let i = 0; i < sp.length; i++) { const p = sp[i]; p.life -= dt; if (p.life <= 0) continue; const d = Math.exp(-dt * 0.9); p.vx *= d; p.vy = p.vy * d + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; sp[j++] = p; }
   sp.length = j;
   const rg = S.rings; j = 0;
   for (let i = 0; i < rg.length; i++) { const q = rg[i]; q.life -= dt * 0.9; q.r += dt * 50; if (q.life > 0) rg[j++] = q; }
@@ -326,11 +326,11 @@ function stepFx(dt) {
 function drawFx(ctx) {
   const fw = learn.warm(S.fest.fw);
   for (const r of S.rk) { if (!view.visible(r.x - 20, r.x + 20)) continue; ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x - r.vx * 0.06, r.y - r.vy * 0.06); glow(ctx, fw ? AMBER : r.hue, 0.8, 1.4); }
-  ctx.lineWidth = 1.4;
   for (const p of S.sp) {
-    const a = clamp(p.life / p.L, 0, 1);
-    ctx.strokeStyle = hsla(fw ? AMBER : p.hue, 95, 72, a * 0.9);
-    ctx.beginPath(); ctx.moveTo(p.x - p.vx * 0.05, p.y - p.vy * 0.05); ctx.lineTo(p.x, p.y); ctx.stroke();
+    const a = clamp(p.life / p.L, 0, 1), h = fw ? AMBER : p.hue;
+    ctx.beginPath(); ctx.moveTo(p.x - p.vx * 0.07, p.y - p.vy * 0.07); ctx.lineTo(p.x, p.y);
+    ctx.strokeStyle = hsla(h, 95, 60, a * 0.25); ctx.lineWidth = 4; ctx.stroke();
+    ctx.strokeStyle = hsla(h, 95, 80, a); ctx.lineWidth = 1.4; ctx.stroke();
   }
   for (const q of S.rings) { if (!view.visible(q.x - q.r, q.x + q.r)) continue; ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, TAU); ctx.strokeStyle = hsla(q.hue, 90, 70, q.life * 0.45); ctx.lineWidth = 1.2; ctx.stroke(); }
 }
@@ -339,10 +339,17 @@ function drawFx(ctx) {
 const blocked = () => playing || !!S.cur;
 function festPlace() {
   let n = null; try { n = BT.build?.nest?.(); } catch (_) { n = null; }
-  const nx = n ? (n.x ?? n[0]) : null;
-  if (Number.isFinite(nx)) return nx;
-  const k = BT.land?.center?.('koy');
-  return Number.isFinite(k) ? k : C().x;
+  let x0 = n ? (n.x ?? n[0]) : null;
+  if (!Number.isFinite(x0)) x0 = BT.land?.center?.('koy');
+  if (!Number.isFinite(x0)) return C().x;
+  // the village square: the freest ground beside the nest
+  let best = x0, bb = Infinity;
+  for (const d of [0, 230, -230, 340, -340]) {
+    let b = 0; try { b = BT.land?.busy?.(x0 + d - 110, x0 + d + 110, 'culture') || 0; } catch (_) { b = 0; }
+    b += Math.abs(d) * 0.05 + (BT.terrain?.isWater?.(x0 + d, ground(x0 + d) - 2) ? 999 : 0);
+    if (b < bb) { bb = b; best = x0 + d; }
+  }
+  return best;
 }
 function gamePlace() {
   const o = BT.land?.center?.('oyun');
@@ -533,7 +540,7 @@ function evolveFest(s) {
 
 // morning ritual: rising up to greet the sun
 const actSelam = {
-  id: 'kultur.selam', prior: 0.15, tags: ['sosyal', 'müzik'], maxTime: 16,
+  id: 'kultur.selam', prior: 0.15, tags: ['sosyal', 'müzik'], maxTime: 16, keep: true,
   score(c) { return sunDue() && !blocked() && c.mode !== 'sleep' ? 3 + S.rit.sun.love : 0; },
   start(c) {
     if (blocked()) return null;
@@ -561,7 +568,7 @@ function sunDue() { const p = skyPhase(); return p != null && p > 0.23 && p < 0.
 
 // a birth is celebrated: the creature circles the newborn, the others hop around it
 const actKutla = {
-  id: 'kultur.kutla', prior: 0.15, tags: ['sosyal'], maxTime: 12,
+  id: 'kultur.kutla', prior: 0.15, tags: ['sosyal'], maxTime: 12, keep: true,
   score(c) { return S.kutla && W.t < S.kutla.until && !blocked() && c.mode !== 'sleep' ? 5 : 0; },
   start(c) {
     if (blocked() || !S.kutla) return null;
@@ -655,13 +662,15 @@ function drawFest(ctx, s) {
   const mv = s.ph === 'final' ? (s.fin || s.prog[0]) : s.prog[Math.min(s.mi, s.prog.length - 1)];
   const warm = mv && learn.warm(mv), ch = cHue(), hue = warm ? AMBER : ch;
   // the dance floor: an ellipse of light on the ground
-  ctx.beginPath(); ctx.ellipse(s.x, s.gy - 26, s.R, s.R * 0.28, 0, 0, TAU); glow(ctx, hue, 0.35 * s.lan, 1.2);
+  ctx.beginPath(); ctx.ellipse(s.x, s.gy - 26, s.R, s.R * 0.28, 0, 0, TAU); glow(ctx, hue, 0.55 * s.lan, 1.4);
+  ctx.beginPath(); ctx.ellipse(s.x, s.gy - 26, s.R * 0.35, s.R * 0.1, 0, 0, TAU); glow(ctx, hue, 0.3 * s.lan, 1);
   // empty places in the ring are lanterns that dance too
   for (let i = s.kids.length; i < s.N; i++) {
     const p = s.slot[i]; if (!p) continue;
     const y = lerp(s.gy, p.y, s.lan);
-    ctx.beginPath(); ctx.moveTo(p.x, y - 7); ctx.lineTo(p.x + 5, y); ctx.lineTo(p.x, y + 7); ctx.lineTo(p.x - 5, y); ctx.closePath();
-    glow(ctx, warm ? AMBER : ch + i * 25, 0.75 * s.lan, 1.4);
+    ctx.beginPath(); ctx.moveTo(p.x, y - 10); ctx.lineTo(p.x + 7, y); ctx.lineTo(p.x, y + 10); ctx.lineTo(p.x - 7, y); ctx.closePath();
+    glow(ctx, warm ? AMBER : ch + i * 25, 0.9 * s.lan, 1.8);
+    ctx.beginPath(); ctx.arc(p.x, y, 2, 0, TAU); ctx.fillStyle = hsla(warm ? AMBER : ch + i * 25, 95, 85, 0.9 * s.lan); ctx.fill();
   }
   // the culture's emblems: every tradition hangs above the ring, brighter the further it was passed on
   const T = S.trad, n = T.length;
