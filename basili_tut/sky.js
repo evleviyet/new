@@ -982,6 +982,13 @@ BT.sky = {
   day: () => S.days,
   constellations: () => S.cons,
   aurora: () => aurora.a,
+  // a constellation from outside (a dream): shape = [[u, v], ...] in 0..1 screen units
+  addCons(shape, hue, closed) {
+    if (!Array.isArray(shape) || shape.length < 2) return null;
+    const H = view.H || 780, off = (S.days + S.phase) * P * 0.3, W = view.W || 400;
+    const c = { id: S.nid++, h: Number.isFinite(hue) ? hue : creatureHue(), p: shape.slice(0, 12).map(([u, v]) => [Math.round(mod(off + u * W, P)), Math.round(v * H)]), n: Math.min(12, shape.length), c: !!closed, l: 1, b: S.days, _g: shape.map(() => 1) };
+    S.cons.push(c); return c.id;
+  },
   debug: {
     setPhase(p) { S.phase = mod(p, 1); computeSky(); },
     shoot: () => shoot(),

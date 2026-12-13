@@ -303,3 +303,11 @@ console.log(await p.evaluate(() => BT.debug.errors()));
 | `memory.js` | `BT.memory`: `marks()`, `recall(x)`, `paths()`, `ghosts()`, `history()` | `ani.donus` |
 
 Bağlantılar: soğukta (`temp() < -0.4`) gökyüzü yağmur yağdırmaz, kar yağar; bitkiler `season.grow()` hızında büyür; çimen karda solar; mevsim dönüşü bir çan sesiyle duyulur; ateşböcekleri fauna.js'te.
+
+## Ek 3: harita, rüyalar, sen yokken
+
+- **Harita (core.js)**: iki parmakla sıkıştırma ya da fare tekerleği kamerayı bütün dünyayı gösterene kadar uzaklaştırır (`view.uz`, `view.uzT`, `view.uzMin`, `view.map()` 0..1). Uzakta tek parmak haritayı kaydırır (`view.pan`), dokunmak yaratığa döner. Sıkıştırma hiçbir şey öğretmez: basılı tutma parmak değdikten 110 ms sonra başlar; ikinci parmak gelirse iptal olur. Oyun ya da gezinti parmağı aldığında kamera yakına döner.
+- **terrain.js**: uzaktayken arazi örnekleri adımlı alınır (`dc.st`, `dc.dx`).
+- **dream.js** (`BT.dream`): gündüz basılı tutulan anların yerleri (`reward` olayı artık `x, y` taşır) parça olarak saklanır. Gece uyurken, gecede en fazla bir kez, bu yerler gerçek dünyanın canlı resimleri olarak baloncuklarda görünür: döner, ters döner, ikisi birbirine karışır. Rüya parmağı alır (`input.owner = 'dream'`); karışma sırasında basılı tutmak rüyayı sevmektir. Sabah: rüyadaki yerlerin yakınında oyuncak varsa ikisi birleştirilip yeni bir oyuncak yapılır (`BT.toys.dream(a, b, hue)`, oyuncakta `dream: 1`, mor parıltı); yoksa rüya bir takımyıldızı olur (`BT.sky.addCons(shape, hue, closed)`).
+- **away.js** (`BT.away`, `BT.awayInfo()`): kayıt son görülme zamanını tutar. 2 dakikadan uzun yokluktan sonra (sayfa yeniden açılınca ya da arka plandaki sekmeye dönülünce) dünya haritadan izlenen hızlandırılmış bir zaman atlamasıyla yokluğun onda birini (en az 30, en çok 600 oyun saniyesi) yaşar; dokunmak atlar. Bu sırada ses, davetler ve rüyalar durur. Sonunda kamera yaratığa iner, yaratık selam verir.
+- **creature.js**: iz, dünyada en fazla `70 + iz × 1.2` birim uzar (hızlı düz uçuşta çubuk gibi uzamıyordu).

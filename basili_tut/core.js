@@ -49,6 +49,9 @@ function guard(mod, what, fn) {
 const world = BT.world = { t: 0, age: 0, dt: 0, fresh: false, seed: 1 };
 const view = BT.view = {
   W: 0, H: 0, dpr: 1, zoom: 1, cam: { x: 0, y: -400 },
+  // base = the normal zoom for this screen; uz = the player's own zoom (1 = close, uzMin = the whole world)
+  base: 1, uz: 1, uzT: 1, uzMin: 0.2, pan: 0,
+  map() { return clamp((1 - view.uz) / Math.max(0.05, 1 - view.uzMin), 0, 1); },
   toScreen(x, y) { return [(x - view.cam.x) * view.zoom + view.W / 2, (y - view.cam.y) * view.zoom + view.H / 2]; },
   toWorld(sx, sy) { return [(sx - view.W / 2) / view.zoom + view.cam.x, (sy - view.H / 2) / view.zoom + view.cam.y]; },
   left() { return view.cam.x - view.W / 2 / view.zoom; },
@@ -114,7 +117,7 @@ const learn = BT.learn = {
         if (learn.held) {
           for (const n in ev.genes) learn.bump(n, ev.genes[n] * 0.3 * dt);
           if (ev.target) { ev.target.love = (ev.target.love || 0) + dt; ev.target._warm = 1; }
-          if (!ev.got) { ev.got = true; learn.addLesson(); BT.bus.emit('reward', { key: ev.key }); }
+          if (!ev.got) { ev.got = true; learn.addLesson(); BT.bus.emit('reward', { key: ev.key, x: creature.x, y: creature.y }); }
         }
         keep.push(ev);
       } else if (!ev.got) for (const n in ev.genes) learn.bump(n, -ev.genes[n] * 0.12);
@@ -302,16 +305,48 @@ BT.reset = () => {
 const input = BT.input = { sx: 0, sy: 0, down: false, owner: null, by: null, moved: 0,
   world() { return view.toWorld(input.sx, input.sy); } };
 function setupInput(btn, hintEl) {
-  const track = e => { if (e.clientX == null) return; input.moved += Math.hypot(e.clientX - input.sx, e.clientY - input.sy); input.sx = e.clientX; input.sy = e.clientY; };
+  // Two fingers pinch the camera out to see the whole world (it never teaches). While zoomed out,
+  // a tap brings the camera back to the creature. The mouse wheel does the same on a computer.
+  const pts = new Map(); let pinch = null, swallow = false, drag = null, pend = 0;
+  // a hold starts a moment after the finger lands, so a second finger (a pinch) never teaches
+  const startHold = () => { pend = 0; if (input.down && !input.by && !learn.held && pts.size < 2) { learn.held = true; BT.bus.emit('held'); BT.bus.emit('gesture'); } };
+  const spread = () => { const v = [...pts.values()]; return v.length < 2 ? 0 : Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]); };
+  const track = e => {
+    if (e.clientX == null) return;
+    if (pts.has(e.pointerId)) pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch && pts.size >= 2) { const d = spread(); if (d > 10) view.uzT = clamp(pinch.u0 * d / pinch.d0, view.uzMin, 1); return; }
+    if (drag && pts.size === 1) { const dx = e.clientX - drag.sx; drag.moved = Math.max(drag.moved, Math.abs(dx), Math.abs(e.clientY - drag.sy)); view.pan = drag.p0 - dx / view.zoom; return; }
+    if (e.isPrimary === false) return;
+    input.moved += Math.hypot(e.clientX - input.sx, e.clientY - input.sy); input.sx = e.clientX; input.sy = e.clientY;
+  };
+  const cancelHold = () => {   // a hold that turned into a pinch: no reward, no punishment
+    if (learn.held) { learn.held = false; learn.heldInTry = 0; learn.newTry(); BT.bus.emit('released'); }
+  };
   const press = e => {
     if (e.target === btn) return;
-    e.preventDefault(); track(e); input.moved = 0;
+    e.preventDefault();
+    if (e.pointerId != null) pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size >= 2) {
+      if (!input.owner && !BT.away) { clearTimeout(pend); pend = 0; cancelHold(); input.down = false; drag = null; pinch = { d0: Math.max(20, spread()), u0: view.uzT }; swallow = true; }
+      return;
+    }
+    if (swallow) return;
+    track(e); input.moved = 0;
+    // zoomed out: one finger slides the map; a plain tap goes back to the creature
+    if (!input.owner && !BT.away && view.uz < 0.85) { drag = { sx: e.clientX, sy: e.clientY, p0: view.pan, moved: 0 }; swallow = true; return; }
     input.down = true; input.by = input.owner;
     if (hintEl && !hintEl.classList.contains('gone')) { hintEl.classList.add('gone'); world.touched = true; }
+    if (BT.away) { BT.bus.emit('awaySkip'); input.down = false; swallow = true; return; }
     if (input.by) { BT.bus.emit('pdown', { owner: input.by }); BT.bus.emit('gesture'); return; }
-    if (!learn.held) { learn.held = true; BT.bus.emit('held'); BT.bus.emit('gesture'); }
+    if (!learn.held) { clearTimeout(pend); pend = setTimeout(startHold, 110); }
   };
-  const release = () => {
+  const release = e => {
+    if (e && e.pointerId != null) pts.delete(e.pointerId); else pts.clear();
+    if (pinch && pts.size < 2) { pinch = null; if (view.uzT > 0.85) view.uzT = 1; else BT.bus.emit('mapOpen'); }
+    if (drag && !pts.size) { if (drag.moved < 10) { view.uzT = 1; BT.bus.emit('mapClose'); } drag = null; }
+    if (swallow) { if (!pts.size) swallow = false; input.down = false; return; }
+    if (pts.size) return;
+    if (pend) { clearTimeout(pend); pend = 0; }   // a touch shorter than that teaches nothing
     const by = input.by; input.down = false; input.by = null;
     if (by) { BT.bus.emit('pup', { owner: by }); return; }
     if (!learn.held) return; learn.held = false; learn.endTry(); BT.bus.emit('released'); BT.save.write();
@@ -320,8 +355,14 @@ function setupInput(btn, hintEl) {
   window.addEventListener('pointermove', track);
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
-  window.addEventListener('blur', release);
+  window.addEventListener('blur', () => release());
   window.addEventListener('contextmenu', e => e.preventDefault());
+  window.addEventListener('wheel', e => {
+    if (input.owner || BT.away) return;
+    e.preventDefault();
+    view.uzT = clamp(view.uzT * Math.exp(-e.deltaY * 0.0016), view.uzMin, 1);
+    if (view.uzT > 0.93) view.uzT = 1;
+  }, { passive: false });
   btn?.addEventListener('click', () => BT.reset());
 }
 // a module taking the finger while a hold is under way turns that hold into its own
@@ -335,16 +376,41 @@ function resize() {
   view.dpr = Math.min(window.devicePixelRatio || 1, 2);
   view.W = cv.clientWidth; view.H = cv.clientHeight;
   cv.width = Math.round(view.W * view.dpr); cv.height = Math.round(view.H * view.dpr);
-  view.zoom = clamp(Math.min(view.H / 950, view.W / 420), 0.4, 1.3);
+  view.base = clamp(Math.min(view.H / 950, view.W / 420), 0.4, 1.3);
+  view.zoom = view.base * view.uz;
   BT.bus.emit('resize', view);
 }
+// the span the map has to show: every district plus a margin, and wherever the creature is
+function worldSpan() {
+  let a = land.center('bahce') - land.half('bahce') - 350, b = land.center('oyun') + land.half('oyun') + 350;
+  a = Math.min(a, creature.x - 300); b = Math.max(b, creature.x + 300);
+  return [a, b];
+}
 function updateCamera(dt) {
+  const [wa, wb] = worldSpan();
+  view.uzMin = clamp(view.W / ((wb - wa) * view.base), 0.06, 0.9);
+  if (input.owner || BT.away && BT.away.close) view.uzT = 1;          // a game or a greeting needs the close view
+  if (BT.away && !BT.away.close) view.uzT = view.uzMin;
+  view.uzT = clamp(view.uzT, view.uzMin, 1);
+  view.uz += (view.uzT - view.uz) * Math.min(1, dt * 7);
+  if (Math.abs(view.uz - view.uzT) < 0.002) view.uz = view.uzT;
+  if (view.uz > 0.98) view.pan = 0;
+  view.zoom = view.base * view.uz;
+  const m = view.map();
   const z = view.zoom, ground = BT.terrain.heightAt(creature.x);
   const groundCam = ground - (view.H / 2 - 90) / z;          // keeps the ground near the bottom
   const highCam = creature.y + 0.15 * view.H / z;             // follows it up when it climbs
   let ty = Math.min(groundCam, highCam), tx = creature.x;
   const ct = BT.camTarget; if (ct && Number.isFinite(ct.x) && Number.isFinite(ct.y)) { tx = ct.x; ty = ct.y; }
-  const k = Math.min(1, dt * 2.5);
+  if (m > 0) {
+    // zoomed out: drift toward the middle of the world and keep the ground low on the screen
+    view.pan = clamp(view.pan, (wa - wb) / 2, (wb - wa) / 2);
+    const mx = (wa + wb) / 2 + view.pan;
+    let g = 0; for (let i = 0; i <= 8; i++) g += BT.terrain.heightAt(wa + (wb - wa) * i / 8); g /= 9;
+    const my = g - (view.H * 0.5 - view.H * 0.3) / z;
+    tx += (mx - tx) * m; ty += (my - ty) * m;
+  }
+  const k = Math.min(1, dt * (m > 0 ? 6 : 2.5));
   view.cam.x += (tx - view.cam.x) * k; view.cam.y += (ty - view.cam.y) * k;
 }
 function update(dt) {
@@ -364,7 +430,7 @@ BT.focus = null;
 let veilA = 0.32, veilX = 0, veilY = 0, veilR = 300;
 function drawVeil() {
   const f = BT.focus, k = Math.min(1, world.dt * 3);
-  const tx = f ? f.x : creature.x, ty = f ? f.y : creature.y, tr = f ? f.r : 330, ta = f ? (f.a ?? 0.55) : 0.32;
+  const tx = f ? f.x : creature.x, ty = f ? f.y : creature.y, tr = f ? f.r : 330, ta = (f ? (f.a ?? 0.55) : 0.32) * (1 - view.map());
   veilX += (tx - veilX) * k; veilY += (ty - veilY) * k; veilR += (tr - veilR) * k; veilA += (ta - veilA) * k;
   if (!Number.isFinite(veilX + veilY + veilR)) { veilX = tx; veilY = ty; veilR = tr; }
   const [sx, sy] = view.toScreen(veilX, veilY), r = Math.max(40, veilR * view.zoom);
@@ -404,6 +470,17 @@ function render() {
     const [sx, sy] = view.toScreen(creature.x, creature.y);
     ctx.strokeStyle = `rgba(255,179,71,${0.6 * hg})`; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(sx, sy, creature.r * view.zoom * (1.9 + 0.5 * hg), 0, Math.PI * 2); ctx.stroke();
+  }
+  // zoomed out, the creature is a speck: a soft pulsing ring says where it is
+  const mk = view.map();
+  if (mk > 0.15) {
+    view.screenTransform(ctx);
+    const [sx, sy] = view.toScreen(creature.x, creature.y), p = 0.5 + 0.5 * Math.sin(world.t * 3);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = `rgba(233,236,245,${0.5 * mk})`; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(sx, sy, 9 + 5 * p, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = `rgba(233,236,245,${0.8 * mk})`; ctx.beginPath(); ctx.arc(sx, sy, 2.5, 0, Math.PI * 2); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
   }
   BT.debug.frameMs = performance.now() - t0;
 }

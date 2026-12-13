@@ -162,6 +162,16 @@ function mutate(parent, other) {
   return child;
 }
 
+// A dreamed toy: two toys from one dream joined end to end (or one toy, changed).
+function joinDesign(a, b) {
+  if (!b || b === a || a.parts.length + 1 > MAXP) return mutate(a, null);
+  const child = { post: a.post.slice(), parts: a.parts.map(bare), end: a.end.slice(), dir: a.dir, gen: Math.max(a.gen || 0, b.gen || 0) + 1, hue: a.hue };
+  const dx = child.end[0] - b.post[0], dy = child.end[1] - b.post[1];
+  b.parts.slice(0, MAXP - child.parts.length).forEach(p => child.parts.push(sanitize(shift(bare(p), dx, dy))));
+  child.end = [clamp(b.end[0] + dx, -0.46, 0.46), clamp(b.end[1] + dy, -0.85, -0.06)];
+  return child;
+}
+
 // ---------------------------------------------------------------- placing in the world
 const span = (x, bb) => [x + bb[0] * U - 30, x + bb[1] * U + 30];
 function gapTo(x, bb, skip) {
@@ -478,7 +488,9 @@ function ser(q) {
     for (const k in p) { if (k[0] === '_') continue; const v = p[k]; o[k] = Array.isArray(v) ? v.map(r4) : typeof v === 'number' ? r4(v) : v; }
     return o;
   });
-  return { id: q.id, x: Math.round(q.x), hue: Math.round(q.hue), love: r4(q.love || 0), gen: q.gen || 0, dir: q.dir || 1, post: q.post.map(r4), end: q.end.map(r4), parts };
+  const o = { id: q.id, x: Math.round(q.x), hue: Math.round(q.hue), love: r4(q.love || 0), gen: q.gen || 0, dir: q.dir || 1, post: q.post.map(r4), end: q.end.map(r4), parts };
+  if (q.dream) o.dream = 1;
+  return o;
 }
 const okPt = v => Array.isArray(v) && v.length === 2 && v.every(Number.isFinite);
 function okPart(p) {
@@ -505,6 +517,7 @@ function loadToy(q, x) {
   if (!parts.length) return null;
   const toy = { id: Number.isFinite(q.id) ? q.id : S.nextId, x: Number.isFinite(x) ? x : 0, hue: Number.isFinite(q.hue) ? q.hue : 200, love: Number.isFinite(q.love) ? q.love : 0,
     gen: q.gen || 0, dir: q.dir === -1 ? -1 : 1, build: 1, post: q.post.slice(), end: okPt(q.end) ? q.end.slice() : q.post.slice(), parts };
+  if (q.dream) toy.dream = 1;
   refresh(toy);
   return toy;
 }
@@ -711,6 +724,14 @@ BT.toys = {
   collideBody,
   unlocked: () => PARTS.slice(0, unlockedN()),
   perch,
-  play(toy) { if (!ready(toy)) return false; pendingPlay = toy; if (BT.creature.activity) BT.stopActivity(); return BT.runActivity(oyna); }
+  play(toy) { if (!ready(toy)) return false; pendingPlay = toy; if (BT.creature.activity) BT.stopActivity(); return BT.runActivity(oyna); },
+  // make a toy seen in a dream real: a, b are live toys (b may be null); returns the new toy
+  dream(a, b, hue) {
+    if (!a || !a.parts) return null;
+    const plan = planToy(BT.creature); plan.design = joinDesign(a, b && b.parts ? b : null); plan.fromScratch = false;
+    plan.design.hue = Number.isFinite(hue) ? hue : a.hue;
+    const toy = placeToy(plan); toy.dream = 1; return toy;
+  },
+  ready
 };
 })();

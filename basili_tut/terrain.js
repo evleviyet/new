@@ -343,12 +343,12 @@ function decodeMods(runs) {
 function resetCaches() { chunks.clear(); lakeCache.clear(); itemCache.clear(); zbCache.clear(); zbiCache.clear(); lastCi = 1e9; lastArr = null; }
 
 // ------------------------------------------------------------ drawing
-const dc = { xs: new Float32Array(400), ys: new Float32Array(400), n: 0, s0: 0 };
+const dc = { xs: new Float32Array(400), ys: new Float32Array(400), n: 0, s0: 0, st: 1, dx: DX };   // st: sample stride (zoomed out)
 function visSamples() {
   const v = BT.view, x0 = v.left() - 48, x1 = v.right() + 48;
-  const s0 = Math.floor(x0 / DX), s1 = Math.min(Math.ceil(x1 / DX), s0 + 398);
-  let n = 0; for (let s = s0; s <= s1; s++, n++) { dc.xs[n] = s * DX; dc.ys[n] = sampleY(s); }
-  dc.n = n; dc.s0 = s0;
+  const st = Math.max(1, Math.ceil((x1 - x0) / DX / 396)), s0 = Math.floor(x0 / DX / st) * st, s1 = Math.ceil(x1 / DX);
+  let n = 0; for (let s = s0; s <= s1 && n < 400; s += st, n++) { dc.xs[n] = s * DX; dc.ys[n] = sampleY(s); }
+  dc.n = n; dc.s0 = s0; dc.st = st; dc.dx = DX * st;
 }
 function groundPath(ctx, i0, i1) { ctx.moveTo(dc.xs[i0], dc.ys[i0]); for (let i = i0 + 1; i <= i1; i++) ctx.lineTo(dc.xs[i], dc.ys[i]); }
 
@@ -414,7 +414,7 @@ function drawBack(ctx) {
     if (near > 0.03) {
       const rg = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, 190);
       rg.addColorStop(0, hsla(cHue(), 90, 75, 0.7 * near)); rg.addColorStop(1, hsla(cHue(), 90, 75, 0));
-      const a = clamp(Math.floor((c.x - 200 - dc.xs[0]) / DX), 0, N), b = clamp(Math.ceil((c.x + 200 - dc.xs[0]) / DX), 0, N);
+      const a = clamp(Math.floor((c.x - 200 - dc.xs[0]) / dc.dx), 0, N), b = clamp(Math.ceil((c.x + 200 - dc.xs[0]) / dc.dx), 0, N);
       if (b > a) { ctx.beginPath(); groundPath(ctx, a, b); ctx.strokeStyle = rg; ctx.lineWidth = 3; ctx.stroke(); }
     }
   }
@@ -422,7 +422,7 @@ function drawBack(ctx) {
   for (const m of marks) {
     const age = W().t - m.t0, warm = BT.learn?.warm?.(m);
     const a = warm ? 1 : clamp(1 - age / 5, 0, 1); if (a <= 0.01 || !v.visible(m.x - m.w, m.x + m.w)) continue;
-    const i0 = clamp(Math.floor((m.x - m.w - dc.xs[0]) / DX), 0, N), i1 = clamp(Math.ceil((m.x + m.w - dc.xs[0]) / DX), 0, N);
+    const i0 = clamp(Math.floor((m.x - m.w - dc.xs[0]) / dc.dx), 0, N), i1 = clamp(Math.ceil((m.x + m.w - dc.xs[0]) / dc.dx), 0, N);
     if (i1 <= i0) continue;
     ctx.beginPath(); groundPath(ctx, i0, i1);
     ctx.strokeStyle = warm ? `rgba(255,179,71,${0.3 * a})` : hsla(m.hue, 90, 60, 0.25 * a); ctx.lineWidth = 16; ctx.stroke();
@@ -440,7 +440,7 @@ function drawBuried(ctx, t) {
   const N = dc.n - 1;
   const rocks = new Path2D(); let anyRock = false;
   for (let i = 0; i <= N; i++) {
-    const s = dc.s0 + i, x = dc.xs[i], y = dc.ys[i], h1 = hi(s, SEED + 70);
+    const s = dc.s0 + i * dc.st, x = dc.xs[i], y = dc.ys[i], h1 = hi(s, SEED + 70);
     if (h1 < 0.09) {
       const d = 26 + hi(s, SEED + 71) * 130, hue = hueAt(x), tw = 0.5 + 0.5 * Math.sin(t * (0.6 + h1 * 9) + s);
       ctx.fillStyle = hsla(hue + 30 * hi(s, SEED + 72), 90, 70, 0.12 + 0.25 * tw);
@@ -470,7 +470,7 @@ function drawDeco(ctx, t) {
   let nG = 0, nC = 0, nM = 0, nR = 0;
   const dens = [decoDensity(0), decoDensity(1), decoDensity(2), decoDensity(3), decoDensity(4)];
   for (let i = 0; i < N; i++) {
-    const s = dc.s0 + i, x0 = dc.xs[i], b = pickBiome(x0, s), r1 = hi(s, SEED + 80), r2 = hi(s, SEED + 81), d = dens[b];
+    const s = dc.s0 + i * dc.st, x0 = dc.xs[i], b = pickBiome(x0, s), r1 = hi(s, SEED + 80), r2 = hi(s, SEED + 81), d = dens[b];
     if (b === 0) {
       if (r1 < 0.85 * d) {
         const k = 2 + (r2 * 3 | 0);
@@ -618,8 +618,8 @@ function drawFront(ctx) {
     let j = i; while (j < N) { const sb = surfAt(dc.xs[j + 1]); if (sb === null || dc.ys[j + 1] <= sb || Math.abs(sb - sa) > 1) break; j++; }
     // shore crossings
     let xa = dc.xs[i], xb = dc.xs[j];
-    if (i > 0) { const y0 = dc.ys[i - 1], y1 = dc.ys[i]; if (y1 !== y0) xa = dc.xs[i - 1] + DX * clamp((sa - y0) / (y1 - y0), 0, 1); }
-    if (j < N) { const y0 = dc.ys[j], y1 = dc.ys[j + 1]; if (y1 !== y0) xb = dc.xs[j] + DX * clamp((sa - y0) / (y1 - y0), 0, 1); }
+    if (i > 0) { const y0 = dc.ys[i - 1], y1 = dc.ys[i]; if (y1 !== y0) xa = dc.xs[i - 1] + dc.dx * clamp((sa - y0) / (y1 - y0), 0, 1); }
+    if (j < N) { const y0 = dc.ys[j], y1 = dc.ys[j + 1]; if (y1 !== y0) xb = dc.xs[j] + dc.dx * clamp((sa - y0) / (y1 - y0), 0, 1); }
     drawWater(ctx, xa, xb, sa, i, j, t, wind, rain);
     i = j + 1;
   }

@@ -322,7 +322,7 @@ function spatial(x) {
 let lastReward = -9, streak = 0;
 function play(kind, hue, strength, x, data) {
   try {
-    if (!E || E.ac.state !== 'running' || document.hidden) return false;
+    if (!E || E.ac.state !== 'running' || document.hidden || BT.away?.phase === 'warp') return false;
     const now = E.ac.currentTime;
     if (now - (E.last[kind] ?? -9) < (MIN_GAP[kind] ?? 0.08)) { E.dropped++; return false; }
     const pos = spatial(x);

@@ -221,7 +221,10 @@ function drawBody(ctx, x, y, size, p, hue, S) {
 }
 
 function drawTrail(ctx, size, hue, x, y) {
-  const n = Math.min(hCount - 1, P.trail);
+  let n = Math.min(hCount - 1, P.trail);
+  // a fast straight flight would stretch the trail into a long bar: keep it to a length in the world
+  const maxLen = 70 + P.trail * 1.2;
+  for (let i = 1, len = 0, px = x, py = y; i <= n; i++) { const j = hIdx(i); len += Math.hypot(hx[j] - px, hy[j] - py); px = hx[j]; py = hy[j]; if (len > maxLen) { n = i; break; } }
   if (n > 2) {
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     for (let c = 0; c < n; c += 6) {

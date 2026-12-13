@@ -477,7 +477,7 @@ function cleanup() {
 const davet = {
   id: 'oyun.davet', prior: 0.3, tags: ['oyun', 'sosyal'], maxTime: 900, keep: true,
   // the longer it has wanted to play with you, the more it wants to
-  score(c) { return S.cool > 0 || c.mode === 'sleep' || S.cur ? 0 : 1.2 + Math.min(S.want, 40) * 0.15; },
+  score(c) { return S.cool > 0 || c.mode === 'sleep' || S.cur || BT.away || BT.dream?.active?.() ? 0 : 1.2 + Math.min(S.want, 40) * 0.15; },
   start(c) {
     const wantWalk = S.force === 'gezi' || (!S.force && S.games.some(q => q.played > 0) && Math.random() < clamp(0.3 + 0.08 * S.walk.love, 0.15, 0.6));
     if (S.force === 'gezi') S.force = null;
