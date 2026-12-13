@@ -25,7 +25,7 @@ for (const d of ROADS) S.roads[d.id] = { id: d.id, prog: 0, love: 0, use: 0, dec
 const C = () => BT.creature;
 const H = x => { let h = NaN; try { h = BT.terrain?.heightAt?.(x); } catch (_) {} return Number.isFinite(h) ? h : 0; };
 const waterY = x => { let w = null; try { w = BT.terrain?.waterAt?.(x); } catch (_) {} return Number.isFinite(w) ? w : null; };
-const roadY = x => { const g = H(x), w = waterY(x); return w !== null && w < g - 1 ? w - 5 : g - 2; };
+const roadY = x => { const g = H(x), w = waterY(x); return w !== null && w < g - 1 ? w - 5 : g + 3; };
 const hueNow = () => { let h = NaN; try { h = BT.creatureLook?.hue?.(); } catch (_) {} return Number.isFinite(h) ? h : 200; };
 const center = k => { const v = BT.land?.center?.(k); return Number.isFinite(v) ? v : ({ koy: 0, bahce: -900, park: 900, oyun: 1800 }[k] || 0); };
 const nightK = () => {
@@ -86,7 +86,7 @@ function spawnLamps(d) {
     emit('built', { kind: 'fener', id: 'fener:' + S.lamps.length, x, y: H(x) - 44, hue: lamp.hue });
   }
 }
-function lampHead(l) { return [l.x + 8, H(l.x) - 42]; }
+function lampHead(l) { return [l.x + 9, H(l.x) - 44]; }
 function hutSpot() {
   const c = center('koy'), half = (BT.land?.half?.('koy') || 378) * 0.95;
   const lampXs = [];
@@ -403,12 +403,14 @@ function drawRoads(ctx) {
     let anyPier = false;
     for (let i = 0; i <= n; i++) {
       const x = lo + (hi - lo) * i / n, y = roadY(x);
-      if (i) { P.lineTo(x, y); E.lineTo(x, y - 3 * wl); } else { P.moveTo(x, y); E.moveTo(x, y - 3 * wl); }
+      if (i) { P.lineTo(x, y); E.lineTo(x, y + 3 * wl); } else { P.moveTo(x, y); E.moveTo(x, y + 3 * wl); }
       if (i % 3 === 0 && waterY(x) !== null) { piers.moveTo(x, y); piers.lineTo(x, H(x)); anyPier = true; }
     }
     const a1 = 0.75 + 0.25 * nk, hue = r.hue;
     ctx.strokeStyle = color(hue, (0.09 + 0.06 * nk) * a1 + (hot ? 0.15 : 0), hot); ctx.lineWidth = 7 * wl; ctx.stroke(P);
-    ctx.strokeStyle = color(hue, 0.5 * a1, hot, 72); ctx.lineWidth = 1.3 + 0.4 * wl; ctx.stroke(P);
+    ctx.setLineDash([9, 6]); ctx.lineDashOffset = ((lo % 15) + 15) % 15;
+    ctx.strokeStyle = color(hue, 0.6 * a1, hot, 74); ctx.lineWidth = 1.4 + 0.5 * wl; ctx.stroke(P);
+    ctx.setLineDash([]);
     if (wl > 1.45) { ctx.strokeStyle = color(hue, 0.22 * a1, hot, 70); ctx.lineWidth = 1; ctx.stroke(E); }
     if (anyPier) { ctx.strokeStyle = color(hue, 0.3, hot); ctx.lineWidth = 1.2; ctx.stroke(piers); }
     // decorations: beads of light, then arches
@@ -416,7 +418,7 @@ function drawRoads(ctx) {
       const gap = 38, x0 = Math.ceil(lo / gap) * gap;
       ctx.fillStyle = color(hue + 40, 0.55 + 0.25 * nk, hot, 74);
       for (let x = x0; x <= hi; x += gap) {
-        const tw = 0.6 + 0.4 * Math.sin(W.t * 2 + x * 0.05), y = roadY(x) - 5 * wl - 2;
+        const tw = 0.6 + 0.4 * Math.sin(W.t * 2 + x * 0.05), y = roadY(x) - 4 - 2 * wl;
         ctx.globalAlpha = tw; ctx.fillRect(x - 1, y - 1, 2, 2);
       }
       ctx.globalAlpha = 1;
@@ -465,11 +467,11 @@ function drawHut(ctx, h, nk) {
 function drawLamp(ctx, l, nk) {
   const g = H(l.x), hot = warm(l), x = l.x;
   const P = new Path2D();
-  P.moveTo(x, g); P.lineTo(x, g - 40); P.quadraticCurveTo(x, g - 46, x + 6, g - 45); P.moveTo(x - 3, g); P.lineTo(x + 3, g);
-  strokeTwice(ctx, P, l.hue, 0.55 + 0.3 * l._g, hot, 0.8);
   const [hx, hy] = lampHead(l), on = l._g;
-  ctx.fillStyle = on > 0.05 || hot ? color(l.hue + 25, 0.5 + 0.5 * on, hot, 82) : color(l.hue, 0.25, hot, 60);
-  ctx.beginPath(); ctx.arc(hx, hy, 2.6, 0, TAU); ctx.fill();
+  P.moveTo(x, g); P.lineTo(x, g - 44); P.quadraticCurveTo(x, g - 50, hx, g - 50); P.lineTo(hx, hy - 4); P.moveTo(x - 3, g); P.lineTo(x + 3, g);
+  P.moveTo(hx, hy - 4); P.lineTo(hx + 3.5, hy); P.lineTo(hx, hy + 4); P.lineTo(hx - 3.5, hy); P.closePath();
+  strokeTwice(ctx, P, l.hue, 0.55 + 0.3 * on, hot, 0.8);
+  if (on > 0.05 || hot) { ctx.fillStyle = color(l.hue + 25, 0.4 + 0.6 * on, hot, 84); ctx.beginPath(); ctx.arc(hx, hy, 2.4, 0, TAU); ctx.fill(); }
 }
 function drawLampGlow(ctx, l) {
   const on = Math.max(l._g, l._f * 0.8), hot = warm(l); if (on < 0.03 && !hot) return;

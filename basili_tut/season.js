@@ -29,7 +29,7 @@ const emit = (n, d) => { try { BT.bus?.emit?.(n, d); } catch (_) {} };
 const express = (e, s) => { try { BT.creatureLook?.express?.(e, s); } catch (_) {} };
 
 // ---------------------------------------------------------------- state
-const S = { d: 0, figs: [], piles: [], nid: 1, last: null, ice: { love: 0 }, swarm: { love: 0 }, trails: [], bursts: [], flock: null, hitT: -9 };
+const S = { d: 0, figs: [], piles: [], nid: 1, last: null, ice: { love: 0 }, swarm: { love: 0 }, pol: { love: 0 }, sparks: [], trails: [], bursts: [], flock: null, hitT: -9 };
 const Q = { ph: 0, idx: 0, name: 'ilkbahar', w: [1, 0, 0, 0], temp: 0, snow: 0, ice: 0, fall: 0, leaves: 0, litter: 0, pollen: 0, flies: 0, grow: 1, hue: SHUE[0], night: 0 };
 
 function compute() {
@@ -55,7 +55,7 @@ function compute() {
 
 // ---------------------------------------------------------------- particles
 const mk = n => Array.from({ length: n }, () => ({ on: false, x: 0, y: 0, vx: 0, vy: 0, a: 0, b: 0, c: 0, t: 0 }));
-const P = { snow: mk(70), leaf: mk(22), pollen: mk(34), fly: mk(22) };
+const P = { snow: mk(70), leaf: mk(22), pollen: mk(40), fly: mk(22) };
 const rnd = (a, b) => a + Math.random() * (b - a);
 function viewBox() { const l = view.left(), r = view.right(); return [l, r, view.top(), view.bottom()]; }
 
@@ -130,7 +130,7 @@ function iceCollide(b, h) {
 }
 
 // ---------------------------------------------------------------- snow figures & leaf piles
-const pileH = p => 8 + 22 * p.a, pileW = p => 26 + 26 * p.a;
+const pileH = p => 10 + 26 * p.a, pileW = p => 30 + 40 * p.a;
 function freeSpot(x0, spread, minGap) {
   for (let k = 0; k < 10; k++) {
     const x = Math.round(x0 + rnd(-spread, spread));
@@ -321,6 +321,29 @@ const FIREFLY = {
   end() { S.flock = null; }
 };
 
+const POLLEN = {
+  id: 'mevsim.polen', prior: 0.15, tags: ['oyun', 'keşif'], maxTime: 18,
+  score() { return Q.pollen > 0.5 && skyLight() > 0.35 ? 0.45 * liking('mevsim:polen') : 0; },
+  start() { return { t: 0, tgt: null, n: 0 }; },
+  update(s, dt) {
+    const c = BT.creature; s.t += dt; c.mode = 'fly';
+    if (!s.tgt || !s.tgt.on || s.tgt.t > s.tgt.b - 0.3) {
+      s.tgt = null; let bd = 1e9;
+      for (const p of P.pollen) if (p.on && p.t < p.b - 1.5) { const d = Math.hypot(p.x - c.x, p.y - c.y); if (d < bd) { bd = d; s.tgt = p; } }
+      if (!s.tgt) { c.wander?.(dt); return s.t > 6; }
+    }
+    const p = s.tgt;
+    if (c.flyTo(p.x, p.y, dt, 0.8 + 0.6 * gU('mevsim:polen', 0)) || Math.hypot(p.x - c.x, p.y - c.y) < 16) {
+      p.t = p.b; s.tgt = null; s.n++;
+      if (S.sparks.length < 12) S.sparks.push({ x: p.x, y: p.y, t: 0 });
+      ev('mevsim:polen', { 'mevsim:polen': 0.5 }, S.pol); express('joy', 0.4);
+      emit('hit', { kind: 'polen', x: p.x, y: p.y, hue: 62, strength: 0.15 });
+    }
+    return s.n >= 5 + Math.round(5 * gU('mevsim:polen', 0)) || Q.pollen < 0.3;
+  },
+  end() {}
+};
+
 function burstLeaves(p, str) {
   const n = Math.round(8 + 14 * str * p.a);
   for (let i = 0; i < n; i++) {
@@ -344,7 +367,7 @@ function update(dt) {
   const fall = Q.fall * (0.45 + 0.55 * skyRain());
   stepPool(P.snow, fall, dt, spawnSnow, stepSnow);
   stepPool(P.leaf, Q.leaves * (0.6 + 0.4 * Math.abs(skyWind())), dt, spawnLeaf, stepLeaf);
-  stepPool(P.pollen, Q.pollen * (0.4 + 0.6 * clamp(skyLight() * 1.4, 0, 1)), dt, spawnPollen, stepPollen);
+  stepPool(P.pollen, Q.pollen * (0.55 + 0.45 * clamp(skyLight() * 1.4, 0, 1)), dt, spawnPollen, stepPollen);
   stepPool(P.fly, Q.flies * Q.night, dt, spawnFly, stepFly);
   // piles
   ensurePiles(false);
@@ -361,7 +384,8 @@ function update(dt) {
     if (Q.snow < 0.5) f.melt -= dt * 0.025; else f.melt = Math.min(1, f.melt + dt * 0.05);
     if (f.melt <= 0) { S.figs.splice(i, 1); emit('removed', { kind: 'kardan', id: f.id }); }
   }
-  S.ice._warm = (S.ice._warm || 0) * decay; S.swarm._warm = (S.swarm._warm || 0) * decay;
+  S.ice._warm = (S.ice._warm || 0) * decay; S.pol._warm = (S.pol._warm || 0) * decay;
+  for (let i = S.sparks.length - 1; i >= 0; i--) { S.sparks[i].t += dt; if (S.sparks[i].t > 0.5) S.sparks.splice(i, 1); } S.swarm._warm = (S.swarm._warm || 0) * decay;
   S.swarm._flash = (S.swarm._flash || 0) * Math.exp(-dt * 2.5);
   // leaf bursts
   for (let i = S.bursts.length - 1; i >= 0; i--) {
@@ -463,7 +487,7 @@ function drawIce(ctx) {
 function drawPiles(ctx) {
   for (const p of S.piles) {
     const w = pileW(p), hgt = pileH(p); if (!view.visible(p.x - w, p.x + w, 20) || p.a < 0.02) continue;
-    const g = ground(p.x), wm = warm(p), sh = p._sh || 0, n = Math.round(8 + 22 * p.a);
+    const g = ground(p.x), wm = warm(p), sh = p._sh || 0, n = Math.round(10 + 30 * p.a);
     ctx.beginPath(); ctx.moveTo(p.x - w * 0.55, g);
     ctx.quadraticCurveTo(p.x, g - hgt * 1.9, p.x + w * 0.55, g);
     ctx.strokeStyle = wm ? hsla(AMBER, 90, 62, 0.35) : hsla(10, 60, 50, 0.12 * p.a); ctx.lineWidth = wm ? 6 : 8; ctx.stroke();
@@ -472,7 +496,7 @@ function drawPiles(ctx) {
       for (let i = k; i < n; i += 3) {
         const u = hsh(p.id * 31 + i) * 2 - 1, v = hsh(p.id * 17 + i * 3);
         const x = p.x + u * w * 0.5 + Math.sin(world.t * 20 + i) * 3 * sh, y = g - (1 - u * u) * hgt * v - 1 - sh * 6 * v;
-        drawLeafShape(ctx, x, y, hsh(i * 7 + p.id) * TAU + sh * Math.sin(world.t * 15 + i), 3.2);
+        drawLeafShape(ctx, x, y, hsh(i * 7 + p.id) * TAU + sh * Math.sin(world.t * 15 + i), 4);
       }
       ctx.strokeStyle = wm ? hsla(AMBER, 95, 65, 0.9) : hsla(LEAFH[k], 75, 60, 0.75); ctx.lineWidth = 1.1; ctx.stroke();
     }
@@ -523,12 +547,12 @@ function drawFx(ctx) {
   // falling leaves and bursts
   for (let k = 0; k < LEAFH.length; k++) {
     let open = false;
-    for (const p of P.leaf) if (p.on && p.c === k) { if (!open) { ctx.beginPath(); open = true; } drawLeafShape(ctx, p.x, p.y, p.a, 3.4 + Math.sin(p.t * 3) * 0.8); }
-    for (const b of S.bursts) if (b.c === k && !warm(b.warm)) { if (!open) { ctx.beginPath(); open = true; } drawLeafShape(ctx, b.x, b.y, b.r, 3.2); }
+    for (const p of P.leaf) if (p.on && p.c === k) { if (!open) { ctx.beginPath(); open = true; } drawLeafShape(ctx, p.x, p.y, p.a, 4.6 + Math.sin(p.t * 3) * 1.1); }
+    for (const b of S.bursts) if (b.c === k && !warm(b.warm)) { if (!open) { ctx.beginPath(); open = true; } drawLeafShape(ctx, b.x, b.y, b.r, 4.2); }
     if (open) { ctx.strokeStyle = hsla(LEAFH[k], 80, 62, 0.85); ctx.lineWidth = 1.1; ctx.stroke(); }
   }
   if (S.bursts.some(b => warm(b.warm))) {
-    ctx.beginPath(); for (const b of S.bursts) if (warm(b.warm)) drawLeafShape(ctx, b.x, b.y, b.r, 3.2);
+    ctx.beginPath(); for (const b of S.bursts) if (warm(b.warm)) drawLeafShape(ctx, b.x, b.y, b.r, 4.2);
     ctx.strokeStyle = hsla(AMBER, 95, 65, 0.95); ctx.lineWidth = 1.2; ctx.stroke();
   }
   // pollen: drifting specks of light
@@ -540,10 +564,16 @@ function drawFx(ctx) {
     if (life > 0.05) { ctx.moveTo(p.x + r * 2.5, p.y); ctx.arc(p.x, p.y, r * 2.5 * life, 0, TAU); }
   }
   if (pn) {
-    ctx.fillStyle = hsla(mixH(62, cHue(), 0.15), 85, 70, 0.12); ctx.fill();
+    const pw = warm(S.pol), ph = pw ? AMBER : mixH(62, cHue(), 0.15);
+    ctx.fillStyle = hsla(ph, 85, 70, 0.2); ctx.fill();
     ctx.beginPath();
     for (const p of P.pollen) if (p.on) { const life = Math.min(1, p.t / 1.2, (p.b - p.t) / 1.5); if (life > 0.05) ctx.rect(p.x - 0.8, p.y - 0.8, 1.6, 1.6); }
-    ctx.fillStyle = hsla(62, 90, 85, 0.85); ctx.fill();
+    ctx.fillStyle = hsla(ph, 90, 85, 0.95); ctx.fill();
+  }
+  if (S.sparks.length) {
+    ctx.beginPath();
+    for (const k of S.sparks) { const r = 3 + k.t * 30; ctx.moveTo(k.x + r, k.y); ctx.arc(k.x, k.y, r, 0, TAU); }
+    ctx.strokeStyle = hsla(warm(S.pol) ? AMBER : 62, 90, 75, 0.5); ctx.lineWidth = 1; ctx.stroke();
   }
   // fireflies: blink alone, blink together when it dances with them
   const fwm = warm(S.swarm), fl = S.swarm._flash || 0;
@@ -552,8 +582,8 @@ function drawFx(ctx) {
     const bl = Math.max(fl, Math.pow(Math.max(0, Math.sin(t * (1.4 + p.c) + p.c * 40)), 6)) * Math.min(1, p.t / 2);
     if (bl < 0.03) continue;
     const h = fwm ? AMBER : 78;
-    ctx.fillStyle = hsla(h, 90, 60, 0.18 * bl); ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, TAU); ctx.fill();
-    ctx.fillStyle = hsla(h, 95, 82, 0.95 * bl); ctx.fillRect(p.x - 1.1, p.y - 1.1, 2.2, 2.2);
+    ctx.fillStyle = hsla(h, 90, 60, 0.3 * bl); ctx.beginPath(); ctx.arc(p.x, p.y, 8, 0, TAU); ctx.fill();
+    ctx.fillStyle = hsla(h, 95, 85, bl); ctx.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
   }
 }
 
@@ -601,7 +631,7 @@ BT.register({
     } else S.d = opts?.seeded ? 0.5 : 0;          // a world begins in early spring
     compute();
     BT.physics?.addCollider?.(iceCollide, 'ice');
-    for (const a of [SKATE, SNOWMAN, LEAFDIVE, FIREFLY]) BT.addActivity(a);
+    for (const a of [SKATE, SNOWMAN, LEAFDIVE, FIREFLY, POLLEN]) BT.addActivity(a);
     BT.land?.provide?.('season', () => S.figs.map(f => [f.x - 20, f.x + 20]).concat(S.piles.map(p => [p.x - pileW(p) * 0.5, p.x + pileW(p) * 0.5])));
   },
   update,
