@@ -52,7 +52,7 @@ function express(kind, s = 0.8, force = false) {
 // the creature rewarding itself for something new (intrinsic, does not touch genes)
 function selfReward(strength, kind) {
   bump('nese', 0.12 * strength);
-  bump('merak', -0.12 * strength);
+  bump('merak', -0.08 * strength);
   express(kind || 'surprise', 0.5 + 0.5 * strength);
   if (st.sparks.length < 4) st.sparks.push({ t: 0, s: strength, hue: hue() });
 }
@@ -129,17 +129,17 @@ function updateDrives(dt) {
   const isNight = night(), cur = C.activity, a = cur?.a, tags = tagsOf(a);
   const resting = C.mode === 'sleep' || tags.includes('dinlenme');
   // curiosity: grows with time, faster when stuck in one place
-  bump('merak', dt * (0.009 + 0.02 * clamp((st.stay - 40) / 70, 0, 1)) * (resting ? 0.3 : 1));
+  bump('merak', dt * (0.012 + 0.02 * clamp((st.stay - 40) / 70, 0, 1)) * (resting ? 0.3 : 1));
   if (tags.includes('keşif')) bump('merak', -0.035 * dt);
   // boredom: follows how monotonous the recent doings are, and how long the current one lasts
   const bored = resting ? 0 : clamp(0.08 + 1.1 * monotony() + (cur ? Math.min(0.3, cur.t / 60) : 0), 0, 1);
   D.sikilma += (bored - D.sikilma) * Math.min(1, (bored > D.sikilma ? 0.05 : 0.025) * dt);
   // tiredness: effort and night raise it, rest lowers it
-  if (resting) bump('yorgunluk', -dt * (C.mode === 'sleep' ? 0.04 : 0.025) * (isNight ? 0.5 : 1));
+  if (resting) bump('yorgunluk', -dt * (C.mode === 'sleep' ? 0.04 : 0.025) * (isNight ? 0.35 : 1));
   else {
     let effort = 0.0025;
     if (cur) { let e = 0.5; for (const t of tags) e = Math.max(e, ACTIVE_TAGS[t] || 0.5); effort = 0.006 * e; }
-    bump('yorgunluk', dt * (effort + (isNight ? 0.007 : -0.001)));
+    bump('yorgunluk', dt * (effort + (isNight ? 0.009 : -0.001)));
   }
   // joy: fades toward a calm baseline, play and company raise it
   D.nese += (0.3 - D.nese) * Math.min(1, 0.04 * dt);
@@ -414,7 +414,7 @@ function hookBus() {
   });
   on('discover', d => { selfReward(1, 'surprise'); bump('merak', -0.2); if (Number.isFinite(d.x)) { const m = cell(cellOf(d.x), true); m.l = Math.min(30, m.l + 0.3); } });
   on('unlock', () => { selfReward(0.9, 'surprise'); bump('merak', -0.15); });
-  on('built', d => { bump('merak', -0.05); bump('nese', 0.05); if (Math.random() < 0.4) express('joy', 0.5); });
+  on('built', d => { bump('merak', -0.02); bump('nese', 0.05); if (Math.random() < 0.4) express('joy', 0.5); });
   on('birth', () => { bump('nese', 0.3); selfReward(0.8, 'joy'); });
   on('bloom', () => bump('nese', 0.04));
   on('fruit', () => bump('nese', 0.02));
