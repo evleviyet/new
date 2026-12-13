@@ -282,3 +282,11 @@ console.log(await p.evaluate(() => BT.debug.errors()));
   2. Modülün telefon ekranında görünür ve çalışır.
   3. `BT.debug.errors()` boş.
   4. Modülünün kare süresi makul.
+
+## Ek: semtler, parmak ve oyunlar (play.js)
+
+- **`BT.land`**: dünya semtlere ayrılır. `center(tür)` (köy, bahçe, park, oyun), `half(tür)`, `which(x)`. Merkezler kayıtla saklanan bir başlangıç noktasına bağlıdır, `home` kaysa da yerinde kalır. Modüller `provide(ad, () => [[x0, x1], ...])` ile kapladıkları yeri bildirir; `busy(a, b, hariç)` başka modüllerin kapladığı payı verir. Oyuncaklar parkta, bahçe bahçede, yapılar köyde, oyunlar oyun alanında.
+- **`BT.input`**: parmak. `sx, sy` (ekran), `down`, `owner`. `BT.takeInput('play')` parmağı bir modüle verir: basılar o sırada öğretmez, `pdown` / `pup` olayı yayılır. `BT.releaseInput('play')` geri verir.
+- **`BT.camTarget = {x, y}`**: kamerayı yaratık yerine bir noktaya çevirir (null = yaratığı izle).
+- **`BT.focus = {x, y, r, a}`**: ışık perdesinin merkezi. Yaratığın uzağındaki her şey biraz kararır; odak bunu bir noktaya taşır.
+- **`play.js`**: yaratık oyun icat eder (nesne × hedef × rol × sürpriz), camı tıklatarak davet eder, bölüm kurar, sonuca göre zorluğu ayarlar. Sevilen oyunlar (kabul, sonuna kadar oynama, tekrar isteme) yavru verir. Etkinlik `oyun.davet` (`keep: true`: zihin onu gece kesmez). Hata ayıklama: `BT.play.invite({goal, tool, role, twist})`, `BT.play.current()`.

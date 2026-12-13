@@ -297,6 +297,7 @@ function newPlant(fam, x, g, h, o = {}) {
 function spaceOk(x, fam, ignore) {
   const need = fam === 'mantar' ? 30 : 46;
   for (const q of plants) if (q !== ignore && !q.die && Math.abs(q.x - x) < (q.fam === 'mantar' ? Math.min(need, 30) : need)) return false;
+  if (BT.land && BT.land.busy(x - 20, x + 20, 'garden') > 0) return false;
   return !underwater(x);
 }
 function findSpot(cx, range, fam) {
@@ -606,7 +607,7 @@ const flyAbove = (c, x, y, dt, m) => c.flyTo(x, Math.min(y, ground(x) - c.r - 6)
 BT.addActivity({ id: 'bahce.ek', prior: 0.25, tags: ['yapma', 'bakım'], maxTime: 28,
   score(c) { const n = alive().length; return (n < 3 ? 0.95 : n < MAXP * 0.6 ? 0.5 : 0.22) * cool('bahce.ek', 14); },
   start(c) {
-    const home = c.home ?? c.x, par = pickParent(c.x), fam = par ? par.fam : pickFam();
+    const home = BT.land ? BT.land.center('bahce') : (c.home ?? c.x), par = pickParent(home, 700), fam = par ? par.fam : pickFam();
     const cx = par ? par.x : home;
     let x = alive().length < MAXP ? findSpot(cx, par ? 220 : 260, fam) : null, victim = null;
     if (x == null) { victim = weakest(cx, par); if (!victim) return null; x = victim.x; }
@@ -854,6 +855,7 @@ BT.register({
     BT.learn.explore('bitki:salinim', 0, 0.4);
     for (const f of BASE.concat(LOCKED)) BT.learn.gene('bitki:' + f, f === 'agac' ? 0.1 : 0);
     BT.physics?.addCollider?.(collider, 'garden');
+    BT.land?.provide?.('garden', () => alive().map(p => [p.x - 16, p.x + 16]));
     BT.bus.on('discover', d => {
       if (!d) return;
       if (d.kind === 'tohum') { const nx = LOCKED.find(f => !G.fams.includes(f)); if (nx) unlock(nx, d.x); else if (alive().length < MAXP) { const x = findSpot(d.x ?? BT.creature.x, 140); if (x != null) ev(sow(x, null, G.fams[Math.floor(Math.random() * G.fams.length)]), 0.8); } }
@@ -868,9 +870,10 @@ BT.register({
         const p = newPlant(q.f, q.x, g, q.h, { grow: q.gr, water: q.w, love: q.l, gen: q.gn, s: q.s, eaten: q.e, die: q.d });
         p.id = q.id; G.nextId = Math.max(G.nextId, q.id);
       }
+      if (BT.land?.moved) { const d = BT.land.center('bahce') - BT.land.center('koy'); for (const p of plants) { p.x += d; p.by = ground(p.x); p.wet = wetness(p.x); } }
       return;
     }
-    const cx = BT.creature.x || 0, h0 = cHue();
+    const cx = BT.land ? BT.land.center('bahce') : (BT.creature.x || 0), h0 = cHue();
     const place = (fam, dx, gr, dh, love = 0) => {
       let x = cx + dx; for (let k = 0; k < 6 && !spaceOk(x, fam); k++) x += (k % 2 ? -1 : 1) * (k + 1) * 18;
       if (!spaceOk(x, fam)) return null;

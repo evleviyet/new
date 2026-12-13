@@ -658,7 +658,7 @@ BT.register({
 
 // ---------------------------------------------------------------- API
 BT.audio = {
-  play(kind, hue, strength, x) { return play(kind, hue ?? key.hue, strength, x); },
+  play(kind, hue, strength, x, data) { return play(kind, hue ?? key.hue, strength, x, data); },
   key() { return { hue: key.hue, root: key.root, scale: key.scale.slice(), mode: key.mode, night: key.night }; },
   freq,
   get running() { return !!(E && E.ac.state === 'running'); },

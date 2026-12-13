@@ -485,6 +485,7 @@ function blocked(a, b, skip) {
     if (b > s.x + s._x0 - 30 && a < s.x + s._x1 + 30) return true;
   }
   for (const [t0, t1] of toySpans()) if (b > t0 && a < t1) return true;
+  if (BT.land && BT.land.busy(a, b, 'build') > 0) return true;
   return false;
 }
 const HALF = { yuva: 120, kule: 80, sergi: 215, kapi: 95 };
@@ -1019,6 +1020,7 @@ BT.register({
   name: 'build', order: 45, layers: ['structures'],
   init(data, opts) {
     list = []; trophies = []; debris = []; nextId = 1;
+    BT.land?.provide?.('build', () => list.filter(s => s.kind !== 'ada' && s._pieces).map(s => [s.x + s._x0 - 20, s.x + s._x1 + 20]));
     if (data && Array.isArray(data.list)) {
       for (const o of data.list) {
         if (!o || !GEN[o.kind] || !Number.isFinite(o.x)) continue;

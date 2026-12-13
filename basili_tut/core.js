@@ -127,7 +127,7 @@ const learn = BT.learn = {
   load(d) { if (!d) return; Object.assign(learn.g, d.g || {}); for (const n in learn.g) learn.ex[n] = learn.g[n]; learn.baseline = d.baseline ?? 0.15; learn.lessons = d.lessons || 0; }
 };
 let lessonsEl = null;
-function drawLessons() { if (lessonsEl) lessonsEl.innerHTML = '<i></i>'.repeat(Math.min(learn.lessons, 40)); }
+function drawLessons() { if (lessonsEl) lessonsEl.innerHTML = '<i></i>'.repeat(Math.min(learn.lessons, 24)); }
 
 // ---------------------------------------------------------------- physics
 const physics = BT.physics = {
@@ -206,6 +206,31 @@ const creature = BT.creature = {
   launch(vx, vy) { creature.mode = 'physics'; creature.vx = vx; creature.vy = vy; }
 };
 
+// ---------------------------------------------------------------- land: the world is split into districts so things don't pile up
+// köy = nest and buildings, bahce = garden, park = toys, oyun = the games it invites the player to.
+// Positions are fixed to an origin saved with the world, so districts don't wander when `home` drifts.
+const land = BT.land = {
+  origin: null, W: 900,
+  slots: { koy: 0, bahce: -1, park: 1, oyun: 2 },
+  providers: {},
+  center(kind) { const o = Number.isFinite(land.origin) ? land.origin : (Number.isFinite(creature.home) ? creature.home : creature.x); return o + (land.slots[kind] ?? 0) * land.W; },
+  half(kind) { return kind === 'oyun' ? land.W * 0.5 : land.W * 0.42; },
+  inside(kind, x) { return Math.abs(x - land.center(kind)) <= land.half(kind); },
+  which(x) { let best = 'koy', d = Infinity; for (const k in land.slots) { const e = Math.abs(x - land.center(k)); if (e < d) { d = e; best = k; } } return best; },
+  // a module tells the land what it occupies: fn() -> [[x0, x1], ...]
+  provide(name, fn) { land.providers[name] = fn; },
+  // how much [a, b] overlaps things owned by other modules (0 = free)
+  busy(a, b, except) {
+    let o = 0;
+    for (const n in land.providers) {
+      if (n === except) continue;
+      let spans = []; try { spans = land.providers[n]() || []; } catch (_) {}
+      for (const sp of spans) o += Math.max(0, Math.min(b, sp[1]) - Math.max(a, sp[0]));
+    }
+    return o;
+  }
+};
+
 // ---------------------------------------------------------------- activities (the creature's possible doings)
 BT.activities = [];
 BT.addActivity = a => { if (!a || !a.id) throw new Error('activity needs an id'); BT.activities.push(a); learn.gene('act:' + a.id, a.prior ?? 0); };
@@ -249,7 +274,7 @@ const OLD_KEYS = { parca: 'basili_tut_parca', dunya: 'basili_tut_dunya', ilk: 'b
 BT.save = {
   data: null, old: {},
   collect() {
-    const o = { v: 1, seed: world.seed, age: world.age, learn: learn.dump(), pos: { x: creature.x, y: creature.y } };
+    const o = { v: 1, seed: world.seed, age: world.age, learn: learn.dump(), pos: { x: creature.x, y: creature.y }, origin: land.origin };
     for (const m of BT.modules) if (m.save && !m._off) { try { o[m.name] = m.save(); } catch (e) { console.error('[' + m.name + '.save]', e); } }
     return o;
   },
@@ -272,21 +297,36 @@ BT.reset = () => {
 };
 
 // ---------------------------------------------------------------- input
+// The finger. Normally a hold is approval (learning). A module may take the finger for a while
+// (BT.input.owner = 'play'): then presses steer that module's object and teach nothing.
+const input = BT.input = { sx: 0, sy: 0, down: false, owner: null, by: null, moved: 0,
+  world() { return view.toWorld(input.sx, input.sy); } };
 function setupInput(btn, hintEl) {
+  const track = e => { if (e.clientX == null) return; input.moved += Math.hypot(e.clientX - input.sx, e.clientY - input.sy); input.sx = e.clientX; input.sy = e.clientY; };
   const press = e => {
     if (e.target === btn) return;
-    e.preventDefault();
-    if (!learn.held) { learn.held = true; BT.bus.emit('held'); BT.bus.emit('gesture'); }
+    e.preventDefault(); track(e); input.moved = 0;
+    input.down = true; input.by = input.owner;
     if (hintEl && !hintEl.classList.contains('gone')) { hintEl.classList.add('gone'); world.touched = true; }
+    if (input.by) { BT.bus.emit('pdown', { owner: input.by }); BT.bus.emit('gesture'); return; }
+    if (!learn.held) { learn.held = true; BT.bus.emit('held'); BT.bus.emit('gesture'); }
   };
-  const release = () => { if (!learn.held) return; learn.held = false; learn.endTry(); BT.bus.emit('released'); BT.save.write(); };
+  const release = () => {
+    const by = input.by; input.down = false; input.by = null;
+    if (by) { BT.bus.emit('pup', { owner: by }); return; }
+    if (!learn.held) return; learn.held = false; learn.endTry(); BT.bus.emit('released'); BT.save.write();
+  };
   window.addEventListener('pointerdown', press, { passive: false });
+  window.addEventListener('pointermove', track);
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
   window.addEventListener('blur', release);
   window.addEventListener('contextmenu', e => e.preventDefault());
   btn?.addEventListener('click', () => BT.reset());
 }
+// a module taking the finger while a hold is under way turns that hold into its own
+BT.takeInput = owner => { input.owner = owner; if (owner && learn.held) { learn.held = false; learn.endTry(); input.by = owner; if (input.down) BT.bus.emit('pdown', { owner }); } };
+BT.releaseInput = owner => { if (input.owner === owner) input.owner = null; if (input.by === owner) input.by = null; };
 
 // ---------------------------------------------------------------- loop
 BT.debug = { timeScale: 1, frameMs: 0, errors: () => BT.modules.filter(m => m._err).map(m => [m.name, m._err, !!m._off]) };
@@ -302,7 +342,8 @@ function updateCamera(dt) {
   const z = view.zoom, ground = BT.terrain.heightAt(creature.x);
   const groundCam = ground - (view.H / 2 - 90) / z;          // keeps the ground near the bottom
   const highCam = creature.y + 0.15 * view.H / z;             // follows it up when it climbs
-  const ty = Math.min(groundCam, highCam), tx = creature.x;
+  let ty = Math.min(groundCam, highCam), tx = creature.x;
+  const ct = BT.camTarget; if (ct && Number.isFinite(ct.x) && Number.isFinite(ct.y)) { tx = ct.x; ty = ct.y; }
   const k = Math.min(1, dt * 2.5);
   view.cam.x += (tx - view.cam.x) * k; view.cam.y += (ty - view.cam.y) * k;
 }
@@ -316,6 +357,22 @@ function update(dt) {
   stepActivity(dt);
   if (!creature.activity && creature.mode !== 'sleep') { creature.mode = 'fly'; creature.wander(dt); }
   updateCamera(dt);
+}
+// Everything the creature is not near sinks a little into the dark, so the eye knows where to look.
+// A game can move the light: BT.focus = { x, y, r, a } (world coords, radius in world units, strength 0..1).
+BT.focus = null;
+let veilA = 0.32, veilX = 0, veilY = 0, veilR = 300;
+function drawVeil() {
+  const f = BT.focus, k = Math.min(1, world.dt * 3);
+  const tx = f ? f.x : creature.x, ty = f ? f.y : creature.y, tr = f ? f.r : 330, ta = f ? (f.a ?? 0.55) : 0.32;
+  veilX += (tx - veilX) * k; veilY += (ty - veilY) * k; veilR += (tr - veilR) * k; veilA += (ta - veilA) * k;
+  if (!Number.isFinite(veilX + veilY + veilR)) { veilX = tx; veilY = ty; veilR = tr; }
+  const [sx, sy] = view.toScreen(veilX, veilY), r = Math.max(40, veilR * view.zoom);
+  if (!Number.isFinite(sx) || !Number.isFinite(sy)) return;
+  view.screenTransform(ctx);
+  const g = ctx.createRadialGradient(sx, sy, r * 0.55, sx, sy, r * 1.6);
+  g.addColorStop(0, 'rgba(7,8,15,0)'); g.addColorStop(1, `rgba(7,8,15,${veilA})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, view.W, view.H);
 }
 function render() {
   const t0 = performance.now();
@@ -332,6 +389,7 @@ function render() {
       guard(m, 'draw:' + layer, () => m.draw(ctx, layer));
       ctx.restore();
     }
+    if (layer === 'toys') drawVeil();
     if (layer === 'creature' && !creatureDrawn) {   // fallback body
       view.worldTransform(ctx); ctx.fillStyle = '#9ff'; ctx.beginPath(); ctx.arc(creature.x, creature.y, creature.r, 0, Math.PI * 2); ctx.fill();
     }
@@ -385,6 +443,8 @@ BT.boot = function () {
   else if (!fresh) migrateLook(BT.save.old.parca || BT.save.old.dunya || BT.save.old.ilk);
   if (fresh) { for (const n of OLD_GENES.slice(0, 12)) learn.set(n, (Math.random() * 2 - 1) * 0.4); learn.lessons = 0; }
   if (saved && world.touched !== false && hintEl) { hintEl.classList.add('gone'); }
+  land.moved = !!saved && !Number.isFinite(saved.origin);   // an older world: modules move their things into their district once
+  land.origin = saved && Number.isFinite(saved.origin) ? saved.origin : (saved && saved.mind && Number.isFinite(saved.mind.h) ? saved.mind.h : creature.x);
   BT.modules.sort((a, b) => (a.order || 0) - (b.order || 0));
   resize();
   new ResizeObserver(resize).observe(cv);

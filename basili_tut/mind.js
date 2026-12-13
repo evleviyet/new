@@ -269,7 +269,7 @@ function update(dt) {
     const cur = C.activity;
     if (cur) {
       // too sleepy at night: put down what it is doing
-      if (night() && D.yorgunluk > 0.93 && cur.t > 6 && !hasTag(cur.a, 'dinlenme')) BT.stopActivity();
+      if (night() && D.yorgunluk > 0.93 && cur.t > 6 && !hasTag(cur.a, 'dinlenme') && !cur.a.keep) BT.stopActivity();
       return;
     }
     if (C.mode === 'sleep') {          // asleep with no activity (someone else put it to bed)

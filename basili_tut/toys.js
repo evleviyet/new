@@ -173,7 +173,8 @@ function spotScore(x, bb, home) {
   const h0 = ground(x + bb[0] * U), h1 = ground(x), h2 = ground(x + bb[1] * U);
   const slope = Math.max(h0, h1, h2) - Math.min(h0, h1, h2);
   const wet = BT.terrain?.waterAt?.(x) != null ? 1 : 0;
-  return Math.min(gapTo(x, bb), 200) - slope * 1.2 - wet * 900 - Math.abs(x - home) * 0.3;
+  const [s0, s1] = span(x, bb), other = BT.land?.busy?.(s0, s1, 'toys') || 0;
+  return Math.min(gapTo(x, bb), 200) - slope * 1.2 - wet * 900 - Math.abs(x - home) * 0.3 - other * 3;
 }
 function planToy(c) {
   const loved = live().filter(q => q.build >= 1 && q.love > 0.3);
@@ -186,10 +187,10 @@ function planToy(c) {
     design = mutate(parent, others.length ? softPick(others, q => q.love + 0.2) : null);
   }
   if (design.hue == null) design.hue = hueNow();
-  const home = Number.isFinite(c.home) ? c.home : c.x, bb = bboxOf(design);
+  const home = BT.land ? BT.land.center('park') : (Number.isFinite(c.home) ? c.home : c.x), bb = bboxOf(design), R = BT.land ? BT.land.half('park') : 600;
   let bx = home, best = -Infinity;
   for (let i = 0; i < 22; i++) {
-    const x = home + (Math.random() * 2 - 1) * 600, s = spotScore(x, bb, home);
+    const x = home + (Math.random() * 2 - 1) * R, s = spotScore(x, bb, home);
     if (s > best) { best = s; bx = x; }
   }
   return { design, x: Math.round(bx), fromScratch };
@@ -398,12 +399,13 @@ BT.bus.on('discover', d => {
 const perch = toy => [toy.x + toy.post[0] * U, toy._base + toy.post[1] * U - 0.08 * U];
 function appeal(q) { const m = q.parts.reduce((s, p) => s + expr('p_' + PARTS[p.t], PRIOR[p.t]), 0) / q.parts.length; return Math.exp(m / 0.3) * (1 + Math.min(q.love, 8) * 0.3); }
 const near = (x, r) => S.toys.filter(q => ready(q) && Math.abs(q.x - x) < r);
+const pool = c => { const a = near(c.x, 900); return a.length ? a : BT.land ? near(BT.land.center('park'), 700) : a; };
 
 const icat = {
   id: 'toy.icat', prior: 0.2, tags: ['yapma'], maxTime: 26,
   score(c) {
     if (S.toys.some(q => q.build < 1 && !q.dying)) return 0;
-    const home = Number.isFinite(c.home) ? c.home : c.x, n = live().filter(q => Math.abs(q.x - home) < 700).length;
+    const home = BT.land ? BT.land.center('park') : (Number.isFinite(c.home) ? c.home : c.x), n = live().filter(q => Math.abs(q.x - home) < 700).length;
     return (n < 2 ? 1 : n < 4 ? 0.5 : 0.22) + (S.novel.length ? 0.9 : 0);
   },
   start(c) { const plan = planToy(c); return plan ? { phase: 'go', plan, t: 0 } : null; },
@@ -435,9 +437,9 @@ const icat = {
 };
 const oyna = {
   id: 'toy.oyna', prior: 0.25, tags: ['oyun'], maxTime: 24,
-  score(c) { return near(c.x, 900).length ? 0.9 : 0; },
+  score(c) { return pool(c).length ? 0.9 : 0; },
   start(c) {
-    const toy = ready(pendingPlay) ? pendingPlay : softPick(near(c.x, 900), appeal);
+    const toy = ready(pendingPlay) ? pendingPlay : softPick(pool(c), appeal);
     pendingPlay = null;
     return toy ? { toy, phase: 'go', t: 0, playT: 0, still: 0, hops: 0 } : null;
   },
@@ -647,6 +649,9 @@ BT.register({
       S.toys = m.length ? m : seedToys().filter(Boolean);
     }
     S.nextId = Math.max(data?.nextId | 0, ...S.toys.map(q => q.id + 1), 1);
+    // toys live in the park district; a new or older world moves its toys there once
+    if (BT.land && (!data || BT.land.moved)) for (const q of S.toys) { q.x += BT.land.center('park') - BT.land.center('koy'); refresh(q); }
+    BT.land?.provide?.('toys', () => live().filter(q => q._bb).map(q => span(q.x, q._bb)));
   },
   update(dt) {
     const T = world.t;
