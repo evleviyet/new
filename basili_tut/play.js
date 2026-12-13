@@ -23,7 +23,9 @@ const GOAL_NAMES = Object.keys(GOALS);
 const MAX_GAMES = 8;
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
-const S = { games: [], next: 1, cool: 35, decl: 0, cur: null, tapT: -9, totems: [] };
+const S = { games: [], next: 1, cool: 35, decl: 0, cur: null, tapT: -9, totems: [],
+  // a walk is not a game: it holds out its hand and you take it somewhere
+  walk: { id: 0, goal: 'gezi', tool: 'el', role: null, twist: null, level: 1, love: 0, played: 0, wins: 0, gen: 0, hue: 200 } };
 
 function invent(parent) {
   if (parent) {                                       // a child: one thing changes
@@ -403,6 +405,69 @@ function playEzgi(cur, dt) {
 }
 const PLAY = { can: playCan, topla: playTopla, yuva: playYuva, saklambac: playSaklambac, ezgi: playEzgi };
 
+// ---------------------------------------------------------------- the walk: your finger holds its hand
+function findWish(c) {
+  const opts = [];
+  try { for (const q of BT.toys?.list?.() || []) if (q.build >= 1) opts.push({ x: q.x, y: (q._base ?? BT.terrain.heightAt(q.x)) - 70, w: 1.2 }); } catch (_) {}
+  try { for (const d of BT.terrain?.discoveries || []) opts.push({ x: d.x, y: d.y - 40, w: 2 }); } catch (_) {}
+  try { for (const s of BT.build?.list?.() || []) opts.push({ x: s.x, y: BT.terrain.heightAt(s.x) - 120, w: 0.6 }); } catch (_) {}
+  const near = opts.filter(o => Math.abs(o.x - c.x) < 650 && Math.abs(o.x - c.x) > 60);
+  return softPick(near, o => o.w / (100 + Math.abs(o.x - c.x)));
+}
+function walkStep(cur, dt) {
+  const c = BT.creature, I = BT.input, W = cur.w, g = cur.g;
+  c.mode = 'physics';
+  const holding = I.down && I.by === 'play';
+  if (holding) { const [wx, wy] = view.toWorld(I.sx, I.sy - 30); W.px = wx; W.py = Math.min(wy, BT.terrain.heightAt(wx) - 20); W.free = 0; W.held += dt; }
+  else W.free += dt;
+  W.t += dt; W.far = Math.max(W.far, Math.abs(c.x - W.x0));
+  // its own wishes: now and then it leans toward something it finds interesting
+  W.wishT -= dt;
+  if (W.wishT <= 0) { W.wishT = 3 + Math.random() * 4; W.wish = findWish(c); if (W.wish) { BT.creatureLook?.lookAt?.(W.wish.x, W.wish.y, 2.5); BT.creatureLook?.express?.('curious', 0.5); } }
+  let tx = W.px, ty = W.py;
+  if (W.wish && holding) { tx += (W.wish.x - tx) * 0.12; ty += (W.wish.y - ty) * 0.08; }   // a tug on your hand
+  if (!holding && W.wish && W.free > 1) { tx = W.wish.x; ty = W.wish.y; }              // let go: it runs off to it
+  if (!c._rope && !c._ride) {
+    const dx = tx - c.x, dy = ty - c.y, d = Math.hypot(dx, dy);
+    const k = holding ? 14 + Math.max(0, d - 220) * 0.06 : 2.5, damp = holding ? 3.2 : 1.1;
+    c.vx += (dx * k - c.vx * damp) * dt;
+    c.vy += (dy * k - c.vy * damp - physics.gravity * (holding ? 0.62 : 0.4)) * dt;    // light as a balloon on a string
+  }
+  // it keeps having fun on the way: hops, flips, little whoops
+  W.hopT -= dt;
+  if (W.hopT <= 0) {
+    W.hopT = 2.2 + Math.random() * 3;
+    if (!c._rope && !c._ride) { c.vy -= 320 + Math.random() * 200; c.vx += (Math.random() - 0.5) * 300; }
+    BT.creatureLook?.express?.('joy', 0.5);
+  }
+  const sp = Math.hypot(c.vx, c.vy);
+  W.noteT -= dt;
+  if (sp > 520 && W.noteT <= 0) { W.noteT = 0.45; BT.audio?.play?.('note', g.hue, 0.5, c.x, { deg: clamp(Math.round(sp / 140), 2, 9), len: 0.22, vel: 0.6 }); }
+  if (sp > 30) c.heading = Math.atan2(c.vy, c.vx);
+  // let go for long, or tired: it thanks you and goes on alone
+  const tired = W.t > 160 || (BT.creature.mood?.tired ?? 0) > 0.95;
+  if (W.free > 9 || (tired && !holding)) {
+    g.love += 0.3 + Math.min(1, W.held / 40) + Math.min(0.6, W.fun * 0.05); g.played++;
+    S.cool = 140 + Math.random() * 100;
+    BT.releaseInput('play'); BT.creatureLook?.express?.('joy', 0.8);
+    BT.bus.emit('game', { phase: 'end', result: 'gezi', far: Math.round(W.far), fun: W.fun });
+    c.mode = 'fly'; return true;
+  }
+  return false;
+}
+function drawWalk(ctx, cur) {
+  const c = BT.creature, W = cur.w, I = BT.input, holding = I.down && I.by === 'play';
+  const a = holding ? 1 : clamp(1 - W.free / 9, 0.15, 1) * 0.6;
+  const hx = holding ? W.px : lerp(W.px, c.x, clamp(W.free / 2, 0, 0.85)), hy = holding ? W.py : lerp(W.py, c.y - 20, clamp(W.free / 2, 0, 0.85));
+  // the string sags between your hand and it
+  const mx = (hx + c.x) / 2, my = Math.max(hy, c.y) + Math.min(120, Math.hypot(hx - c.x, hy - c.y) * 0.25);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  ctx.beginPath(); ctx.moveTo(hx, hy); ctx.quadraticCurveTo(mx, my, c.x, c.y); glow(ctx, AMBER, a * 0.8, 1.6);
+  ctx.restore();
+  if (holding || W.free < 9) drawTool(ctx, cur, hx, hy, 0.8, a);
+  if (W.wish && Math.random() < 0.02) BT.creatureLook?.lookAt?.(W.wish.x, W.wish.y, 1);
+}
+
 // ---------------------------------------------------------------- the activity: invite, travel, build, play, again
 function cleanup() {
   BT.releaseInput?.('play'); BT.camTarget = null; BT.focus = null;
@@ -414,13 +479,16 @@ const davet = {
   // the longer it has wanted to play with you, the more it wants to
   score(c) { return S.cool > 0 || c.mode === 'sleep' || S.cur ? 0 : 1.2 + Math.min(S.want, 40) * 0.15; },
   start(c) {
-    const g = chooseGame();
+    const wantWalk = S.force === 'gezi' || (!S.force && S.games.some(q => q.played > 0) && Math.random() < clamp(0.3 + 0.08 * S.walk.love, 0.15, 0.6));
+    if (S.force === 'gezi') S.force = null;
+    const g = wantWalk ? S.walk : chooseGame();
+    if (wantWalk) { const h = BT.creatureLook?.hue?.() ?? 200; S.walk.hue = Math.abs(((h - AMBER + 540) % 360) - 180) < 60 ? (h + 170) % 360 : h; }
     const cur = S.cur = { g, phase: 'gel', t: 0, pt: 0, tool: { x: c.x, y: c.y, tx: c.x, ty: c.y, vx: 0, vy: 0, on: 0, tilt: 0 }, pop: [], fx: [], knocks: [], round: 0 };
     return cur;
   },
   update(cur, dt) {
     const c = BT.creature, g = cur.g; cur.pt += dt;
-    c.mode = 'scripted';
+    if (cur.phase !== 'gezi') c.mode = 'scripted';
     const go = p => { cur.phase = p; cur.pt = 0; };
     if (cur.phase === 'gel') {                  // it comes close to the glass
       const [x, y] = view.toWorld(view.W / 2, view.H * 0.42);
@@ -439,7 +507,8 @@ const davet = {
       if (learn.held) {                         // accepted
         BT.takeInput('play'); g.love += 0.5; S.decl = 0;
         BT.creatureLook?.express?.('joy', 1); BT.audio?.play?.('discover', g.hue, 0.8, c.x);
-        cur.A = makeArena(); go('yol');
+        if (g.goal === 'gezi') { cur.w = { px: c.x, py: c.y, t: 0, free: 0, held: 0, wishT: 2, wish: null, hopT: 3, noteT: 0, fun: 0, far: 0, x0: c.x }; go('gezi'); }
+        else { cur.A = makeArena(); go('yol'); }
       } else if (cur.pt > 9.5) { g.love -= 0.4; S.decl++; go('kus'); }
       return false;
     }
@@ -448,6 +517,7 @@ const davet = {
       if (cur.pt > 2.2) { S.cool = 110 + 70 * Math.min(S.decl, 4); return true; }
       return false;
     }
+    if (cur.phase === 'gezi') return walkStep(cur, dt);
     const A = cur.A;
     if (cur.phase === 'yol') {                  // off to the games district, carrying the thing
       BT.camTarget = { x: c.x, y: c.y + 60 };
@@ -546,6 +616,9 @@ function drawTool(ctx, cur, x, y, scale = 1, a = 1) {
     if (on > 0.1) for (let i = 0; i < 3; i++) { const r1 = (130 * s) * (1 - ((world.t * 0.9 + i / 3) % 1)); ctx.beginPath(); ctx.arc(0, 0, r1, 0, TAU); glow(ctx, AMBER, a * on * 0.12 * (1 - r1 / (130 * s)), 1 * s); }
   } else if (tool === 'raket') {
     ctx.rotate(T.tilt || 0); ctx.beginPath(); ctx.moveTo(-62 * s, 0); ctx.lineTo(62 * s, 0); glow(ctx, AMBER, a * (0.8 + 0.2 * (T.flash || 0)), (4 + 2 * on) * s);
+  } else if (tool === 'el') {                    // an open loop of light: take my hand
+    ctx.beginPath(); ctx.ellipse(0, 0, 11 * s * (1 + 0.15 * pulse), 8 * s, 0, 0, TAU); glow(ctx, AMBER, a, 2.4 * s);
+    for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(k * 6 * s, -7 * s); ctx.lineTo(k * 7 * s, -15 * s); glow(ctx, AMBER, a * 0.8, 1.8 * s); }
   } else {
     ctx.beginPath(); ctx.arc(0, 0, (9 + 3 * on) * s, 0, TAU); glow(ctx, AMBER, a, 2.4 * s); ctx.beginPath(); ctx.moveTo(0, 9 * s); ctx.lineTo(0, 24 * s); glow(ctx, AMBER, a * 0.8, 2 * s);
   }
@@ -683,6 +756,7 @@ function draw(ctx, layer) {
     ctx.fillStyle = gr; ctx.fillRect(cur.A.x0 - 1500, cur.A.y0 - 1500, cur.A.W + 3000, cur.A.H + 3000);
     return;
   }
+  if (layer === 'fx' && cur.phase === 'gezi') { lastDraw = world.t; drawWalk(ctx, cur); return; }
   if (layer === 'fx') {
     lastDraw = world.t;
     if (cur.A && cur.lay && cur.phase !== 'yol') {
@@ -724,7 +798,9 @@ BT.register({
       for (const q of data.games) if (q && GOALS[q.goal] && GOALS[q.goal].tools.includes(q.tool)) S.games.push({ love: 0, played: 0, wins: 0, gen: 0, level: 1, hue: 200, seed: 1, twist: null, ...q });
       S.next = Math.max(data.next | 0, ...S.games.map(g => g.id + 1), 1);
       S.cool = clamp(+data.cool || 30, 10, 400);
+      if (data.walk) { S.walk.love = +data.walk.love || 0; S.walk.played = data.walk.played | 0; }
     }
+    BT.bus.on('hit', e => { const cur = S.cur, c = BT.creature; if (cur?.phase === 'gezi' && e && Number.isFinite(e.x) && Math.hypot(e.x - c.x, (e.y ?? c.y) - c.y) < 140) { cur.w.fun++; BT.creatureLook?.express?.('joy', 0.45); } });
     BT.bus.on('pdown', e => { if (e?.owner === 'play') { S.tapT = world.t; if (S.cur) S.cur.tap = true; } });
     BT.land?.provide?.('play', () => { if (!S.games.length) return []; const cx = BT.land.center('oyun'), w = S.games.length * 46 + 30; return [[cx - w, cx + w]]; });
   },
@@ -738,17 +814,19 @@ BT.register({
     }
   },
   draw,
-  save() { return { games: S.games.map(g => ({ id: g.id, goal: g.goal, tool: g.tool, role: g.role, twist: g.twist, level: g.level, love: +g.love.toFixed(2), played: g.played, wins: g.wins, gen: g.gen, seed: g.seed, hue: g.hue })), next: S.next, cool: Math.round(S.cool) }; }
+  save() { return { games: S.games.map(g => ({ id: g.id, goal: g.goal, tool: g.tool, role: g.role, twist: g.twist, level: g.level, love: +g.love.toFixed(2), played: g.played, wins: g.wins, gen: g.gen, seed: g.seed, hue: g.hue })), next: S.next, cool: Math.round(S.cool), walk: { love: +S.walk.love.toFixed(2), played: S.walk.played } }; }
 });
 function totemX(g) { const list = S.games.slice().sort((a, b) => a.id - b.id), n = list.length; return BT.land.center('oyun') + (list.indexOf(g) - (n - 1) / 2) * 92; }
 
 BT.play = {
   games: () => S.games.map(g => ({ ...g })),
-  current: () => S.cur && { phase: S.cur.phase, goal: S.cur.g.goal, tool: S.cur.g.tool, role: S.cur.g.role, twist: S.cur.g.twist, level: S.cur.g.level, me: S.cur.me, it: S.cur.it, need: S.cur.need, t: S.cur.t, T: S.cur.T },
+  walk: () => ({ ...S.walk }),
+  current: () => S.cur && { far: S.cur.w ? Math.round(S.cur.w.far) : undefined, fun: S.cur.w?.fun, phase: S.cur.phase, goal: S.cur.g.goal, tool: S.cur.g.tool, role: S.cur.g.role, twist: S.cur.g.twist, level: S.cur.g.level, me: S.cur.me, it: S.cur.it, need: S.cur.need, t: S.cur.t, T: S.cur.T },
   // debug: invite now (optionally a given game shape)
   invite(shape) {
     if (S.cur) return false;
-    if (shape) { const G = GOALS[shape.goal]; if (!G) return false; const g = invent(); Object.assign(g, { goal: shape.goal, tool: shape.tool || G.tools[0], role: shape.role || G.roles[0], twist: shape.twist ?? null, level: shape.level || 1 }); addGame(g); S.force = g; }
+    if (shape && shape.goal === 'gezi') S.force = 'gezi';
+    else if (shape) { const G = GOALS[shape.goal]; if (!G) return false; const g = invent(); Object.assign(g, { goal: shape.goal, tool: shape.tool || G.tools[0], role: shape.role || G.roles[0], twist: shape.twist ?? null, level: shape.level || 1 }); addGame(g); S.force = g; }
     S.cool = 0; BT.stopActivity(); const ok = BT.runActivity(davet); return ok;
   },
   _S: S
