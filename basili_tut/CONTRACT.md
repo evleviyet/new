@@ -291,3 +291,15 @@ console.log(await p.evaluate(() => BT.debug.errors()));
 - **`BT.focus = {x, y, r, a}`**: ışık perdesinin merkezi. Yaratığın uzağındaki her şey biraz kararır; odak bunu bir noktaya taşır.
 - **`play.js`**: yaratık oyun icat eder (nesne × hedef × rol × sürpriz), camı tıklatarak davet eder, bölüm kurar, sonuca göre zorluğu ayarlar. Sevilen oyunlar (kabul, sonuna kadar oynama, tekrar isteme) yavru verir. Etkinlik `oyun.davet` (`keep: true`: zihin onu gece kesmez). Hata ayıklama: `BT.play.invite({goal, tool, role, twist})`, `BT.play.current()`.
 - **Gezinti** (`play.js`, hedef `gezi`): yaratık bazen oyun yerine elini (turuncu bir ilmek) uzatır. Kabul edilince parmak onu bir ışık ipiyle tutar: yaratık `physics` kipinde, parmağa yaylı bir kuvvetle çekilir, balon gibi hafiftir ve dünyadaki her şeye (oyuncak, su, yapı) çarpabilir. Yolda kendi istekleri vardır (yakındaki oyuncağa, keşfe doğru çeker), zıplar, ses çıkarır. Parmak 9 sn kalkarsa gezinti biter. Sevgisi `S.walk.love`: sevildikçe daha sık el uzatır.
+
+## Ek 2: yaşayan dünya (beş modül)
+
+| Dosya | API | Etkinlikler |
+|---|---|---|
+| `season.js` | `BT.season`: `name()`, `temp()`, `snow()`, `ice()`, `grow()`, `tint()`; olay `season` | `mevsim.kay`, `mevsim.kardan`, `mevsim.yaprak`, `mevsim.polen` (`mevsim.isik` yalnızca fauna yoksa) |
+| `fauna.js` | `BT.fauna`: `near()`, `friends()`, `list()`, `count()`; olay `friend` | `fauna.suru`, `fauna.kovala`, `fauna.esl`, `fauna.isik` |
+| `town.js` | `BT.town`: `roads()`, `lamps()`, `huts()`, `hutOf(id)`, `car()`, `roadY(x)` | `kasaba.yap`, `kasaba.fener`, `kasaba.teleferik` |
+| `culture.js` | `BT.culture`: `traditions()`, `festival()`, `rituals()`; olaylar `festival`, `tradition`, `ritual` | `kultur.oyun`, `kultur.ogret`, `kultur.senlik`, `kultur.selam`, `kultur.kutla` |
+| `memory.js` | `BT.memory`: `marks()`, `recall(x)`, `paths()`, `ghosts()`, `history()` | `ani.donus` |
+
+Bağlantılar: soğukta (`temp() < -0.4`) gökyüzü yağmur yağdırmaz, kar yağar; bitkiler `season.grow()` hızında büyür; çimen karda solar; mevsim dönüşü bir çan sesiyle duyulur; ateşböcekleri fauna.js'te.

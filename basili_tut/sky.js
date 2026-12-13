@@ -112,7 +112,8 @@ function weather(dt) {
       S.windT = (Math.random() < 0.5 ? -1 : 1) * mag * (S.rainT ? 1.4 : 1);
     }
   }
-  S.rain += (S.rainT - S.rain) * Math.min(1, dt * 0.22);
+  const cold = (BT.season?.temp?.() ?? 0) < -0.4;               // in the cold it snows instead (season.js)
+  S.rain += ((cold ? 0 : S.rainT) - S.rain) * Math.min(1, dt * (cold ? 0.8 : 0.22));
   if (S.rain < 0.002 && !S.rainT) S.rain = 0;
   S.wind += (S.windT - S.wind) * Math.min(1, dt * 0.3);
   S.gust = windAt(view.cam.x);

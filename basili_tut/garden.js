@@ -415,7 +415,7 @@ function update(dt) {
     // growth: water, wetness, rain, light
     p.water = clamp(p.water - dt / 220 + rain * dt * 0.08, 0, 1);
     const life = lerp(280, 640, g.omur) / lerp(0.75, 1.4, g.hiz);
-    p.grow += dt * (END / life) * (0.45 + 0.45 * p.water + 0.35 * p.wet + 0.4 * rain) * (0.85 + 0.3 * light);
+    p.grow += dt * (END / life) * (0.45 + 0.45 * p.water + 0.35 * p.wet + 0.4 * rain) * (0.85 + 0.3 * light) * (BT.season?.grow?.() ?? 1);
     const st = stageOf(p.grow);
     if (st !== p.st) {
       p.st = st;

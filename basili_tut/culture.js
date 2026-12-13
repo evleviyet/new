@@ -328,15 +328,18 @@ function drawFx(ctx) {
   for (const r of S.rk) { if (!view.visible(r.x - 20, r.x + 20)) continue; ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x - r.vx * 0.06, r.y - r.vy * 0.06); glow(ctx, fw ? AMBER : r.hue, 0.8, 1.4); }
   for (const p of S.sp) {
     const a = clamp(p.life / p.L, 0, 1), h = fw ? AMBER : p.hue;
-    ctx.beginPath(); ctx.moveTo(p.x - p.vx * 0.07, p.y - p.vy * 0.07); ctx.lineTo(p.x, p.y);
+    ctx.beginPath(); ctx.moveTo(p.x - p.vx * 0.12, p.y - p.vy * 0.12); ctx.lineTo(p.x, p.y);
     ctx.strokeStyle = hsla(h, 95, 60, a * 0.25); ctx.lineWidth = 4; ctx.stroke();
-    ctx.strokeStyle = hsla(h, 95, 80, a); ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.strokeStyle = hsla(h, 95, 80, a); ctx.lineWidth = 1.6; ctx.stroke();
   }
   for (const q of S.rings) { if (!view.visible(q.x - q.r, q.x + q.r)) continue; ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, TAU); ctx.strokeStyle = hsla(q.hue, 90, 70, q.life * 0.45); ctx.lineWidth = 1.2; ctx.stroke(); }
 }
 
 // ---------------------------------------------------------------- activities
 const blocked = () => playing || !!S.cur;
+// the camera looks at our game instead of only at the creature (released only if still ours)
+function setCam(x, y) { if (playing) return; if (!S.cam || BT.camTarget !== S.cam) { S.cam = { x, y }; BT.camTarget = S.cam; } S.cam.x = x; S.cam.y = y; }
+function clearCam() { if (S.cam && BT.camTarget === S.cam) BT.camTarget = null; S.cam = null; }
 function festPlace() {
   let n = null; try { n = BT.build?.nest?.(); } catch (_) { n = null; }
   let x0 = n ? (n.x ?? n[0]) : null;
@@ -380,8 +383,9 @@ const actOyun = {
     const c = C();
     if (s.ph === 'git') {
       const gy = ground(s.x), there = c.flyTo(s.x, gy - 140, dt, 0.9);
-      s.kids.forEach((k, i) => { k.style = 'float'; k.tx = s.x + (i - 1) * 40; k.ty = gy - 50; k.spd = 220; });
-      if ((there && s.kids.every(k => Math.abs(k.x - s.x) < 120)) || s.t > 7) {
+      s.kids.forEach((k, i) => { k.style = 'float'; k.tx = s.x + (i - 1) * 40; k.ty = gy - 50; k.spd = 280; });
+      if (Math.abs(c.x - s.x) < 300) setCam(s.x, gy - 330);
+      if ((there && s.kids.every(k => Math.abs(k.x - s.x) < 120)) || s.t > 9) {
         const P = [mkP(c, true, 0.8), ...s.kids.map(k => mkP(k, false, knows(k, s.tr) ? 0.75 : 0.35))];
         s.G = makeGame(s.tr, s.x, P); s.ph = 'oyna'; s.t = 0;
       }
@@ -390,10 +394,10 @@ const actOyun = {
     s.kids = s.kids.filter(k => alive(k) && k.lock === s);
     if (!s.kids.length && s.ph === 'oyna') return true;
     s.G.players = s.G.players.filter(p => p.isC || s.kids.includes(p.o));
-    stepGame(s.G, dt);
+    stepGame(s.G, dt); setCam(s.x, s.G.gy - 330);
     return s.t > 26;
   },
-  end(s) { freeKids(s); s.tr.pl++; if (S.cur === s) S.cur = null; }
+  end(s) { freeKids(s); clearCam(); s.tr.pl++; if (S.cur === s) S.cur = null; }
 };
 
 // the creature teaches a loved game to a kid; a kid that learns it plays it on its own later
@@ -423,6 +427,7 @@ const actOgret = {
     const c = C(), k = s.kid; s.t += dt;
     if (!alive(k) || k.lock !== s) return true;
     const gy = ground(s.x);
+    if (s.ph !== 'gel') setCam(s.x - 40, gy - 330);
     if (s.ph === 'gel') {
       const there = c.flyTo(s.x + 30, gy - 110, dt, 0.8);
       k.style = 'float'; k.tx = s.x - 150; k.ty = gy - 40; k.spd = 160; k.lookAt = c;
@@ -447,7 +452,7 @@ const actOgret = {
     }
     return false;
   },
-  end(s) { freeKids(s); if (S.cur === s) S.cur = null; }
+  end(s) { freeKids(s); clearCam(); if (S.cur === s) S.cur = null; }
 };
 
 // the festival: a ring dance, the creature's loved melody, light bursting in the sky
@@ -483,6 +488,7 @@ const actFest = {
     const c = C(), ch = cHue(); s.t += dt;
     s.kids = s.kids.filter(k => alive(k) && k.lock === s);
     s.lan = Math.min(1, s.lan + dt / 3);
+    if (Math.abs(c.x - s.x) < 350) setCam(s.x, s.gy - 360);
     const mv = s.prog[Math.min(s.mi, s.prog.length - 1)] || { m: 'don', sp: 1, dir: 1, love: 0 };
     if (s.ph === 'topla') {
       c.flyTo(s.x, s.gy - 170, dt, 0.9);
@@ -521,7 +527,7 @@ const actFest = {
     if (s.fwT <= 0) { s.fwT = 0.3; rocket(s.x + (Math.random() - 0.5) * s.R * 2.4, s.gy, ch + (Math.random() - 0.5) * 120, Math.random() < 0.5); }
     return s.t > 4.5;
   },
-  end(s) { freeKids(s); if (S.cur === s) S.cur = null; evolveFest(s); emit('festival', { phase: 'end', x: s.x }); }
+  end(s) { freeKids(s); clearCam(); if (S.cur === s) S.cur = null; evolveFest(s); emit('festival', { phase: 'end', x: s.x }); }
 };
 // the festival's form evolves: loved moves stay, unloved ones are replaced
 function evolveFest(s) {

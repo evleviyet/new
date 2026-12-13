@@ -518,7 +518,9 @@ function drawDeco(ctx, t) {
     }
   }
   const pulse = 0.5 + 0.5 * Math.sin(t * 1.3);
-  if (nG) { ctx.strokeStyle = hsla(150, 80, 55, 0.14); ctx.lineWidth = 4; ctx.stroke(grass); ctx.strokeStyle = hsla(140, 85, 68, 0.6); ctx.lineWidth = 1.1; ctx.stroke(grass); }
+  // under snow the grass goes pale and quiet (season.js)
+  const sn = BT.season?.snow?.() ?? 0;
+  if (nG) { ctx.strokeStyle = hsla(150 + 50 * sn, 80 - 60 * sn, 55 + 25 * sn, 0.14 * (1 - 0.5 * sn)); ctx.lineWidth = 4; ctx.stroke(grass); ctx.strokeStyle = hsla(140 + 60 * sn, 85 - 65 * sn, 68 + 22 * sn, 0.6 - 0.25 * sn); ctx.lineWidth = 1.1; ctx.stroke(grass); }
   if (nR) { ctx.strokeStyle = hsla(190, 70, 60, 0.5); ctx.lineWidth = 1.1; ctx.stroke(reeds); }
   if (nC) {
     ctx.fillStyle = hsla(270, 90, 60, 0.06 + 0.05 * pulse); ctx.fill(crys);

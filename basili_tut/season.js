@@ -55,11 +55,11 @@ function compute() {
 
 // ---------------------------------------------------------------- particles
 const mk = n => Array.from({ length: n }, () => ({ on: false, x: 0, y: 0, vx: 0, vy: 0, a: 0, b: 0, c: 0, t: 0 }));
-const P = { snow: mk(70), leaf: mk(22), pollen: mk(40), fly: mk(22) };
+const P = { snow: mk(110), leaf: mk(22), pollen: mk(40), fly: mk(22) };
 const rnd = (a, b) => a + Math.random() * (b - a);
 function viewBox() { const l = view.left(), r = view.right(); return [l, r, view.top(), view.bottom()]; }
 
-function spawnSnow(p, l, r, t, b, anywhere) { p.on = true; p.x = rnd(l - 30, r + 30); p.y = anywhere ? rnd(t, b) : t - rnd(5, 60); p.vy = rnd(35, 75); p.a = rnd(0, TAU); p.b = rnd(0.6, 1.6); p.c = Math.random(); }
+function spawnSnow(p, l, r, t, b, anywhere) { p.on = true; p.x = rnd(l - 30, r + 30); p.y = anywhere ? rnd(t, b) : t - rnd(5, 60); p.vy = rnd(35, 75); p.a = rnd(0, TAU); p.b = rnd(0.9, 2.2); p.c = Math.random(); }
 function spawnLeaf(p, l, r, t, b, anywhere) { p.on = true; p.x = rnd(l - 40, r + 40); p.y = anywhere ? rnd(t, b - 100) : t - rnd(5, 60); p.vy = rnd(28, 55); p.vx = 0; p.a = rnd(0, TAU); p.b = rnd(1.2, 3.2) * (Math.random() < 0.5 ? -1 : 1); p.c = Math.floor(Math.random() * LEAFH.length); p.t = rnd(0, 10); }
 function spawnPollen(p, l, r) { p.on = true; p.x = rnd(l, r); const g = ground(p.x); p.y = g - rnd(4, 220); p.vy = -rnd(6, 18); p.a = rnd(0, TAU); p.t = 0; p.b = rnd(5, 10); p.c = Math.random(); }
 function spawnFly(p, l, r) { p.on = true; p.x = rnd(l, r); const g = ground(p.x); p.y = g - rnd(18, 150); p.a = rnd(0, TAU); p.b = rnd(0.5, 1.3); p.c = Math.random(); p.vx = rnd(-10, 10); p.vy = 0; p.t = 0; }
@@ -308,7 +308,7 @@ const LEAFDIVE = {
 
 const FIREFLY = {
   id: 'mevsim.isik', prior: 0.1, tags: ['dinlenme', 'hava'], maxTime: 20,
-  score() { return Q.flies > 0.5 && Q.night > 0.5 ? 0.45 * liking('mevsim:isik') : 0; },
+  score() { return !BT.fauna && Q.flies > 0.5 && Q.night > 0.5 ? 0.45 * liking('mevsim:isik') : 0; },   // fauna.js owns fireflies when present
   start(c) { return { t: 0, x0: c.x, y0: ground(c.x) - 120, beat: 0 }; },
   update(s, dt) {
     const c = BT.creature; s.t += dt; S.flock = c;
@@ -364,7 +364,7 @@ function update(dt) {
   W.t += dt;
   const decay = Math.exp(-dt * 3);
   // weather particles
-  const fall = Q.fall * (0.45 + 0.55 * skyRain());
+  const fall = Q.fall * (0.6 + 0.4 * Math.max(skyRain(), BT.sky?.cloudCover?.() ?? 0.5));   // the sky holds its rain back in the cold
   stepPool(P.snow, fall, dt, spawnSnow, stepSnow);
   stepPool(P.leaf, Q.leaves * (0.6 + 0.4 * Math.abs(skyWind())), dt, spawnLeaf, stepLeaf);
   stepPool(P.pollen, Q.pollen * (0.55 + 0.45 * clamp(skyLight() * 1.4, 0, 1)), dt, spawnPollen, stepPollen);
@@ -419,8 +419,9 @@ function drawGround(ctx) {
     }
     const h = mixH(205, cHue(), 0.15);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.strokeStyle = hsla(h, 40, 85, 0.1 * Q.snow); ctx.lineWidth = 7; ctx.stroke();
-    ctx.strokeStyle = hsla(h, 30, 93, 0.75 * Q.snow); ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.strokeStyle = hsla(h, 40, 85, 0.18 * Q.snow); ctx.lineWidth = 12; ctx.stroke();
+    ctx.strokeStyle = hsla(h, 25, 90, 0.55 * Q.snow); ctx.lineWidth = 4.5; ctx.stroke();
+    ctx.strokeStyle = hsla(h, 30, 97, 0.9 * Q.snow); ctx.lineWidth = 1.6; ctx.stroke();
     // glints
     ctx.fillStyle = hsla(h, 50, 96, 0.9 * Q.snow);
     ctx.beginPath();
@@ -535,7 +536,7 @@ function drawFx(ctx) {
     const h = mixH(210, cHue(), 0.1);
     ctx.beginPath();
     for (const p of P.snow) if (p.on && p.b <= 1.25) ctx.rect(p.x - p.b * 0.8, p.y - p.b * 0.8, p.b * 1.6, p.b * 1.6);
-    ctx.fillStyle = hsla(h, 40, 92, 0.65); ctx.fill();
+    ctx.fillStyle = hsla(h, 40, 94, 0.85); ctx.fill();
     ctx.beginPath();
     for (const p of P.snow) {
       if (!p.on || p.b <= 1.25) continue;
@@ -577,7 +578,7 @@ function drawFx(ctx) {
   }
   // fireflies: blink alone, blink together when it dances with them
   const fwm = warm(S.swarm), fl = S.swarm._flash || 0;
-  for (const p of P.fly) {
+  for (const p of BT.fauna ? [] : P.fly) {
     if (!p.on) continue;
     const bl = Math.max(fl, Math.pow(Math.max(0, Math.sin(t * (1.4 + p.c) + p.c * 40)), 6)) * Math.min(1, p.t / 2);
     if (bl < 0.03) continue;

@@ -599,6 +599,7 @@ on('sleep', () => { sleeping = true; play('sleep'); });
 on('wake', () => { sleeping = false; play('wake'); });
 on('sculpt', d => play('sculpt', key.hue, Math.abs(d.dy || 10) / 20, d.x, d));
 on('weather', d => play('weather', key.hue, 1, undefined, d));
+on('season', d => { if (!d.boot) play('bell', key.hue, 0.6); });
 on('day', d => { nightFlag = !!d.night; chordT = Math.min(chordT, 1.5); });
 
 // ---------------------------------------------------------------- module
