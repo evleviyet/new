@@ -249,7 +249,7 @@ const OLD_KEYS = { parca: 'basili_tut_parca', dunya: 'basili_tut_dunya', ilk: 'b
 BT.save = {
   data: null, old: {},
   collect() {
-    const o = { v: 1, seed: world.seed, age: world.age, learn: learn.dump(), creature: { x: creature.x, y: creature.y } };
+    const o = { v: 1, seed: world.seed, age: world.age, learn: learn.dump(), pos: { x: creature.x, y: creature.y } };
     for (const m of BT.modules) if (m.save && !m._off) { try { o[m.name] = m.save(); } catch (e) { console.error('[' + m.name + '.save]', e); } }
     return o;
   },
@@ -354,6 +354,11 @@ function frame(now) {
   if (BT.reducedMotion) dt *= 0.5;
   const n = Math.max(1, Math.round(BT.debug.timeScale));
   for (let i = 0; i < n; i++) update(dt);
+  // a NaN anywhere in the creature's motion would blank the world forever; put it back in the sky instead
+  if (!Number.isFinite(creature.x) || !Number.isFinite(creature.y) || !Number.isFinite(creature.vx) || !Number.isFinite(creature.vy)) {
+    const h = BT.home ?? 0; creature.x = Number.isFinite(h) ? h : 0; creature.y = -300; creature.vx = creature.vy = 0;
+    if (!Number.isFinite(view.cam.x) || !Number.isFinite(view.cam.y)) { view.cam.x = creature.x; view.cam.y = creature.y; }
+  }
   render();
   requestAnimationFrame(frame);
 }
@@ -376,7 +381,7 @@ BT.boot = function () {
   for (const k in OLD_KEYS) BT.save.old[k] = fresh ? null : readJSON(OLD_KEYS[k]);
   world.fresh = fresh; world.seeded = !saved && !fresh;
   world.seed = (saved && saved.seed) || Math.floor(Math.random() * 1e9);
-  if (saved) { learn.load(saved.learn); world.age = saved.age || 0; if (saved.creature) { creature.x = saved.creature.x; creature.y = saved.creature.y; } }
+  if (saved) { learn.load(saved.learn); world.age = saved.age || 0; const pos = saved.pos; if (pos && Number.isFinite(pos.x) && Number.isFinite(pos.y)) { creature.x = pos.x; creature.y = pos.y; } }
   else if (!fresh) migrateLook(BT.save.old.parca || BT.save.old.dunya || BT.save.old.ilk);
   if (fresh) { for (const n of OLD_GENES.slice(0, 12)) learn.set(n, (Math.random() * 2 - 1) * 0.4); learn.lessons = 0; }
   if (saved && world.touched !== false && hintEl) { hintEl.classList.add('gone'); }

@@ -186,10 +186,10 @@ function auroraStrip(h) {
   cols.forEach(([hh, w], i) => {
     const gr = g.createLinearGradient(0, 0, 0, 128);
     gr.addColorStop(0, hsla(hh + 70, 80, 55, 0));
-    gr.addColorStop(0.35, hsla(hh + 40, 80, 52, w ? 0.18 : 0.12));
-    gr.addColorStop(0.75, hsla(hh, 85, 56, 0.5));
-    gr.addColorStop(0.93, hsla(hh - 10, 90, 66, 0.95));
-    gr.addColorStop(1, hsla(hh - 10, 90, 66, 0));
+    gr.addColorStop(0.4, hsla(hh + 40, 80, 52, w ? 0.1 : 0.05));
+    gr.addColorStop(0.72, hsla(hh, 85, 56, 0.35));
+    gr.addColorStop(0.86, hsla(hh - 10, 90, 64, 0.75));
+    gr.addColorStop(1, hsla(hh - 10, 90, 60, 0));
     g.fillStyle = gr; g.fillRect(i, 0, 1, 128);
   });
   aurora.strip = cv; aurora.stripHue = h;
@@ -659,6 +659,7 @@ function drawFar(ctx) {
     ctx.fill(fill);
     // mist at the foot of each range
     const sb = (yb - view.cam.y * m.f) * z + H / 2;
+    if (!Number.isFinite(sb)) continue;   // camera not settled yet (first frames after a reload)
     ctx.save(); view.screenTransform(ctx);
     const mg = ctx.createLinearGradient(0, sb - 120, 0, sb + 10);
     const ma = (0.16 + 0.25 * S.rain + 0.12 * (1 - smooth(0, 0.5, Math.abs(S.elev)))) * (li === 0 ? 0.8 : 1);
