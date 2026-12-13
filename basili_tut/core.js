@@ -249,7 +249,7 @@ const OLD_KEYS = { parca: 'basili_tut_parca', dunya: 'basili_tut_dunya', ilk: 'b
 BT.save = {
   data: null, old: {},
   collect() {
-    const o = { v: 1, age: world.age, learn: learn.dump(), creature: { x: creature.x, y: creature.y } };
+    const o = { v: 1, seed: world.seed, age: world.age, learn: learn.dump(), creature: { x: creature.x, y: creature.y } };
     for (const m of BT.modules) if (m.save && !m._off) { try { o[m.name] = m.save(); } catch (e) { console.error('[' + m.name + '.save]', e); } }
     return o;
   },

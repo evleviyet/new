@@ -382,7 +382,7 @@ function strike() {
   for (let i = 0; i < 5; i++) { bx += sd * rnd(8, 30); by += rnd(15, 35); br.push([bx, by]); }
   bolt = { pts, br, life: 0, max: 0.45, hue: S.hue, love: 0, x, y: y1 };
   S.flash = 1;
-  L.event('sky:simsek', { 'hava:simsek': 0.6 }, bolt);
+  L.event('sky:simsek', { 'hava:simsek': 0.25 }, bolt);
   BT.bus.emit('lightning', { x, y: y1, hue: S.hue });
   try { BT.audio?.play?.('thunder', S.hue, 0.9); } catch (_) {}
 }
@@ -404,7 +404,7 @@ function update(dt) {
     const rate = (1 / 22) * (0.5 + U(L.expr('hava:yildiz', 0))) * S.starVis;
     if (Math.random() < rate * 0.5) {
       const s = shoot();
-      if (s) L.event('sky:kayan', { 'hava:yildiz': 0.35 }, s);
+      if (s) L.event('sky:kayan', { 'hava:yildiz': 0.12 }, s);
     }
   }
   for (let i = shooting.length - 1; i >= 0; i--) {
@@ -436,7 +436,7 @@ function update(dt) {
     startAurora(rnd(120, 170), mod(skyOff() + view.W * rnd(0.2, 0.8), P), rnd(40, 80));
   }
   if (aurora.target && t > aurora.until) aurora.target = 0;
-  const atgt = aurora.target * (0.25 + 0.75 * S.starVis);
+  const atgt = aurora.target * smooth(0.05, 0.5, S.starVis) * (1 - 0.7 * S.rain);
   aurora.a += (atgt - aurora.a) * Math.min(1, dt * 0.25);
   if (aurora.a > 0.15) L.event('sky:kutup', { 'hava:kutup': 0.5 }, aurora);
   aurora._warm = (aurora._warm || 0) * Math.max(0, 1 - dt * 3);

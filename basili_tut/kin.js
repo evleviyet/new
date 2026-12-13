@@ -538,7 +538,7 @@ function updateKid(k, i, dt) {
     const cur = C().activity;
     if (!cur || cur.session !== k.lock) { k.lock = null; k.state = 'follow'; k.think = 0.5; }
   }
-  if (!k.lock && k.state !== 'ascend' && k.age > k.life + Math.min(10, k.love) * 60) { setState(k, 'ascend', 99); k.asc = 0; k.noGravity = true; }
+  if (!k.lock && k.state !== 'ascend' && k.age > k.life + Math.min(10, k.love) * 60) { setState(k, 'ascend', 99); k.asc = 0; k.noGravity = true; k.style = 'asc'; k.sleep = false; }
   if (!k.lock && k.state !== 'ascend') {
     if (k.state !== 'sleep' && k.state !== 'lay' && bedtime(k)) setState(k, 'sleep', 2);
     if (k.think <= 0) think(k);
