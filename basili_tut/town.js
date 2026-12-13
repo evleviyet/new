@@ -156,7 +156,7 @@ const actBuild = {
   id: 'kasaba.yap', prior: 0.12, tags: ['yapma'], maxTime: 34,
   score(c) {
     const j = nextJob(); if (!j) return 0;
-    const base = j.k === 'deco' ? 0.28 : j.k === 'hut' ? 0.9 : 0.7;
+    const base = j.k === 'deco' ? 0.3 : j.k === 'hut' ? 1.1 : 0.9;
     return base * (0.6 + 0.8 * U(expr('kasaba:yap', 0))) * (nightK() > 0.5 ? 0.6 : 1);
   },
   start(c) {
@@ -241,7 +241,7 @@ const actLamps = {
   score(c) {
     if (nightK() < 0.25) return 0;
     const n = S.lamps.filter(l => !l.lit && Math.abs(l.x - c.x) < 1000).length;
-    return n ? (0.9 + 0.5 * U(expr('kasaba:fener', 0))) * Math.min(1, 0.5 + n * 0.15) : 0;
+    return n ? (1.1 + 0.6 * U(expr('kasaba:fener', 0))) * Math.min(1, 0.55 + n * 0.15) : 0;
   },
   start(c) {
     const q = S.lamps.filter(l => !l.lit && Math.abs(l.x - c.x) < 1000).sort((a, b) => Math.abs(a.x - c.x) - Math.abs(b.x - c.x)).slice(0, 7);
