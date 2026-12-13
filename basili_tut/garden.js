@@ -17,6 +17,7 @@ const BIAS = {
   kristal: { isik: 0.7, sarkik: 0.1, yaprak: 0.3 }, balon: { isik: 0.55, boy: 0.6 }, can: { sarkik: 0.7, isik: 0.45 }
 };
 const DROOP = { agac: 0.09, kristal: 0.02, sarmasik: 0.035, mantar: 0, balon: 0.05, can: 0.06 };
+const SIZE = { agac: 1.65, kristal: 1.55, sarmasik: 1.45, mantar: 1.5, balon: 1.5, can: 1.45 };
 const FLEX = { agac: 1, kristal: 0.45, sarmasik: 1.3, mantar: 0.3, balon: 1.7, can: 1.2 };
 const STAGES = ['tohum', 'filiz', 'genc', 'olgun', 'cicek', 'meyve', 'yasli'];
 const TH = [0.04, 0.2, 0.5, 0.7, 0.85, 1.0], END = 1.15, MAXP = 34;
@@ -202,7 +203,7 @@ function build(p) {
   const ripe = clamp((p.grow - 0.84) / 0.12, 0, 1);
   const X0 = new Float32Array(n), Y0 = new Float32Array(n), X1 = new Float32Array(n), Y1 = new Float32Array(n), A = new Float32Array(n), on = new Uint8Array(n);
   const PA = new Path2D(), PB = new Path2D(), PL = new Path2D(), PF = new Path2D(), PR = new Path2D(), PC = new Path2D();
-  const dk = (DROOP[fam] || 0.05) * (0.3 + g.sarkik), od = old * 0.12;
+  const dk = (DROOP[fam] || 0.05) * (0.3 + g.sarkik), od = old * 0.12, Z = SIZE[fam] || 1.5, Zs = Math.sqrt(Z);
   let x0 = -6, x1 = 6, y0 = -6;
   const bx = (x, y, m = 0) => { if (x - m < x0) x0 = x - m; if (x + m > x1) x1 = x + m; if (y - m < y0) y0 = y - m; };
   for (let i = 0; i < n; i++) {
@@ -210,10 +211,10 @@ function build(p) {
     if (f <= 0 || (q.par >= 0 && !on[q.par])) continue;
     on[i] = 1;
     let sx, sy, a;
-    if (q.par < 0) { sx = q.ox * (0.4 + 0.6 * s); sy = 0; a = -PI / 2 + q.ang; }
+    if (q.par < 0) { sx = q.ox * Z * (0.4 + 0.6 * s); sy = 0; a = -PI / 2 + q.ang; }
     else { const r = q.par; sx = X0[r] + (X1[r] - X0[r]) * q.at; sy = Y0[r] + (Y1[r] - Y0[r]) * q.at; a = q.abs ? q.ang : A[r] + q.ang; }
     a += (dk * (1 + q.d * 0.6) * s + od) * Math.cos(a);
-    const len = q.len * f * (0.55 + 0.45 * s), ex = sx + Math.cos(a) * len, ey = Math.min(sy + Math.sin(a) * len, -1);
+    const len = q.len * Z * f * (0.55 + 0.45 * s), ex = sx + Math.cos(a) * len, ey = Math.min(sy + Math.sin(a) * len, -1);
     X0[i] = sx; Y0[i] = sy; X1[i] = ex; Y1[i] = ey; A[i] = a;
     const P = q.w >= 1.8 ? PA : PB; P.moveTo(sx, sy); P.lineTo(ex, ey); bx(ex, ey);
   }
@@ -224,14 +225,14 @@ function build(p) {
     const i = lf.seg; if (!on[i] || s < lf.b || lf.fall < old * 1.1) continue;
     const k = clamp((s - lf.b) / 0.12, 0, 1), x = X0[i] + (X1[i] - X0[i]) * lf.at, y = Y0[i] + (Y1[i] - Y0[i]) * lf.at;
     let a = A[i] + lf.side * lAng; a += old * 0.7 * Math.cos(a);
-    leafPath(PL, x, y, a, lf.size * k, g.yaprak, fam);
+    leafPath(PL, x, y, a, lf.size * k * Zs, g.yaprak, fam);
     lc++; lx += x; ly += y; bx(x, y, lf.size);
   }
   const can = lc ? { x: lx / lc, y: ly / lc, r: 0 } : null;
   if (can) { for (const lf of pl.leaves) { const i = lf.seg; if (on[i]) lr = Math.max(lr, Math.hypot(X1[i] - can.x, Y1[i] - can.y)); } can.r = clamp(lr * 0.6, 16, 46); }
   // flowers, bells
   const gl = [], fr = [], caps = [], bells = [], style = STYLE[fam] || 'petal';
-  const FR = fam === 'can' ? 4 + g.cicekY * 4 : fam === 'kristal' ? 3 + g.cicekY * 5 : 2.5 + g.cicekY * 5;
+  const FR = Zs * (fam === 'can' ? 4 + g.cicekY * 4 : fam === 'kristal' ? 3 + g.cicekY * 5 : 2.5 + g.cicekY * 5);
   const pc = 3 + Math.round(g.cicekB * 5);
   if (bloom > 0.02) for (let j = 0; j < pl.flw.length; j++) {
     const i = pl.flw[j]; if (!on[i]) continue;
@@ -242,7 +243,7 @@ function build(p) {
     if (style === 'bell') bells.push({ x, y: cy, r: r * 0.9 });
   }
   // fruits
-  const RR = fam === 'balon' ? 6 + g.cicekY * 7 : 2.2 + g.cicekY * 2.5;
+  const RR = Zs * (fam === 'balon' ? 6 + g.cicekY * 7 : 2.2 + g.cicekY * 2.5);
   if (ripe > 0 && fam !== 'mantar') for (let j = 0; j < pl.frt.length; j++) {
     const i = pl.frt[j]; if (!on[i] || (p.eaten >> j) & 1) continue;
     const r = RR * (0.35 + 0.65 * ripe);
@@ -255,7 +256,7 @@ function build(p) {
   for (let j = 0; j < pl.caps.length; j++) {
     const cp = pl.caps[j], i = cp.seg; if (!on[i]) continue;
     const k = clamp((s - cp.b) / 0.35, 0, 1); if (k <= 0) continue;
-    const r = cp.r * k * (1 - old * 0.15), x = X1[i], y = Y1[i], hh = r * (0.35 + g.yaprak * 0.65);
+    const r = cp.r * Z * k * (1 - old * 0.15), x = X1[i], y = Y1[i], hh = r * (0.35 + g.yaprak * 0.65);
     PC.moveTo(x - r, y); PC.bezierCurveTo(x - r, y - hh * 1.33, x + r, y - hh * 1.33, x + r, y); PC.quadraticCurveTo(x, y + r * 0.28, x - r, y);
     for (let m = -1; m <= 1; m++) { PB.moveTo(x, y + r * 0.1); PB.lineTo(x + m * r * 0.6, y + r * 0.05); }
     caps.push({ x, y: y + r * 0.35, r: r * 0.95, top: y - hh });
@@ -294,7 +295,7 @@ function newPlant(fam, x, g, h, o = {}) {
   plants.push(p); return p;
 }
 function spaceOk(x, fam, ignore) {
-  const need = fam === 'mantar' ? 28 : 38;
+  const need = fam === 'mantar' ? 30 : 46;
   for (const q of plants) if (q !== ignore && !q.die && Math.abs(q.x - x) < (q.fam === 'mantar' ? Math.min(need, 30) : need)) return false;
   return !underwater(x);
 }

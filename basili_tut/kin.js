@@ -41,6 +41,9 @@ const grounded = k => W.t - (k.grounded ?? -9) < 0.12 || k.y >= ground(k.x) - k.
 const kidSpeed = k => (70 + 110 * U(k.beh.hiz)) * (0.75 + 0.35 * k.grow);
 const awake = k => k.state !== 'ascend' && !k.lock && !k.sleep;
 const avail = () => kin.kids.filter(awake);
+// kids go to bed when the parent sleeps or rests, or late at night once they are tired
+const parentResting = () => { const c = BT.creature; return c.mode === 'sleep' || !!c.activity?.a?.tags?.includes('dinlenme'); };
+const bedtime = k => parentResting() || k.energy < 0.12 || (night() && k.energy < 0.55);
 
 function nestPos() {
   let n = null; try { n = BT.build?.nest?.(); } catch (_) { n = null; }
@@ -290,7 +293,7 @@ function setState(k, s, think) {
 }
 function think(k) {
   const c = C(), p = parentOf(k), b = k.beh, pr = n => (k.pref[n] || 0) * 1.2;
-  if (night() || c.mode === 'sleep' || k.energy < 0.12) { setState(k, 'sleep', 4); return; }
+  if (bedtime(k)) { setState(k, 'sleep', 4); return; }
   if (k.grow > 0.9 && k.love >= 1.5 && k.joy > 0.55 && canBirth() && Math.random() < 0.35) { setState(k, 'lay', 6); return; }
   const dp = Math.abs(p.x - k.x), others = avail().filter(o => o !== k).length;
   const toy = nearestToy(k.x, 500), top = topAct();
@@ -438,7 +441,7 @@ function steer(k, dt) {
       } else {
         k.style = 'sleep';
         k.napT -= dt;
-        if (!night() && C().mode !== 'sleep' && k.napT <= 0 && k.energy > 0.5) { k.sleep = false; k.think = 0; k.surprise = 0.4; }
+        if (!parentResting() && k.napT <= 0 && k.energy > (night() ? 0.95 : 0.5)) { k.sleep = false; k.think = 0; k.surprise = 0.4; }
       }
       k.think = Math.max(k.think, 1);
       break;
@@ -528,7 +531,7 @@ function updateKid(k, i, dt) {
   k._warm *= Math.exp(-dt * 1.5);
   k.surprise *= Math.exp(-dt * 2);
   k.joy += (0.5 - k.joy) * dt * 0.08;
-  k.energy = clamp(k.energy + (k.sleep ? dt / 40 : -dt / (300 + 200 * (1 - U(k.beh.uyku)))), 0, 1);
+  k.energy = clamp(k.energy + (k.sleep ? dt / 40 : -dt * (night() ? 2 : 1) / (300 + 200 * (1 - U(k.beh.uyku)))), 0, 1);
   // the player rewarding the kid teaches the kid to do more of what it was doing
   if (k._warm > 0.5 && learn.held) { const s = k.state === 'flee' ? 'chase' : k.state; k.pref[s] = clamp((k.pref[s] || 0) + dt * 0.4, -1, 2); k.joy = Math.min(1, k.joy + dt); }
   if (k.lock) {
@@ -537,7 +540,7 @@ function updateKid(k, i, dt) {
   }
   if (!k.lock && k.state !== 'ascend' && k.age > k.life + Math.min(10, k.love) * 60) { setState(k, 'ascend', 99); k.asc = 0; k.noGravity = true; }
   if (!k.lock && k.state !== 'ascend') {
-    if (k.state !== 'sleep' && (night() || C().mode === 'sleep') && k.state !== 'lay') setState(k, 'sleep', 2);
+    if (k.state !== 'sleep' && k.state !== 'lay' && bedtime(k)) setState(k, 'sleep', 2);
     if (k.think <= 0) think(k);
     steer(k, dt);
   }
@@ -605,8 +608,8 @@ const actDogur = {
 const actKovala = {
   id: 'soy.kovala', prior: 0.15, tags: ['sosyal', 'oyun'], maxTime: 18,
   score(c) {
-    if (night() || !avail().length) return 0;
-    return 0.55 + 0.45 * U(learn.expr('soy:kovala', 0)) - 0.3 * (c.mood?.tired ?? 0);
+    if (!avail().length) return 0;
+    return (0.55 + 0.45 * U(learn.expr('soy:kovala', 0)) - 0.3 * (c.mood?.tired ?? 0)) * (night() ? 0.6 : 1);
   },
   start(c) {
     const k = pickKid(c, k => 1 + 0.3 * Math.min(5, k.love) + U(k.beh.oyun));
@@ -663,8 +666,8 @@ const FIG = [
 const actOgret = {
   id: 'soy.ogret', prior: 0.12, tags: ['sosyal', 'oyun'], maxTime: 22,
   score(c) {
-    if (night() || !avail().length) return 0;
-    return 0.45 + 0.4 * U(learn.expr('soy:ogret', 0)) + (nearestToy(c.x, 450) ? 0.15 : 0);
+    if (!avail().length) return 0;
+    return (0.45 + 0.4 * U(learn.expr('soy:ogret', 0)) + (nearestToy(c.x, 450) ? 0.15 : 0)) * (night() ? 0.6 : 1);
   },
   start(c) {
     const k = pickKid(c, k => 1.2 - k.skill + 0.2 * Math.min(3, k.love));
@@ -799,8 +802,8 @@ const actNinni = {
 const actFirlat = {
   id: 'soy.firlat', prior: 0.1, tags: ['sosyal', 'oyun', 'fizik'], maxTime: 14,
   score(c) {
-    if (night() || !avail().some(k => k.grow < 0.85)) return 0;
-    return 0.4 + 0.45 * U(learn.expr('soy:firlat', 0)) + (nearestToy(c.x, 500) ? 0.15 : 0);
+    if (!avail().some(k => k.grow < 0.85)) return 0;
+    return (0.4 + 0.45 * U(learn.expr('soy:firlat', 0)) + (nearestToy(c.x, 500) ? 0.15 : 0)) * (night() ? 0.6 : 1);
   },
   start(c) {
     const k = pickKid(c, k => (k.grow < 0.85 ? 1 + U(k.beh.cesaret) : 0));

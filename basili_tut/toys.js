@@ -76,7 +76,13 @@ function bboxOf(d) {
   }
   return [x0, x1, reach];
 }
-function refresh(toy) { toy._bb = bboxOf(toy); toy._base = ground(toy.x); toy.y = toy._base + toy.post[1] * U * 0.5; }
+// the toy stands on the highest ground under it, so no part sinks into a hill
+function baseOf(toy) {
+  const bb = toy._bb; if (!bb) return ground(toy.x);
+  let b = Infinity; for (let i = 0; i <= 4; i++) b = Math.min(b, ground(toy.x + lerp(bb[0], bb[1], i / 4) * U));
+  return b;
+}
+function refresh(toy) { toy._bb = bboxOf(toy); toy._base = baseOf(toy); toy.y = toy._base + toy.post[1] * U * 0.5; }
 
 // ---------------------------------------------------------------- inventing
 // Make one part of type t starting at cursor `cur`, heading `d`; returns where the next part should begin.
@@ -221,7 +227,7 @@ function geo(toy, p) {
     case 6: return { x0: X(p.c[0] - p.w), x1: X(p.c[0] + p.w), y0: Y(p.c[1]), y1: Y(p.c[1] + p.h) };
     case 8: return { c: [X(p.c[0]), Y(p.c[1])], R: p.R * U, pol: polarity(p) };
     case 9: {
-      const a = [X(p.a[0]), by], rr = p.r * U * (p._pop > 0 ? 1 - p._pop : 1);
+      const a = [X(p.a[0]), ground(X(p.a[0]))], rr = p.r * U * (p._pop > 0 ? 1 - p._pop : 1);
       let c;
       if (p._rider) { const b = p._rider; c = [b.x + Math.sin(world.t * 2) * 4, b.y - (b.r || 10) - p.r * U - 22]; }
       else { const tt = world.t + (p.ph || 0); c = [X(p.c[0]) + Math.sin(tt * 0.9) * 5, Y(p.c[1]) + Math.sin(tt * 1.3) * 6]; }
@@ -568,8 +574,9 @@ function partPath(toy, p, g, grow) {
       P2.moveTo(g.a[0] + r, g.a[1]); P2.ellipse(g.a[0], g.a[1], r, r * 0.7, 0, 0, TAU * grow);
       if (full) { P2.moveTo(g.b[0] + r * 0.8, g.b[1]); P2.ellipse(g.b[0], g.b[1], r * 0.8, r * 0.8, 0, 0, TAU);
         for (let i = 0; i < 3; i++) { const an = sp + i * TAU / 3; P2.moveTo(g.a[0] + Math.cos(an) * r * 0.45, g.a[1] + Math.sin(an) * r * 0.32); P2.ellipse(g.a[0], g.a[1], r * 0.45, r * 0.32, 0, an, an + 1); }
-        const ca = Math.cos(p.ang), sa = Math.sin(p.ang), tx = g.b[0] + ca * (r * 0.8 + 12), ty = g.b[1] + sa * (r * 0.8 + 12);
-        L(g.b[0] + ca * r * 0.8, g.b[1] + sa * r * 0.8, tx, ty); L(tx, ty, tx - ca * 6 - sa * 5, ty - sa * 6 + ca * 5); L(tx, ty, tx - ca * 6 + sa * 5, ty - sa * 6 - ca * 5); }
+        // exit mouth: ripples flowing out along its throw direction
+        const fl = (T * 1.5) % 1;
+        for (const k of [0.35 + fl * 0.5, 0.85 + fl * 0.5]) { const rr = r * (0.8 + k), a0 = p.ang - 0.55, a1 = p.ang + 0.55; P2.moveTo(g.b[0] + Math.cos(a0) * rr, g.b[1] + Math.sin(a0) * rr); P2.arc(g.b[0], g.b[1], rr, a0, a1); } }
       break; }
     case 11: { // conveyor belt: band, two rollers, moving dashes
       const dx = g.b[0] - g.a[0], dy = g.b[1] - g.a[1], Ln = Math.hypot(dx, dy) || 1, tx = dx / Ln, ty = dy / Ln, nx = ty, ny = -tx, w = 6;
@@ -612,11 +619,12 @@ function partAura(ctx, toy, p, g, a) {
 function drawToy(ctx, toy) {
   const n = toy.parts.length, shown = toy.build * n, a = toy.dying ? Math.max(0, toy.dying) : 1, base = toy._base;
   const px = toy.x + toy.post[0] * U;
-  const post = new Path2D(); post.moveTo(px, base); post.lineTo(px, base + toy.post[1] * U); post.moveTo(px - 8, base); post.lineTo(px + 8, base);
+  const foot = Math.max(base, ground(px));
+  const post = new Path2D(); post.moveTo(px, foot); post.lineTo(px, base + toy.post[1] * U); post.moveTo(px - 8, foot); post.lineTo(px + 8, foot);
   stroke(ctx, post, toy.hue, a * 0.55 * Math.min(1, toy.build * 3 + 0.05), learn.warm(toy), 0);
   // marks for each generation of its family
   const gn = Math.min(toy.gen || 0, 8);
-  if (gn) { ctx.fillStyle = hsl(toy.hue, 90, 70, 0.7 * a); for (let i = 0; i < gn; i++) { ctx.beginPath(); ctx.arc(px + (i - (gn - 1) / 2) * 7, base + 9, 1.8, 0, Math.PI * 2); ctx.fill(); } }
+  if (gn) { ctx.fillStyle = hsl(toy.hue, 90, 70, 0.7 * a); for (let i = 0; i < gn; i++) { ctx.beginPath(); ctx.arc(px + (i - (gn - 1) / 2) * 7, foot + 9, 1.8, 0, Math.PI * 2); ctx.fill(); } }
   for (let i = 0; i < n; i++) {
     if (i >= shown) break;
     const p = toy.parts[i], grow = Math.min(1, shown - i), g = geo(toy, p);
@@ -644,7 +652,7 @@ BT.register({
     const T = world.t;
     let gone = false;
     for (const toy of S.toys) {
-      toy._base = ground(toy.x); toy.y = toy._base + toy.post[1] * U * 0.5;
+      toy._base = baseOf(toy); toy.y = toy._base + toy.post[1] * U * 0.5;
       if (toy.build < 1) {
         toy.build = Math.min(1, toy.build + dt / (0.45 * toy.parts.length + 0.4));
         if (toy.build >= 1) { refresh(toy); BT.bus.emit('built', { kind: 'toy', id: toy.id, x: toy.x, y: toy._base, hue: toy.hue }); burst(toy.x, toy._base + toy.post[1] * U, toy.hue, 12, 100); }

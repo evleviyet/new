@@ -989,12 +989,20 @@ function seedWorld() {
     const g = snapshotGenes();
     const s = { id: nextId, kind, seed: (Math.random() * 1e9) | 0, g, hue: Math.round(hueNow() + (Math.random() - 0.5) * 30 + 360) % 360,
       love: 0.6, level: 0, born: world.age - 60, grownAt: world.age - 60, prog: 0, ...extra };
-    const x = groundSpot(kind, pref, 260); if (x == null) return null;
-    s.x = x; nextId++; regen(s); s.prog = s._pieces.length; list.push(s); return s;
+    if (kind === 'kopru') {
+      const site = bridgeSite(0, g);
+      if (!site || site.lift > 10 || Math.abs((site.xa + site.xb) / 2) > 650) return null;
+      Object.assign(s, site, { x: Math.round((site.xa + site.xb) / 2), style: g.kemer > 0.2 ? 'kemer' : 'asma' });
+    } else {
+      const x = groundSpot(kind, pref, 260) ?? groundSpot(kind, -pref, 260) ?? groundSpot(kind, pref, 900); if (x == null) return null;
+      s.x = x;
+    }
+    nextId++; regen(s); s.prog = s._pieces.length; list.push(s); return s;
   };
   const nest = mk('yuva', -330, { level: 1 });
   if (nest) c.home = nest.x;
-  mk('kule', 330, {});
+  // a bridge if the land offers a lake or a dip nearby, otherwise a tower
+  if (!(Math.random() < 0.7 && mk('kopru', 0, {}))) mk('kule', nest && nest.x < 0 ? 330 : -330, {});
 }
 
 // ---------------------------------------------------------------- module
