@@ -306,8 +306,9 @@ function gAda(b, s, g, rng) {
   for (let i = 0; i <= N; i++) top.push([lerp(-hw, hw, i / N), -dome * Math.sin(PI * i / N)]);
   for (let i = 0; i < N; i++) b.solid(top[i][0], top[i][1], top[i + 1][0], top[i + 1][1], true, 0.3, 0.02);
   const topY = x => -dome * Math.sin(PI * clamp((x + hw) / (2 * hw), 0, 1));
-  const M = 7, und = [], pw = 1.2 + 0.8 * U(g.egim);
-  for (let i = 0; i <= M; i++) { const u = i / M * 2 - 1; und.push([u * hw * 0.98, (i === 0 || i === M) ? 6 : D * (1 - Math.pow(Math.abs(u), pw)) * (0.72 + 0.28 * rng()) + 6]); }
+  const M = 9, und = [], pw = 1.1 + 0.9 * U(g.egim);
+  for (let i = 0; i <= M; i++) { const u = i / M * 2 - 1; und.push([u * hw * (0.96 - 0.08 * (i % 2)), (i === 0 || i === M) ? 7 : D * (1 - Math.pow(Math.abs(u), pw)) * (i % 2 ? 0.8 : 1) * (0.78 + 0.22 * rng()) + 7]); }
+  b.L(-hw * 0.97, 7, hw * 0.97, 7);
   b.L(top[0][0], top[0][1], und[0][0], und[0][1]); b.L(top[N][0], top[N][1], und[M][0], und[M][1]);
   for (let i = 0; i < M; i++) b.L(und[i][0], und[i][1], und[i + 1][0], und[i + 1][1]);
   for (let i = 1; i < M; i++) if (rng() < 0.35 + 0.5 * U(g.sik)) { const ti = clamp(Math.round(i / M * N + (rng() - 0.5) * 2), 0, N); b.L(top[ti][0], top[ti][1] + 4, und[i][0], und[i][1]); }
@@ -488,14 +489,14 @@ function blocked(a, b, skip) {
 }
 const HALF = { yuva: 120, kule: 80, sergi: 215, kapi: 95 };
 function groundSpot(kind, pref, range = 700) {
-  const w = HALF[kind];
-  for (let k = 0; k < 44; k++) {
+  const w = HALF[kind], lim = kind === 'sergi' ? 75 : 95;
+  for (let k = 0; k < 72; k++) {
     const x = Math.round(pref + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 32);
     if (Math.abs(x - pref) > range) continue;
     if (blocked(x - w, x + w)) continue;
-    if (wet(x) || wet(x - w * 0.7) || wet(x + w * 0.7)) continue;
-    const hs = [H(x - w * 0.6), H(x), H(x + w * 0.6)];
-    if (Math.max(...hs) - Math.min(...hs) > (kind === 'sergi' ? 70 : 90)) continue;
+    let lo = Infinity, hi = -Infinity, ok = true;
+    for (let dx = -w * 0.8; dx <= w * 0.8 + 1; dx += w * 0.2) { if (wet(x + dx)) { ok = false; break; } const h = H(x + dx); lo = Math.min(lo, h); hi = Math.max(hi, h); }
+    if (!ok || hi - lo > lim) continue;
     return x;
   }
   return null;
@@ -536,9 +537,9 @@ function createStruct(kind, c, prefX) {
     Object.assign(s, site, { x: Math.round((site.xa + site.xb) / 2), style: g.kemer + (Math.random() - 0.5) * 0.8 > 0.1 ? 'kemer' : 'asma' });
   } else if (kind === 'ada') {
     const x = islandSpot(pref); if (x == null) return null;
-    s.x = x; s.alt = Math.round(360 + 220 * U(g.boy) * (0.6 + 0.4 * Math.random()));
+    s.x = x; s.alt = Math.round(430 + 200 * U(g.boy) * (0.6 + 0.4 * Math.random()));
   } else {
-    const x = groundSpot(kind, pref); if (x == null) return null;
+    const x = groundSpot(kind, pref) ?? groundSpot(kind, home, 1100); if (x == null) return null;
     s.x = x;
   }
   nextId++;

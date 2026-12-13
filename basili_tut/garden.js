@@ -516,9 +516,9 @@ function drawPlant(ctx, p, t) {
 }
 function hidePath(H, t) {
   const P = new Path2D(), r = mulberry32(H.seed);
-  for (let i = 0; i < 18; i++) {
-    const a = r() * TAU, d = H.r * (0.15 + r() * 0.75), x = H.x + Math.cos(a) * d, y = H.y + Math.sin(a) * d * 0.8;
-    leafPath(P, x, y, a + Math.sin(t * 2 + i) * 0.15 + H.shake * Math.sin(t * 30 + i), H.r * (0.45 + r() * 0.3) * H.a, 0.6, '');
+  for (let i = 0; i < 26; i++) {
+    const a = r() * TAU, d = H.r * (0.1 + r() * 0.7), x = H.x + Math.cos(a) * d, y = H.y + Math.sin(a) * d * 0.8;
+    leafPath(P, x, y, a + Math.sin(t * 2 + i) * 0.15 + H.shake * Math.sin(t * 30 + i), H.r * (0.55 + r() * 0.35) * H.a, 0.7, '');
   }
   return P;
 }
@@ -798,7 +798,7 @@ BT.addActivity({ id: 'bahce.saklambac', prior: 0.15, tags: ['oyun'], maxTime: 14
     const cn = geoOf(p).can; if (!cn || p.die) return true;
     const [x, y] = wpt(p, cn.x, cn.y);
     if (s.ph === 'git') {
-      if (flyAbove(c, x, y, dt)) { s.ph = 'saklan'; s.t = 0; G.hide = { x, y, r: cn.r + 10, h: p.h + (p.g.yaprakR - 0.5) * 120, a: 0, seed: p.id * 7 + 1, shake: 0.3 }; }
+      if (flyAbove(c, x, y, dt)) { s.ph = 'saklan'; s.t = 0; G.hide = { x, y, r: cn.r + 20, h: p.h + (p.g.yaprakR - 0.5) * 120, a: 0, seed: p.id * 7 + 1, shake: 0.3 }; }
       return false;
     }
     const H = G.hide; if (!H) return true;
