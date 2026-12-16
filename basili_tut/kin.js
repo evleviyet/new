@@ -23,7 +23,7 @@ const HATCH_T = 4.5;
 const WARM_RENK = 0.0667;    // renk gene that draws as orange (hue ≈ 32)
 
 const kin = { kids: [], eggs: [], tree: [], stars: [], fx: [], nextId: 1, lastBirth: -1e9, ball: null, ghost: null,
-  seededPending: false, topAct: null, topActT: -9, lastSing: -9, lastHit: -9 };
+  seededPending: false, topAct: null, topActT: -9, lastSing: -9, lastHit: -9, nightT: 0, dayT: 0 };
 
 // ---------------------------------------------------------------- helpers
 const C = () => BT.creature;
@@ -39,11 +39,31 @@ const angDiff = (a, b) => { const d = a - b; return Math.atan2(Math.sin(d), Math
 const alive = k => k && kin.kids.includes(k) && k.state !== 'ascend';
 const grounded = k => W.t - (k.grounded ?? -9) < 0.12 || k.y >= ground(k.x) - k.r - 1.5;
 const kidSpeed = k => (70 + 110 * U(k.beh.hiz)) * (0.75 + 0.35 * k.grow);
-const awake = k => k.state !== 'ascend' && !k.lock && !k.sleep;
+const awake = k => k.state !== 'ascend' && !k.lock && !k.sleep && !k._inHut;
 const avail = () => kin.kids.filter(awake);
-// kids go to bed when the parent sleeps or rests, or late at night once they are tired
+// its own hut in the town (BT.town.hutOf), door spot {x, y} or null
+function hutOf(k) {
+  let h = null; try { h = BT.town?.hutOf?.(k.id); } catch (_) { h = null; }
+  if (!h || !Number.isFinite(h.x)) return null;
+  return { x: h.x - 4, y: Number.isFinite(h.y) ? h.y : ground(h.x) };
+}
+// kids go to bed when the parent sleeps or rests, or late at night once they are tired;
+// a kid with a hut goes home soon after night falls (staggered a little per kid)
 const parentResting = () => { const c = BT.creature; return c.mode === 'sleep' || !!c.activity?.a?.tags?.includes('dinlenme'); };
-const bedtime = k => parentResting() || k.energy < 0.12 || (night() && k.energy < 0.55);
+const goHome = k => kin.nightT > 1.5 + (k.id % 5) * 1.5 && !!hutOf(k);
+const bedtime = k => (parentResting() && W.t - (k._wokeT ?? -1e9) > 60) || k.energy < 0.12 || (night() && (k.energy < 0.55 || goHome(k)));
+function enterHut(k, hut, instant) {
+  k._inHut = true; k._door = hut.x; k._in = instant ? 1 : Math.min(k._in || 0, 0.99); k.sleep = true; k.napT = 0;
+  k.vx = k.vy = 0; k.trail.length = 0; k.style = 'hut'; k.lookAt = null;
+  if (!instant && BT.view.visible(hut.x - 20, hut.x + 20)) fx(hut.x, hut.y - 6, 0, 0, 0.9, k.hue, 8, true);
+}
+function exitHut(k, quiet) {
+  if (!k._inHut) return;
+  k._inHut = false; k.sleep = false; k._wokeT = W.t; k.x = k._door ?? k.x; k.y = ground(k.x) - k.r; k.vx = k.vy = 0;
+  if (quiet) { k._in = 0; return; }
+  setState(k, 'stretch', 99); k.surprise = 0.3;
+  if (BT.view.visible(k.x - 20, k.x + 20)) burst(k.x, k.y, k.hue, 5, 35);
+}
 
 function nestPos() {
   let n = null; try { n = BT.build?.nest?.(); } catch (_) { n = null; }
@@ -215,7 +235,7 @@ BT.physics.addCollider((b, h) => {
   const ks = kin.kids;
   for (let i = 0; i < ks.length; i++) {
     const k = ks[i];
-    if (k === b || k.state === 'ascend' || k.style === 'held') continue;
+    if (k === b || k.state === 'ascend' || k.style === 'held' || k._inHut) continue;
     const lim = (b.r || 10) + k.r, dx = b.x - k.x, dy = b.y - k.y;
     if (dx > lim || dx < -lim || dy > lim || dy < -lim) continue;
     if (b.isBall) {
@@ -431,8 +451,36 @@ function steer(k, dt) {
       }
       break;
     }
+    case 'stretch': {   // just out of the hut in the morning: a slow stretch, a little hop, then off to play
+      k.style = 'sleep'; k.lookAt = null; k.look = -Math.PI / 2;
+      if (!k._hopped && k.st > 1.25) { k._hopped = true; k.vy = -170; k.joy = 0.85; }
+      if (k.st > 1.9) { k._hopped = false; setState(k, 'follow', 0.4); }
+      break;
+    }
     case 'sleep': {
-      const n = nestPos(), cx = n ? n.x : (c.home ?? c.x), idx = kin.kids.filter(q => q.state === 'sleep').indexOf(k);
+      if (k._inHut) {   // asleep at home: out at dawn (or if the hut is gone)
+        k.style = 'hut'; k.think = Math.max(k.think, 1);
+        if ((!night() && kin.dayT > 0.6 + (k.id % 5) * 1.1) || !hutOf(k)) exitHut(k);
+        break;
+      }
+      const hut = night() ? hutOf(k) : null;
+      if (hut) {
+        const snap = k._snapHut || (k.st > 45 && !nearCam(k.x, 120) && !nearCam(hut.x, 120));
+        k._snapHut = false; k.think = Math.max(k.think, 1);
+        if (snap) { enterHut(k, hut, true); break; }
+        if (!k.sleep) {   // walk (or fly, when far) home to its door
+          const d = Math.abs(hut.x - k.x), far = d > 240;
+          k.style = far ? 'float' : 'hop'; k.tx = hut.x; k.ty = hut.y - 40; k.spd = kidSpeed(k) * (far ? 1.7 : 1.1); k.bouncy = 0; k.hopV = 150;
+          if (d < 10 && Math.abs(k.y - (hut.y - k.r)) < 50) enterHut(k, hut);
+          else if (k.st > 70) { k.sleep = true; k.napT = 20; }   // too far tonight: a nap where it is, then on again
+        } else {   // dozing outside: once rested a bit, get up and go home
+          k.style = 'sleep'; k.napT -= dt;
+          if (k.napT <= 0) { k.sleep = false; k.st = 0; }
+        }
+        break;
+      }
+      k._snapHut = false;
+      const n = nestPos(), cx = n ? n.x : (c.home ?? c.x), idx = kin.kids.filter(q => q.state === 'sleep' && !q._inHut).indexOf(k);
       const slot = cx + (idx - 1.5) * 24 + (k.side > 0 ? 3 : -3);
       if (!k.sleep) {
         k.style = Math.abs(slot - k.x) > 300 ? 'float' : 'hop'; k.tx = slot; k.ty = (n && n.y != null ? n.y : ground(slot)) - 30; k.spd = kidSpeed(k) * 1.2;
@@ -466,6 +514,11 @@ function steer(k, dt) {
 function locomote(k, dt) {
   const st = k.style;
   if (st === 'held') return;
+  if (st === 'hut') {   // inside its hut: rests at the door spot, no physics
+    if (!k._inHut) { k.style = 'hop'; return; }
+    k.x = k._door; k.y = ground(k.x) - k.r; k.vx = k.vy = 0; k.noGravity = false;
+    return;
+  }
   if (st === 'asc') {
     k.asc += dt;
     const a = k.asc;
@@ -534,13 +587,22 @@ function updateKid(k, i, dt) {
   k.energy = clamp(k.energy + (k.sleep ? dt / 40 : -dt * (night() ? 2 : 1) / (300 + 200 * (1 - U(k.beh.uyku)))), 0, 1);
   // the player rewarding the kid teaches the kid to do more of what it was doing
   if (k._warm > 0.5 && learn.held) { const s = k.state === 'flee' ? 'chase' : k.state; k.pref[s] = clamp((k.pref[s] || 0) + dt * 0.4, -1, 2); k.joy = Math.min(1, k.joy + dt); }
+  // going in / coming out of the hut (0 = outside, 1 = fully inside)
+  if (k._inHut) k._in = Math.min(1, (k._in || 0) + dt / 1.1);
+  else if (k._in > 0) k._in = Math.max(0, k._in - dt / 0.7);
   if (k.lock) {
-    const cur = C().activity;
-    if (!cur || cur.session !== k.lock) { k.lock = null; k.state = 'follow'; k.think = 0.5; }
+    if (k._inHut) exitHut(k, true);   // someone took it straight out of bed (raw k.lock): let it go
+    if (k._own && k._own.owner === k.lock) {   // borrowed through BT.kin.borrow: kept until released (with a safety limit)
+      if (W.t - k._own.t > k._own.max) releaseKid(k, k.lock);
+    } else {
+      k._own = null;
+      const cur = C().activity;
+      if (!cur || cur.session !== k.lock) { k.lock = null; k.state = 'follow'; k.think = 0.5; }
+    }
   }
-  if (!k.lock && k.state !== 'ascend' && k.age > k.life + Math.min(10, k.love) * 60) { setState(k, 'ascend', 99); k.asc = 0; k.noGravity = true; k.style = 'asc'; k.sleep = false; }
+  if (!k.lock && k.state !== 'ascend' && !k._inHut && k.age > k.life + Math.min(10, k.love) * 60) { setState(k, 'ascend', 99); k.asc = 0; k.noGravity = true; k.style = 'asc'; k.sleep = false; }
   if (!k.lock && k.state !== 'ascend') {
-    if (k.state !== 'sleep' && k.state !== 'lay' && bedtime(k)) setState(k, 'sleep', 2);
+    if (k.state !== 'sleep' && k.state !== 'lay' && k.state !== 'stretch' && bedtime(k)) setState(k, 'sleep', 2);
     if (k.think <= 0) think(k);
     steer(k, dt);
   }
@@ -888,17 +950,38 @@ function drawFallbackBody(ctx, k, x, y, size, alpha, warm, sleeping, happy) {
   }
 }
 let miniBroken = false;
+// asleep inside the hut: only slow light bubbles rising from the roof
+function drawHutSleep(ctx, k, a) {
+  const t = W.t, x = k._door + 4, gy = ground(k._door), h = learn.warm(k) ? 32 : k.hue;
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 2; i++) {
+    const ph = (t * 0.28 + k.id * 0.37 + i * 0.5) % 1, s = Math.sin(ph * Math.PI);
+    ctx.strokeStyle = hsla(h, 80, 78, 0.55 * s * a); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(x + 5 + Math.sin(ph * 6 + i) * 4, gy - 32 - ph * 34, 1.3 + ph * 3, 0, TAU); ctx.stroke();
+  }
+}
 function drawKid(ctx, k) {
   if (!BT.view.visible(k.x - 60, k.x + 60, 40)) return;
-  const t = W.t, sleeping = !!k.sleep;
-  const asc = k.state === 'ascend' ? clamp(k.asc / ASC_T, 0, 1) : 0, alpha = 1 - asc * asc;
+  const t = W.t, inside = k._in || 0;
+  if (k._inHut && inside >= 1) { drawHutSleep(ctx, k, 1); return; }
+  if (k._inHut) drawHutSleep(ctx, k, inside);
+  const sleeping = !!k.sleep;
+  const asc = k.state === 'ascend' ? clamp(k.asc / ASC_T, 0, 1) : 0, alpha = (1 - asc * asc) * (1 - inside);
   const warm = learn.warm(k);
   const air = !grounded(k) && k.style !== 'held';
   const happy = !sleeping && (k.joy > 0.75 && air || k.state === 'romp' && k.joy > 0.85);
   const breathe = sleeping ? 1 + 0.07 * Math.sin(t * 1.8 + k.id) : 1;
-  const size = k.r * breathe * (1 - 0.55 * asc);
+  // a small floor on the on-screen size (at normal zoom) so the little ones are easy to spot
+  const minR = 5.6 / (BT.view.base || BT.view.zoom || 1);
+  const size = Math.max(k.r, minR) * breathe * (1 - 0.55 * asc) * (1 - 0.5 * inside);
   const h = warm ? 32 : k.hue;
   ctx.globalCompositeOperation = 'lighter';
+  // a faint glow of its own colour, so it reads against the dark
+  {
+    const gr = size * 3.6, g = ctx.createRadialGradient(k.x, k.y, size * 0.4, k.x, k.y, gr);
+    g.addColorStop(0, hsla(h, 90, 66, (sleeping ? 0.1 : 0.17) * alpha)); g.addColorStop(1, hsla(h, 90, 55, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(k.x, k.y, gr, 0, TAU); ctx.fill();
+  }
   // trail (thin, short)
   const tr = k.trail;
   if (tr.length >= 6 && !sleeping) {
@@ -910,7 +993,7 @@ function drawKid(ctx, k) {
   }
   // the thread to its parent: the family tree, drawn in light
   const p = parentOf(k);
-  if (!sleeping && asc === 0) {
+  if (!sleeping && asc === 0 && inside === 0) {
     const d = Math.hypot(p.x - k.x, p.y - k.y);
     if (d < 280 && d > 20) {
       ctx.beginPath(); ctx.moveTo(k.x, k.y); ctx.quadraticCurveTo((k.x + p.x) / 2, Math.max(k.y, p.y) + 30, p.x, p.y);
@@ -924,16 +1007,22 @@ function drawKid(ctx, k) {
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(k.x, k.y, size * 4, 0, TAU); ctx.fill();
   }
   // body
+  // morning stretch: taller and thinner for a moment, anchored at its feet
+  let sx = 1, sy = 1;
+  if (k.state === 'stretch') { const u = clamp(k.st / 1.2, 0, 1), s = Math.sin(u * Math.PI); sy = 1 + 0.38 * s; sx = 1 - 0.16 * s; }
+  const scaled = sx !== 1 || sy !== 1;
+  if (scaled) { ctx.save(); ctx.translate(k.x, k.y + size); ctx.scale(sx, sy); ctx.translate(-k.x, -k.y - size); }
   const dm = !miniBroken && BT.creatureLook?.drawMini;
   if (dm) {
     const st = k._st;
-    st.heading = k.look; st.joy = happy ? 1 : clamp(k.joy - 0.3, 0, 1); st.sleep = sleeping ? 1 : (k.energy < 0.2 ? 0.4 : 0);
+    st.heading = k.look; st.joy = happy ? 1 : clamp(k.joy - 0.3, 0, 1); st.sleep = sleeping ? 1 : (k.energy < 0.2 || k.state === 'stretch' ? 0.4 : 0);
     st.surprise = k.surprise; st.look[0] = Math.cos(k.look); st.look[1] = Math.sin(k.look) * 0.6;
     st.tilt = k.style === 'free' || k.style === 'held' ? Math.sin(t * 6 + k.id) * 0.3 : 0;
     ctx.save(); ctx.globalAlpha = alpha * (sleeping ? 0.8 : 1);
     try { dm(ctx, k.x, k.y, size, warm ? k._gw : k.genes, st); } catch (e) { miniBroken = true; console.warn('kin: drawMini failed, using own drawing', e); }
     ctx.restore();
   } else drawFallbackBody(ctx, k, k.x, k.y, size, alpha, warm, sleeping, happy);
+  if (scaled) ctx.restore();
   ctx.globalCompositeOperation = 'lighter';
   // love: little motes circling the loved ones
   const motes = Math.min(5, Math.floor(k.love));
@@ -943,7 +1032,7 @@ function drawKid(ctx, k) {
     ctx.fillRect(k.x + Math.cos(a) * R - 1, k.y + Math.sin(a) * R * 0.8 - 1, 2, 2);
   }
   // sleeping: slow rising light bubbles
-  if (sleeping) {
+  if (sleeping && !k._inHut) {
     const ph = (t * 0.35 + k.id * 0.37) % 1;
     ctx.strokeStyle = hsla(h, 80, 78, 0.5 * Math.sin(ph * Math.PI)); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.arc(k.x + size * 0.8 + Math.sin(ph * 6) * 3, k.y - size - ph * 26, 1.2 + ph * 2.5, 0, TAU); ctx.stroke();
@@ -1040,6 +1129,7 @@ function restoreKid(o) {
   if (!o || !o.genes || !o.beh || !Number.isFinite(o.x)) return null;
   const k = makeKid(o);
   k.y = Number.isFinite(o.y) ? Math.min(o.y, ground(o.x) - k.r) : ground(o.x) - k.r;
+  if (o.hut) { k.state = 'sleep'; k.think = 2; k._snapHut = true; }   // was asleep at home: back in bed if it is still night
   return k;
 }
 BT.register({
@@ -1072,6 +1162,7 @@ BT.register({
       kin.seededPending = false;
       if (!C().activity && kin.kids.length) BT.runActivity(actKovala);
     }
+    const nt = night(); kin.nightT = nt ? kin.nightT + dt : 0; kin.dayT = nt ? 0 : kin.dayT + dt;
     updateEggs(dt);
     const ks = kin.kids;
     for (let i = ks.length - 1; i >= 0; i--) { const k = ks[i]; if (k) updateKid(k, i, dt); }
@@ -1101,7 +1192,8 @@ BT.register({
       v: 1, nextId: kin.nextId, lastBirth: Math.round(kin.lastBirth),
       kids: kin.kids.filter(k => k.state !== 'ascend').map(k => ({
         id: k.id, gen: k.gen, parent: k.parent, genes: k.genes, beh: k.beh, pref: Object.fromEntries(Object.entries(k.pref).map(([a, b]) => [a, r3(b)])),
-        age: Math.round(k.age), love: r3(k.love), skill: r3(k.skill), energy: r3(k.energy), life: Math.round(k.life), x: Math.round(k.x), y: Math.round(k.y)
+        age: Math.round(k.age), love: r3(k.love), skill: r3(k.skill), energy: r3(k.energy), life: Math.round(k.life), x: Math.round(k.x), y: Math.round(k.y),
+        ...(k._inHut ? { hut: 1 } : {})
       })),
       eggs: kin.eggs.map(e => ({ x: Math.round(e.x), genes: e.genes, beh: e.beh, parent: e.parent, gen: e.gen, hue: Math.round(e.hue), t: r3(e.t) })),
       tree: kin.tree.slice(-80), stars: kin.stars.slice(-16)
@@ -1109,9 +1201,39 @@ BT.register({
   }
 });
 
+// ---------------------------------------------------------------- borrowing (other modules take a kid for a while)
+// owner: any object (e.g. an activity session). k.lock === owner while borrowed; the owner steers it with
+// k.style ('hop' | 'float' | 'free' | 'held'), k.tx, k.ty, k.spd. Town/culture's raw `k.lock = session` keeps working.
+function kidOk(k) { return alive(k) && !k.lock && !k._inHut && k.state !== 'lay'; }
+function borrowKid(k, owner, maxT) {
+  if (!owner || !kidOk(k)) return false;
+  k.lock = owner; k._own = { owner, t: W.t, max: Number.isFinite(maxT) && maxT > 0 ? maxT : 120 };
+  k.sleep = false; k.state = 'borrowed'; k.st = 0; k.sub = null; k.lookAt = null; k._in = 0;
+  if (k.partner) { if (k.partner.partner === k) k.partner.partner = null; k.partner = null; }
+  if (k.style === 'sleep' || k.style === 'hut' || k.style === 'asc') k.style = 'hop';
+  k.tx = k.x; k.ty = k.y; k.spd = kidSpeed(k);
+  return true;
+}
+function releaseKid(k, owner) {
+  if (!k || !k.lock) return false;
+  if (owner === undefined ? !k._own : k.lock !== owner) return false;
+  k.lock = null; k._own = null; k.lookAt = null;
+  if (k.style !== 'asc') { if (k.style === 'held' || k.style === 'float' || k.style === 'free') { k.vx *= 0.3; k.vy *= 0.3; } k.style = 'hop'; k.noGravity = false; }
+  if (k.state !== 'ascend') setState(k, 'follow', 0.4 + Math.random() * 0.6);
+  return true;
+}
+
 // ---------------------------------------------------------------- API
 BT.kin = {
   list: () => kin.kids,
+  // borrow(kid, owner, maxSeconds?) -> bool: fails if locked, laying a seed, rising, or asleep in its hut
+  borrow: borrowKid,
+  // release(kid, owner) -> bool: gives the kid back to its own little brain
+  release: releaseKid,
+  // free({sleepers}) -> kids that borrow() would accept (awake ones unless sleepers: true)
+  free: o => kin.kids.filter(k => kidOk(k) && k.state !== 'kultur' && (o?.sleepers || !k.sleep)),
+  atHome: k => !!(k && k._inHut),   // asleep inside its hut
+  owner: k => (k && k.lock) || null,
   eggs: () => kin.eggs,
   tree: () => kin.tree,           // [{id, p: parent id (0 = the creature), g: generation, h: hue, b: born (world.age), d: became a star, s}]
   cap,
