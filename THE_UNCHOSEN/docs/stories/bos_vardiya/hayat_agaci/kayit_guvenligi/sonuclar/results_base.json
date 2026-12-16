@@ -1,0 +1,674 @@
+[
+ {
+  "bölüm": "formats",
+  "kontrol": "Kayıt yok: yeni oyun, Devam yok",
+  "ok": true,
+  "bilgi": "False"
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Geçerli kayıt (v1_full): yükle, kaydet, yeniden aç → ilerleme aynı",
+  "ok": true,
+  "bilgi": {
+   "ilk": true,
+   "yeniden": true,
+   "hata": []
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Geçerli kayıt (v1_full): ilk kayıttan sonra eski dosyanın kopyası duruyor (save.bak)",
+  "ok": false,
+  "bilgi": {
+   "save.json": "fa05b7de40044ff3"
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Geçerli kayıt (v1_all3): yükle, kaydet, yeniden aç → ilerleme aynı",
+  "ok": true,
+  "bilgi": {
+   "ilk": true,
+   "yeniden": true,
+   "hata": []
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Geçerli kayıt (v1_all3): ilk kayıttan sonra eski dosyanın kopyası duruyor (save.bak)",
+  "ok": false,
+  "bilgi": {
+   "save.json": "ee79256121c62537"
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Geçerli kayıt (v1_bvlate): yükle, kaydet, yeniden aç → ilerleme aynı",
+  "ok": true,
+  "bilgi": {
+   "ilk": true,
+   "yeniden": true,
+   "hata": []
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Geçerli kayıt (v1_bvlate): ilk kayıttan sonra eski dosyanın kopyası duruyor (save.bak)",
+  "ok": false,
+  "bilgi": {
+   "save.json": "405d89c539645a82"
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Geçerli kayıt (kapsayici_kayit): yükle, kaydet, yeniden aç → ilerleme aynı",
+  "ok": true,
+  "bilgi": {
+   "ilk": true,
+   "yeniden": true,
+   "hata": []
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Geçerli kayıt (kapsayici_kayit): ilk kayıttan sonra eski dosyanın kopyası duruyor (save.bak)",
+  "ok": false,
+  "bilgi": {
+   "save.json": "7f11b3b03fbb4f8f"
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Geçerli kayıt (eski_0.2): yükle, kaydet, yeniden aç → ilerleme aynı",
+  "ok": true,
+  "bilgi": {
+   "ilk": true,
+   "yeniden": true,
+   "hata": []
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Geçerli kayıt (eski_0.2): ilk kayıttan sonra eski dosyanın kopyası duruyor (save.bak)",
+  "ok": false,
+  "bilgi": {
+   "save.json": "1e5847303fb2e731"
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Geçerli kayıt (eski_0.3): yükle, kaydet, yeniden aç → ilerleme aynı",
+  "ok": true,
+  "bilgi": {
+   "ilk": true,
+   "yeniden": true,
+   "hata": []
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Geçerli kayıt (eski_0.3): ilk kayıttan sonra eski dosyanın kopyası duruyor (save.bak)",
+  "ok": false,
+  "bilgi": {
+   "save.json": "a8b882ffd10ab020"
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (empty), yedek yok: dosya silinmeden saklanır",
+  "ok": false,
+  "bilgi": {
+   "dosyalar": {
+    "save.json": "5e05d80af199f2a9"
+   },
+   "uyarı": []
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (empty), yedek yok: \"Devam\" boş bir oyun açmaz",
+  "ok": false,
+  "bilgi": {
+   "has_save": true,
+   "notice": null
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (empty): SCRIPT ERROR yok",
+  "ok": false,
+  "bilgi": [
+   "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token"
+  ]
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (trunc), yedek yok: dosya silinmeden saklanır",
+  "ok": false,
+  "bilgi": {
+   "dosyalar": {
+    "save.json": "5e05d80af199f2a9"
+   },
+   "uyarı": []
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (trunc), yedek yok: \"Devam\" boş bir oyun açmaz",
+  "ok": false,
+  "bilgi": {
+   "has_save": true,
+   "notice": null
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (trunc): SCRIPT ERROR yok",
+  "ok": false,
+  "bilgi": [
+   "ERROR: Parse JSON failed. Error at line 48: Unterminated string"
+  ]
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (garbage), yedek yok: dosya silinmeden saklanır",
+  "ok": false,
+  "bilgi": {
+   "dosyalar": {
+    "save.json": "5e05d80af199f2a9"
+   },
+   "uyarı": []
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (garbage), yedek yok: \"Devam\" boş bir oyun açmaz",
+  "ok": false,
+  "bilgi": {
+   "has_save": true,
+   "notice": null
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (garbage): SCRIPT ERROR yok",
+  "ok": false,
+  "bilgi": [
+   "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token"
+  ]
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (array), yedek yok: dosya silinmeden saklanır",
+  "ok": false,
+  "bilgi": {
+   "dosyalar": {
+    "save.json": "5e05d80af199f2a9"
+   },
+   "uyarı": []
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (array), yedek yok: \"Devam\" boş bir oyun açmaz",
+  "ok": false,
+  "bilgi": {
+   "has_save": true,
+   "notice": null
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (array): SCRIPT ERROR yok",
+  "ok": true,
+  "bilgi": []
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (badtypes), yedek yok: dosya silinmeden saklanır",
+  "ok": false,
+  "bilgi": {
+   "dosyalar": {
+    "save.json": "289ee0eb32d5af1c"
+   },
+   "uyarı": []
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (badtypes), yedek yok: \"Devam\" boş bir oyun açmaz",
+  "ok": true,
+  "bilgi": {
+   "has_save": true,
+   "notice": null
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (badtypes): SCRIPT ERROR yok",
+  "ok": false,
+  "bilgi": [
+   "SCRIPT ERROR: Invalid call. Nonexistent function 'duplicate' in base 'String'."
+  ]
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (future), yedek yok: dosya silinmeden saklanır",
+  "ok": false,
+  "bilgi": {
+   "dosyalar": {
+    "save.json": "fa05b7de40044ff3"
+   },
+   "uyarı": []
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (future), yedek yok: \"Devam\" boş bir oyun açmaz",
+  "ok": true,
+  "bilgi": {
+   "has_save": true,
+   "notice": null
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (future): SCRIPT ERROR yok",
+  "ok": true,
+  "bilgi": []
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (badnode), yedek yok: dosya silinmeden saklanır",
+  "ok": false,
+  "bilgi": {
+   "dosyalar": {
+    "save.json": "cce2bd2024d826f4"
+   },
+   "uyarı": []
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (badnode), yedek yok: \"Devam\" boş bir oyun açmaz",
+  "ok": true,
+  "bilgi": {
+   "has_save": true,
+   "notice": null
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (badnode): SCRIPT ERROR yok",
+  "ok": true,
+  "bilgi": []
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Bozuk kayıt (badnode): kapılar ve yaşanmış hayatlar korunur; düğümü olmayan hayat sürdürülemez",
+  "ok": true,
+  "bilgi": {
+   "story_active": false
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Yedekten kurtarma (save.json trunc, save.bak geçerli): ilerleme yedekteki",
+  "ok": false,
+  "bilgi": {
+   "loaded_from": null,
+   "notice": null
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Yedekten kurtarma (trunc): bozuk dosya ve yedek silinmez",
+  "ok": false,
+  "bilgi": {
+   "save.bak": "60234a1afdb07838",
+   "save.json": "5e05d80af199f2a9"
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Yedekten kurtarma (save.json garbage, save.bak geçerli): ilerleme yedekteki",
+  "ok": false,
+  "bilgi": {
+   "loaded_from": null,
+   "notice": null
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Yedekten kurtarma (garbage): bozuk dosya ve yedek silinmez",
+  "ok": false,
+  "bilgi": {
+   "save.bak": "60234a1afdb07838",
+   "save.json": "5e05d80af199f2a9"
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Yedekten kurtarma (save.json empty, save.bak geçerli): ilerleme yedekteki",
+  "ok": false,
+  "bilgi": {
+   "loaded_from": null,
+   "notice": null
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Yedekten kurtarma (empty): bozuk dosya ve yedek silinmez",
+  "ok": false,
+  "bilgi": {
+   "save.bak": "60234a1afdb07838",
+   "save.json": "5e05d80af199f2a9"
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Yedekten kurtarma (save.json badtypes, save.bak geçerli): ilerleme yedekteki",
+  "ok": false,
+  "bilgi": {
+   "loaded_from": null,
+   "notice": null
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Yedekten kurtarma (badtypes): bozuk dosya ve yedek silinmez",
+  "ok": false,
+  "bilgi": {
+   "save.bak": "60234a1afdb07838",
+   "save.json": "289ee0eb32d5af1c"
+  }
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Yalnızca save.bak: ilerleme geri gelir",
+  "ok": false,
+  "bilgi": "None"
+ },
+ {
+  "bölüm": "formats",
+  "kontrol": "Yalnızca tam yazılmış save.tmp: ilerleme geri gelir",
+  "ok": false,
+  "bilgi": "None"
+ },
+ {
+  "bölüm": "crash",
+  "kontrol": "Kapanma: tmp yazılırken (save.tmp yarım) → ilerleme kaybolmaz",
+  "ok": true,
+  "bilgi": {
+   "yüklenen": null,
+   "hata": []
+  }
+ },
+ {
+  "bölüm": "crash",
+  "kontrol": "Kapanma: tmp yazılırken (save.tmp yarım) → eski dosyalar silinmez",
+  "ok": true,
+  "bilgi": {
+   "kayıp": [],
+   "dosyalar": {
+    "save.bak": "7ad78471e4bfe9d2",
+    "save.json": "fa05b7de40044ff3",
+    "save.tmp": "3fdf9e7ec6aa74df"
+   }
+  }
+ },
+ {
+  "bölüm": "crash",
+  "kontrol": "Kapanma: tmp yazıldı, kopyadan önce → ilerleme kaybolmaz",
+  "ok": true,
+  "bilgi": {
+   "yüklenen": null,
+   "hata": []
+  }
+ },
+ {
+  "bölüm": "crash",
+  "kontrol": "Kapanma: tmp yazıldı, kopyadan önce → eski dosyalar silinmez",
+  "ok": false,
+  "bilgi": {
+   "kayıp": [
+    "save.json"
+   ],
+   "dosyalar": {
+    "save.json": "fa05b7de40044ff3",
+    "save.tmp": "60234a1afdb07838"
+   }
+  }
+ },
+ {
+  "bölüm": "crash",
+  "kontrol": "Kapanma: save.bak kopyalanırken (yarım) → ilerleme kaybolmaz",
+  "ok": true,
+  "bilgi": {
+   "yüklenen": null,
+   "hata": []
+  }
+ },
+ {
+  "bölüm": "crash",
+  "kontrol": "Kapanma: save.bak kopyalanırken (yarım) → eski dosyalar silinmez",
+  "ok": false,
+  "bilgi": {
+   "kayıp": [
+    "save.json"
+   ],
+   "dosyalar": {
+    "save.bak": "94f73e869640e428",
+    "save.json": "fa05b7de40044ff3",
+    "save.tmp": "60234a1afdb07838"
+   }
+  }
+ },
+ {
+  "bölüm": "crash",
+  "kontrol": "Kapanma: kopyadan sonra, rename öncesi → ilerleme kaybolmaz",
+  "ok": true,
+  "bilgi": {
+   "yüklenen": null,
+   "hata": []
+  }
+ },
+ {
+  "bölüm": "crash",
+  "kontrol": "Kapanma: kopyadan sonra, rename öncesi → eski dosyalar silinmez",
+  "ok": true,
+  "bilgi": {
+   "kayıp": [],
+   "dosyalar": {
+    "save.bak": "7ad78471e4bfe9d2",
+    "save.json": "fa05b7de40044ff3",
+    "save.tmp": "60234a1afdb07838"
+   }
+  }
+ },
+ {
+  "bölüm": "crash",
+  "kontrol": "Kapanma: rename sonrası → ilerleme kaybolmaz",
+  "ok": true,
+  "bilgi": {
+   "yüklenen": null,
+   "hata": []
+  }
+ },
+ {
+  "bölüm": "crash",
+  "kontrol": "Kapanma: rename sonrası → eski dosyalar silinmez",
+  "ok": false,
+  "bilgi": {
+   "kayıp": [
+    "save.json"
+   ],
+   "dosyalar": {
+    "save.bak": "7ad78471e4bfe9d2",
+    "save.json": "405d89c539645a82"
+   }
+  }
+ },
+ {
+  "bölüm": "crash",
+  "kontrol": "Kapanma: rename = sil + taşı (Windows olasılığı), arada → ilerleme kaybolmaz",
+  "ok": false,
+  "bilgi": {
+   "yüklenen": null,
+   "hata": []
+  }
+ },
+ {
+  "bölüm": "crash",
+  "kontrol": "Kapanma: rename = sil + taşı (Windows olasılığı), arada → eski dosyalar silinmez",
+  "ok": true,
+  "bilgi": {
+   "kayıp": [],
+   "dosyalar": {
+    "save.bak": "7ad78471e4bfe9d2",
+    "save.json": "5e05d80af199f2a9",
+    "save.tmp": "60234a1afdb07838"
+   }
+  }
+ },
+ {
+  "bölüm": "crash",
+  "kontrol": "Kapanma: eski motorun bıraktığı boş save.json → ilerleme kaybolmaz",
+  "ok": false,
+  "bilgi": {
+   "yüklenen": null,
+   "hata": [
+    "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token"
+   ]
+  }
+ },
+ {
+  "bölüm": "crash",
+  "kontrol": "Kapanma: eski motorun bıraktığı boş save.json → eski dosyalar silinmez",
+  "ok": true,
+  "bilgi": {
+   "kayıp": [],
+   "dosyalar": {
+    "save.json": "5e05d80af199f2a9"
+   }
+  }
+ },
+ {
+  "bölüm": "kill",
+  "kontrol": "kill -9 (40 deneme): ilerleme hiçbir denemede kaybolmaz",
+  "ok": false,
+  "bilgi": {
+   "yuklenen": {
+    "-": 30,
+    "save.json": 10
+   },
+   "bos_veya_kayip": 30,
+   "hata": 30
+  }
+ },
+ {
+  "bölüm": "finale",
+  "kontrol": "Son hayattan sonra, final ekranından önce kapandı → açılış + Devam: final gelir",
+  "ok": false,
+  "bilgi": [
+   "STORY",
+   "MENU",
+   "INTRO",
+   "IDLE"
+  ]
+ },
+ {
+  "bölüm": "finale",
+  "kontrol": "Son hayatın sonunda kapandı, Devam ile hayata dönüp koridora çıktı: final gelir",
+  "ok": false,
+  "bilgi": [
+   "STORY",
+   "IDLE"
+  ]
+ },
+ {
+  "bölüm": "finale",
+  "kontrol": "Kesintisiz akış (hayattan dönüş, bekleyen epilog): final gelir",
+  "ok": true,
+  "bilgi": [
+   "STORY",
+   "IDLE",
+   "FINALE"
+  ]
+ },
+ {
+  "bölüm": "finale",
+  "kontrol": "Final ekranında, seçimden önce kapandı → yeniden açılış: final yeniden gelir",
+  "ok": false,
+  "bilgi": {
+   "ilk": [
+    "STORY",
+    "MENU",
+    "INTRO",
+    "IDLE"
+   ],
+   "ikinci": [
+    "STORY",
+    "MENU",
+    "INTRO",
+    "IDLE"
+   ],
+   "finale_seen": false
+  }
+ },
+ {
+  "bölüm": "finale",
+  "kontrol": "Final seçildi, jenerikte kapandı → yeniden açılış: final tekrar gelmez, kayıt \"görüldü\"",
+  "ok": false,
+  "bilgi": {
+   "ikinci": [
+    "STORY",
+    "MENU",
+    "INTRO",
+    "IDLE"
+   ],
+   "seen": false
+  }
+ },
+ {
+  "bölüm": "finale",
+  "kontrol": "Final daha önce görülmüş: gelmez",
+  "ok": true,
+  "bilgi": [
+   "STORY",
+   "MENU",
+   "INTRO",
+   "IDLE"
+  ]
+ },
+ {
+  "bölüm": "finale",
+  "kontrol": "İki hayat yaşanmış: final gelmez",
+  "ok": true,
+  "bilgi": [
+   "MENU",
+   "INTRO",
+   "IDLE"
+  ]
+ },
+ {
+  "bölüm": "finale",
+  "kontrol": "Boş Vardiya ortasında kayıt: Devam hayata döner, final yok",
+  "ok": true,
+  "bilgi": [
+   "MENU",
+   "ENTERING",
+   "STORY"
+  ]
+ },
+ {
+  "bölüm": "timing",
+  "kontrol": "Kayıt süresi (300 kayıt, BV ortası)",
+  "ok": true,
+  "bilgi": {
+   "median_us": 399,
+   "p95_us": 501,
+   "bytes": 9144
+  }
+ }
+]

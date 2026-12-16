@@ -1,0 +1,23 @@
+{
+	"_doc": "Test-only story for the pick node (a pool of scenes). Never shown in the game: it is not listed in data/doors.json.",
+	"id": "pick_test",
+	"title": "Pick test",
+	"start": "p0",
+	"ambience": "rain",
+	"perspectives": {"x": {"name": "X", "color": [0.8, 0.8, 0.8]}},
+	"nodes": {
+		"p0": {"type": "card", "perspective": "x", "art": "home_inside", "text": "Başlangıç.",
+			"left": {"label": "r yok", "next": "pool"},
+			"right": {"label": "r var", "set": {"r": true}, "next": "pool"}},
+		"pool": {"type": "pick", "pool": ["s_r", "s_a", "s_b"], "take": 2, "next": "pool2"},
+		"s_r": {"type": "text", "perspective": "x", "art": "home_inside", "when": {"r": true}, "text": "R sahnesi.", "next": "pool"},
+		"s_a": {"type": "card", "perspective": "x", "art": "home_inside", "text": "A sahnesi.",
+			"left": {"label": "a sol", "next": "pool"},
+			"right": {"label": "a sağ", "set": {"ax": true}, "next": "pool"}},
+		"s_b": {"type": "text", "perspective": "x", "art": "home_inside", "text": "B sahnesi.", "next": "pool"},
+		"pool2": {"type": "pick", "pool": ["s_c", "s_d"], "next": "end"},
+		"s_c": {"type": "text", "perspective": "x", "art": "home_inside", "when": {"ax": true}, "text": "C: A'nın sonucu.", "next": "pool2"},
+		"s_d": {"type": "text", "perspective": "x", "art": "home_inside", "text": "D.", "next": "pool2"},
+		"end": {"type": "ending", "lines": [{"text": "R oldu.", "if": {"r": true}}, {"text": "A sağ.", "if": {"ax": true}}, "Son."], "closing": "Son."}
+	}
+}

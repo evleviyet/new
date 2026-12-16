@@ -1,0 +1,87 @@
+[
+ {
+  "kontrol": "Bütün yollar sayıldı ve her biri bir kol sonunda biter",
+  "ok": true,
+  "bilgi": "{'END_A': 1344, 'END_B': 768, 'END_C': 1024}"
+ },
+ {
+  "kontrol": "Prototipte Kavşak (hub) düğümü yok",
+  "ok": true,
+  "bilgi": "[]"
+ },
+ {
+  "kontrol": "Yaşanış = gövde + kök kararlar + tek kol (hiçbir yol iki kola girmez)",
+  "ok": true,
+  "bilgi": "[]"
+ },
+ {
+  "kontrol": "T-2: kök kararlar (CAT2, K3, CAT3) kolu her yolda doğru belirler",
+  "ok": true,
+  "bilgi": "[]"
+ },
+ {
+  "kontrol": "T-3: her yol tam olarak bir hayata düşer",
+  "ok": true,
+  "bilgi": "{'A_ARABA': 960, 'A_TAKSI': 384, 'B': 768, 'C': 1024}"
+ },
+ {
+  "kontrol": "Kolun bayrakları yalnızca gövde + kendi kolunun önekleri",
+  "ok": true,
+  "bilgi": "[]"
+ },
+ {
+  "kontrol": "B1 ve CAT3 yalnızca B ve C'de; A'da yok",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "kontrol": "Gövde düğümleri (P*, K*, CAT2)",
+  "ok": true,
+  "bilgi": "33 düğüm"
+ },
+ {
+  "kontrol": "Yol sayıları",
+  "ok": true,
+  "bilgi": "toplam 3136; A 1344, B 768, C 1024; hayat {'A_ARABA': 960, 'A_TAKSI': 384, 'B': 768, 'C': 1024}"
+ },
+ {
+  "kontrol": "T-6: kollar birbirinin bayrağını okumaz",
+  "ok": true,
+  "bilgi": "[]"
+ },
+ {
+  "kontrol": "T-5: final yalnızca kol önekli bayrakları okur",
+  "ok": true,
+  "bilgi": "['a_book', 'a_sent', 'a_taxi', 'a_truth', 'b_heard', 'b_left_out', 'b_shared', 'b_used', 'c_confessed', 'c_went', 'd_a_asked', 'd_a_called', 'd_a_named', 'd_a_told', 'd_b_owned', 'd_b_stayed', 'd_c_named', 'd_c_stayed']"
+ },
+ {
+  "kontrol": "T-8: gövde yalnızca gövde bayraklarını yazar",
+  "ok": true,
+  "bilgi": "['k_promised', 'k_texted', 'p_answered', 'p_tea']"
+ },
+ {
+  "kontrol": "T-9: B13 ve C13 hayat düzeyinde değil",
+  "ok": true,
+  "bilgi": ""
+ },
+ {
+  "kontrol": "Final: üç anının bayrakları çakışmasız birleşir",
+  "ok": true,
+  "bilgi": "0"
+ },
+ {
+  "kontrol": "Final: bugünkü tek oyunun finaliyle aynı (yalnızca onaylı F4 Liste satırı eklenir)",
+  "ok": true,
+  "bilgi": "300 oyun; fark 300, bunların 300 tanesi yalnızca F4 \"Bankaya adını…\" satırı"
+ },
+ {
+  "kontrol": "Anı değişimi: A anısını değiştirmek yalnızca A'ya bağlı final satırlarını değiştirir",
+  "ok": true,
+  "bilgi": "300 deneme; değişen ekran 489, A dışı nedenle değişen 0"
+ },
+ {
+  "kontrol": "Godot motoru ile Python aynası prototipte aynı sonucu verir",
+  "ok": true,
+  "bilgi": "400/400"
+ }
+]

@@ -1,0 +1,1076 @@
+Yazı
+THE UNCHOSEN
+YAŞAM AĞACI — ANA TASARIM VE MİMARİ DOKÜMANI
+Belge türü: Ana ürün, anlatı ve teknik mimari şartnamesi
+Sürüm: 0.1 — Birleştirilmiş taslak
+Kaynak: BOŞ VARDİYA Revizyon 02.2, Hayat Ağacı Revizyon 1–10 ve onaylanmış tasarım kararları
+Proje: THE UNCHOSEN
+Ana hikâye: BOŞ VARDİYA
+Mevcut çalışma dalı: ccr-8c697fd2-kcgi60
+Durum: Kullanıcı düzenlemesi ve onayı bekliyor
+0. BU DOKÜMANIN AMACI
+THE UNCHOSEN'ın mevcut üç hikâyeli yapısını, oyuncunun kararlarıyla farklı yaşamların ortaya çıktığı, tamamlanmış hayatların tekrar oynanabildiği, geçmiş seçimlerin kaybolmadığı ve hikâyelerin birbirinden bağımsız yaşandığı gerçek bir yaşam ağacı sistemine dönüştürmek.
+Bu doküman, önceki revizyonlarda ayrı ayrı ele alınmış anlatı, ağaç, kayıt, tekrar oynama, Mert'in oyunu ve koridor tasarımlarını tek bir sistem altında birleştirir.
+Bu belgenin amacı yeni hikâyeler üretmek veya mevcut hikâyeleri yeniden yazmak değildir. Önce elimizdeki içeriğin doğru bir mimariyle çalışmasını sağlamaktır.
+0.1. Ana hedef
+Oyuncu bir karar verdiğinde yalnızca farklı bir metin veya farklı bir son görmemeli.
+Bazen tek bir karar:
+Sonraki haftalarını,
+Yaşadığı mekânları,
+Karşılaştığı insanları,
+Kurduğu ilişkileri,
+Üstlendiği sorumlulukları,
+Verdiği sonraki kararları,
+Kendisi ve diğer karakterler hakkındaki gerçekleri
+değiştirebilmelidir.
+Oyuncu tamamladığı bir hayatı yeniden yaşayabilmeli, daha önce verdiği bir karara dönebilmeli ve farklı bir seçimle daha önce karşılaşmadığı olayların içine girebilmelidir.
+Yeni yaşanış eski yaşanışı silmemelidir.
+0.2. Oyunun temel sorusu
+"Taşıdığım şeyi birine verebilir miyim?"
+Bu soru yalnızca Mert'in hikâyesine ait değildir. Oyunun farklı karakterleri ve hayatları boyunca değişen biçimlerde karşılık bulmalıdır.
+0.3. Başarı ölçütü
+Başarı, olası yol sayısıyla ölçülmez.
+2.752 yolun 4.160 yola çıkarılması tek başına ilerleme değildir. Önceki analizde 4.160 yolun yalnızca 38'i hayatın yönünü değiştiriyordu. Sonraki analizlerde de B13 ve C13'ün güçlü görünen ayrışmalarının sonraki haftalara taşınmadığı ortaya çıktı.
+Bu nedenle başarı ölçütleri:
+Gerçekten farklı yaşamların oluşması.
+Kararların nedensel sonuçlarının korunması.
+Karakterlerin alternatif hayatlarda anlamlı biçimde değişmesi.
+Tamamlanmış hayatların kayıpsız saklanması.
+Geçmiş kararların yeniden keşfedilebilmesi.
+Mert'in oyununun dış hikâyeyle organik biçimde birleşmesi.
+Mevcut 0.4 içeriklerinin bütünlüğünün korunması.
+1. PROJENİN GENEL YAPISI
+THE UNCHOSEN iki anlatı katmanından oluşur.
+1.1. Dış katman: Mert'in hayatı
+Oyuncu ilk olarak Mert'in hayatını yaşar.
+Mert:
+29 yaşında,
+Gece resepsiyonisti,
+Borçları ve ailesiyle ilgili çözülmemiş meseleleri olan,
+Yazmak ve bir oyun yapmak isteyen,
+Kendi hayatındaki bazı gerçeklerle yüzleşmekten kaçınan biridir.
+Mert'in hayatı bir olayın ardından farklı ihtimallere ayrılır.
+Oyuncu onun kararlarını verirken:
+Kaza gerçekleşebilir veya gerçekleşmeyebilir.
+Mert'in hayatı farklı bir yönde ilerleyebilir.
+Oyun geliştirmeye başlayabilir veya başlamayabilir.
+İnsanlarla ilişkileri ve kendi geçmişiyle yüzleşme biçimi değişebilir.
+Mert'in hikâyesi oyunun yalnızca başlangıcı değildir. Kendi başına tamamlanmış, alternatif yaşamları olan ana hikâyedir.
+1.2. İç katman: Mert'in geliştirdiği oyun
+Mert belirli bir hayatında oyun geliştirmeye başlar.
+Bu oyun, oyuncunun elindeki THE UNCHOSEN'dır.
+İç katmanda:
+Koridor,
+Kapılar,
+200 TL,
+Son Mektup,
+Yanlış Kapı,
+Son Tren
+bulunur.
+Bunlar yalnızca Mert'in oyununa yapılan göndermeler değildir. Mevcut 0.4 sürümünde bulunan gerçek, oynanabilir hikâyelerdir.
+Oyuncu bu hikâyelere girdiğinde onları özet olarak değil, tam içerikleriyle oynar.
+1.3. İki katman arasındaki ilişki
+Dış katman
+İç katman
+Mert'in gerçek hayatı
+Mert'in geliştirdiği oyun
+Mert'in kararları
+Oyuncunun iç hikâyelerde verdiği kararlar
+Mert'in odası
+Koridorun açıldığı alan
+Mert'in oyunu geliştirmesi
+Yeni kapıların ortaya çıkması
+Mert'in hayatının sonu
+Oyuncunun Mert'in koridoruna dönmesi
+İki katman aynı dünyanın parçalarıdır.
+Ancak karakterler bu bağlantıyı bilmez.
+Bir hayatın karakterleri başka bir hayatın yaşandığını hatırlamaz. Mert'in farklı hayatları birbirlerinin olaylarını bilmez.
+Bunları birleştiren oyuncudur.
+1.4. Anlatıdaki büyük keşif
+Oyuncu başlangıçta Mert'in geliştirdiği oyunun kendi oynadığı oyun olduğunu bilmemelidir.
+Bağlantı şu aşamalarla anlaşılmalıdır:
+Tohum: Koridor, kapı ve telefon sesi.
+Yankı: Mert'in odasında duyulan tanıdık sesler.
+Sezgi: Mert'in henüz tamamlanmamış oyunundaki kapı.
+Tanıma: Mert'in oyununda koridorun görünmesi.
+Ayna: Oyuncunun daha önce yaşadığı oyun dünyasının Mert'in ekranında bulunması.
+Soru: Oyuncunun kendi oynadığı hikâyenin kim tarafından ve neden yaratıldığını sorgulaması.
+Hiçbir karakter bağlantıyı açıklayan bir konuşma yapmamalıdır.
+Oyuncu bunu kendisi keşfetmelidir.
+2. DEĞİŞMEZ TASARIM İLKELERİ
+Aşağıdaki ilkeler bütün mimari ve içerik kararlarının üzerinde yer alır.
+2.1. Karar hayattan doğar
+Oyuncuya doğrudan "kaza olsun" veya "kaza olmasın" seçeneği verilmez.
+Kararlar karakterin içinde bulunduğu durumdan doğar.
+Kaza gibi büyük olaylar birden fazla bağımsız etkenin birleşmesiyle meydana gelir.
+2.2. Bir kararın sonucu gecikebilir
+Her kararın mutlaka iki ekran içinde görünmesi gerekmez.
+Bir karar:
+Birkaç dakika sonra,
+Haftalar sonra,
+Bir ilişkinin değişmesiyle,
+Başka bir karakterin karar vermesiyle,
+Finalde
+sonuç doğurabilir.
+Önemli olan kararın belirlenmiş, izlenebilir bir sonucu olmasıdır.
+Yalnızca metin varyasyonu oluşturan kararlar anlamlı yaşam dallanması sayılmaz.
+2.3. Hayatlar birbirini bilmez
+Bir hayatın karakterleri başka bir hayatın olaylarını hatırlamaz.
+Örneğin:
+B hayatında Mert'in yaptığı oyun C hayatında kendiliğinden yapılmış olmaz.
+Bir yaşanışta açılan iç oyun kapısı başka bir yaşanışın iç koridorunu değiştirmez.
+Bir karakter başka bir ihtimalde yaşanan olaydan söz etmez.
+2.4. Oyuncunun geçmişi korunur
+Oyuncunun yaşadığı her karar dizisi saklanır.
+Yeni bir hayat veya yeni bir karar:
+Eski yaşanışı silmez.
+Eski yaşanışın sonunu değiştirmez.
+Eski yaşanışın karakter ilişkilerini geriye dönük değiştirmez.
+Eski yaşanışın kapılarını başka bir yaşanışa taşımaz.
+2.5. Yeni hayat yapay biçimde üretilmez
+Bir mekânın değişmesi, bir gecenin farklı yaşanması veya tek bir karakter rolünün değişmesi yeni hayat oluşturmak için yeterli değildir.
+Yeni hayatın sonraki haftaları, olayları, ilişkileri ve kararları da değişmelidir.
+2.6. Mevcut hikâyenin kimliği korunur
+Yeni mimari mevcut BOŞ VARDİYA hikâyesini ortadan kaldırmak için değil, onu doğru biçimde dallandırmak için kurulmaktadır.
+Mevcut hikâyelerin:
+Tonu,
+Diyalogları,
+Karakter ilişkileri,
+Görsel dili,
+Ses atmosferi,
+Oyun ritmi,
+Sonları
+korunmalıdır.
+Yeni mimari nedeniyle gereksiz yeniden yazım yapılmamalıdır.
+3. TEMEL KAVRAMLAR VE TANIMLAR
+Sistemde kullanılan terimler birbirinden kesin biçimde ayrılmalıdır.
+3.1. Hayat
+Kendi nedensel geçmişi, olay örgüsü, karakter ilişkileri ve sonraki haftaları olan bağımsız yaşam koludur.
+Bir kararın ayrı hayat oluşturabilmesi için:
+Karardan sonra yaşanacak haftalar bulunmalıdır.
+Kaynak, değişen haftalara dayanak vermelidir.
+Yer/rutin veya temel sorun haftalar boyunca değişmelidir.
+İnsanlar veya sonraki kararlar değişmelidir.
+Altı test birlikte değerlendirilir:
+Test
+Soru
+Yer/rutin
+Karakterin günlük yaşamı değişiyor mu?
+İnsanlar
+Karşılaştığı veya ilişki kurduğu insanlar değişiyor mu?
+Sorun
+Haftalar boyunca yaşadığı temel sorun değişiyor mu?
+Sonraki kararlar
+Yeni yaşamda farklı kararlar mümkün oluyor mu?
+Zaman
+Ayrışma sonraki haftalara taşınıyor mu?
+Tohum
+Sonraki olayların kaynakta dayanağı bulunuyor mu?
+Tek başına yüzde farkı veya ekran sayısı ayrı hayat kararı vermek için yeterli değildir.
+3.2. Farklı rol
+Bir karakterin belirli bir olayda farklı görev veya konum üstlenmesidir.
+Örneğin:
+Tanık olmak,
+Aracı olmak,
+Bir olayı başlatmak,
+Bir başkasının kararına yardımcı olmak.
+Farklı rol tek başına ayrı hayat değildir.
+B13 bunun örneğidir.
+3.3. Farklı ara olay
+Bir hayatın genel akışı korunurken belirli bir olayın farklı gerçekleşmesidir.
+C13 bunun örneğidir.
+3.4. Farklı son
+Aynı temel yaşamın farklı biçimlerde tamamlanmasıdır.
+Sonların farklı olması, otomatik olarak ayrı hayat oluşturmaz.
+3.5. Yankı
+Bir kararın başka bir ekranda bıraktığı küçük metin, ses, eşya veya hatırlama izidir.
+Yankılar anlatıyı zenginleştirir; fakat tek başlarına yeni hayat sayılmazlar.
+3.6. Karar noktası
+Oyuncunun yeniden dönebileceği seçim noktasıdır.
+Her karar noktası ağaçta temsil edilebilir.
+3.7. Yol
+Bir başlangıçtan itibaren verilen kararların oluşturduğu benzersiz karar dizisidir.
+Aynı karar dizisi yeniden yaşanırsa yeni bir benzersiz yol oluşmaz.
+3.8. Yaşanış
+Oyuncunun bir hikâyeyi belirli kararlarla oynadığı tek oturum/deneyim kaydıdır.
+Aynı yol tekrar oynanabilir. Her yaşanışın kendi kayıt kimliği ve geçmişi bulunur.
+3.9. Ortak bölüm
+Birden fazla hayatın aynı ekranları ve olayları paylaştığı bölümdür.
+Örnek: A·TAKSİ ve A·ARABA hayatlarının A7–A14 ortak bölümü.
+Ortak bölüm, tekrar oynama sırasında silinmez veya atlanmaz.
+3.10. Anı
+Bir hayat kolunun finalde temsil edilmek üzere seçilmiş tamamlanmış yaşanışıdır.
+Final triptiği her koldan bir anı okur.
+4. MEVCUT HAYAT AĞACININ KESİN DURUMU
+Mevcut içerik analizleri sonucunda ilk aşamada dört ayrı hayat tanımlanmıştır.
+< Kaldırılacak: dört hayatın isimleri kesinleşmiş ve onaylanmıştır. >
+4.1. A · TAKSİ — Yan yana, görmeden
+A2 kararında Mert, Selim'e taksi çağırmayı seçer.
+Sonuç:
+Selim otuz yıl otobüs kullandıktan sonra ilk kez yolcu olur.
+Otelin arkasındaki arabaya çarpmaz.
+Dört perşembe Derya'nın yanında durur.
+Derya onu görür, ancak Selim onu göremez.
+Derya sonunda babasına adını söyleyebilir.
+Mert çoğunlukla pencereden bakan bir tanık olarak kalır.
+Kitap Derya'ya ulaşmaz.
+Bu hayatın temel sorusu:
+Bir insanın yanında olmak, onu gerçekten görmek anlamına gelir mi?
+4.2. A · ARABA — Emanet
+Mert taksi çağırmaz.
+Sonuç:
+Selim arabasına biner.
+Otelin arkasında direğe çarpar.
+Sol elini yaralar ve bunu gizler.
+Sinop'a gitmeye karar verir.
+Kitap Selim'den Mert'e geçer.
+Mert kitabı Derya'ya ulaştırabilir veya çekmecede bırakabilir.
+Baba ile kız yüz yüze gelmeyebilir.
+Mert ile Derya yüz yüze gelir.
+Hatice'nin sesi yalnızca bu hayatın belirli akışında duyulur.
+Bu hayatın temel sorusu:
+Birinden kalan şeyi başka birine emanet etmek mümkün müdür?
+Ortak bölüm
+A·TAKSİ ve A·ARABA, A7–A14 ekranlarını ortak yaşar.
+Ölçüm:
+Ortalama 14,7 ekran.
+A hayatının kelimelerinin yaklaşık %42'si.
+Metin iki hayatta birebir aynıdır.
+İkinci yaşanışta ekran tekrar oranı oynama sırasına göre yaklaşık %57–70'tir.
+Bu bölüm iki hayatın ortak geçmişidir. Ayrışma A2'den sonra gerçekleşir.
+Ortak bölümün içeriği silinmeyecek veya kısaltılmayacaktır.
+4.3. B · EKRAN
+Mert kazadan sonra oyun geliştirmeye başlar.
+Temel özellikler:
+Mert'in ana çatışması bitirme korkusu ve kendi hikâyesiyle yüzleşmesidir.
+Kaan'la oyun geliştirme ilişkisi önemlidir.
+Mert'in borcu, ailesi ve başkalarının hikâyelerini kullanma meselesi devam eder.
+Selim'le yüz yüze gelir.
+Derya ile otel çevresinde karşılaşır.
+Mert'in geliştirdiği oyun, iç koridorun ve kapıların ortaya çıkmasını sağlar.
+B'nin temel sorusu:
+Bir hikâyeyi bitirmek, onun sorumluluğunu da üstlenmek midir?
+4.4. C · EV
+Mert oyun geliştirmez.
+Temel özellikler:
+Mert evde kalır.
+Gülten'in gelişiyle anne-oğul ilişkisi ön plana çıkar.
+Babanın öldüğü gece ve Mert'in geçmişi konuşulur.
+C11'de gerçeği söyleme veya söylememe kararı bulunur.
+C13'te ameliyat haftasında annesinin yanında olma veya olmama kararı vardır.
+Mert'in oyunu yapılmaz.
+C'nin temel sorusu:
+Bir gerçeği söylemek, geçmişteki yokluğu telafi edebilir mi?
+4.5. Mevcut dört hayatın dışında kalanlar
+Şimdilik yeni hayat eklenmeyecektir.
+Beklemede:
+D · MASA
+E · YOL
+B13 ve C13 ayrı hayat oluşturmadıkları için büyütülmeyecektir.
+C7 ve A9 gelecekte yeniden değerlendirilebilir; mevcut aşamada beklemededir.
+5. KÖK DALLANMA VE KAZA NEDENSELLİĞİ
+Oyunun ana kök dallanması üç temel kararla kurulur.
+5.1. Ç2 · Söz
+Kaan'ın isteğinden sonra Mert'in cevabı:
+"Koyacağım."
+Bu gece göndereceğine söz vermek.
+Bu karar tek başına kazayı oluşturmaz.
+5.2. K3 · Geç kaldın
+Mert'in seçenekleri:
+Kaskı, anahtarı alıp çıkmak.
+Nuri Bey'e yazmak.
+Bu karar da tek başına kazayı oluşturmaz.
+5.3. Kaza koşulu
+Kaza, k_promised ile k_texted arasındaki uyumsuzlukla belirlenir.
+Ç2
+K3
+Sonuç
+Söz yok
+Kaskla çık
+A · Fren
+Söz yok
+Nuri'ye yaz
+Kaza
+Söz var
+Kaskla çık
+Kaza
+Söz var
+Nuri'ye yaz
+A · Fren
+Kaan'ın mesajının geliş gerekçesi her kombinasyonda sahne akışına dayanmalıdır.
+Kaza:
+Bir seçimin cezası değildir.
+Oyuncuya ahlaki ders vermek için kullanılmaz.
+Telefonun titremesi tek başına kaza işareti değildir.
+Kaan'ın mesajı bir ila üç ekran öncesinden doğal bir bağlam kazanır.
+5.4. Ç3 · Altı hafta
+Kaza sonrası:
+Yazı / laptopu açmak → B · EKRAN.
+Sessizlik / çantayı kapalı bırakmak → C · EV.
+Bu karar Mert'in yaşamını farklılaştıran kök karardır.
+6. DERYA'NIN YAŞAM AĞACI
+Derya'nın hikâyesi yalnızca Mert'in hayatındaki yan karakter anlatısı değildir.
+Derya'nın kendi kararları, ekonomik koşulları, ailesi ve babasıyla ilişkisi vardır.
+6.1. A hayatı
+Derya'nın borcu ve çeviri işi ön plana çıkar.
+A9'da kendi borcunu yöneticisine söyleyip söylememe kararı vardır.
+A11'de Mert'e yapılandırma hakkını anlatabilir veya yalnızca senaryoyu okuyabilir.
+A18'de:
+Borç yapılandırılmış olabilir.
+Annesine gerçeği söylemiş olabilir.
+Çeviri işi ilerlemiş veya gerilemiş olabilir.
+A2'nin sonucuna göre Selim'le ilişkisi değişir.
+6.2. B hayatı — Liste
+B'de Derya'nın iş dünyası ve ekonomik bağımsızlığı ön plandadır.
+Onaylanan ek:
+Bordroya girme ve avans alma.
+Derya'nın borcunu kapatması.
+Annesinden sakladığı bir sırrın bulunması.
+Dördüncü hafta maaş listesinde adının görünmesi.
+"Liste" kartı ve d_b_owned bayrağı.
+Bu ayrışma B'nin kendi hikâye çizgisini güçlendirmek içindir.
+6.3. C hayatı
+C'de Derya'nın aile ve dürüstlük ekseni ön plandadır.
+Zarf önerisi geri çekilmiştir.
+Mevcut C içeriği korunur:
+Derya'nın kendi kararı.
+Nevin ve Gülten ile aile ilişkileri.
+Nuri'nin itirafı.
+C15 ve C16'daki mevcut kararlar.
+Nevin'in Selim'in 22:00'de geldiğini bilip bilmediği konusunda kaynakta bulunmayan yeni bir gerçek üretilmeyecektir.
+6.4. Derya için temel kural
+Derya'nın alternatif hayatları, Mert'in kararlarının otomatik sonucu gibi tasarlanmamalıdır.
+Derya'nın kendi hayatı, kendi seçimleri ve kendi nedenselliği bulunmalıdır.
+7. YAŞAM AĞACININ GÖRÜNÜMÜ VE ETKİLEŞİMİ
+Yaşam ağacı oyuncunun geçmişini keşfettiği ana arayüzdür.
+7.1. Görsel hiyerarşi
+Ağaç üç düzeyden oluşur:
+Düzey
+Anlam
+Görsel
+Kök çatalları
+Hayatları ayıran kararlar
+Kalın
+Dal çatalları
+Bir hayatın içindeki önemli ayrımlar
+Orta
+İnce dallar
+Küçük varyasyonlar ve yankılar
+İnce
+Ağaç yol sayısı veya puan göstermez.
+Oyuncuya yüzde, başarı çubuğu veya toplam kombinasyon sayısı verilmez.
+7.2. Dört hayatın görünümü
+İlk yaşam ağacında:
+A · TAKSİ
+A · ARABA
+B · EKRAN
+C · EV
+görünür.
+A2'de A hayatı ikiye ayrılır.
+A7–A14 ortak bölüm olarak işaretlenir.
+B ve C ayrı hayat olarak kalır.
+C13 bir karar noktasıdır; C·Eskişehir ve C·Otel adında yeni hayat dalları oluşturulmaz.
+7.3. Ağaçta durumlar
+Durum
+Gösterim
+Yaşanmış
+Işıklı dal
+Görülmüş ama yaşanmamış
+Sönük dal
+Henüz keşfedilmemiş
+Tomurcuk
+Tamamlanmış yaşanış
+Arşivlenmiş kayıt
+Seçilmiş anı
+Hayat kolunun anı işareti
+Mert'in oyun kapısı
+İlgili yaşanışa ait kapı simgesi
+7.4. Karar noktasına geri dönme
+Oyuncu:
+Baştan yaşayabilir.
+Herhangi bir karar noktasından yeniden başlayabilir.
+Önceki yaşanışı hatırlayabilir.
+Tamamlanmış hayatı yeniden oynayabilir.
+Önceki seçimler otomatik taşınmaz.
+Oyuncu kararları yeniden verir.
+8. TEKRAR OYNAMA VE HATIRLANAN EKRAN
+Tekrar oynama sisteminin amacı içeriği azaltmak değil, daha önce yaşanmış bölümlerin deneyimini daha akıcı hâle getirmektir.
+8.1. Baştan yaşa
+Yeni bir yaşanış oluşturulur.
+Bütün kararlar yeniden seçilir.
+8.2. Buradan yeniden yaşa
+Oyuncu herhangi bir karar noktasına dönebilir.
+O ana kadarki kararlar yeniden kurulabilir; ayrılma noktasındaki karar oyuncuya tekrar sorulur.
+Eski yaşanış korunur.
+8.3. Hatırla
+Tamamlanmış bir yaşanış salt okunur olarak tekrar gösterilir.
+Bayraklar değişmez.
+Yeni seçim alınmaz.
+Yeni yaşanış oluşturulmaz.
+Oyun kapılarının durumu değişmez.
+Final anısı değişmez.
+8.4. Hatırlanan ekran davranışı
+Onaylanan kurallar:
+Daha önce görülmüş ve birebir aynı metne sahip ekranlar hızlı akar.
+Her ekran yine gösterilir.
+Dokunmak yalnızca o ekranın akışını tamamlar.
+Tek hareketle birden fazla ekran atlanamaz.
+"İleri sar", "bölümü geç" veya "karara kadar git" seçeneği bulunmaz.
+Kartlar her zaman boş gelir.
+Önceki seçim otomatik taşınmaz.
+Önceki seçimin izi gösterilirse varsayılan seçim olarak gösterilmez.
+Görünüm sönük olabilir ancak okunabilir olmalıdır.
+Oyun testinde oyuncu hatırlanan ekranları okumadan sürekli dokunuyorsa hızlandırma azaltılır. İçerik kısaltılmaz.
+9. ORTAK BÖLÜMLER VE A7–A14 TEKRARI
+A·TAKSİ ve A·ARABA'nın A7–A14 bölümü ortak geçmişidir.
+Bu bölümün tekrar oynanması tasarımın doğal bir parçasıdır.
+9.1. Korunacaklar
+Hiçbir ekran silinmez.
+Metinler kısaltılmaz.
+Yeni fark yaratmak için yapay satırlar eklenmez.
+Önceki yaşanışın kararları otomatik seçilmez.
+Kartlar yeniden oyuncuya sorulur.
+9.2. Ağaç işareti
+A7–A14, iki hayatın ortak bölümü olarak görünür.
+Oyuncu bu bölümün iki hayat için de aynı olduğunu anlayabilmelidir.
+9.3. Önceki seçimin izi
+Önceki hayatın seçimi ilk aşamada kartta otomatik gösterilmez.
+Bu özellik yalnızca oyun testinde tekrar yorgunluğu kanıtlanırsa yeniden değerlendirilir.
+9.4. Tekrar yorgunluğu testi
+Testte ölçülecekler:
+Oyuncu ortak ekranları okuyor mu?
+Sürekli dokunmaya başlıyor mu?
+Karar kartlarını yeniden düşünüyor mu?
+Önceki seçimleri hatırlıyor mu?
+Ortak bölümün hikâye açısından önemini anlıyor mu?
+Çözüm, sahneleri atmak değil, tekrar deneyimini doğru hızlandırmaktır.
+10. MERT'İN OYUNU VE KORİDOR SİSTEMİ
+10.1. Açılış
+Oyun Mert'in hayatıyla başlar.
+Koridorda:
+Yalnızca BOŞ VARDİYA kapısı ışıklıdır.
+Diğer kapılar karanlık ve sessizdir.
+Mevcut koridor çizimi, müziği, sesi ve yaklaşma ritüeli korunur.
+Oyuncu henüz 200 TL, Son Mektup ve Yanlış Kapı'nın Mert'in oyunu olduğunu bilmez.
+10.2. Kapıların ortaya çıkması
+Mert bir hayatında oyun geliştirdikçe kapılar ortaya çıkar.
+İç oyun kapıları:
+Yanlış Kapı
+200 TL
+Son Mektup
+Son Tren
+Bekleme Salonu
+Mevcut 0.4 koşulları korunur.
+Kapıların yapılması ve oyuncunun onları yaşaması birbirinden ayrı durumlardır.
+10.3. İç oyun kapılarının mevcut koşulları
+Kapı
+Ses / iz
+Yapılma veya bulunma koşulu
+Yanlış Kapı
+B5
+B13
+200 TL
+B11
+B16
+Son Mektup
+B12
+b_used veya b_heard koşulları
+Son Tren
+Mevcut Son Tren koşulu
+b_used
+Bekleme Salonu
+Mevcut tasarımda bulunur
+Girilebilir hâle gelmez
+Bu tablo mevcut teknik kaynaklarla yeniden doğrulanmalıdır. Yeni bir kapı koşulu icat edilmemelidir.
+10.4. İlk oyun-içi kapı
+İlk oyun anında yalnızca tek kapı gösterilir.
+Oyuncu:
+Kapıya yaklaşır.
+Mevcut ses ritüelini duyar.
+"Arala" etkileşimini kullanır.
+"İçeri gir" ile kapının ardındaki tam hikâyeye geçer.
+İlk oyun anından dönerken oyuncu Mert'in koridorunda durur.
+Yaşanmış kapı görünür, diğer kapılar karanlıktır.
+Bu, K-24 (c) onaylı deneyimidir.
+10.5. Sonraki oyun anları
+İlk dönüşten sonra oyuncu koridorun daha geniş görünümünü tanır.
+Mert'in o yaşanışta yaptığı kapılar görünür.
+Her kapı mevcut 0.4 hikâyesine açılır.
+Hikâye bittiğinde oyuncu Mert'in odasına, ayrıldığı ana döner.
+10.6. A ve C'deki kapalı oyun anları
+Mert'in oyunu yapmadığı hayatlarda oyuncu iç koridora giremez.
+Ancak kapalı oyun anı yaşayabilir.
+A'da:
+A20 metni ile kararı arasına yerleşir.
+A20'nin metni değişmez.
+Veri yapısı iki düğüme ayrılır.
+C'de:
+C10a içinde gerçekleşir.
+c_showed koşuluyla ilişkilidir.
+Annenin "Açılmıyor." satırıyla oyuncunun etkileşimi birbirini yankılar.
+Kapalı an, açılması gereken bir bulmaca değildir.
+10.7. Kapalı an modu
+Dokuz davranış sapması tek mod altında yönetilir.
+Temel kurallar:
+Kapı açılmaz.
+Kapının arkasında ayak sesi veya gölge görünmez.
+Işık veya sesle oyuncuya ulaşılabilir bir alan izlenimi verilmez.
+"İçeri gir" seçeneği bulunmaz.
+"Vazgeç" ile mevcut hikâyeye dönülür.
+Kamera oyuncuyu koridorun ortasına taşımaz.
+Dış hayatın kaydı bozulmaz.
+Yeni metin veya görsel gerektirmez.
+Oyuncu bunun bilinçli bir anlatı anı olduğunu anlamalıdır.
+Bir testte "Açmanın bir yolu var mı?" sorusuna oyuncunun "Bu hayatta yok" anlamını çıkarabilmesi hedeflenir.
+11. HAYAT KAYITLARI VE ARŞİV SİSTEMİ
+Bu bölüm mimarinin en kritik teknik gereksinimidir.
+Her yaşanış kendi karar geçmişini ve kendi bayraklarını taşımalıdır.
+11.1. Temel kural
+Her yaşanış bağımsızdır.
+Bir yaşanışın:
+Karar günlüğü,
+Bayrakları,
+Son düğümü,
+Tamamlanma durumu,
+İç oyun kapıları,
+Anı durumu
+başka yaşanışın verileriyle karıştırılmaz.
+11.2. Yaşanış kaydı
+Önerilen kavramsal yapı:
+{
+  "run_id": "unique-id",
+  "story_id": "bos_vardiya",
+  "parent_run_id": null,
+  "fork_node": null,
+  "decision_log": [],
+  "flags": {},
+  "reached_nodes": [],
+  "current_node": null,
+  "ending": null,
+  "branch": null,
+  "status": "in_progress",
+  "created_at": null,
+  "completed_at": null,
+  "inner_game_state": {}
+}
+Bu örnek bir veri sözleşmesi taslağıdır; gerçek alan isimleri ve türleri teknik doğrulamadan sonra kesinleştirilir.
+11.3. Karar günlüğü
+Her karar kaydedilir.
+Örnek:
+[
+  ["P3", "right"],
+  ["P7", "left"],
+  ["CAT2", "right"],
+  ["K3", "left"],
+  ["CAT3", "left"],
+  ["B6", "right"]
+]
+Karar günlüğü, yaşanışın nasıl oluştuğunu gösterir.
+Bayraklar günlükten yeniden hesaplanabilir olmalıdır.
+11.4. Eski kayıtlar
+Mevcut 0.4 kayıtları kaybolmamalıdır.
+Sürüm geçişinde:
+Eski A, B ve C tamamlanmaları mümkün olduğunca yaşanış kayıtlarına dönüştürülür.
+Günlük çıkarılamayan eski kayıtlar silinmez.
+Gerekirse "günlüksüz eski yaşanış" olarak saklanır.
+Eski kayıt hatırlanabilir.
+Geçersiz karar noktasından yeniden başlatma kısıtlanabilir.
+Oyuncuya eski kayıtların durumu açıkça gösterilir.
+11.5. Kayıt bütünlüğü
+Aşağıdaki durumlar hiçbir zaman yaşanmamalıdır:
+Bir yaşanışın bayraklarının başka yaşanışa geçmesi.
+Bir kapının başka hayatın iç koridorunda açılması.
+Yeni yaşanışın eski yaşanışı değiştirmesi.
+Eski bir finalin yeni kararlarla geriye dönük değişmesi.
+Yarım kalan yaşanışın yanlış düğümden devam etmesi.
+Kayıt bozulduğunda bütün arşivin kaybolması.
+12. OYUN OTURUMLARI VE İÇ İÇE HİKÂYELER
+Mert'in oyununa girildiğinde dış hikâye duraklatılır.
+İç hikâye tamamlandığında dış hikâye kaldığı yerden devam eder.
+12.1. Oturum yığını
+Önerilen kavramsal akış:
+BOŞ VARDİYA / Mert'in hayatı
+    |
+    | oyun anı
+    v
+Mert'in iç koridoru
+    |
+    | 0.4 kapısı
+    v
+200 TL / Son Mektup / Yanlış Kapı
+    |
+    | hikâye tamamlandı
+    v
+İç koridora dönüş
+    |
+    | çıkış
+    v
+Mert'in odası
+    |
+    v
+BOŞ VARDİYA kaldığı yerden devam
+12.2. Oturum kuralları
+Dış hikâye, iç hikâyeye girildiğinde kaydedilir.
+İç hikâyenin kendi karar günlüğü vardır.
+İç hikâyenin tamamlanması dış hikâyeyi otomatik tamamlamaz.
+İç hikâye bitince iç koridor güncellenir.
+İç koridordan çıkınca dış hikâye kaldığı düğümden devam eder.
+Aynı anda yalnızca tanımlanmış oturum derinliği kadar hikâye iç içe açılabilir.
+Teknik dokümandaki öneri en fazla iki oturum derinliğidir. Bunun motorun gerçek akışıyla uyumu uygulama öncesi doğrulanmalıdır.
+13. KAPI DURUMU: OYUNCU KORİDORU VE YAŞANIŞ KORİDORU
+İki farklı kapı durumu birbirine karıştırılmamalıdır.
+13.1. Oyuncunun koridoru
+Oyuncunun oyun boyunca keşfettiği ortak koridordur.
+Burada bir kapının açılmış olması, oyuncunun o kapıyı daha önce yaşadığı anlamına gelir.
+revealed benzeri bir keşif kaydı tutulabilir.
+Bu kayıt yalnızca büyür.
+13.2. Mert'in yaşanışa özel koridoru
+Her Mert yaşanışının kendi iç oyun durumu bulunur.
+Örneğin:
+B yaşanışında Yanlış Kapı yapılmış olabilir.
+Başka bir B yaşanışında yapılmamış olabilir.
+Bir B yaşanışında Son Mektup açılmış olabilir.
+Başka bir yaşanışta sadece sesi duyulmuş olabilir.
+Bunlar birbirine aktarılmaz.
+13.3. Temel ayrım
+Durum
+Kapsam
+Oyuncunun bir kapıyı keşfetmesi
+Oyuncu profili / ortak koridor
+Mert'in bir kapıyı yapması
+Belirli yaşanış
+Oyuncunun kapıyı o yaşanışta oynaması
+Belirli yaşanış
+Kapının içindeki hikâyenin tamamlanması
+İç hikâyenin kendi arşivi
+Eşya ve MEMORY
+Mevcut 0.4 sisteminin kuralları
+Bir yaşanışta yapılmış kapı başka bir yaşanışta kendiliğinden yapılmış olmaz.
+14. SON PERŞEMBE VE ANILAR
+Son Perşembe, A, B ve C hayatlarının bir araya geldiği final yapısıdır.
+14.1. Açılma koşulu
+A, B ve C hayatlarının her birinde en az bir yaşanış tamamlandığında açılır.
+A·TAKSİ ve A·ARABA aynı A ailesinin iki farklı hayatıdır. Final sisteminde bunların nasıl temsil edileceği, seçilmiş A anısı üzerinden belirlenmelidir.
+14.2. Anı seçimi
+Her hayat kolunun bir anısı bulunur.
+Varsayılan:
+O kolda en son tamamlanan yaşanış.
+Oyuncu isterse başka bir tamamlanmış yaşanışı anı olarak seçebilir.
+14.3. Finalin davranışı
+Final:
+Yaşanışların kendi bayraklarını okur.
+Başka bir yaşanışın bayraklarını kullanmaz.
+Eski F1–F6 metinlerini korur.
+Seçilen anılara göre farklılaşır.
+Tekrar ziyaret edilebilir.
+14.4. Son Tren
+Son Tren, Mert'in oyununun sonudur.
+Mevcut 0.4 final sayımına dahil edilmez.
+Mevcut koşulu korunur.
+15. TEKNİK MİMARİ ÖNERİSİ
+Bu bölüm uygulama öncesi teknik tasarım temelidir. Kod değişikliği izni değildir.
+15.1. Mevcut sistemin sorunları
+Mevcut teknik analizde şu kısıtlar belirlenmiştir:
+GameManager hayat başına bayrak tutuyor; yaşanış başına bağımsız arşiv bulunmuyor.
+StoryManager bir hikâyeyi baştan sona yürütüyor; karar noktasından yeniden başlatma ve iç içe hikâye oturumları mevcut mimaride desteklenmiyor.
+SaveManager tek kayıt yuvası kullanıyor.
+Koridor açılışında kapılar mevcut düzende sırayla yanıyor.
+Yaşanmış kapıların tekrar girilmesi mevcut kilit davranışına bağlı.
+Ağaç ve yaşanış geçmişi ayrı bir sistem olarak tanımlanmamış.
+Bu tespitler uygulamaya geçmeden önce mevcut kod üzerinde yeniden doğrulanmalıdır.
+15.2. Önerilen sistem bileşenleri
+StoryManager
+Sorumlulukları:
+Hikâye düğümlerini yürütmek.
+Karar günlüğüne seçim eklemek.
+Bayrakları yaşanış kapsamına almak.
+Belirli bir karar noktasından hikâyeyi yeniden başlatmak.
+Salt okunur hatırlama modunu desteklemek.
+TreeManager
+Yeni sistem önerisi.
+Sorumlulukları:
+Yaşam ağacı tanımını okumak.
+Yaşanış arşivini yönetmek.
+Karar noktalarını ve dalları eşlemek.
+Anıları saklamak.
+Yaşanışa özel iç koridor durumunu hesaplamak.
+Ortak bölüm ilişkilerini tutmak.
+SaveManager
+Sorumlulukları:
+Arşivi kaydetmek.
+Oturum yığınını kaydetmek.
+Sürüm geçişlerini yönetmek.
+Eski kayıtları korumak.
+Bozulma ve kurtarma senaryolarını yönetmek.
+GameManager
+Sorumlulukları:
+Mevcut 0.4 kapı ve eşya kurallarını sürdürmek.
+Tamamlanmış kapıların yeniden oynanmasını desteklemek.
+Eşyaların ve MEMORY durumunun doğru kapsamda tutulmasını sağlamak.
+Son Tren sayımını korumak.
+Corridor
+İki ayrı görünüm modu önerilir:
+Oyuncunun açılış koridoru.
+Mert'in yaşanışa özel iç koridoru.
+İki mod aynı görsel dili ve mevcut etkileşim ritüelini kullanır.
+TreeScene
+Mobil öncelikli yaşam ağacı ekranı.
+Sorumlulukları:
+Hayatları göstermek.
+Ortak bölümleri işaretlemek.
+Yaşanışları ve karar geçmişini göstermek.
+Hatırla / Buradan yeniden yaşa / Anı yap işlemlerini sunmak.
+15.3. İçerik ve ağaç tanımı ayrımı
+Hikâye metni ile yaşam ağacı tanımı mümkün olduğunca ayrılmalıdır.
+Mevcut hikâye JSON'u anlatı içeriğini taşır.
+Ağaç tanımı:
+Hangi kararın hangi seviyede olduğunu,
+Hangi kararların hayat oluşturduğunu,
+Hangi düğümlerin ortak bölüm olduğunu,
+Hangi kapıların hangi yaşanışta oluştuğunu,
+Finalin hangi anıyı okuyacağını
+tanımlayabilir.
+Böylece her yeni hayat için hikâyenin tamamını kopyalamak gerekmez.
+15.4. Veri kapsamı
+Her veri alanının kapsamı açık olmalıdır:
+Veri
+Kapsam
+Karar günlüğü
+Yaşanış
+Hikâye bayrakları
+Yaşanış
+Ziyaret edilen düğümler
+Yaşanış
+İç koridor durumu
+Yaşanış
+İç hikâye kayıtları
+İlgili hikâye
+Oyuncunun keşfettiği kapılar
+Oyuncu profili
+Hatırlanan ekranlar
+Oyuncu profili
+Seçilmiş anılar
+Hayat ailesi
+Açık oturum
+Oturum yığını
+Bu kapsamlar birbirine karıştırılmamalıdır.
+16. KAYIT SÜRÜMÜ VE GERİYE UYUMLULUK
+Yeni sistem mevcut kayıtları yok sayarak başlamamalıdır.
+16.1. Sürüm 1'den yeni sisteme geçiş
+Mevcut save.json yapısı incelenmelidir.
+Tamamlanmış A, B ve C hayatları mümkün olduğunca karar günlüklerine dönüştürülmelidir.
+Dönüştürülemeyen kayıtlar:
+Silinmez.
+"Eski yaşanış" olarak saklanır.
+Hatırlama desteği alır.
+Güvenilir biçimde yeniden başlatılamıyorsa bu kısıt belirtilir.
+16.2. Yarım kalan hayat
+Yarım kalan yaşanış devam edebilmelidir.
+Oyuncu uygulamayı kapatıp açtığında:
+Yanlış düğüme dönmemeli.
+Kararları kaybolmamalı.
+İç hikâyedeyse doğru oturuma dönmeli.
+İç hikâyeden çıkmışsa dış hikâyeye doğru noktadan devam etmelidir.
+16.3. Veri kaybı önlemleri
+Yazma öncesi doğrulama.
+Sürüm numarası.
+Yedek kayıt.
+Geçersiz kayıtların kurtarılması.
+Eski kayıtların salt okunur korunması.
+Migrasyonun tekrarlanabilir ve idempotent olması.
+Migrasyon başarısızsa orijinal kayıtların korunması.
+17. TEST VE DOĞRULAMA PLANI
+Sistem yalnızca çalışıyor görünmekle kabul edilmemelidir.
+17.1. Yaşam ağacı testleri
+Dört hayatın doğru dallanması.
+A2'nin A·TAKSİ ve A·ARABA ayrımı.
+A7–A14 ortak bölümünün doğru işaretlenmesi.
+B ve C'nin bağımsız kalması.
+C13'ün yeni hayat olarak gösterilmemesi.
+B13'ün farklı rol olarak kalması.
+17.2. Yeniden oynama testleri
+Baştan yeniden yaşama.
+Her karar noktasından yeniden yaşama.
+Aynı karar dizisini tekrar oynama.
+Bir kararı değiştirerek yeni yaşanış oluşturma.
+Eski yaşanışın değişmeden kalması.
+Hatırlama modunun salt okunur olması.
+17.3. Ortak bölüm testleri
+A·TAKSİ → A·ARABA.
+A·ARABA → A·TAKSİ.
+A7–A14 ekranlarının doğru ortak işaretlenmesi.
+Kartların her seferinde boş gelmesi.
+Önceki kararların otomatik taşınmaması.
+Hatırlanan ekranların toplu atlanmaması.
+17.4. İç oyun testleri
+Mert'in oyunu yapılmadan kapıların açılmaması.
+Mert'in yaptığı kapıların doğru yaşanışta görünmesi.
+İç hikâyeye giriş.
+İç hikâyeyi tamamlama.
+İç koridora dönüş.
+Dış hikâyeye dönüş.
+Başka yaşanışın kapı durumunun etkilenmemesi.
+17.5. Kapalı an testleri
+A20'nin iki düğüme ayrılması.
+C10a kapalı anı.
+Ayak sesi ve gölge olmaması.
+Kamera konumunun korunması.
+"Vazgeç" ile doğru hikâyeye dönülmesi.
+Kayıt ve ortam sesinin doğru davranması.
+Oyuncunun bunu çözülecek bulmaca sanmaması.
+17.6. Kayıt testleri
+Uygulamayı her karar sonrasında kapatıp açma.
+İç hikâye sırasında kapatma.
+Yarım kalan dış hikâyeyi sürdürme.
+Yarım kalan iç hikâyeyi sürdürme.
+Eski kayıtları yeni sürüme dönüştürme.
+Bozuk kayıt senaryoları.
+Birden fazla yaşanışın birbirini etkilememesi.
+17.7. Anlatı testleri
+Kaza dört kombinasyonda nedensel olarak tutarlı mı?
+Kaan'ın mesajı yapay bir bayrak kontrolü gibi görünüyor mu?
+Derya'nın B/C hikâyeleri kendi kimliklerini koruyor mu?
+Mert'in oyunu kademeli keşfediliyor mu?
+Karakterler başka hayatları hatırlıyor mu? Hatırlamamalılar.
+Final doğru anıları okuyor mu?
+18. UYGULAMA AŞAMALARI
+Bu bölüm uygulamanın sırasını tanımlar. Her aşamanın kendi kabul kriteri bulunur.
+FAZ 0 — Mevcut sistemin kesin envanteri
+Amaç: Yeni mimariye geçmeden önce gerçek kaynak durumunu doğrulamak.
+İşler:
+Godot sahnelerini incele.
+GameManager, StoryManager, SaveManager ve corridor.gd dosyalarını incele.
+0.4 kayıt formatını çıkar.
+Mevcut testleri çalıştır.
+0.4 hikâye verisini ve doğrulayıcıları yedekle.
+Mevcut sistemin hangi parçalarının yeniden kullanılabileceğini belirle.
+Çıktı:
+Gerçek kod envanteri.
+Veri akışı şeması.
+Mevcut kayıt örnekleri.
+Risk listesi.
+Kabul kriteri:
+Hiçbir kaynak dosya değiştirilmemiş olmalı.
+Mevcut sürümün davranışı ölçülmüş olmalı.
+Yeni mimariyle çelişen teknik noktalar listelenmiş olmalı.
+FAZ 1 — Veri ve yaşam ağacı modeli
+Amaç: İçerik ve yaşam ağacının birbirinden ayrılacağı veri sözleşmesini kesinleştirmek.
+İşler:
+Yaşanış modelini tanımla.
+Karar günlüğünü tanımla.
+Bayrak kapsamını tanımla.
+Ortak bölüm modelini tanımla.
+Hayat ve son ilişkisini tanımla.
+Ağaç tanımı formatını belirle.
+Eski kayıt migrasyonunu tasarla.
+Çıktı:
+Veri şeması.
+Örnek kayıtlar.
+Migrasyon planı.
+Doğrulama kuralları.
+Kabul kriteri:
+Aynı hayat iki farklı karar dizisiyle bağımsız kaydedilebilmeli.
+Eski kayıtların kaybolmayacağı gösterilmeli.
+Henüz oyun kodu değişmemeli.
+FAZ 2 — Yaşanış ve arşiv altyapısı
+Amaç: Oyuncunun farklı karar dizilerini kayıpsız saklayabilmesi.
+İşler:
+Yaşanış kimliği.
+Karar günlüğü.
+Yaşanışa özel bayraklar.
+Arşiv.
+Baştan yaşa.
+Buradan yeniden yaşa.
+Hatırla.
+Anı seçimi.
+Sürüm geçişi.
+Kabul kriteri:
+Aynı hayat farklı seçimlerle yeniden oynanabilmeli.
+Eski yaşanış değişmemeli.
+Uygulama kapatılıp açıldığında doğru kayıt sürmeli.
+Mevcut 0.4 içeriği bozulmamalı.
+FAZ 3 — Yaşam ağacı arayüzü
+Amaç: Oyuncunun geçmiş hayatlarını ve kararlarını görebilmesi.
+İşler:
+Dört hayatın görünümü.
+A2 ayrımı.
+Ortak bölüm işareti.
+Dal kalınlıkları.
+Hatırla.
+Buradan yeniden yaşa.
+Anı yap.
+Görülmüş ve keşfedilmemiş dallar.
+Kabul kriteri:
+Oyuncu hangi hayatı yaşadığını anlayabilmeli.
+Eski yaşanışlara ulaşabilmeli.
+Yeni karar geçmişi eski kayıtları bozmamalı.
+FAZ 4 — Mert'in oyunu ve koridor entegrasyonu
+Amaç: Dış hikâye ile iç oyunun birleşmesi.
+İşler:
+Açılış koridoru modu.
+İç koridor modu.
+Oyun anı düğümleri.
+Kapıların yaşanışa göre hesaplanması.
+Kapalı an modu.
+Oturum yığını.
+İç hikâyeye giriş ve dönüş.
+Son Tren koşulları.
+Kabul kriteri:
+Mert'in oyunu yapılmadan iç kapılar açılmamalı.
+Her yaşanışın kapı durumu bağımsız olmalı.
+Oyuncunun keşfettiği koridor geçmişi korunmalı.
+İç hikâyeler tam ve mevcut içerikle oynanmalı.
+FAZ 5 — Son Perşembe ve bütünleşik test
+Amaç: Dört hayatın final sisteminde bir araya gelmesi.
+İşler:
+Hayat başına anı.
+Finalin doğru yaşanışları okuması.
+Finalin tekrar ziyaret edilmesi.
+Bütün kayıt kombinasyonları.
+Eski kayıt geçişi.
+Android cihaz testi.
+Hata ve performans kontrolü.
+Kabul kriteri:
+Dört hayat tamamlanabilir.
+A·TAKSİ ve A·ARABA ayrı anılar olabilir.
+Final doğru seçilmiş anıları kullanır.
+Eski kayıtlar korunur.
+Hiçbir yaşanış başka bir yaşanışı değiştirmez.
+19. KAPSAM DIŞI VE ŞİMDİLİK BEKLEYENLER
+Bu doküman aşağıdaki işleri otomatik olarak başlatmaz.
+19.1. Yeni hayatlar
+D · MASA ve E · YOL beklemede.
+Yeni hayat eklemek için önce mevcut dört hayatın mimarisi tamamlanmalıdır.
+19.2. Büyüme adayları
+Aday
+Durum
+B13
+Farklı rol; ayrı hayat değil; büyütülmeyecek
+C13
+Farklı ara olay ve farklı son; ayrı hayat değil; büyütülmeyecek
+C7
+Beklemede
+A9
+Beklemede
+B·Yalnız
+Geri çekildi
+C·Eskişehir / C·Otel
+Geri çekildi
+D · MASA
+Beklemede
+E · YOL
+Beklemede
+19.3. Açık kaynak gerilimleri
+C13b ve F3'teki zaman/mekân gerilimleri mevcut durumda açık bırakılmıştır.
+Bunlar yeni metin veya olay eklenerek otomatik düzeltilmemelidir.
+Kaynak doğrulaması ve ayrı onay gerektirir.
+19.4. Görsel ve ses
+Mevcut koridorun:
+Görsel dili,
+Işık davranışı,
+Sesleri,
+Kapı yaklaşma ritüeli,
+Atmosferi
+korunmalıdır.
+Yeni görsel veya ses üretimi bu dokümanın kapsamında değildir.
+20. VERİ VE İÇERİK KORUMA POLİTİKASI
+Bu projenin en önemli teknik şartlarından biridir.
+Mevcut bos_vardiya.json yedeklenmeden değiştirilmez.
+Mevcut 0.4 hikâyeleri silinmez.
+200 TL, Son Mektup ve Yanlış Kapı'nın içerikleri özetlenmez veya kısaltılmaz.
+Story Bible, zaman çizelgesi ve nedensellik haritası birbirinden bağımsız kaynaklar olarak korunur.
+Bir kaynakla çelişen yeni gerçek üretilmez.
+Her yeni anlatı değişikliği kaynak satırıyla gerekçelendirilir.
+Her yeni bayrağın nerede yazıldığı ve nerede okunduğu belgelenir.
+Ölü bayrak ve erişilemeyen düğüm denetimi yapılır.
+Eski kayıtlar migrasyon öncesinde yedeklenir.
+Bir hata durumunda eski kayıtlar geri yüklenebilir olmalıdır.
+21. CLOUD İÇİN ÇALIŞMA VE YETKİ SINIRLARI
+Cloud, projenin tek üretim ve uygulama sorumlusudur.
+Kullanıcı proje yöneticisi ve nihai karar vericidir.
+Bu belge Cloud'a teknik ve yaratıcı yönü birlikte gösterir; ancak henüz uygulama izni değildir.
+21.1. Cloud'un sorumlulukları
+Kaynak belgeleri ve kodu incelemek.
+Bu ana dokümanı mevcut proje ile karşılaştırmak.
+Teknik çelişkileri bulmak.
+Eksik gereksinimleri belirlemek.
+Veri modelini kesinleştirmek.
+Test planını hazırlamak.
+Uygulama sırasında mevcut içerikleri korumak.
+Her aşama sonunda ölçülebilir rapor sunmak.
+21.2. Kullanıcının onayı gereken işler
+Yeni hayat eklemek.
+Mevcut hikâye metnini değiştirmek.
+Yeni karakter veya olay eklemek.
+Mevcut karakterlerin geçmişini değiştirmek.
+Görsel ve ses üretmek.
+Mevcut hikâyelerin akışını değiştirmek.
+Açık kaynak gerilimlerini düzeltmek.
+İç oyun kapılarının koşullarını değiştirmek.
+Veri migrasyonunu gerçek kullanıcı kayıtlarına uygulamak.
+Yayın sürümünü değiştirmek.
+21.3. Bu dokümanla verilmeyen izin
+Cloud bu belgeyi aldıktan sonra doğrudan bütün sistemi uygulamaya başlamamalıdır.
+Önce:
+Dokümanı mevcut kod ve kaynaklarla karşılaştırmalı.
+Çelişkileri raporlamalı.
+Kesin veri modelini ve teknik planı çıkarmalı.
+Riskleri belirtmeli.
+Uygulama sırasını ve testleri hazırlamalı.
+Kullanıcı onayını beklemelidir.
+Kullanıcının açık onayı olmadan kod, JSON, oyun verisi, sahne metni, görsel ve ses değiştirilmemelidir.
+22. NİHAİ KABUL KRİTERLERİ
+Yaşam Ağacı sistemi tamamlandı sayılabilmesi için:
+[ ]
+Oyuncu Mert'in hayatıyla başlamalı.
+[ ]
+Mert'in oyunu kademeli olarak keşfedilmeli.
+[ ]
+A·TAKSİ ve A·ARABA ayrı hayatlar olarak oynanabilmeli.
+[ ]
+B ve C kendi bağımsız hayatları olarak korunmalı.
+[ ]
+A7–A14 ortak bölüm olarak tanımlanmalı.
+[ ]
+Her yaşanışın bağımsız karar geçmişi olmalı.
+[ ]
+Her yaşanışın bayrakları birbirinden ayrılmalı.
+[ ]
+Tamamlanmış hayatlar yeniden oynanabilmeli.
+[ ]
+Herhangi bir karar noktasından yeniden başlanabilmeli.
+[ ]
+Eski yaşanışlar değişmeden arşivlenmeli.
+[ ]
+Hatırla modu salt okunur olmalı.
+[ ]
+Hatırlanan ekranlar toplu atlanmamalı.
+[ ]
+Önceki seçimler otomatik taşınmamalı.
+[ ]
+İç hikâyeler tam içerikleriyle oynanmalı.
+[ ]
+Mert'in iç koridoru yaşanışa özel olmalı.
+[ ]
+Oyuncunun keşfettiği koridor geçmişi korunmalı.
+[ ]
+Kapalı an modu bulmaca gibi davranmamalı.
+[ ]
+Son Perşembe doğru anıları okumalı.
+[ ]
+0.4 kayıtları kayıpsız korunmalı veya güvenli biçimde dönüştürülmeli.
+[ ]
+Bütün sistem Android üzerinde test edilmeli.
+23. SON TASARIM İLKESİ
+THE UNCHOSEN yalnızca farklı seçimler sunan bir hikâye oyunu değildir.
+Oyuncu bir hayatı yaşar. O hayatın içinde verdiği kararlar, daha önce bilmediği insanlara ve olaylara ulaşmasını sağlar.
+Bir kararın ardından başka bir evde uyanabilir. Başka bir insanla tanışabilir. Daha önce hiç karşılaşmadığı bir sorunla uğraşabilir. Bir karakterin hayatında daha önce hiç sahip olmadığı bir yere gelebilir.
+Bazen aynı insanlar, aynı şehirde, aynı haftalarda bulunur ama birbirleriyle hiç karşılaşmazlar.
+Bazen tek bir karar bir insanın sonraki yıllarını değiştirir.
+Oyuncu bütün bu ihtimalleri keşfederken geçmişte yaşadığı hayatları kaybetmez.
+Her hayat kendi başına gerçektir. Hiçbiri diğerinin yerine geçmez.
+Ve bütün bunların ortasında, kendi hayatında bir şeyleri tamamlayamamış bir insan olan Mert, başka insanların hayatlarını anlatan bir oyun yapmaya çalışır.
+Oyuncu bir süre sonra fark eder:
+Oynadığı oyun, Mert'in yapmaya çalıştığı oyundur.
+THE UNCHOSEN'ın yaşam ağacı bu iki hikâyeyi birbirine bağlayan yapıdır.
+Amaç daha fazla dal çizmek değil; her dalın ardında gerçekten başka bir hayat bulunmasını sağlamaktır.

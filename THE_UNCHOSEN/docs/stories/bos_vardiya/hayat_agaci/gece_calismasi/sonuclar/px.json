@@ -1,0 +1,121 @@
+{
+ "prototip_kol": {
+  "A": {
+   "gövde ekran": [
+    34,
+    36
+   ],
+   "yaşanış ekran": [
+    65,
+    78
+   ],
+   "yaşanış kelime": [
+    1197,
+    1511
+   ],
+   "ilk kapı anına ekran (ortanca)": 66,
+   "ilk kapı anına kelime (ortanca)": 1310,
+   "ilk kapı anına süre [TAHMİN]": "7.6–12.0 dk",
+   "ilk kapı anına ulaşan oyun": "400/400"
+  },
+  "B": {
+   "gövde ekran": [
+    36,
+    38
+   ],
+   "yaşanış ekran": [
+    84,
+    88
+   ],
+   "yaşanış kelime": [
+    1606,
+    1711
+   ],
+   "ilk kapı anına ekran (ortanca)": 68,
+   "ilk kapı anına kelime (ortanca)": 1254,
+   "ilk kapı anına süre [TAHMİN]": "7.4–11.8 dk",
+   "ilk kapı anına ulaşan oyun": "400/400"
+  },
+  "C": {
+   "gövde ekran": [
+    35,
+    37
+   ],
+   "yaşanış ekran": [
+    87,
+    95
+   ],
+   "yaşanış kelime": [
+    1504,
+    1770
+   ],
+   "ilk kapı anına ekran (ortanca)": 68,
+   "ilk kapı anına kelime (ortanca)": 1180,
+   "ilk kapı anına süre [TAHMİN]": "7.1–11.3 dk",
+   "ilk kapı anına ulaşan oyun": "193/400"
+  }
+ },
+ "bugun_tek_oyun": {
+  "ekran": [
+   170,
+   186
+  ],
+  "kelime": [
+   3358,
+   3767
+  ],
+  "süre ortanca [TAHMİN]": "20.9–33.1 dk"
+ },
+ "bugun_ilk_kapi_B_once": {
+  "ekran": 71,
+  "kelime": 1321,
+  "süre [TAHMİN]": "7.8–12.4 dk"
+ },
+ "baştan_yaşa_tekrar": {
+  "1. yaşanış (B)": {
+   "ekran": 86,
+   "daha önce görülmüş ekran": 0,
+   "oran": "0%",
+   "görülmüş kısmın süresi [TAHMİN]": "0.0–0.0 dk"
+  },
+  "2. yaşanış (A)": {
+   "ekran": 69,
+   "daha önce görülmüş ekran": 34,
+   "oran": "49%",
+   "görülmüş kısmın süresi [TAHMİN]": "3.2–5.2 dk"
+  },
+  "3. yaşanış (C)": {
+   "ekran": 90,
+   "daha önce görülmüş ekran": 35,
+   "oran": "39%",
+   "görülmüş kısmın süresi [TAHMİN]": "3.2–5.1 dk"
+  }
+ },
+ "buradan_yeniden": {
+  "CAT2 (A)": {
+   "başlangıç ekranı": "P7a",
+   "atlanan ekran": 18,
+   "karara kadar yeniden okunan ekran": 10
+  },
+  "K3 (A)": {
+   "başlangıç ekranı": "K1b",
+   "atlanan ekran": 27,
+   "karara kadar yeniden okunan ekran": 2
+  },
+  "CAT3 (B)": {
+   "başlangıç ekranı": "K3a",
+   "atlanan ekran": 32,
+   "karara kadar yeniden okunan ekran": 10
+  },
+  "A2 (A)": {
+   "başlangıç ekranı": "K4",
+   "atlanan ekran": 32,
+   "karara kadar yeniden okunan ekran": 6
+  },
+  "B13 (B)": {
+   "başlangıç ekranı": "B6b",
+   "atlanan ekran": 51,
+   "karara kadar yeniden okunan ekran": 15
+  }
+ }
+}

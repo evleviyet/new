@@ -1,0 +1,680 @@
+<title>Basılı Tut</title>
+<meta name="claude:search" content="Tek dokunuşla oynanan küçük bir oyun: ışıktan bir yaratık tahta, yay, duvar, tekerlek, ip, terazi, üfleç ve çan parçalarından kendi oyuncaklarını icat eder ve gerçek fizikle onlarla oynar. Beğendiğin anda ekrana basılı tutarsın; sevdiğin oyuncakların değişerek çoğalan yavruları olur, sevilmeyenler sökülür. Karanlık zeminde parlayan çizgilerden, kendi kendine evrilen bir oyun parkı.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE occasion, hushed: a night playground a living light keeps inventing
+   IDEA a creature that builds toys from parts and breeds the ones you love; your "yes" is the only selection
+   PICTURE the world itself: glowing line-drawn contraptions on a ground line, the creature tumbling through them
+   COLOUR deep ink night #07080f, each toy in the hue it was born with, children near their parent's hue, warm amber when you hold
+   TYPE system sans, tiny and quiet; the light does the talking
+   LAYOUT the whole screen is the field; faint name top-left, lesson dots top-right, one hint, a small restart */
+:root{color-scheme:dark;--bg:#07080f;--ink:#e9ecf5;--dim:rgba(233,236,245,.5);--warm:#ffb347}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#field{cursor:pointer}
+.name{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:max(5vw,16px,env(safe-area-inset-left,0px));font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--dim);pointer-events:none}
+.lessons{position:fixed;top:calc(env(safe-area-inset-top,0px) + 18px);right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:50vw;pointer-events:none}
+.lessons i{width:5px;height:5px;border-radius:50%;background:var(--warm);opacity:.55}
+.hint{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 48px);text-align:center;color:var(--dim);font-size:15px;pointer-events:none;transition:opacity 1.2s;padding-inline:max(5vw,16px)}
+.hint.gone{opacity:0}
+#again{position:fixed;right:max(5vw,16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px);background:none;border:1px solid rgba(233,236,245,.18);color:var(--dim);font:13px system-ui,sans-serif;border-radius:20px;padding:6px 14px;min-height:34px;cursor:pointer}
+#again:hover,#again:focus-visible{color:var(--ink);border-color:rgba(233,236,245,.5);outline:none}
+</style>
+
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="field" aria-label="Parçalardan kendi oyuncaklarını icat eden ışıktan bir yaratık. Beğendiğinde ekrana basılı tut."></canvas>
+<div class="name">Basılı Tut</div>
+<div class="lessons" id="lessons" aria-hidden="true"></div>
+<div class="hint" id="hint">Beğendiğin anda basılı tut.</div>
+<button id="again" type="button">Baştan</button>
+
+<script>
+{
+const fieldCv = document.getElementById('field'), cx = fieldCv.getContext('2d');
+const worldCv = document.getElementById('world'), wx = worldCv.getContext('2d');
+const hint = document.getElementById('hint'), lessonsEl = document.getElementById('lessons');
+const againBtn = document.getElementById('again');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KEY = 'basili_tut_parca', OLDER = ['basili_tut_dunya', 'basili_tut'];
+
+// Parts the creature can invent with.
+const PARTS = ['tahta','yay','duvar','tekerlek','ip','terazi','ufle','can'];
+const GENES = ['hiz','donus','titresimF','titresimA','nabiz','renk','renkKayma','iz','kol','kolBoy','donme','kivrim',
+  'kuyruk','kivilcim','yildiz','goz','ses','yanip',
+  'yapma','oyun','cesaret','boyut','icat',
+  ...PARTS.map(p => 'p_' + p)];
+const N = GENES.length, G = Object.fromEntries(GENES.map((g, i) => [g, i]));
+const PREF0 = G.p_tahta, ASLEEP = -0.6, MAXP = 7;
+const SIGMA = 0.42, LR = 0.6, TRY_GENES = 3;
+const SEED_THETA = [0.1,0.45,-0.2,0.3,0.25,0.15,0.2,0.35,-0.1,0.2,0.4,-0.3,
+  0.05,-0.25,ASLEEP,ASLEEP,ASLEEP,ASLEEP,
+  0.25,0.4,0.2,0,0,
+  0.3,0.25,0.05,0.15,0.1,0.15,0,0.15];
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => k * k * (3 - 2 * k);
+const gauss = () => { let a = 0, b = 0; while (!a) a = Math.random(); while (!b) b = Math.random(); return Math.sqrt(-2*Math.log(a))*Math.cos(2*Math.PI*b); };
+const U = g => (g + 1) / 2;
+const on = (g, th) => clamp((U(g) - th) / (1 - th), 0, 1);
+const gene = name => st.theta[G[name]];
+const clone = o => JSON.parse(JSON.stringify(o));
+
+let st, W = 0, H = 0, dpr = 1, u = 400, sc = 1, groundY = 0, GRAV = 1500, CAP = 4;
+let eps = new Array(N).fill(0), expr = new Array(N).fill(0);
+let tryAge = 0, tryLen = 1.4, held = false, heldInTry = 0, heldGlow = 0, t = 0;
+let hist = [], sparks = [], events = [], sparkAcc = 0, noteAcc = 0, noteStep = 0;
+const cr = { x: 0, y: 0, vx: 0, vy: 0, heading: 0.6, mode: 'wander', decide: 2, target: null, goT: 0,
+  rope: null, ropeCool: 0, playT: 0, still: 0, hops: 0, lastTouch: -9, building: null, ev: null };
+
+// ---------- toys ----------
+function seedToys() {
+  return [
+    { id: 1, fx: 0.27, hue: 195, love: 1.5, gen: 0, build: 1, dir: 1, post: [-0.2, -0.52], end: [0.27, -0.06],
+      parts: [ { t: 0, a: [-0.2, -0.52], b: [0.02, -0.3] }, { t: 0, a: [0.02, -0.3], b: [0.16, -0.25] }, { t: 1, a: [0.2, -0.07], b: [0.34, -0.07] } ] },
+    { id: 2, fx: 0.74, hue: 320, love: 1, gen: 0, build: 1, dir: -1, post: [0.12, -0.6], end: [-0.25, -0.15],
+      parts: [ { t: 3, c: [0.05, -0.47], r: 0.07, w: -5 }, { t: 4, c: [-0.12, -0.55], len: 0.24 }, { t: 7, c: [-0.26, -0.18], r: 0.032 } ] }
+  ];
+}
+const fresh = seeded => ({
+  theta: seeded ? SEED_THETA.slice() : GENES.map((_, i) => i < 12 ? (Math.random()*2-1)*0.4 : i < 18 ? ASLEEP : (Math.random()*2-1)*0.2),
+  baseline: 0.15, lessons: seeded ? 4 : 0, toys: seeded ? seedToys() : [], nextId: 3, cfx: 0.27, cfy: 0.3, touched: false
+});
+const toyById = id => st.toys.find(q => q.id === id);
+const ready = q => q && !q.dying && q.build >= 1;
+
+function bbox(toy) {
+  let x0 = Math.min(0, toy.post[0]), x1 = Math.max(0, toy.post[0]);
+  for (const p of toy.parts) for (const [x] of pts(p)) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
+  return [x0, x1];
+}
+function pts(p) {
+  if (p.a) return [p.a, p.b];
+  const r = p.r || p.len || p.w || 0.05;
+  return [[p.c[0] - r, p.c[1]], [p.c[0] + r, p.c[1]]];
+}
+function anchorX(toy) { const [x0, x1] = bbox(toy); return clamp(toy.fx * W, -x0 * u + 10, W - x1 * u - 10); }
+const X = (ax, rx) => ax + rx * u, Y = ry => groundY + ry * u;
+
+function lowest(p) {
+  switch (p.t) {
+    case 3: case 7: return p.c[1] + p.r;
+    case 4: return p.c[1] + p.len;
+    case 5: return p.c[1] + p.len * 0.7;
+    case 6: return p.c[1] + p.h;
+    default: return Math.max(p.a[1], p.b[1]);
+  }
+}
+function shift(p, dx, dy) { for (const k of ['a', 'b', 'c']) if (p[k]) p[k] = [p[k][0] + dx, p[k][1] + dy]; return p; }
+function sanitize(p) {
+  const low = lowest(p); if (low > -0.025) shift(p, 0, -0.025 - low);
+  for (const k of ['a', 'b', 'c']) if (p[k]) p[k] = [clamp(p[k][0], -0.5, 0.5), clamp(p[k][1], -0.95, -0.02)];
+  if (p.t === 6 && p.c[1] + p.h > -0.01) p.h = Math.max(0.08, -0.01 - p.c[1]);
+  return p;
+}
+
+// Make one part starting at cursor `cur`, heading `d`; returns where the next part should begin.
+function makePart(t, cur, d, k) {
+  const R = Math.random;
+  let part, nc = cur, nd = d;
+  switch (t) {
+    case 0: { const L = (0.16 + R()*0.18)*k, ang = 0.12 + R()*0.7; const b = [cur[0] + d*L*Math.cos(ang), cur[1] + L*Math.sin(ang)]; part = { t, a: cur.slice(), b }; nc = b; break; }
+    case 1: { const y = cur[1] + (0.12 + R()*0.16)*k, x = cur[0] + d*(0.05 + R()*0.08)*k, w = (0.06 + R()*0.05)*k; part = { t, a: [x - w, y], b: [x + w, y] }; nc = [x + d*w, y - (0.18 + R()*0.2)*k]; if (R() < 0.3) nd = -d; break; }
+    case 2: { const x = cur[0] + d*(0.12 + R()*0.12)*k, h = (0.14 + R()*0.14)*k; part = { t, a: [x, cur[1] - h*0.6], b: [x, cur[1] + h*0.4] }; nc = [x - d*0.06*k, cur[1] + h*0.4]; nd = -d; break; }
+    case 3: { const r = (0.05 + R()*0.05)*k, c = [cur[0] + d*r*0.8, cur[1] + r*1.3]; part = { t, c, r, w: d*(2 + R()*5) * (R() < 0.25 ? -1 : 1) }; nc = [c[0] + d*r*1.5, c[1]]; break; }
+    case 4: { const len = (0.16 + R()*0.14)*k, c = [cur[0] + d*0.1*k, cur[1] - 0.1*k]; part = { t, c, len }; nc = [c[0] + d*len*0.9, c[1] + len*0.5]; break; }
+    case 5: { const L = (0.1 + R()*0.08)*k, c = [cur[0] + d*(L + 0.02*k), cur[1] + 0.1*k]; part = { t, c, len: L, th0: d*(0.15 + R()*0.2) }; nc = [c[0] + d*L, c[1] + 0.05*k]; break; }
+    case 6: { const w = (0.05 + R()*0.04)*k, h = (0.22 + R()*0.15)*k, c = [cur[0] + d*0.08*k, cur[1] + 0.06*k]; part = { t, c, w, h }; nc = [c[0] + d*0.12*k, c[1] - 0.12*k]; break; }
+    case 7: { const r = 0.032*k, c = [cur[0] + d*0.1*k, cur[1] + 0.03*k]; part = { t, c, r }; nc = [c[0] + d*0.06*k, c[1] + 0.07*k]; break; }
+  }
+  sanitize(part);
+  nc = [clamp(nc[0], -0.46, 0.46), clamp(nc[1], -0.85, -0.06)];
+  if (Math.abs(nc[0]) > 0.38) nd = -Math.sign(nc[0]);
+  return { part, cur: nc, dir: nd };
+}
+const pickPart = () => softPick(PARTS.map((_, i) => i), i => Math.exp(st.theta[PREF0 + i] / 0.3));
+const sizeK = () => 0.8 + 0.4 * U(gene('boyut'));
+
+function invent() {
+  const k = sizeK(), dir = Math.random() < 0.5 ? -1 : 1;
+  let cur = [-dir*0.15, -(0.38 + Math.random()*0.42)*k], d = dir;
+  const post = cur.slice(), parts = [];
+  const n = 2 + Math.floor(Math.random() * 3);
+  for (let i = 0; i < n; i++) { const r = makePart(pickPart(), cur, d, k); parts.push(r.part); cur = r.cur; d = r.dir; }
+  return { post, parts, end: cur, dir: d, gen: 0, hue: null };
+}
+// A child: the parent's design, changed a little. Loved parts are protected.
+function mutate(parent, other) {
+  const child = { post: parent.post.slice(), parts: parent.parts.map(p => { const c = clone(p); for (const k in c) if (k[0] === '_' || k === 'love') delete c[k]; c._pl = p.love || 0; return c; }),
+    end: parent.end.slice(), dir: parent.dir, gen: (parent.gen || 0) + 1, hue: (parent.hue + (Math.random() - 0.5) * 50 + 360) % 360 };
+  const k = sizeK(), r = Math.random();
+  const weakest = () => { let best = 0, bl = Infinity; child.parts.forEach((p, i) => { const l = p._pl + Math.random() * 0.5; if (l < bl) { bl = l; best = i; } }); return best; };
+  if (other && r < 0.15 && child.parts.length + other.parts.length <= MAXP) {
+    const dx = child.end[0] - other.post[0], dy = child.end[1] - other.post[1];
+    other.parts.forEach(p => { const c = clone(p); for (const kk in c) if (kk[0] === '_' || kk === 'love') delete c[kk]; child.parts.push(sanitize(shift(c, dx, dy))); });
+    child.end = [clamp(other.end[0] + dx, -0.46, 0.46), clamp(other.end[1] + dy, -0.85, -0.06)];
+  } else if (r < 0.6 || child.parts.length >= MAXP && r < 0.85) {
+    const p = child.parts[weakest()], s = 0.045 * k;
+    for (const kk of ['a', 'b', 'c']) if (p[kk]) p[kk] = [p[kk][0] + gauss()*s, p[kk][1] + gauss()*s];
+    for (const kk of ['r', 'len', 'h']) if (p[kk]) p[kk] = clamp(p[kk] * (1 + gauss()*0.18), 0.025, 0.35);
+    if (p.w && p.t === 3) p.w = clamp(p.w * (0.7 + Math.random()*0.7) * (Math.random() < 0.1 ? -1 : 1), -9, 9);
+    if (p.t === 6) p.w = clamp(p.w * (1 + gauss()*0.15), 0.03, 0.12);
+    if (p.t === 5) p.th0 = clamp(p.th0 + gauss()*0.15, -0.5, 0.5);
+    sanitize(p);
+  } else if (r < 0.85) {
+    const m = makePart(pickPart(), child.end, child.dir, k); child.parts.push(m.part); child.end = m.cur; child.dir = m.dir;
+  } else if (child.parts.length > 1) child.parts.splice(weakest(), 1);
+  child.parts.forEach(p => delete p._pl);
+  return child;
+}
+
+// ---------- world geometry per frame ----------
+function partGeo(toy, p, ax) {
+  switch (p.t) {
+    case 0: case 1: case 2: return { a: [X(ax, p.a[0]), Y(p.a[1])], b: [X(ax, p.b[0]), Y(p.b[1])] };
+    case 3: case 7: return { c: [X(ax, p.c[0]), Y(p.c[1])], r: p.r * u };
+    case 4: { const P = [X(ax, p.c[0]), Y(p.c[1])], L = p.len * u, ph = p._phi || 0; return { c: P, len: L, end: [P[0] + L*Math.sin(ph), P[1] + L*Math.cos(ph)] }; }
+    case 5: { const C = [X(ax, p.c[0]), Y(p.c[1])], L = p.len * u, th = p._th ?? p.th0, dx = Math.cos(th)*L, dy = Math.sin(th)*L; return { c: C, len: L, a: [C[0] - dx, C[1] - dy], b: [C[0] + dx, C[1] + dy], th }; }
+    case 6: return { x0: X(ax, p.c[0] - p.w), x1: X(ax, p.c[0] + p.w), y0: Y(p.c[1]), y1: Y(p.c[1] + p.h) };
+  }
+}
+
+// ---------- drawing the world ----------
+function drawToy(toy) {
+  const ax = anchorX(toy), n = toy.parts.length, shown = toy.build * n, a = toy.dying ? Math.max(0, toy.dying) : 1;
+  const path = (p) => {
+    const g = partGeo(toy, p, ax), P = new Path2D(), L = (x1, y1, x2, y2) => { P.moveTo(x1, y1); P.lineTo(x2, y2); };
+    switch (p.t) {
+      case 0: L(g.a[0], g.a[1], g.b[0], g.b[1]); break;
+      case 1: { L(g.a[0], g.a[1], g.b[0], g.b[1]); const f = (p._flex || 0) * 6 * sc;
+        for (const e of [0.25, 0.75]) { const x = lerp(g.a[0], g.b[0], e), y = lerp(g.a[1], g.b[1], e) + f; P.moveTo(x, y); for (let j = 1; j <= 4; j++) P.lineTo(x + (j % 2 ? 4 : -4) * sc, y + j * 4 * sc); }
+        break; }
+      case 2: L(g.a[0], g.a[1], g.b[0], g.b[1]); for (let y = Math.min(g.a[1], g.b[1]) + 6*sc; y < Math.max(g.a[1], g.b[1]); y += 9*sc) L(g.a[0], y, g.a[0] + 5*sc, y - 5*sc); break;
+      case 3: { P.moveTo(g.c[0] + g.r, g.c[1]); P.arc(g.c[0], g.c[1], g.r, 0, Math.PI*2);
+        for (let i = 0; i < 4; i++) { const an = (p._rot || 0) + i*Math.PI/2; L(g.c[0], g.c[1], g.c[0] + Math.cos(an)*g.r, g.c[1] + Math.sin(an)*g.r); } break; }
+      case 4: { L(g.c[0] - 6*sc, g.c[1], g.c[0] + 6*sc, g.c[1]); const e = (cr.rope && cr.rope.p === p) ? [cr.x, cr.y] : g.end; L(g.c[0], g.c[1], e[0], e[1]);
+        if (!(cr.rope && cr.rope.p === p)) { P.moveTo(e[0] + 4*sc, e[1]); P.arc(e[0], e[1], 4*sc, 0, Math.PI*2); } break; }
+      case 5: L(g.a[0], g.a[1], g.b[0], g.b[1]); L(g.c[0] - 7*sc, g.c[1] + 12*sc, g.c[0], g.c[1]); L(g.c[0], g.c[1], g.c[0] + 7*sc, g.c[1] + 12*sc); break;
+      case 6: { P.rect(g.x0, g.y0, g.x1 - g.x0, g.y1 - g.y0);
+        for (let i = 0; i < 3; i++) { const yy = g.y1 - ((t * 60 * sc + i * (g.y1 - g.y0) / 3) % (g.y1 - g.y0)), xx = lerp(g.x0, g.x1, (i + 0.5) / 3); L(xx, yy, xx, yy - 6*sc); } break; }
+      case 7: { const r = g.r; P.moveTo(g.c[0] - r, g.c[1] + r*0.6); P.quadraticCurveTo(g.c[0] - r, g.c[1] - r*1.1, g.c[0], g.c[1] - r*1.1); P.quadraticCurveTo(g.c[0] + r, g.c[1] - r*1.1, g.c[0] + r, g.c[1] + r*0.6); P.closePath();
+        P.moveTo(g.c[0] + 2.5*sc, g.c[1] + r*0.85); P.arc(g.c[0], g.c[1] + r*0.85, 2.5*sc, 0, Math.PI*2); break; }
+    }
+    return P;
+  };
+  const stroke = (P, hue, alpha, warm, glow) => {
+    wx.strokeStyle = warm ? `rgba(255,179,71,${0.28*alpha})` : `hsla(${hue},90%,60%,${(0.16 + 0.35*glow)*alpha})`;
+    wx.lineWidth = (8 + 10*glow) * sc; wx.stroke(P);
+    wx.strokeStyle = warm ? `rgba(255,205,130,${0.95*alpha})` : `hsla(${hue},90%,${68 + 20*glow}%,${0.9*alpha})`;
+    wx.lineWidth = 2.4 * sc; wx.stroke(P);
+  };
+  wx.lineCap = 'round'; wx.lineJoin = 'round';
+  // the post that holds it up, and marks for each generation of its family
+  const post = new Path2D(); const px0 = X(ax, toy.post[0]); post.moveTo(px0, groundY); post.lineTo(px0, Y(toy.post[1])); post.moveTo(px0 - 8*sc, groundY); post.lineTo(px0 + 8*sc, groundY);
+  stroke(post, toy.hue, a * 0.55 * Math.min(1, toy.build * 3), (toy._warm || 0) * heldGlow > 0.05, 0);
+  for (let i = 0; i < Math.min(toy.gen || 0, 8); i++) { wx.fillStyle = `hsla(${toy.hue},90%,70%,${0.7*a})`; wx.beginPath(); wx.arc(X(ax, toy.post[0]) + (i - (Math.min(toy.gen, 8) - 1)/2) * 7*sc, groundY + 9*sc, 1.8*sc, 0, Math.PI*2); wx.fill(); }
+  toy.parts.forEach((p, i) => {
+    if (i >= shown) return;
+    const grow = Math.min(1, shown - i);
+    stroke(path(p), toy.hue, a * grow, (p._warm || 0) * heldGlow > 0.05, p._glow || 0);
+  });
+}
+function drawWorld() {
+  wx.globalCompositeOperation = 'source-over';
+  wx.clearRect(0, 0, W, H);
+  const gr = wx.createLinearGradient(0, groundY, 0, H);
+  gr.addColorStop(0, 'rgba(120,130,190,.10)'); gr.addColorStop(1, 'rgba(120,130,190,0)');
+  wx.fillStyle = gr; wx.fillRect(0, groundY, W, H - groundY);
+  wx.strokeStyle = 'rgba(160,170,230,.35)'; wx.lineWidth = 1.5;
+  wx.beginPath(); wx.moveTo(0, groundY); wx.lineTo(W, groundY); wx.stroke();
+  wx.globalCompositeOperation = 'lighter';
+  for (const toy of st.toys) drawToy(toy);
+}
+
+// ---------- creature drawing ----------
+function phenotype(e) {
+  const star = on(e[G.yildiz], 0.3);
+  return {
+    speed: (18 + 150 * U(e[0])) * sc, turn: e[1] * 2.4, wobF: 0.4 + 6.5 * U(e[2]), wobA: 1.3 * U(e[3]),
+    pulse: 0.4 * U(e[4]), hue: 360 * U(e[5]) + 200, hueDrift: 160 * U(e[6]), trail: Math.round(12 + 150 * U(e[7])),
+    limbs: 1 + 8 * U(e[8]), limbLen: 0.5 + 2.4 * U(e[9]), spin: e[10] * 3.2, curl: e[11] * 1.8,
+    tail: Math.round(12 * on(e[G.kuyruk], 0.3)), sparks: 40 * on(e[G.kivilcim], 0.3),
+    star, points: 3 + Math.round(star * 5), eyes: 1 + Math.round(2 * on(e[G.goz], 0.35)),
+    song: on(e[G.ses], 0.35), flash: on(e[G.yanip], 0.35)
+  };
+}
+const colOf = (hue, l, a) => `hsla(${((hue % 360) + 360) % 360},90%,${l}%,${a})`;
+function creature(x, y, heading, size, p, hue) {
+  const col = (l, a) => colOf(hue, l, a);
+  cx.globalCompositeOperation = 'lighter';
+  const whole = Math.floor(p.limbs), part = p.limbs - whole, total = whole + (part > 0.02 ? 1 : 0);
+  for (let k = 0; k < total; k++) {
+    const grow = k < whole ? 1 : part, len = size * p.limbLen * grow;
+    let ang = heading + t * p.spin + k * Math.PI * 2 / Math.max(1, total), lx = x, ly = y;
+    cx.beginPath(); cx.moveTo(x, y);
+    for (let s = 1; s <= 7; s++) {
+      ang += p.curl * 0.35 + Math.sin(t * p.wobF * 3 + s + k) * p.wobA * 0.25;
+      lx += Math.cos(ang) * len / 7; ly += Math.sin(ang) * len / 7; cx.lineTo(lx, ly);
+    }
+    cx.strokeStyle = col(58, 0.5 * grow); cx.lineWidth = Math.max(1.5, size * 0.22 * grow);
+    cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.stroke();
+    cx.beginPath(); cx.arc(lx, ly, size * 0.16 * grow + 1, 0, Math.PI * 2); cx.fillStyle = col(75, 0.8 * grow); cx.fill();
+  }
+  const flash = p.flash * Math.pow(Math.max(0, Math.sin(t * 7)), 10), hr = size * (3 + 3 * flash);
+  const halo = cx.createRadialGradient(x, y, 0, x, y, hr);
+  halo.addColorStop(0, col(60 + 25 * flash, 0.32 + 0.5 * flash)); halo.addColorStop(1, col(50, 0));
+  cx.fillStyle = halo; cx.beginPath(); cx.arc(x, y, hr, 0, Math.PI * 2); cx.fill();
+  cx.beginPath();
+  if (p.star < 0.02) cx.arc(x, y, size, 0, Math.PI * 2);
+  else { const n = p.points, rot = heading + t * p.spin * 0.5, inner = size * (1 - 0.55 * p.star);
+    for (let i = 0; i < n * 2; i++) { const a = rot + i * Math.PI / n, rr = i % 2 ? inner : size * (1 + 0.25 * p.star); cx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    cx.closePath(); }
+  cx.fillStyle = col(68, 0.9); cx.fill();
+  cx.globalCompositeOperation = 'source-over';
+  cx.fillStyle = 'rgba(7,8,15,.85)';
+  for (let j = 0; j < p.eyes; j++) {
+    const a = heading + (j - (p.eyes - 1) / 2) * 0.7;
+    cx.beginPath(); cx.arc(x + Math.cos(a) * size * 0.45, y + Math.sin(a) * size * 0.45, size * (0.22 - 0.03 * (p.eyes - 1)), 0, Math.PI * 2); cx.fill();
+  }
+}
+
+// ---------- sound ----------
+let ac = null;
+const SCALE = [0, 2, 4, 7, 9, 12, 14, 16];
+function wakeAudio() { try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (_) { ac = null; } }
+let lastNote = 0;
+function note(hue, loud, bell) {
+  const song = bell ? Math.max(0.6, on(expr[G.ses], 0.35)) : on(expr[G.ses], 0.35);
+  if (!ac || ac.state !== 'running' || song <= 0 || t - lastNote < 0.07) return;
+  lastNote = t;
+  try {
+    noteStep = (noteStep + 1 + Math.round(Math.sin(t * 0.9) * 2) + SCALE.length) % SCALE.length;
+    const f = (bell ? 392 : 196) * Math.pow(2, (((hue % 360) + 360) % 360) / 360) * Math.pow(2, SCALE[noteStep] / 12);
+    const o = ac.createOscillator(), g = ac.createGain(), now = ac.currentTime;
+    o.type = bell ? 'sine' : 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(0.05 * song * (loud || 1), now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + (bell ? 1.4 : 0.7));
+    o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + (bell ? 1.45 : 0.75));
+  } catch (_) {}
+}
+
+// ---------- learning ----------
+function newTry() {
+  eps = new Array(N).fill(0);
+  for (let k = 0; k < TRY_GENES; k++) {
+    const i = Math.floor(Math.random() * N);
+    eps[i] = gauss() * SIGMA + (i >= 12 && i < 18 && st.theta[i] < -0.3 ? 0.2 : 0);
+  }
+  tryAge = 0; heldInTry = 0; tryLen = 1.2 + Math.random();
+}
+function endTry() {
+  const r = clamp(heldInTry / tryLen, 0, 1.5), adv = r - st.baseline;
+  if (Math.abs(adv) > 0.01) { const k = adv > 0 ? LR : LR * 0.3; st.theta = st.theta.map((g, i) => clamp(g + k * adv * eps[i], -1, 1)); }
+  st.baseline += (r - st.baseline) * 0.12;
+  if (r > 0.15) { st.lessons++; drawLessons(); }
+  newTry();
+}
+const drawLessons = () => { lessonsEl.innerHTML = '<i></i>'.repeat(Math.min(st.lessons, 40)); };
+const bump = (i, v) => { st.theta[i] = clamp(st.theta[i] + v, -1, 1); };
+
+// An event: it touched a part while playing, or it was building a toy. Holding during it, or just after, rewards it.
+function touch(toy, pi) {
+  const p = toy.parts[pi]; cr.lastTouch = t; p._touch = t;
+  let ev = events.find(e => e.toy === toy.id && e.pi === pi && t - e.end < 0.6);
+  if (!ev) { ev = { toy: toy.id, pi, pref: PREF0 + p.t, habit: G.oyun, end: t, got: false }; events.push(ev); }
+  ev.end = t;
+}
+function learnEvents(dt) {
+  const keep = [];
+  for (const ev of events) {
+    const toy = toyById(ev.toy), p = toy && ev.pi != null ? toy.parts[ev.pi] : null;
+    if (t <= ev.end + 2) {
+      if (held && toy) {
+        if (ev.pref != null) bump(ev.pref, 0.3 * dt);
+        bump(ev.habit, 0.1 * dt);
+        if (ev.icat != null) bump(G.icat, ev.icat * 0.15 * dt);
+        if (!ev.got) { st.lessons++; drawLessons(); }
+        ev.got = true; toy.love += dt; toy._warm = 1;
+        if (p) { p.love = (p.love || 0) + dt; p._warm = 1; }
+      }
+      keep.push(ev);
+    } else if (!ev.got) {
+      if (ev.pref != null) bump(ev.pref, -0.04);
+      bump(ev.habit, -0.015);
+    }
+  }
+  events = keep;
+}
+
+// ---------- decisions ----------
+function softPick(items, weightOf) {
+  const ws = items.map(weightOf), sum = ws.reduce((a, b) => a + b, 0);
+  let r = Math.random() * sum;
+  for (let i = 0; i < items.length; i++) { r -= ws[i]; if (r <= 0) return items[i]; }
+  return items[items.length - 1];
+}
+function toyAppeal(q) { const m = q.parts.reduce((s, p) => s + st.theta[PREF0 + p.t], 0) / q.parts.length; return Math.exp(m / 0.3) * (1 + Math.min(q.love, 8) * 0.3); }
+function decide() {
+  const rd = st.toys.filter(ready);
+  const choice = softPick(['build', 'play', 'wander'], c =>
+    c === 'build' ? 0.2 + 0.9 * U(gene('yapma'))
+    : c === 'play' ? (rd.length ? 0.25 + 1.2 * U(gene('oyun')) : 0) : 0.3);
+  if (choice === 'build') { cr.mode = 'goBuild'; cr.target = { fx: pickSpot() }; cr.goT = 0; }
+  else if (choice === 'play') { const q = softPick(rd, toyAppeal); cr.mode = 'goPlay'; cr.target = { id: q.id }; cr.goT = 0; }
+  else cr.decide = 1.5 + Math.random() * 2;
+}
+function pickSpot() {
+  let best = -1, fx = 0.5;
+  for (let i = 0; i < 16; i++) {
+    const f = 0.1 + Math.random() * 0.8, gap = st.toys.filter(q => !q.dying).reduce((m, q) => Math.min(m, Math.abs(q.fx - f)), 1);
+    if (gap > best) { best = gap; fx = f; }
+  }
+  return fx;
+}
+function build(fx) {
+  const live = st.toys.filter(q => !q.dying);
+  if (live.length >= CAP) {
+    const victim = live.filter(q => q.build >= 1).sort((a, b) => a.love - b.love)[0];
+    if (victim) { victim.dying = 1; events = events.filter(e => e.toy !== victim.id); }
+  }
+  const loved = st.toys.filter(q => ready(q) && !q.dying && q.love > 0.3);
+  const fromScratch = !loved.length || Math.random() < 0.1 + 0.45 * U(gene('icat'));
+  let design;
+  if (fromScratch) design = invent();
+  else {
+    const parent = softPick(loved, q => q.love + 0.2);
+    const other = loved.length > 1 ? softPick(loved.filter(q => q !== parent), q => q.love + 0.2) : null;
+    design = mutate(parent, other);
+  }
+  const toy = { id: st.nextId++, fx, love: 0, build: 0, ...design, hue: design.hue ?? Math.round((phenotype(expr).hue + 360) % 360) };
+  st.toys.push(toy);
+  cr.mode = 'building'; cr.building = toy;
+  const ev = { toy: toy.id, pi: null, pref: null, habit: G.yapma, icat: fromScratch ? 1 : -1, end: t, got: false };
+  events.push(ev); cr.ev = ev;
+}
+
+// ---------- physics play ----------
+const R = () => Math.max(8, Math.min(W, H) * 0.034);
+function collideSeg(ax, ay, bx, by, rb, e, fr, surf) {
+  const dx = bx - ax, dy = by - ay, L2 = dx*dx + dy*dy || 1;
+  const s = clamp(((cr.x - ax)*dx + (cr.y - ay)*dy) / L2, 0, 1), qx = ax + s*dx, qy = ay + s*dy;
+  let nx = cr.x - qx, ny = cr.y - qy; const d = Math.hypot(nx, ny), lim = rb + 2*sc;
+  if (d >= lim) return null;
+  if (d < 1e-6) { const l = Math.sqrt(L2); nx = -dy / l; ny = dx / l; if (ny > 0) { nx = -nx; ny = -ny; } } else { nx /= d; ny /= d; }
+  cr.x = qx + nx*lim; cr.y = qy + ny*lim;
+  const sv = surf ? surf(qx, qy) : [0, 0];
+  let rvx = cr.vx - sv[0], rvy = cr.vy - sv[1]; const vn = rvx*nx + rvy*ny;
+  if (vn < 0) { rvx -= (1 + e)*vn*nx; rvy -= (1 + e)*vn*ny; const tx = -ny, ty = nx, vt = rvx*tx + rvy*ty; rvx -= vt*fr*tx; rvy -= vt*fr*ty; }
+  cr.vx = rvx + sv[0]; cr.vy = rvy + sv[1];
+  return { nx, ny, vn, qx, qy };
+}
+function collideCircle(c0, c1, r, rb, e, fr, surf) {
+  let nx = cr.x - c0, ny = cr.y - c1; const d = Math.hypot(nx, ny), lim = r + rb;
+  if (d >= lim || d < 1e-6) return null;
+  nx /= d; ny /= d; cr.x = c0 + nx*lim; cr.y = c1 + ny*lim;
+  const sv = surf ? surf(nx, ny) : [0, 0];
+  let rvx = cr.vx - sv[0], rvy = cr.vy - sv[1]; const vn = rvx*nx + rvy*ny;
+  if (vn < 0) { rvx -= (1 + e)*vn*nx; rvy -= (1 + e)*vn*ny; const tx = -ny, ty = nx, vt = rvx*tx + rvy*ty; rvx -= vt*fr*tx; rvy -= vt*fr*ty; }
+  cr.vx = rvx + sv[0]; cr.vy = rvy + sv[1];
+  return { nx, ny, vn };
+}
+function physStep(h) {
+  const rb = R() * 0.9, ces = U(gene('cesaret'));
+  if (cr.rope) {
+    const r = cr.rope, toy = toyById(r.toy);
+    if (!toy || toy.dying) { cr.rope = null; return; }
+    const g = partGeo(toy, r.p, anchorX(toy));
+    r.om += -(GRAV / g.len) * Math.sin(r.phi) * h;
+    if (Math.abs(r.phi) < r.amp) r.om += Math.sign(r.om || 1) * 1.6 * h;
+    r.phi += r.om * h; r.time += h; r.p._phi = r.phi; r.p._pom = r.om;
+    cr.x = g.c[0] + g.len * Math.sin(r.phi); cr.y = g.c[1] + g.len * Math.cos(r.phi);
+    cr.vx = g.len * r.om * Math.cos(r.phi); cr.vy = -g.len * r.om * Math.sin(r.phi);
+    touch(toy, r.pi);
+    if (r.time > r.len && r.phi * r.om > 0 && Math.abs(r.phi) > 0.5 * r.amp) { cr.vy -= 120 * sc; cr.rope = null; cr.ropeCool = t + 1; note(toy.hue, 1.2); }
+    return;
+  }
+  cr.vy += GRAV * h;
+  for (const toy of st.toys) {
+    if (!ready(toy)) continue;
+    const ax = anchorX(toy);
+    toy.parts.forEach((p, pi) => {
+      const g = partGeo(toy, p, ax);
+      let hit = null;
+      switch (p.t) {
+        case 0: hit = collideSeg(g.a[0], g.a[1], g.b[0], g.b[1], rb, 0.2, 0.01); break;
+        case 1: hit = collideSeg(g.a[0], g.a[1], g.b[0], g.b[1], rb, 0.45, 0.05);
+          if (hit && hit.vn < -30 * sc) { const B = (300 + 320 * ces) * sc; cr.vx += hit.nx * B; cr.vy += hit.ny * B; p._flex = 1; p._glow = 0.6; note(toy.hue); } break;
+        case 2: hit = collideSeg(g.a[0], g.a[1], g.b[0], g.b[1], rb, 0.65, 0.02); if (hit && hit.vn < -80 * sc) { p._glow = 0.5; note(toy.hue, 0.6); } break;
+        case 3: { const w = p.w; hit = collideCircle(g.c[0], g.c[1], g.r, rb, 0.3, 0.45, (nx, ny) => [w * g.r * -ny, w * g.r * nx]); break; }
+        case 4: if (t > cr.ropeCool && Math.hypot(cr.x - g.end[0], cr.y - g.end[1]) < rb * 1.8) {
+            const phi = Math.atan2(cr.x - g.c[0], cr.y - g.c[1]);
+            const om = clamp((cr.vx * Math.cos(phi) - cr.vy * Math.sin(phi)) / g.len, -4, 4) || 1.5;
+            cr.rope = { toy: toy.id, p, pi, phi, om, amp: 0.7 + 0.6 * ces, len: 2.2 + Math.random() * 2, time: 0 };
+            touch(toy, pi); note(toy.hue); } break;
+        case 5: { hit = collideSeg(g.a[0], g.a[1], g.b[0], g.b[1], rb, 0.15, 0.03, (qx, qy) => [-(p._om || 0) * (qy - g.c[1]), (p._om || 0) * (qx - g.c[0])]);
+          if (hit) { const lever = ((hit.qx - g.c[0]) * Math.cos(g.th) + (hit.qy - g.c[1]) * Math.sin(g.th)) / g.len;
+            p._om = (p._om || 0) + lever * (10 * h + Math.max(0, -hit.vn) * 0.006 / sc); } break; }
+        case 6: if (cr.x > g.x0 && cr.x < g.x1 && cr.y > g.y0 - rb && cr.y < g.y1) { cr.vy -= GRAV * (1.8 + 0.6 * ces) * h; cr.vx *= 1 - 2 * h; touch(toy, pi); p._glow = 0.4; } break;
+        case 7: hit = collideCircle(g.c[0], g.c[1], g.r, rb, 0.8, 0.02); if (hit && hit.vn < -40 * sc) { p._glow = 1; note(toy.hue, 1, true); } break;
+      }
+      if (hit) touch(toy, pi);
+    });
+  }
+  const sp = Math.hypot(cr.vx, cr.vy), maxV = 1300 * sc;
+  if (sp > maxV) { cr.vx *= maxV / sp; cr.vy *= maxV / sp; }
+  cr.x += cr.vx * h; cr.y += cr.vy * h;
+  if (cr.x < rb) { cr.x = rb; cr.vx = Math.abs(cr.vx) * 0.6; }
+  if (cr.x > W - rb) { cr.x = W - rb; cr.vx = -Math.abs(cr.vx) * 0.6; }
+  if (cr.y < rb + 24) { cr.y = rb + 24; cr.vy = Math.abs(cr.vy) * 0.3; }
+  if (cr.y > groundY - rb) { cr.y = groundY - rb; if (cr.vy > 0) cr.vy = -cr.vy * 0.3; cr.vx *= 1 - 3 * h; }
+}
+function stepPlay(dt) {
+  const rb = R() * 0.9, sp = Math.hypot(cr.vx, cr.vy);
+  const steps = clamp(Math.ceil(sp * dt / (rb * 0.4)), 2, 10);
+  for (let i = 0; i < steps; i++) physStep(dt / steps);
+  cr.playT += dt;
+  if (!cr.rope) cr.heading = sp > 20 ? Math.atan2(cr.vy, cr.vx) : cr.heading;
+  cr.still = !cr.rope && sp < 45 * sc ? cr.still + dt : 0;
+  const ces = U(gene('cesaret'));
+  if (cr.still > 0.6) {
+    if (cr.hops < 1 + Math.round(2 * U(gene('oyun'))) && t - cr.lastTouch < 1.2) {
+      cr.vx = (Math.random() < 0.5 ? -1 : 1) * (80 + 140 * ces) * sc; cr.vy = -(380 + 380 * ces) * sc; cr.hops++; cr.still = 0;
+    } else endPlay();
+  } else if ((t - cr.lastTouch > 2.5 && cr.playT > 1.5) || cr.playT > 14) endPlay();
+}
+function endPlay() { cr.rope = null; cr.mode = 'wander'; cr.heading = -Math.PI / 2; cr.decide = 0.8 + Math.random() * 1.5; }
+
+// ---------- flying around ----------
+function steerTo(x, y, dt, p) {
+  const want = Math.atan2(y - cr.y, x - cr.x);
+  let d = want - cr.heading; d = Math.atan2(Math.sin(d), Math.cos(d));
+  cr.heading += d * Math.min(1, 6 * dt);
+  const sp = Math.max(p.speed, 150 * sc) * 1.4, dist = Math.hypot(x - cr.x, y - cr.y);
+  const step = Math.min(dist, sp * dt * (Math.abs(d) < 1.2 ? 1 : 0.4));
+  cr.x += Math.cos(cr.heading) * step; cr.y += Math.sin(cr.heading) * step;
+  return dist < 10 * sc + 2;
+}
+function stepFly(dt, p) {
+  const rr = R();
+  if (cr.mode === 'wander') {
+    const wob = Math.sin(t * p.wobF * Math.PI * 2) * p.wobA;
+    cr.heading += (p.turn + wob * 1.5) * dt;
+    if (cr.x < rr * 3 || cr.x > W - rr * 3 || cr.y < 60 || cr.y > groundY - rr * 2.5) {
+      let d = Math.atan2(groundY * 0.4 - cr.y, W * 0.5 - cr.x) - cr.heading; d = Math.atan2(Math.sin(d), Math.cos(d));
+      cr.heading += d * Math.min(1, 3 * dt);
+    }
+    cr.x = clamp(cr.x + Math.cos(cr.heading) * p.speed * dt, rr, W - rr);
+    cr.y = clamp(cr.y + Math.sin(cr.heading) * p.speed * dt, rr, groundY - rr);
+    cr.decide -= dt; if (cr.decide <= 0) decide();
+    return;
+  }
+  cr.goT += dt;
+  if (cr.goT > 7) { cr.mode = 'wander'; cr.decide = 1; return; }
+  if (cr.mode === 'goBuild') {
+    if (steerTo(cr.target.fx * W, groundY - 0.45 * u, dt, p)) build(cr.target.fx);
+  } else if (cr.mode === 'goPlay') {
+    const q = toyById(cr.target.id);
+    if (!ready(q)) { cr.mode = 'wander'; cr.decide = 0.5; return; }
+    const ax = anchorX(q);
+    if (steerTo(X(ax, q.post[0]), Y(q.post[1]) - 0.08 * u, dt, p)) startPlay(q.dir);
+  }
+}
+function startPlay(dir) { cr.mode = 'play'; cr.vx = (dir || 1) * 50 * sc; cr.vy = 0; cr.playT = 0; cr.still = 0; cr.hops = 0; cr.lastTouch = t; cr.rope = null; }
+
+// ---------- frame ----------
+let lastNow = 0;
+function frame(now) {
+  let dt = Math.min(0.033, (now - lastNow) / 1000 || 0); lastNow = now;
+  if (reduce) dt *= 0.5;
+  t += dt;
+  heldGlow += ((held ? 1 : 0) - heldGlow) * Math.min(1, dt * 8);
+  if (held) { heldInTry += dt; eps = eps.map(e => clamp(e * (1 + 0.35 * dt), -1.2, 1.2)); }
+  else { tryAge += dt; if (tryAge > tryLen) endTry(); }
+  const target = st.theta.map((g, i) => clamp(g + eps[i], -1, 1));
+  expr = expr.map((e, i) => e + (target[i] - e) * Math.min(1, dt * 2.2));
+  learnEvents(dt);
+  const p = phenotype(expr);
+
+  for (const toy of st.toys) {
+    if (toy.build < 1) toy.build = Math.min(1, toy.build + dt / (0.45 * toy.parts.length + 0.4));
+    if (toy.dying) toy.dying -= dt / 0.9;
+    toy._warm = (toy._warm || 0) * Math.max(0, 1 - dt * 3);
+    for (const q of toy.parts) {
+      q._flex = (q._flex || 0) * Math.max(0, 1 - dt * 6);
+      q._glow = (q._glow || 0) * Math.max(0, 1 - dt * 3);
+      q._warm = (q._warm || 0) * Math.max(0, 1 - dt * 3);
+      if (q.t === 3) q._rot = (q._rot || 0) + q.w * dt;
+      if (q.t === 5) { const th = q._th ?? q.th0; q._om = ((q._om || 0) + (-(th - q.th0) * 6 - (q._om || 0) * 1.2) * dt); let nt = th + q._om * dt; if (Math.abs(nt) > 0.75) { nt = Math.sign(nt) * 0.75; q._om = 0; } q._th = nt; }
+      if (q.t === 4 && !(cr.rope && cr.rope.p === q)) { const L = q.len * u; q._pom = ((q._pom || 0) - (GRAV / L) * Math.sin(q._phi || 0) * dt) * (1 - 0.8 * dt); q._phi = (q._phi || 0) + q._pom * dt; }
+    }
+  }
+  if (st.toys.some(q => q.dying != null && q.dying <= 0)) st.toys = st.toys.filter(q => !(q.dying != null && q.dying <= 0));
+
+  if (cr.mode === 'play') stepPlay(dt);
+  else if (cr.mode === 'building') {
+    const toy = cr.building; if (cr.ev) cr.ev.end = t;
+    if (!toyById(toy.id)) { cr.mode = 'wander'; cr.decide = 1; }
+    else {
+      const ax = anchorX(toy), i = Math.min(toy.parts.length - 1, Math.floor(toy.build * toy.parts.length)), pt = pts(toy.parts[i])[1];
+      cr.x = lerp(cr.x, X(ax, pt[0]), Math.min(1, dt * 4)); cr.y = lerp(cr.y, Y(pt[1]) - R() * 1.5, Math.min(1, dt * 4));
+      sparkAcc += 25 * dt;
+      if (toy.build >= 1) { cr.mode = 'wander'; cr.ev = null; cr.decide = 0.6 + Math.random(); note(toy.hue); }
+    }
+  } else stepFly(dt, p);
+
+  draw(dt, p);
+  requestAnimationFrame(frame);
+}
+
+function draw(dt, p) {
+  drawWorld();
+  const rr = R(), x = cr.x, y = cr.y;
+  cx.globalCompositeOperation = 'source-over';
+  cx.clearRect(0, 0, W, H);
+  if (heldGlow > 0.01) {
+    const gr = cx.createRadialGradient(W/2, H, 0, W/2, H, Math.max(W, H));
+    gr.addColorStop(0, `rgba(255,170,70,${0.05*heldGlow})`); gr.addColorStop(1, 'rgba(255,170,70,0)');
+    cx.fillStyle = gr; cx.fillRect(0, 0, W, H);
+  }
+  const size = rr * (1 + p.pulse * Math.sin(t * 2.6)), hue = p.hue + p.hueDrift * Math.sin(t * 0.7);
+  hist.push([x, y]); if (hist.length > 200) hist.shift();
+  cx.globalCompositeOperation = 'lighter';
+  const trailN = Math.min(hist.length - 1, p.trail);
+  cx.lineCap = 'round'; cx.lineJoin = 'round';
+  for (let c = 0; c < trailN; c += 6) {
+    const a = hist.length - 1 - c, b = Math.max(0, a - 7), k = 1 - c / trailN;
+    cx.beginPath(); cx.moveTo(hist[a][0], hist[a][1]);
+    for (let i = a - 1; i >= b; i--) cx.lineTo(hist[i][0], hist[i][1]);
+    cx.strokeStyle = colOf(hue - c * 0.6, 62, 0.35 * k); cx.lineWidth = Math.max(1, size * 0.9 * k); cx.stroke();
+  }
+  for (let i = 1; i <= p.tail; i++) {
+    const h = hist[hist.length - 1 - i * 4]; if (!h) break;
+    cx.beginPath(); cx.arc(h[0], h[1], Math.max(1, size * (0.75 - i * 0.05)), 0, Math.PI * 2);
+    cx.fillStyle = colOf(hue + i * 9, 62, 0.5 - i * 0.03); cx.fill();
+  }
+  sparkAcc += p.sparks * dt;
+  while (sparkAcc >= 1 && sparks.length < 160) {
+    sparkAcc--; const a = Math.random() * Math.PI * 2, v = (30 + Math.random() * 90) * sc;
+    sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, hue: hue + Math.random() * 60 });
+  }
+  if (sparkAcc >= 1) sparkAcc = 0;
+  sparks = sparks.filter(s => (s.life -= dt * 1.1) > 0);
+  for (const s of sparks) { s.x += s.vx * dt; s.y += s.vy * dt; s.vx *= 0.97; s.vy *= 0.97; cx.fillStyle = colOf(s.hue, 70, s.life); cx.fillRect(s.x - 1.5, s.y - 1.5, 3, 3); }
+  creature(x, y, cr.heading, size, p, hue);
+  if (p.song > 0 && cr.mode === 'wander') { noteAcc += dt; if (noteAcc > 0.9 / (0.6 + U(expr[2]))) { noteAcc = 0; note(hue); } }
+  if (heldGlow > 0.01) {
+    cx.globalCompositeOperation = 'source-over';
+    cx.strokeStyle = `rgba(255,179,71,${0.6 * heldGlow})`; cx.lineWidth = 2;
+    cx.beginPath(); cx.arc(x, y, size * (1.9 + 0.5 * heldGlow), 0, Math.PI * 2); cx.stroke();
+  }
+}
+
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = fieldCv.clientWidth; H = fieldCv.clientHeight;
+  for (const [c, g] of [[fieldCv, cx], [worldCv, wx]]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  u = Math.min(W * 0.9, H * 0.7, 520); sc = u / 400; GRAV = 1500 * sc;
+  groundY = H - Math.max(58, H * 0.08);
+  CAP = W < 600 ? 4 : W < 1000 ? 6 : 8;
+  if (!cr.x) { cr.x = st.cfx * W; cr.y = st.cfy * H; }
+}
+const ro = new ResizeObserver(resize); ro.observe(fieldCv);
+
+function press(e) {
+  if (e.target === againBtn) return;
+  e.preventDefault(); held = true; wakeAudio();
+  if (!st.touched) { st.touched = true; hint.classList.add('gone'); }
+}
+function release() { if (!held) return; held = false; endTry(); save(); }
+window.addEventListener('pointerdown', press, { passive: false });
+window.addEventListener('pointerup', release);
+window.addEventListener('pointercancel', release);
+window.addEventListener('blur', release);
+window.addEventListener('contextmenu', e => e.preventDefault());
+
+againBtn.addEventListener('click', () => {
+  st = fresh(false); st.touched = true; expr = st.theta.slice(); hint.classList.add('gone');
+  cx.clearRect(0, 0, W, H); hist = []; sparks = []; events = [];
+  Object.assign(cr, { mode: 'wander', rope: null, ev: null, building: null, decide: 1, x: W * .5, y: H * .4 });
+  drawLessons(); newTry(); save();
+});
+
+function save() {
+  if (!st) return;
+  st.cfx = W ? cr.x / W : 0.3; st.cfy = H ? cr.y / H : 0.4;
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {}
+}
+setInterval(save, 4000);
+
+function migrate(old, fromWorld) {
+  // An earlier creature keeps its look, its awakened abilities and its lessons; it starts a new world.
+  const s = fresh(true), o = old.theta;
+  for (let i = 0; i < 12; i++) if (typeof o[i] === 'number') s.theta[i] = o[i];
+  const map = fromWorld ? [[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21]] : [[12,12],[13,13],[16,14],[17,15],[18,16],[21,17]];
+  map.forEach(([a, b]) => { if (typeof o[a] === 'number') s.theta[b] = o[a]; });
+  s.lessons = old.lessons || 0; s.touched = !!old.touched;
+  return s;
+}
+function start(data) {
+  let saved = data && Array.isArray(data.theta) && data.theta.length === N && Array.isArray(data.toys) ? data : null;
+  if (!saved) { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && Array.isArray(v.theta) && v.theta.length === N && Array.isArray(v.toys)) saved = v; } catch (_) {} }
+  let migrated = null;
+  if (!saved) for (const k of OLDER) { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Array.isArray(v.theta)) { migrated = migrate(v, k === 'basili_tut_dunya'); break; } } catch (_) {} }
+  st = saved || migrated || fresh(true);
+  for (const q of st.toys) if (q.dying) q.dying = 0.01;
+  if (st.touched) hint.classList.add('gone');
+  expr = st.theta.slice();
+  drawLessons(); newTry();
+  window.claude?.hot?.snapshot?.(() => st);
+  resize();
+  // Open mid-play: on a new world it is already tumbling down its first toy.
+  const first = st.toys.find(ready);
+  if (!saved && first) { const ax = anchorX(first); cr.x = X(ax, first.post[0]); cr.y = Y(first.post[1]) - 0.06 * u; startPlay(first.dir); }
+  else if (!st.toys.length) cr.decide = 1.2;
+  requestAnimationFrame(frame);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>

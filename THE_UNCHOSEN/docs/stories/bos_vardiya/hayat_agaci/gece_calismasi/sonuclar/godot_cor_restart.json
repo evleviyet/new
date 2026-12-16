@@ -1,0 +1,12 @@
+{
+	"all_lives_completed": true,
+	"fails": [],
+	"final_state": 2,
+	"finale_seen_before": false,
+	"reached_finale": false,
+	"states_seen": [
+		"0",
+		"1",
+		"2"
+	]
+}
