@@ -611,7 +611,7 @@ BT.events = {
       if (k === 'yildiz' || k === 'star') return startFall();
       if (k === 'firtina' || k === 'storm') { const ok = startStorm(); if (ok) S.storm.at = Math.min(S.storm.at, 6); return ok; }
       if (k === 'simsek' || k === 'strike') return !!strike();
-      if (k === 'onar' || k === 'repair') { for (const sc of S.scars) sc.d = Math.min(sc.d, dayN() - 1); refreshRefs(); return dueScar() ? tryRun(onarAct) : false; }
+      if (k === 'onar' || k === 'repair') { for (const sc of S.scars) sc.d = Math.min(sc.d, dayN() - 1); refreshRefs(); if (!dueScar()) return false; if (BT.creature.activity) BT.stopActivity(); return tryRun(onarAct); }
       if (k === 'ac' || k === 'open') { const st = nearestStar(BT.creature.x, 1e9); return st ? tryRun(yildizAct) : false; }
       return false;
     },
