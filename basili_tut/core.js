@@ -384,6 +384,8 @@ function resize() {
 function worldSpan() {
   let a = land.center('bahce') - land.half('bahce') - 350, b = land.center('oyun') + land.half('oyun') + 350;
   a = Math.min(a, creature.x - 300); b = Math.max(b, creature.x + 300);
+  // buried ruins lie outside the districts: the map should reach them too
+  try { const r = BT.ruins?.span?.(); if (r && Number.isFinite(r[0]) && Number.isFinite(r[1])) { a = Math.min(a, r[0]); b = Math.max(b, r[1]); } } catch (_) {}
   return [a, b];
 }
 function updateCamera(dt) {
