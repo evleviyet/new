@@ -664,6 +664,12 @@ BT.audio = {
   freq,
   get running() { return !!(E && E.ac.state === 'running'); },
   get ctx() { return E ? E.ac : null; },
+  // a melody from outside (a stranger's song) joins the creature's repertoire; notes [[deg, len, vel], ...]
+  addMotif(notes, love = 0) {
+    if (!Array.isArray(notes) || notes.length < 2) return null;
+    const n = notes.slice(0, 9).map(x => [clamp(Math.round(+x[0] || 0), -2, 9), clamp(+x[1] || 1, 0.5, 2), clamp(+x[2] || 0.8, 0.3, 1)]);
+    const m = { id: song.nid++, n, love: +love || 0 }; addMotif(m); return m.id;
+  },
   motifs() { return song.lib.map(m => ({ id: m.id, love: m.love, n: m.n.length, p: m.p, notes: m.n.map(x => x.slice(0, 3)) })); },
   stats() {
     if (!E) return { state: failed ? 'failed' : 'off', voices: 0, nodes: 0, rings: song.rings.length };

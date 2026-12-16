@@ -75,6 +75,7 @@ function interval() {
   let maxL = 0; for (const k of S.known) maxL = Math.max(maxL, k.l || 0);
   return DAY * (2 + 2 * Math.random()) / (1 + 0.15 * Math.min(6, maxL));
 }
+let forced = null;   // debug: {kind, gift}
 function arrive(force) {
   if (S.cur) return false;
   const rec = pickVisitor();
@@ -169,6 +170,7 @@ function syncLove(cur) { if (cur.rec) { cur.rec.l = +clamp((cur.rec.l || 0) + (c
 
 // ---------------------------------------------------------------- the meeting (the creature's activity)
 function chooseKind(cur) {
+  if (forced?.kind && KINDS.includes(forced.kind)) return forced.kind;
   const P = cur.pers, toy = nearToy(cur.x);
   const base = { kovala: 0.6 + P.play, oyuncak: toy ? 0.5 + P.play : 0, duet: 0.3 + 1.2 * P.music, dans: 0.5 + 0.6 * (1 - P.shy) };
   return softPick(KINDS.filter(k => base[k] > 0), k => base[k] * Math.exp(L.gene('yabanci:' + k, 0) / 0.5)) || 'kovala';
@@ -178,6 +180,7 @@ function nearToy(x) {
   return null;
 }
 function chooseGift(cur) {
+  if (forced?.gift && ['ezgi', 'tohum', 'nesne'].includes(forced.gift)) { const g = forced.gift; forced = null; return g; }
   const P = cur.pers, w = { ezgi: 0.2 + 1.3 * P.music, tohum: BT.garden ? 0.7 : 0, nesne: 0.8 };
   if (S.mel.some(m => m.sid === cur.id)) w.ezgi *= 0.2;
   return softPick(Object.keys(w).filter(k => w[k] > 0), k => w[k] * Math.exp(L.gene('yabanci:h_' + k, 0) / 0.5)) || 'nesne';
@@ -408,6 +411,7 @@ function learnMelody(cur) {
   if (ex) { ex.l = +(ex.l + 0.3).toFixed(2); ex.c = 0; return; }
   if (S.mel.length >= MAXMEL) { let lo = S.mel[0]; for (const m of S.mel) if ((m.l || 0) < (lo.l || 0)) lo = m; S.mel.splice(S.mel.indexOf(lo), 1); }
   S.mel.push({ sid: cur.id, n: cur.mel.map(n => n.slice()), h: Math.round(cur.hue), l: 0, c: 0 });
+  try { BT.audio?.addMotif?.(cur.mel, 0.5); } catch (_) {}   // it becomes part of the creature's own song too
   S.humT = 25 + 20 * Math.random();
 }
 
@@ -488,8 +492,8 @@ function drawStranger(ctx) {
     ctx.beginPath(); ctx.arc(cur.trail[i], cur.trail[i + 1], Math.max(1, cur.s * 0.35 * (1 - k / 12)), 0, TAU); ctx.fill();
   }
   // halo (orange while loved)
-  ctx.fillStyle = hsla(warm ? 32 : cur.hue, 90, 60, warm ? 0.22 : 0.08);
-  ctx.beginPath(); ctx.arc(cur.x, cur.y, cur.s * (warm ? 3.2 : 2.4), 0, TAU); ctx.fill();
+  ctx.fillStyle = hsla(warm ? 32 : cur.hue, 90, 60, warm ? 0.2 : 0.045);
+  ctx.beginPath(); ctx.arc(cur.x, cur.y, cur.s * (warm ? 3 : 1.9), 0, TAU); ctx.fill();
   const dm = !miniBroken && BT.creatureLook?.drawMini;
   if (dm) {
     const st = cur._st || (cur._st = { look: [0, 0] });
@@ -511,18 +515,20 @@ function drawObjs(ctx) {
   ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
   for (const o of S.objs) {
     if (!BT.view.visible(o.x - 20, o.x + 20, 20)) continue;
-    const gy = ground(o.x) - 4, warm = L.warm(o), h = warm ? 32 : o.h, pul = 0.75 + 0.25 * Math.sin(t * 1.6 + o.id);
-    const near = clamp(1 - Math.abs(C.x - o.x) / 120, 0, 1), a = (0.55 + 0.45 * near) * pul;
-    ctx.fillStyle = hsla(h, 90, 60, 0.1 * a + (warm ? 0.15 : 0)); ctx.beginPath(); ctx.arc(o.x, gy - 5, 14, 0, TAU); ctx.fill();
+    const gy = ground(o.x) - 10, warm = L.warm(o), h = warm ? 32 : o.h, pul = 0.75 + 0.25 * Math.sin(t * 1.6 + o.id);
+    const near = clamp(1 - Math.abs(C.x - o.x) / 120, 0, 1), a = (0.6 + 0.4 * near) * pul;
+    ctx.save(); ctx.translate(o.x, gy); ctx.scale(1.5, 1.5);
+    ctx.fillStyle = hsla(h, 90, 60, 0.12 * a + (warm ? 0.15 : 0)); ctx.beginPath(); ctx.arc(0, -5, 13, 0, TAU); ctx.fill();
     for (let pass = 0; pass < 2; pass++) {
-      ctx.strokeStyle = pass ? hsla(h, 95, 82, 0.9 * a) : hsla(h, 80, 60, 0.25 * a); ctx.lineWidth = pass ? 1.2 : 4;
+      ctx.strokeStyle = pass ? hsla(h, 95, 84, 0.95 * a) : hsla(h, 85, 60, 0.3 * a); ctx.lineWidth = pass ? 1.1 : 3.5;
       ctx.beginPath();
-      if (o.k === 0) { ctx.moveTo(o.x - 8, gy); ctx.quadraticCurveTo(o.x - 2, gy - 16, o.x + 7, gy - 15); ctx.moveTo(o.x - 3, gy - 6); ctx.lineTo(o.x + 1, gy - 11); ctx.moveTo(o.x + 1, gy - 10); ctx.lineTo(o.x + 4, gy - 15); }  // feather
-      else if (o.k === 1) { for (let i = 0; i <= 14; i++) { const u = i / 14, r = 2 + 7 * u, an = u * 9; const px = o.x + Math.cos(an) * r, py = gy - 7 + Math.sin(an) * r * 0.8; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } }      // shell
-      else if (o.k === 2) { ctx.ellipse(o.x, gy - 4, 7, 4.5, 0, 0, TAU); ctx.moveTo(o.x + 3, gy - 12); ctx.arc(o.x, gy - 12, 3, 0, TAU); }                                                                   // stone with a ring
-      else { for (let i = 0; i < 5; i++) { const an = -Math.PI / 2 + i * TAU / 5; ctx.moveTo(o.x, gy - 7); ctx.lineTo(o.x + Math.cos(an) * 8, gy - 7 + Math.sin(an) * 8); } }                               // little star
+      if (o.k === 0) { ctx.moveTo(-8, 0); ctx.quadraticCurveTo(-2, -16, 7, -15); ctx.moveTo(-3, -6); ctx.lineTo(1, -11); ctx.moveTo(1, -10); ctx.lineTo(4, -15); }  // feather
+      else if (o.k === 1) { for (let i = 0; i <= 14; i++) { const u = i / 14, r = 2 + 7 * u, an = u * 9; const px = Math.cos(an) * r, py = -7 + Math.sin(an) * r * 0.8; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } }  // shell
+      else if (o.k === 2) { ctx.ellipse(0, -4, 7, 4.5, 0, 0, TAU); ctx.moveTo(3, -12); ctx.arc(0, -12, 3, 0, TAU); }                                         // stone with a ring
+      else { for (let i = 0; i < 5; i++) { const an = -Math.PI / 2 + i * TAU / 5; ctx.moveTo(0, -7); ctx.lineTo(Math.cos(an) * 8, -7 + Math.sin(an) * 8); } }   // little star
       ctx.stroke();
     }
+    ctx.restore();
   }
   ctx.globalCompositeOperation = 'source-over';
 }
@@ -594,7 +600,7 @@ BT.stranger = {
   gifts: () => ({ objects: S.objs.map(o => ({ id: o.id, x: o.x, hue: o.h, kind: o.k, love: o.l })), melodies: S.mel.map(m => ({ from: m.sid, notes: m.n.length, love: m.l })) }),
   next: () => S.next,
   debug: {
-    arrive() { if (S.cur) return false; return arrive(true); },
+    arrive(opts) { if (S.cur) return false; forced = opts && typeof opts === 'object' ? opts : null; return arrive(true); },
     state: () => S
   }
 };
