@@ -20,7 +20,7 @@ function mulberry(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79
 
 // ---------------------------------------------------------------- shapes (local coords: u right, v down, v=0 is the old ground)
 const KINDS = ['kutu', 'kapi', 'heykel', 'fener'];
-const KHUE = { kutu: 46, kapi: 268, heykel: 182, fener: 28 };
+const KHUE = { kutu: 150, kapi: 268, heykel: 195, fener: 55 };   // no orange: orange means 'approved'
 const D = 118, HW = 122, NP = 4;           // pit depth, pit half width, parts per ruin
 const arc = (cu, cv, r, a0, a1, n) => { const p = []; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; p.push(cu + Math.cos(a) * r, cv + Math.sin(a) * r); } return p; };
 const SHAPES = {
@@ -188,7 +188,7 @@ const digAct = {
   score(c) {
     if (W().t < cool || busyFinger() || !c || c.mode === 'sleep') return 0;
     const open = sites.filter(s => !done(s)); if (!open.length) return 0;
-    let s = 0.22 + 0.28 * U(gene('kalinti:kaz', 0));
+    let s = 0.32 + 0.3 * U(gene('kalinti:kaz', 0));
     if (open.some(q => q.found && q.prog > 0)) s += 0.15;
     if (forced && !done(forced)) s += 5;
     return s;
@@ -396,11 +396,15 @@ function drawMap(ctx, m) {
     sy = clamp(sy, 20, v.H - 20);
     if (sx < 8 || sx > v.W - 8) {             // off the map: a chevron at the edge points to it
       const dir = sx < 8 ? -1 : 1, ex = dir < 0 ? 12 : v.W - 12;
-      ctx.strokeStyle = hsla(H, 90, 72, a * (0.45 + 0.35 * p)); ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(ex - dir * 6, sy - 7); ctx.lineTo(ex, sy); ctx.lineTo(ex - dir * 6, sy + 7); ctx.stroke();
+      ctx.strokeStyle = hsla(H, 90, 72, a * (0.5 + 0.4 * p)); ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(ex - dir * 8, sy - 10); ctx.lineTo(ex, sy); ctx.lineTo(ex - dir * 8, sy + 10); ctx.stroke();
+      ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(ex - dir * 16, sy - 7); ctx.lineTo(ex - dir * 10, sy); ctx.lineTo(ex - dir * 16, sy + 7); ctx.stroke();
       continue;
     }
-    const d = done(s), r = 6 + 2 * p;
+    const d = done(s), r = 8 + 2 * p;
+    // a thin column of old light rises from the buried ruin
+    ctx.strokeStyle = hsla(H, 90, 70, a * (0.18 + 0.12 * p)); ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(sx, sy - r - 2); ctx.lineTo(sx, sy - r - 34 - 8 * p); ctx.stroke();
     ctx.strokeStyle = hsla(H, 90, 72, a * (s.found ? 0.75 : 0.45 + 0.3 * p)); ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(sx, sy - r); ctx.lineTo(sx + r * 0.75, sy); ctx.lineTo(sx, sy + r); ctx.lineTo(sx - r * 0.75, sy); ctx.closePath(); ctx.stroke();
     // progress: a dot per revealed part under the glyph
@@ -414,7 +418,7 @@ function drawMap(ctx, m) {
 
 // ---------------------------------------------------------------- save
 function enc() {
-  return { v: 1, cd: 0, s: sites.map(s => [s.x, Math.round(s.y0), KINDS.indexOf(s.kind), Math.round(s.prog * 1000), s.found ? 1 : 0, Math.round(Math.min(99, s.love) * 100) / 100, s.visits, Math.round(s.hue)]) };
+  return { v: 1, s: sites.map(s => [s.x, Math.round(s.y0), KINDS.indexOf(s.kind), Math.round(s.prog * 1000), s.found ? 1 : 0, Math.round(Math.min(99, s.love) * 100) / 100, s.visits, Math.round(s.hue)]) };
 }
 function dec(d) {
   if (!d || !Array.isArray(d.s) || !d.s.length) return null;

@@ -26,7 +26,7 @@ const AMBER = 34;
 const S = { stars: [], scars: [], nid: 1, ns: 0, nf: 0, storm: null, log: [] };
 // transient
 let fall = null, fx = [], bolts = [], flash = 0, shakeT = 0, shakeA = 0, shX = 0, shY = 0;
-let pending = null, lastNudge = -99, refT = 0;
+let pending = null, lastNudge = -99, refT = 0, stormK = 0;
 const refs = new Map();
 
 // ---------------------------------------------------------------- star shape
@@ -98,10 +98,10 @@ const yildizAct = {
     const c = BT.creature, st = s.st;
     if (!S.stars.includes(st) || st.o) return true;
     s.t += dt;
-    const cx = st.x, cy = (st._y ?? H(st.x)) - 18;
+    const cx = st.x, cy = (st._y ?? H(st.x)) - 50;
     if (s.ph === 'go') {
       c.mode = 'fly';
-      if (c.flyTo(cx, cy - 46, dt, 1.6) || s.t > 12) { s.ph = 'circle'; s.t = 0; s.ang = Math.atan2(c.y - cy, c.x - cx); say('curious', 1, { x: cx, y: cy }); }
+      if (c.flyTo(cx, cy - 30, dt, 1.6) || s.t > 12) { s.ph = 'circle'; s.t = 0; s.ang = Math.atan2(c.y - cy, c.x - cx); say('curious', 1, { x: cx, y: cy }); }
     } else if (s.ph === 'circle') {
       c.mode = 'scripted';
       s.ang += dt * 3.4;
@@ -112,11 +112,11 @@ const yildizAct = {
       if (s.t > 3.6) { s.ph = 'open'; s.t = 0; }
     } else if (s.ph === 'open') {
       c.mode = 'scripted';
-      const nx = cx + Math.sin(s.t * 2.2) * 6, ny = cy - 40 + Math.sin(s.t * 3) * 4, k = Math.min(1, dt * 4);
+      const nx = cx + Math.sin(s.t * 2.2) * 6, ny = cy - 50 + Math.sin(s.t * 3) * 4, k = Math.min(1, dt * 4);
       c.x += (nx - c.x) * k; c.y += (ny - c.y) * k; c.vx = c.vy = 0; c.heading = Math.PI / 2;
       st._op = Math.min(1, (st._op || 0) + dt / 3.4);
       L.event('olay:yildiz:' + st.id, { 'olay:yildiz': 0.8, 'act:olay.yildiz': 0.3 }, st);
-      if (Math.random() < dt * 14) fx.push({ x: cx + rnd(-6, 6), y: cy + 8, vx: rnd(-10, 10), vy: rnd(-90, -50), t: 0, max: 0.8, h: st.h + rnd(-15, 15), g: -20, seed: false });
+      if (Math.random() < dt * 14) fx.push({ x: cx + rnd(-6, 6), y: cy + 34, vx: rnd(-10, 10), vy: rnd(-90, -50), t: 0, max: 0.8, h: st.h + rnd(-15, 15), g: -20, seed: false });
       if (st._op >= 1) { gift(st); s.ph = 'joy'; s.t = 0; say('joy', 1); }
     } else {
       c.mode = 'fly';
@@ -188,7 +188,6 @@ function stormWeather() {
   const left = Math.max(2, st.dur - st.t);
   try { BT.sky?.setRain?.(1, left); BT.sky?.setWind?.(st.wd * 0.95, left); } catch (_) {}
 }
-const cold = () => { const t = BT.season?.temp?.(); return fin(t) && t < -0.4; };
 function ambientBolt() {
   if (BT.sky?.debug?.lightning) { try { BT.sky.debug.lightning(); return; } catch (_) {} }
   const x = rnd(view.left() + 30, view.right() - 30);
@@ -337,6 +336,7 @@ function update(dt) {
     } else if (shakeT <= 0) shakeA = 0;
   }
   flash = Math.max(0, flash - dt * 2.6);
+  { const st = S.storm, want = st ? clamp(Math.min(st.t / 6, (st.dur - st.t) / 8), 0, 1) : 0; stormK += (want - stormK) * Math.min(1, dt * 0.8); if (stormK < 0.003 && !st) stormK = 0; }
 
   // the falling star
   if (!fall && !S.storm && t >= S.ns && night() && (BT.sky?.rain?.() ?? 0) < 0.4) startFall();
@@ -357,11 +357,10 @@ function update(dt) {
   if (st) {
     st.t += dt; st.re -= dt;
     if (st.re <= 0) { st.re = 8; stormWeather(); }
-    if (!cold()) {
-      st.next -= dt;
-      if (st.next <= 0) { st.next = rnd(3, 8); ambientBolt(); }
-      if (!st.hit && st.t >= st.at) { st.hit = 1; strike(); }
-    }
+    // in the cold the sky gives snow instead of rain: then it is a thundersnow, wind and lightning
+    st.next -= dt;
+    if (st.next <= 0) { st.next = rnd(3, 8); ambientBolt(); }
+    if (!st.hit && st.t >= st.at) { st.hit = 1; strike(); }
     if (st.t >= st.dur) {
       S.storm = null;
       try { BT.sky?.setRain?.(0.15, 25); BT.sky?.setWind?.(st.wd * 0.15, 25); } catch (_) {}
@@ -394,7 +393,12 @@ function update(dt) {
     if (s.love) { s.l = Math.min(99, (s.l || 0) + s.love); s.love = 0; }
     s._warm = (s._warm || 0) * Math.max(0, 1 - dt * 3);
   }
-  for (const sc of S.scars) sc._warm = (sc._warm || 0) * Math.max(0, 1 - dt * 3);
+  for (const sc of S.scars) {
+    sc._warm = (sc._warm || 0) * Math.max(0, 1 - dt * 3);
+    // a broken thing still crackles now and then
+    const p = sc._p;
+    if (p && sc.k !== 'g' && sc.f < 0.9 && Math.random() < dt * 2.2 * (1 - sc.f) && view.visible(p.x - 20, p.x + 20)) spark(p.x + rnd(-8, 8), p.y, 38, 3, 130, { up: true, g: 320, life: 0.5 });
+  }
 }
 
 // ---------------------------------------------------------------- drawing
@@ -402,11 +406,11 @@ function drawStars(ctx) {
   const tt = world.t;
   for (const st of S.stars) {
     if (!view.visible(st.x - 60, st.x + 60)) continue;
-    const y = (st._y ?? H(st.x)) - 7, warm = L.warm(st), h = warm ? AMBER : st.h;
-    const op = st.o ? 1 : (st._op || 0), live = st.o ? 0.35 : 1, pulse = 0.75 + 0.25 * Math.sin(tt * 2.4 + st.id);
+    const y = (st._y ?? H(st.x)) - 17, warm = L.warm(st), h = warm ? AMBER : st.h;
+    const op = st.o ? 1 : (st._op || 0), live = st.o ? 0.55 : 1, pulse = 0.75 + 0.25 * Math.sin(tt * 2.4 + st.id);
     ctx.globalCompositeOperation = 'lighter';
     // glow
-    const gr = 34 + 14 * op;
+    const gr = 44 + 16 * op;
     const g = ctx.createRadialGradient(st.x, y, 2, st.x, y, gr);
     g.addColorStop(0, hsla(h, 90, 70, 0.42 * live * pulse)); g.addColorStop(1, hsla(h, 90, 60, 0));
     ctx.fillStyle = g; ctx.fillRect(st.x - gr, y - gr, gr * 2, gr * 2);
@@ -418,7 +422,7 @@ function drawStars(ctx) {
       ctx.stroke();
     }
     // the stone: whole, or two halves drifting apart
-    const sz = 11, gap = op * 7;
+    const sz = 15, gap = op * 9;
     ctx.save(); ctx.translate(st.x, y); ctx.rotate(0.25 + 0.08 * Math.sin(st.id)); ctx.scale(sz, sz);
     const paths = op > 0.02 ? [[HALF_L, -gap / sz], [HALF_R, gap / sz]] : [[STAR, 0]];
     for (const [P, dx] of paths) {
@@ -449,7 +453,7 @@ function drawScars(ctx, kinds) {
     const cx = p.cx ?? p.x, cy = p.cy ?? p.y, R = p.r;
     ctx.globalCompositeOperation = 'source-over';
     const g = ctx.createRadialGradient(cx, cy, R * 0.15, cx, cy, R);
-    g.addColorStop(0, `rgba(7,8,15,${0.62 * k})`); g.addColorStop(1, 'rgba(7,8,15,0)');
+    g.addColorStop(0, `rgba(7,8,15,${0.78 * k})`); g.addColorStop(1, 'rgba(7,8,15,0)');
     ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
     // cracks from the strike point
     ctx.globalCompositeOperation = 'lighter';
@@ -464,8 +468,15 @@ function drawScars(ctx, kinds) {
     }
     ctx.strokeStyle = hsla(h, 95, 55, 0.25 * k * flick); ctx.lineWidth = 5; ctx.stroke();
     ctx.strokeStyle = hsla(h, 95, 75, 0.85 * k * flick); ctx.lineWidth = 1.2; ctx.stroke();
-    // embers
+    // embers and a thin smoke
     if (sc.k !== 'g') {
+      ctx.globalCompositeOperation = 'source-over';
+      for (let i = 0; i < 3; i++) {
+        const u = ((tt * 0.25 + i / 3 + sc.id * 0.31) % 1), sx = p.x + Math.sin(i * 1.7 + tt * 0.6) * 8 + u * 14, sy = p.y - 8 - u * 60;
+        ctx.fillStyle = `rgba(150,155,172,${0.16 * k * Math.sin(u * Math.PI)})`;
+        ctx.beginPath(); ctx.arc(sx, sy, 6 + u * 16, 0, TAU); ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'lighter';
       ctx.fillStyle = hsla(h, 100, 70, 0.8 * k);
       for (let i = 0; i < 3; i++) {
         const u = ((tt * 0.7 + i / 3 + sc.id * 0.13) % 1), ex2 = p.x + Math.sin(i * 2.1 + tt * 1.3) * 10 * (1 + u), ey = p.y - u * 34;
@@ -544,7 +555,25 @@ BT.register({
     else if (layer === 'plants') { if (S.scars.length) drawScars(ctx, 'bg'); }
     else if (layer === 'kin') { if (S.scars.length) drawScars(ctx, 't'); }
     else if (layer === 'fx') { if (fall || bolts.length || fx.length) drawFx(ctx); }
-    else if (layer === 'ui' && flash > 0.01) {
+    else if (layer === 'ui') {
+      if (stormK > 0.01) {
+        // a storm sky: the top of the screen goes heavy and dark
+        const g = ctx.createLinearGradient(0, 0, 0, view.H * 0.75);
+        g.addColorStop(0, `rgba(7,8,15,${0.5 * stormK})`); g.addColorStop(1, 'rgba(7,8,15,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, view.W, view.H * 0.75);
+      }
+      if (stormK > 0.05 && (BT.sky?.rain?.() ?? 0) < 0.3) {
+        // the cold gives no rain: a driving sleet so the storm still reads
+        const tt = world.t, wd = S.storm?.wd ?? 1, W = view.W, Hh = view.H;
+        ctx.strokeStyle = `rgba(215,225,250,${0.3 * stormK})`; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        for (let i = 0; i < 46; i++) {
+          const x = (((i * 97.3 + tt * wd * 380) % W) + W) % W, y = ((i * 53.7 + tt * (620 + (i % 5) * 60)) % Hh);
+          ctx.moveTo(x, y); ctx.lineTo(x - wd * 12, y - 20);
+        }
+        ctx.stroke();
+      }
+      if (flash <= 0.01) return;
       ctx.globalCompositeOperation = 'lighter';
       ctx.fillStyle = `rgba(235,238,255,${0.42 * flash * flash})`; ctx.fillRect(0, 0, view.W, view.H);
       ctx.globalCompositeOperation = 'source-over';
