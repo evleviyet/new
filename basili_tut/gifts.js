@@ -360,18 +360,20 @@ BT.register({
     if (warp || (!S.list.length && !fly && !leaving.length && !knocks.length)) return;
     shelfGeo();
     const t = world.t, yc = itemY(), fade = 1 - 0.5 * (view.map?.() || 0);
-    ctx.globalCompositeOperation = 'lighter';
-    // the shelf: a faint line of light along the bottom of the glass
+    // the shelf: a dim strip of glass with a faint line of light along its edge
     const n = Math.max(S.list.length, fly ? S.list.length + 1 : 0), hue = S.list.length ? S.list[S.list.length - 1].h : hueNow();
     if (n) {
       const xa = G.x0 - 4, xb = Math.min(G.right, slotX(Math.min(MAX, n) - 1) + G.pitch * 0.5 + 4);
+      ctx.fillStyle = `rgba(7,8,15,${(0.42 * fade).toFixed(3)})`; ctx.fillRect(xa, yc - 17, xb - xa, G.y - yc + 19);
+      ctx.globalCompositeOperation = 'lighter';
       ctx.beginPath(); ctx.moveTo(xa, G.y); ctx.lineTo(xb, G.y);
       ctx.lineWidth = 3; ctx.strokeStyle = hs(hue, 60, 60, 0.07 * fade); ctx.stroke();
       ctx.lineWidth = 1; ctx.strokeStyle = hs(hue, 70, 75, 0.22 * fade); ctx.stroke();
     }
+    ctx.globalCompositeOperation = 'lighter';
     for (const g of S.list) {
       if (open && open.g === g) continue;
-      const br = 0.75 + 0.2 * Math.sin(t * 1.3 + (g.id || 0) * 1.9);
+      const br = 0.9 + 0.1 * Math.sin(t * 1.3 + (g.id || 0) * 1.9);
       drawGift(ctx, g, g._x, yc - (1 - (g._in ?? 1)) * 6, 11, br * (g._in ?? 1) * fade, null, t);
     }
     for (const l of leaving) {                          // the oldest one fades up and away

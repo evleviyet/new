@@ -664,7 +664,7 @@ BT.audio = {
   freq,
   get running() { return !!(E && E.ac.state === 'running'); },
   get ctx() { return E ? E.ac : null; },
-  motifs() { return song.lib.map(m => ({ id: m.id, love: m.love, n: m.n.length, p: m.p })); },
+  motifs() { return song.lib.map(m => ({ id: m.id, love: m.love, n: m.n.length, p: m.p, notes: m.n.map(x => x.slice(0, 3)) })); },
   stats() {
     if (!E) return { state: failed ? 'failed' : 'off', voices: 0, nodes: 0, rings: song.rings.length };
     sweep(E);
