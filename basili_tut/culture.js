@@ -94,6 +94,8 @@ function learnGame(k, t, chain) {
 
 // ---------------------------------------------------------------- kids: lock (during our activities) or borrow (kids' own games)
 function freeKid(k, wake) {
+  // a kid asleep in its hut is only woken for a festival (kin.js lets it out quietly when locked)
+  if (k && !wake && BT.kin?.atHome?.(k)) return false;
   return k && k.state !== 'ascend' && k.state !== 'lay' && !k.lock && k.state !== 'kultur' && (wake || (!k.sleep && k.state !== 'sleep'));
 }
 function takeKids(s, n, x, wake, filter) {
