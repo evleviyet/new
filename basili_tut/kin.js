@@ -61,7 +61,7 @@ function exitHut(k, quiet) {
   if (!k._inHut) return;
   k._inHut = false; k.sleep = false; k._wokeT = W.t; k.x = k._door ?? k.x; k.y = ground(k.x) - k.r; k.vx = k.vy = 0;
   if (quiet) { k._in = 0; return; }
-  setState(k, 'stretch', 99); k.surprise = 0.3;
+  setState(k, 'stretch', 99); k.surprise = 0.3; k._hopped = false;
   if (BT.view.visible(k.x - 20, k.x + 20)) burst(k.x, k.y, k.hue, 5, 35);
 }
 
