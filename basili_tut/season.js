@@ -445,36 +445,83 @@ function drawGround(ctx) {
     }
   }
 }
-function drawIce(ctx) {
-  if (Q.ice < 0.01) return;
-  const l = view.left() - 10, r = view.right() + 10, STEP = 8, wm = warm(S.ice);
-  const runs = []; let cur = null;
+// frozen stretches on screen; shared by the sheet ('back', under bridges and roads) and the rim ('front')
+let iceRunsKey = '', iceRuns = [];
+function iceSpans() {
+  const z = view.zoom || 1, key = world.t + ':' + view.cam.x + ':' + view.cam.y + ':' + z + ':' + view.W;
+  if (key === iceRunsKey) return iceRuns;
+  iceRunsKey = key; iceRuns = [];
+  const STEP = Math.max(8, Math.round(2.5 / z)), l = view.left() - 10, r = view.right() + 10;
+  let cur = null;
   for (let x = Math.floor(l / STEP) * STEP; x <= r; x += STEP) {
     const s = water(x);
     if (s === null) { cur = null; continue; }
-    if (!cur || Math.abs(s - cur.y) > 2) { cur = { x0: x, x1: x, y: s }; runs.push(cur); } else cur.x1 = x;
+    if (!cur || Math.abs(s - cur.y) > 2) { cur = { x0: x, x1: x, y: s }; iceRuns.push(cur); } else cur.x1 = x;
   }
-  if (!runs.length) return;
-  const h = wm ? AMBER : mixH(195, cHue(), 0.12), a = Q.ice;
+  iceRuns.step = STEP;
+  return iceRuns;
+}
+// the frozen parts of a run: it freezes in from the shores
+function iceParts(rn, a) {
+  if (a > 0.97) return [[rn.x0 - 4, rn.x1 + 4]];
+  const L = (rn.x1 - rn.x0) / 2 * a;
+  return [[rn.x0 - 4, rn.x0 + L], [rn.x1 - L, rn.x1 + 4]];
+}
+// a pale cracked sheet with a slow shine, drawn behind structures so bridges stay on top
+function drawIceSheet(ctx) {
+  if (Q.ice < 0.01) return;
+  const runs = iceSpans(); if (!runs.length) return;
+  const wm = warm(S.ice), h = wm ? AMBER : mixH(195, cHue(), 0.12), a = Q.ice, t = world.t, D = 20, ST = Math.max(6, runs.step);
+  const sheet = new Path2D();
+  for (const rn of runs) for (const [xa, xb] of iceParts(rn, a)) {
+    if (xb - xa < 2) continue;
+    sheet.moveTo(xa, rn.y);
+    sheet.lineTo(xb, rn.y);
+    for (let x = xb; x >= xa; x -= ST) sheet.lineTo(x, Math.max(rn.y, Math.min(rn.y + D, ground(x))));
+    sheet.lineTo(xa, rn.y);
+    sheet.closePath();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = hsla(h, 30, wm ? 58 : 78, 0.5 * a); ctx.fill(sheet);
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.fillStyle = hsla(h, 45, 82, 0.16 * a); ctx.fill(sheet);
+  ctx.save(); ctx.clip(sheet);
   ctx.lineCap = 'round';
+  // surface frost glow
+  ctx.beginPath();
+  for (const rn of runs) { ctx.moveTo(rn.x0 - 4, rn.y + 2); ctx.lineTo(rn.x1 + 4, rn.y + 2); }
+  ctx.strokeStyle = hsla(h, 60, 85, 0.22 * a); ctx.lineWidth = 5; ctx.stroke();
+  // cracks: zigzags down into the ice, with a small branch
   ctx.beginPath();
   for (const rn of runs) {
-    const L = (rn.x1 - rn.x0) / 2 * a;                 // freezes in from the shores
-    if (a > 0.97) { ctx.moveTo(rn.x0 - 4, rn.y); ctx.lineTo(rn.x1 + 4, rn.y); }
-    else { ctx.moveTo(rn.x0 - 4, rn.y); ctx.lineTo(rn.x0 + L, rn.y); ctx.moveTo(rn.x1 - L, rn.y); ctx.lineTo(rn.x1 + 4, rn.y); }
-  }
-  ctx.strokeStyle = hsla(h, 70, 70, 0.14 * a); ctx.lineWidth = 6; ctx.stroke();
-  ctx.strokeStyle = hsla(h, 60, wm ? 70 : 88, 0.85 * a); ctx.lineWidth = 1.3; ctx.stroke();
-  // cracks and a faint sheet under the line
-  ctx.beginPath();
-  for (const rn of runs) {
-    for (let i = Math.ceil(rn.x0 / 31); i * 31 < rn.x1; i++) {
-      const x = i * 31 + hsh(i) * 14, d = Math.min(x - rn.x0, rn.x1 - x); if (d < 6 || d > (rn.x1 - rn.x0) / 2 * a) continue;
-      const k = hsh(i + 7), y = rn.y + 1.5;
-      ctx.moveTo(x, y); ctx.lineTo(x + (k - 0.5) * 10, y + 3 + 5 * k); ctx.lineTo(x + (k - 0.5) * 16 + 3, y + 6 + 6 * k);
+    for (let i = Math.ceil(rn.x0 / 27); i * 27 < rn.x1; i++) {
+      const x = i * 27 + hsh(i) * 12, k = hsh(i + 7), k2 = hsh(i + 13), y = rn.y + 1;
+      const x1 = x + (k - 0.5) * 12, y1 = y + 4 + 4 * k, x2 = x1 + (k2 - 0.5) * 16 + 2, y2 = y1 + 5 + 4 * k2;
+      ctx.moveTo(x, y); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2);
+      if (k2 > 0.4) { ctx.moveTo(x1, y1); ctx.lineTo(x1 + (k2 - 0.5) * -14 - 4, y1 + 3 + 3 * k); }
     }
   }
-  ctx.strokeStyle = hsla(h, 50, 85, 0.3 * a); ctx.lineWidth = 0.8; ctx.stroke();
+  ctx.strokeStyle = hsla(h, 40, 94, 0.65 * a); ctx.lineWidth = 0.9; ctx.stroke();
+  // shine: a slanted glint sliding slowly across each sheet
+  ctx.beginPath();
+  for (const rn of runs) {
+    const span = rn.x1 - rn.x0 + 60; if (span < 70) continue;
+    const gx = rn.x0 - 30 + ((t * 18 + hsh(Math.round(rn.x0 / 50)) * span) % span);
+    ctx.moveTo(gx, rn.y + 1); ctx.lineTo(gx - 9, rn.y + D);
+    ctx.moveTo(gx + 7, rn.y + 1); ctx.lineTo(gx + 2, rn.y + D * 0.6);
+  }
+  ctx.strokeStyle = hsla(h, 50, 96, (0.28 + 0.12 * Math.sin(t * 1.7)) * a); ctx.lineWidth = 2.2; ctx.stroke();
+  ctx.restore();
+}
+function drawIce(ctx) {
+  if (Q.ice < 0.01) return;
+  const runs = iceSpans(); if (!runs.length) return;
+  const wm = warm(S.ice), h = wm ? AMBER : mixH(195, cHue(), 0.12), a = Q.ice;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  for (const rn of runs) for (const [xa, xb] of iceParts(rn, a)) { ctx.moveTo(xa, rn.y); ctx.lineTo(xb, rn.y); }
+  // a thin pale rim over the water's own line (the wide glow lives in the sheet, under the bridges)
+  ctx.strokeStyle = hsla(h, 45, wm ? 70 : 92, 0.9 * a); ctx.lineWidth = 1.5; ctx.stroke();
   // skate marks
   if (S.trails.length > 1) {
     ctx.beginPath();
@@ -622,7 +669,7 @@ const api = BT.season = {
 };
 
 BT.register({
-  name: 'season', order: 62, layers: ['plants', 'front', 'fx'],
+  name: 'season', order: 62, layers: ['back', 'plants', 'front', 'fx'],
   init(data, opts) {
     S.figs = []; S.piles = []; S.trails = []; S.bursts = []; S.nid = 1;
     if (data && !opts?.fresh) {
@@ -638,7 +685,8 @@ BT.register({
   update,
   draw(ctx, layer) {
     ctx.globalCompositeOperation = 'lighter';
-    if (layer === 'plants') { drawPiles(ctx); drawFigs(ctx); }
+    if (layer === 'back') drawIceSheet(ctx);
+    else if (layer === 'plants') { drawPiles(ctx); drawFigs(ctx); }
     else if (layer === 'front') { drawGround(ctx); drawIce(ctx); }
     else if (layer === 'fx') drawFx(ctx);
   },

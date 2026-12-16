@@ -19,6 +19,25 @@ const night = () => !!BT.sky?.isNight?.();
 const fin = Number.isFinite;
 const rnd = (a, b) => a + Math.random() * (b - a);
 
+// ---------------------------------------------------------------- adaptive quality (drawing only)
+// The dream draws the world again inside its bubbles. If real frames get slow while dreaming,
+// show fewer bubbles, repaint their pictures less often and thin the motes. Never touches dream logic.
+const QL = [
+  { max: 4, every: 1, motes: 40, dpr: 1.5 },
+  { max: 3, every: 2, motes: 20, dpr: 1.5 },
+  { max: 2, every: 3, motes: 20, dpr: 1 }
+];
+let ql = 0, qForce = -1, lastFrame = 0, ema = 16.7, slowT = 0, skipN = 0, fc = 0, frameDt = 1 / 60;
+function measure() {
+  const now = performance.now(), ms = now - lastFrame; lastFrame = now;
+  frameDt = clamp(ms / 1000, 0, 0.1);
+  if (!(ms > 0) || ms > 250) return;            // first frame or a hidden tab
+  if (skipN > 0) { skipN--; return; }            // let a change settle before judging it
+  ema += (ms - ema) * 0.08;
+  if (ema > 28) { slowT += ms / 1000; if (slowT > 0.8 && ql < QL.length - 1) { ql++; slowT = 0; ema = 22; skipN = 12; } }
+  else slowT = Math.max(0, slowT - ms / 2000);
+}
+
 // ---------------------------------------------------------------- what it remembers
 BT.bus.on('reward', d => {
   if (!d || !fin(d.x) || !fin(d.y) || BT.away) return;
@@ -55,6 +74,7 @@ function start() {
     ghost: { x: 0, y: 0, k: 0 }
   };
   lastStart = world.age;
+  ql = Math.max(0, ql - 1); ema = 16.7; slowT = 0; skipN = 20; lastFrame = 0;   // each dream tries one level better
   BT.takeInput('dream');
   BT.bus.emit('dream', { phase: 'start', n: places.length });
 }
@@ -76,8 +96,8 @@ function bubblePos(b, i, t) {
 }
 // Each bubble keeps its own picture of its place and repaints it only every few frames,
 // so a dream costs about one extra world drawing per frame.
-function renderPlace(b, size, zk) {
-  const f = b.f, dpr = Math.min(view.dpr, 1.5), px = Math.max(16, Math.ceil(size * dpr));
+function renderPlace(b, size, zk, maxDpr = 1.5) {
+  const f = b.f, dpr = Math.min(view.dpr, maxDpr), px = Math.max(16, Math.ceil(size * dpr));
   if (!b.cv) { b.cv = document.createElement('canvas'); b.cx = b.cv.getContext('2d'); }
   const oc = b.cv, octx = b.cx;
   if (oc.width !== px) { oc.width = px; oc.height = px; }
@@ -98,6 +118,8 @@ function renderPlace(b, size, zk) {
 }
 function drawDream(ctx) {
   const d = dream, t = d.t, W = view.W, H = view.H;
+  measure();
+  const Q = QL[qForce >= 0 ? qForce : ql];
   const fade = clamp(t / 2.5, 0, 1) * clamp((DUR - t) / 2.5, 0, 1);
   // the room goes dark violet
   ctx.globalCompositeOperation = 'source-over';
@@ -106,16 +128,19 @@ function drawDream(ctx) {
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   // drifting motes
   ctx.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < 40; i++) {
+  const step = 40 / Q.motes;
+  for (let i = 0; i < 40; i += step) {
     const x = (i * 97.3 + t * (8 + i % 5 * 3)) % W, y = (i * 211.7 - t * (5 + i % 3 * 4) + H * 10) % H, a = 0.25 * fade * (0.5 + 0.5 * Math.sin(t * 2 + i));
     ctx.fillStyle = `hsla(${d.hue + i * 9},70%,75%,${a})`; ctx.beginPath(); ctx.arc(x, y, 1 + i % 3 * 0.6, 0, TAU); ctx.fill();
   }
-  const pos = [], shown = d.bubbles.filter(b => t > b.born);
-  const turn = shown.length ? shown[rr++ % shown.length] : null;
+  // bubbles past the quality limit fade out rather than vanish
+  for (let i = 0; i < d.bubbles.length; i++) { const b = d.bubbles[i], want = i < Q.max ? 1 : 0; b.qa = b.qa === undefined ? want : clamp(b.qa + (want - b.qa > 0 ? 1 : -1) * frameDt * 2, 0, 1); }
+  const pos = [], shown = d.bubbles.filter(b => t > b.born && b.qa > 0);
+  const turn = shown.length && fc++ % Q.every === 0 ? shown[rr++ % shown.length] : null;
   d.bubbles.forEach((b, i) => {
-    const appear = clamp((t - b.born) / 1.6, 0, 1) * fade; if (appear <= 0) { pos.push(null); return; }
+    const appear = clamp((t - b.born) / 1.6, 0, 1) * fade * b.qa; if (appear <= 0) { pos.push(null); return; }
     const [x, y, R, mix] = bubblePos(b, i, t); pos.push([x, y, R]);
-    const img = b === turn || !b.cv ? renderPlace(b, Math.min(view.W, view.H) * 0.59, b.zk) : b.cv;
+    const img = b === turn || !b.cv ? renderPlace(b, Math.min(view.W, view.H) * 0.59, b.zk, Q.dpr) : b.cv;
     ctx.save();
     ctx.globalCompositeOperation = i > 0 && mix > 0.05 ? 'lighter' : 'source-over';
     ctx.globalAlpha = appear * (i > 0 && mix > 0.05 ? 0.85 : 1);
@@ -220,6 +245,9 @@ BT.dream = {
   frags: () => S.frags.slice(),
   pending: () => S.pending,
   start: () => { if (!dream) start(); return !!dream; },
-  _realize: realize, _S: S
+  _realize: realize, _S: S,
+  // drawing quality while dreaming: {level, forced, ema}; _quality(n) forces a level (-1 = adaptive)
+  quality: () => ({ level: qForce >= 0 ? qForce : ql, forced: qForce >= 0, ema: +ema.toFixed(1) }),
+  _quality: n => { qForce = Number.isInteger(n) && n >= 0 && n < QL.length ? n : -1; return qForce; }
 };
 })();

@@ -258,16 +258,33 @@ function drawPaths(ctx) {
   }
 }
 function drawMarks(ctx) {
-  const v = BT.view, t = world.t;
+  const v = BT.view, t = world.t, mp = v.map?.() || 0, z = v.zoom || 1;
+  // zoomed out to the map: every stone becomes a small bright dot, so you can see where memories are
+  if (mp > 0.5) {
+    const k = clamp((mp - 0.5) * 2.5, 0, 1), px = 1 / z;
+    for (const m of marks) {
+      if (!v.visible(m.x, m.x, 12 * px)) continue;
+      const warm = learn.warm(m), h = warm ? AMBER : m.h, gy = ground(m.x) - 5 * px;
+      const b = clamp(0.55 + 0.3 * Math.log(1 + m.n) / Math.log(14) + Math.min(0.3, m.love * 0.08), 0, 1);
+      const pulse = 0.8 + 0.2 * Math.sin(t * 1.6 + m.id * 1.7);
+      ctx.fillStyle = hsl(h, 90, 70, 0.22 * k * b); ctx.beginPath(); ctx.arc(m.x, gy, 5.5 * px, 0, TAU); ctx.fill();
+      ctx.fillStyle = hsl(h, 80, 90, 0.95 * k * b * pulse); ctx.beginPath(); ctx.arc(m.x, gy, 1.8 * px, 0, TAU); ctx.fill();
+    }
+    if (mp > 0.8) return;
+  }
   for (const m of marks) {
     if (!v.visible(m.x, m.x, 30)) continue;
     const gy = ground(m.x), k = nearK(m.x, gy, 260), warm = learn.warm(m);
     const fresh = 0.55 + 0.45 * Math.exp(-(world.age - m.l) / 1500);
     const bright = clamp(Math.log(1 + m.n) / Math.log(14), 0.1, 1) * fresh + Math.min(0.4, m.love * 0.1);
     const lit = Math.max(m._lit || 0, m._flash || 0);
-    const a = clamp(0.07 + 0.16 * bright + 0.55 * k + 0.6 * lit, 0, 1);
+    const a = clamp(0.16 + 0.16 * bright + 0.48 * k + 0.6 * lit, 0, 1);
     const r = 3.4 + 3.6 * clamp(bright, 0, 1.2), h = warm ? AMBER : m.h, L = warm ? 62 : 68;
     const pulse = 0.85 + 0.15 * Math.sin(t * 1.3 + m.id * 1.7);
+    // a soft constant glow, so a stone still reads from far away (dimmer than toys and buildings)
+    const gl = 0.05 + 0.05 * clamp(bright, 0, 1) + 0.04 * lit;
+    ctx.fillStyle = hsl(h, 85, L, gl * pulse); ctx.beginPath(); ctx.arc(m.x, gy - r * 0.3, r * 3.2, 0, TAU); ctx.fill();
+    ctx.fillStyle = hsl(h, 90, L + 8, gl * 1.6 * pulse); ctx.beginPath(); ctx.arc(m.x, gy - r * 0.3, r * 1.5, 0, TAU); ctx.fill();
     // half buried stone: wide soft arc, then thin bright one
     ctx.lineCap = 'round';
     ctx.strokeStyle = hsl(h, 80, L, a * 0.28); ctx.lineWidth = 4;
